@@ -1,0 +1,8 @@
+{
+  "id": 1,
+  "name": "Level 1",
+  "targets": 8,
+  "timeLimitSeconds": 30,
+  "targetRadius": 32,
+  "targetLifetimeSeconds": 1.7
+}

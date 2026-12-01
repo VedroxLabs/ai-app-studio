@@ -1,0 +1,27 @@
+name: studio_game
+description: Studio starter for casual games (Flutter + Flame). Copy with scripts/new_app.py --kind game.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flame: ^1.38.2
+  material_ui: ^1.12.0
+  studio_core:
+    path: ../../packages/studio_core
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flame_test: ^2.3.1
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/levels/
