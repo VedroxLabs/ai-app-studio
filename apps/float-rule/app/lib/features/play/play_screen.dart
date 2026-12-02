@@ -83,9 +83,18 @@ class _PlayScreenState extends State<PlayScreen> {
     final watch = await showModalBottomSheet<bool>(
       context: context,
       showDragHandle: true,
-      builder: (context) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+      // Lets the sheet grow past the default 9/16 cap; the content scrolls
+      // if it still does not fit (small phones, 1.3x text, nav bar).
+      isScrollControlled: true,
+      builder: (context) {
+        final insets = MediaQuery.paddingOf(context);
+        return SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(
+            24 + insets.left,
+            0,
+            24 + insets.right,
+            24 + insets.bottom,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -97,28 +106,30 @@ class _PlayScreenState extends State<PlayScreen> {
               const SizedBox(height: 8),
               Text(offer ? Strings.hintAdOffer : Strings.hintsLater),
               const SizedBox(height: 24),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
+              // Buttons stack instead of overflowing when space is tight.
+              OverflowBar(
+                alignment: MainAxisAlignment.end,
+                overflowAlignment: OverflowBarAlignment.end,
+                spacing: 8,
+                overflowSpacing: 8,
                 children: [
                   TextButton(
                     onPressed: () => Navigator.of(context).pop(false),
                     child: Text(offer ? Strings.notNow : Strings.close),
                   ),
-                  if (offer) ...[
-                    const SizedBox(width: 8),
+                  if (offer)
                     FilledButton.icon(
                       key: const Key('watch-ad'),
                       icon: const Icon(Icons.ondemand_video),
                       onPressed: () => Navigator.of(context).pop(true),
                       label: const Text(Strings.watchAd),
                     ),
-                  ],
                 ],
               ),
             ],
           ),
-        ),
-      ),
+        );
+      },
     );
     if (watch != true || !mounted) return;
     final messenger = ScaffoldMessenger.of(context);

@@ -1,32 +1,32 @@
 {
   "id": 29,
   "pack": 2,
-  "name": "Twig & Bird II",
+  "name": "Ladder & Moss",
   "rows": 9,
   "stitches": 12,
   "floatLimit": 2,
   "round": false,
-  "clues": [8,4,4,7,7,4,8,8,6],
+  "clues": [8,4,8,6,6,4,8,4,8],
   "anchors": [
+    "--C-----C-M-",
+    "----M------C",
+    "-M----C---M-",
+    "C-C-C-C-C-C-",
+    "-C-C-C-C-C-C",
+    "--M--M---M--",
     "M----C------",
-    "------M----C",
-    "--M-C-----C-",
-    "-M-M--M-M--M",
-    "M--C-M--C-M-",
-    "--M----C-M--",
-    "M-----M-----",
-    "----C------M",
-    "-C-C-C-C-C-C"
+    "-C------M-C-",
+    "-----M-----M"
   ],
   "solution": [
-    "MCCMCCMCCMCC",
+    "CMCCMCCMCCMC",
     "MMCMMCMMCMMC",
-    "MCMMCMMCMMCM",
-    "CMCMCCMCMCCM",
-    "MCMCCMCMCCMC",
+    "CMCCMCCMCCMC",
+    "CMCMCMCMCMCM",
+    "MCMCMCMCMCMC",
     "MCMMCMMCMMCM",
     "MCCMCCMCCMCC",
-    "CCMCCMCCMCCM",
-    "MCMCMCMCMCMC"
+    "MCMMCMMCMMCM",
+    "CCMCCMCCMCCM"
   ]
 }

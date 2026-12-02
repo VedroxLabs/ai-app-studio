@@ -1,28 +1,28 @@
 {
   "id": 11,
   "pack": 1,
-  "name": "Lattice",
+  "name": "Rain",
   "rows": 7,
   "stitches": 9,
   "floatLimit": 3,
   "round": false,
-  "clues": [7,4,7,4,3,6,5],
+  "clues": [6,7,7,7,6,4,3],
   "anchors": [
-    "--C----M-",
-    "-C-C-C-C-",
-    "-M--CM---",
-    "-C-C-CMC-",
-    "C--C--C--",
-    "-CM--M--M",
-    "--MM--MM-"
+    "M---MC--M",
+    "-M---M---",
+    "--M-CC---",
+    "---M---M-",
+    "M--M--M--",
+    "M-CC--CC-",
+    "---CCC---"
   ],
   "solution": [
-    "CCCMCCCMC",
-    "MCMCMCMCM",
+    "MCCCMCCCM",
     "CMCCCMCCC",
-    "MCMCMCMCM",
-    "CMMCMMCMM",
-    "CCMCCMCCM",
-    "CCMMCCMMC"
+    "CCMCCCMCC",
+    "CCCMCCCMC",
+    "MCCMCCMCC",
+    "MMCCMMCCM",
+    "MMMCCCMMM"
   ]
 }

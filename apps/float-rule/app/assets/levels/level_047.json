@@ -1,32 +1,32 @@
 {
   "id": 47,
   "pack": 3,
-  "name": "Lattice & Seed II",
+  "name": "Rain & Snowflake",
   "rows": 9,
   "stitches": 12,
   "floatLimit": 3,
   "round": true,
-  "clues": [9,6,9,6,3,3,6,9,6],
+  "clues": [3,3,3,3,4,4,6,4,4],
   "anchors": [
-    "----M-----C-",
-    "-M-M-M-M-M-M",
-    "C-----M-----",
-    "-M-M-M-M-M-M",
-    "--M------C--",
-    "-----M-----C",
-    "-C-C-C-C-C-C",
-    "-M----C-----",
-    "M-M-M-M-M-M-"
+    "---M-----C--",
+    "---M------C-",
+    "---C-----M--",
+    "C------M----",
+    "--C-C---C-C-",
+    "-C---C-C---C",
+    "-MM--M-MM--M",
+    "-C---C-C---C",
+    "--C-C---C-C-"
   ],
   "solution": [
-    "MCCCMCCCMCCC",
-    "CMCMCMCMCMCM",
-    "CCMCCCMCCCMC",
-    "CMCMCMCMCMCM",
     "MCMMMCMMMCMM",
+    "MMCMMMCMMMCM",
     "MMMCMMMCMMMC",
-    "MCMCMCMCMCMC",
-    "CMCCCMCCCMCC",
-    "MCMCMCMCMCMC"
+    "CMMMCMMMCMMM",
+    "MMCMCMMMCMCM",
+    "MCMMMCMCMMMC",
+    "CMMCCMCMMCCM",
+    "MCMMMCMCMMMC",
+    "MMCMCMMMCMCM"
   ]
 }

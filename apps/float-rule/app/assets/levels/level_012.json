@@ -1,30 +1,30 @@
 {
   "id": 12,
   "pack": 1,
-  "name": "Rain & Chain",
+  "name": "Lattice & Bird",
   "rows": 8,
   "stitches": 9,
   "floatLimit": 3,
   "round": false,
-  "clues": [2,3,2,2,5,5,2,5],
+  "clues": [2,5,2,5,4,4,2,2],
   "anchors": [
-    "-C---C---",
-    "C---C-M-C",
+    "MC---C---",
+    "-MCM-M-M-",
     "--M----C-",
-    "--C--MCM-",
     "-M-M-M-M-",
-    "-M-M-M-M-",
-    "----M--C-",
-    "-M-M-M-M-"
+    "C-C--C-C-",
+    "MC-C--C-C",
+    "---C---C-",
+    "-C----M--"
   ],
   "solution": [
     "MCMMMCMMM",
-    "CMMMCMMMC",
-    "MMMCMMMCM",
-    "MMCMMMCMM",
-    "CMCMCMCMC",
     "CMCMCMCMC",
     "MMMCMMMCM",
-    "CMCMCMCMC"
+    "CMCMCMCMC",
+    "CMCMMCMCM",
+    "MCMCMMCMC",
+    "MMMCMMMCM",
+    "MCMMMCMMM"
   ]
 }

@@ -1,34 +1,34 @@
 {
   "id": 51,
   "pack": 3,
-  "name": "Fir & Rain",
+  "name": "Rain & Ring",
   "rows": 10,
   "stitches": 12,
   "floatLimit": 3,
   "round": true,
-  "clues": [3,9,6,9,3,6,3,3,3,3],
+  "clues": [9,9,9,9,6,6,6,6,3,3],
   "anchors": [
-    "--C------M--",
+    "---M------C-",
     "---C----M---",
-    "-C-C-C-C-C-C",
-    "-----M----C-",
-    "-M-----C----",
-    "-C-C-C-C-C-C",
-    "---M-----C--",
-    "--M-----C---",
-    "------M----C",
-    "---M--C-M---"
+    "-M------C---",
+    "---C------M-",
+    "--MM--MM--MM",
+    "MM--MM--MM--",
+    "--CC--CC--CC",
+    "CC--CC--CC--",
+    "-C------M---",
+    "------M----C"
   ],
   "solution": [
-    "MMCMMMCMMMCM",
+    "CCCMCCCMCCCM",
     "MCCCMCCCMCCC",
-    "MCMCMCMCMCMC",
     "CMCCCMCCCMCC",
-    "MMMCMMMCMMMC",
-    "MCMCMCMCMCMC",
+    "CCMCCCMCCCMC",
+    "CCMMCCMMCCMM",
+    "MMCCMMCCMMCC",
+    "MMCCMMCCMMCC",
+    "CCMMCCMMCCMM",
     "MCMMMCMMMCMM",
-    "CMMMCMMMCMMM",
-    "MMMCMMMCMMMC",
-    "MMCMMMCMMMCM"
+    "MMMCMMMCMMMC"
   ]
 }

@@ -1,32 +1,32 @@
 {
   "id": 34,
   "pack": 2,
-  "name": "Pebble & Bird",
+  "name": "Twig & Checks",
   "rows": 9,
   "stitches": 12,
   "floatLimit": 2,
   "round": false,
-  "clues": [6,6,6,5,4,4,8,8,4],
+  "clues": [4,8,8,8,4,4,6,6,8],
   "anchors": [
-    "MM-C--MM-C--",
-    "CC-M--C-MM--",
-    "MM--M-M-CC--",
-    "C--C--M-C-C-",
-    "--C-C--C--M-",
-    "--M---M---C-",
+    "------M----C",
     "M------C----",
-    "-----M-----M",
-    "----M------C"
+    "--C--C----M-",
+    "----C------M",
+    "C------M----",
+    "--M-C-----C-",
+    "CC--CC--CC--",
+    "--CC-M-C-M-C",
+    "M-----M-----"
   ],
   "solution": [
-    "MMCCMCMMCCMC",
-    "CCMMCMCCMMCM",
-    "MMCCMCMMCCMC",
-    "CMMCMCMMCMCM",
-    "MMCMCMMCMCMM",
-    "MCMMCMMCMMCM",
+    "MMCMMCMMCMMC",
     "MCCMCCMCCMCC",
+    "CMCCMCCMCCMC",
     "CCMCCMCCMCCM",
-    "MMCMMCMMCMMC"
+    "CMMCMMCMMCMM",
+    "MCMMCMMCMMCM",
+    "CCMMCCMMCCMM",
+    "MMCCMMCCMMCC",
+    "MCCMCCMCCMCC"
   ]
 }

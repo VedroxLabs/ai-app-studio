@@ -1,28 +1,28 @@
 {
   "id": 9,
   "pack": 1,
-  "name": "Rain & Bird",
+  "name": "Cross & Ladder",
   "rows": 7,
   "stitches": 8,
   "floatLimit": 3,
   "round": false,
-  "clues": [6,6,6,6,3,3,4],
+  "clues": [6,2,6,5,3,5,5],
   "anchors": [
-    "M----C--",
+    "---M---M",
+    "-C--M---",
     "----C--M",
-    "--M---M-",
-    "-M--C--C",
-    "--C-C--C",
-    "C-MCMC--",
-    "--CC--CC"
+    "M--M--M-",
+    "-C-MCM-C",
+    "M-CM--M-",
+    "---MMM--"
   ],
   "solution": [
-    "MCCCMCCC",
     "CCCMCCCM",
-    "CCMCCCMC",
-    "CMCCCMCC",
-    "MMCMCMMC",
-    "CMMCMCMM",
-    "MMCCMMCC"
+    "MCMMMCMM",
+    "CCCMCCCM",
+    "MCCMCCMC",
+    "MCMMCMMC",
+    "MCCMCCMC",
+    "CCCMMMCC"
   ]
 }

@@ -1,32 +1,32 @@
 {
   "id": 16,
   "pack": 1,
-  "name": "Twig & Pebble",
+  "name": "Leaf & Rain",
   "rows": 9,
   "stitches": 10,
   "floatLimit": 3,
   "round": false,
-  "clues": [7,3,4,6,4,6,3,8,3],
+  "clues": [6,5,4,2,2,2,3,3,4],
   "anchors": [
-    "--M--M--M-",
-    "M-MM-M-C--",
-    "C--C--C--C",
-    "-M--MM-M--",
-    "-C--CC-CMM",
-    "-M--MM-M--",
-    "C---C---C-",
-    "--M----C--",
-    "C---C---C-"
+    "-CMM--MM--",
+    "C--CC--CC-",
+    "--CC-MCC--",
+    "---M---M--",
+    "----M--C--",
+    "--C---C---",
+    "-C---C---C",
+    "C--M----C-",
+    "C--C--C--C"
   ],
   "solution": [
-    "CCMCCMCCMC",
-    "MCMMCMMCMM",
-    "CMMCMMCMMC",
-    "CMCCMMCMCC",
-    "MCMMCCMCMM",
-    "CMCCMMCMCC",
+    "CCMMCCMMCC",
+    "CMMCCMMCCM",
+    "MMCCMMCCMM",
+    "MMCMMMCMMM",
+    "MMMCMMMCMM",
+    "MMCMMMCMMM",
+    "MCMMMCMMMC",
     "CMMMCMMMCM",
-    "CCMCCCMCCC",
-    "CMMMCMMMCM"
+    "CMMCMMCMMC"
   ]
 }

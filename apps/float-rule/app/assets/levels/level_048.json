@@ -1,32 +1,32 @@
 {
   "id": 48,
   "pack": 3,
-  "name": "Snowflake & Cross",
+  "name": "Lattice & Seed II",
   "rows": 9,
   "stitches": 12,
   "floatLimit": 3,
   "round": true,
-  "clues": [8,8,6,8,8,3,9,3,8],
+  "clues": [9,6,9,6,9,9,4,6,6],
   "anchors": [
-    "M-M---M-M---",
-    "---M-M---M-M",
-    "MM--M-MM--M-",
-    "---M-M---M-M",
-    "M-M---M-M---",
-    "---M----C---",
-    "---C------M-",
-    "----C------M",
-    "-M--M--M--M-"
+    "---M-----C--",
+    "M-M-M-M-M-M-",
+    "-M-----C----",
+    "M-M-M-M-M-M-",
+    "---M-----C--",
+    "--C------M--",
+    "--C--C--C--C",
+    "-M-M-M-M-M-M",
+    "-C-C-C-C-C-C"
   ],
   "solution": [
-    "MCMCCCMCMCCC",
-    "CCCMCMCCCMCM",
-    "MMCCMCMMCCMC",
-    "CCCMCMCCCMCM",
-    "MCMCCCMCMCCC",
-    "CMMMCMMMCMMM",
-    "CCMCCCMCCCMC",
-    "CMMMCMMMCMMM",
-    "CMCCMCCMCCMC"
+    "CCCMCCCMCCCM",
+    "MCMCMCMCMCMC",
+    "CMCCCMCCCMCC",
+    "MCMCMCMCMCMC",
+    "CCCMCCCMCCCM",
+    "CMCCCMCCCMCC",
+    "MMCMMCMMCMMC",
+    "CMCMCMCMCMCM",
+    "MCMCMCMCMCMC"
   ]
 }

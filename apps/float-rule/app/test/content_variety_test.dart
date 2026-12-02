@@ -27,6 +27,9 @@ void main() {
     expect(tooSimilar(a, b), isTrue);
     // A vertical offset counts too.
     expect(sharedRows(['MMCCMC', ...a], a), 3);
+    // A horizontal mirror counts too.
+    expect(sharedRows(a, [for (final r in a) r.split('').reversed.join()]), 3);
+    expect(sharedRows(['MMCMCC'], ['CCMCMM']), 1);
     // Different widths never match.
     expect(sharedRows(a, ['MCMMCMM']), 0);
   });

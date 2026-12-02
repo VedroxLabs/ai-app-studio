@@ -1,30 +1,30 @@
 {
   "id": 26,
   "pack": 2,
-  "name": "Ladder & Moss",
+  "name": "Twig & Pebble",
   "rows": 8,
   "stitches": 12,
   "floatLimit": 2,
   "round": false,
-  "clues": [8,4,8,6,6,4,8,4],
+  "clues": [4,8,8,6,6,6,8,4],
   "anchors": [
-    "M------C----",
-    "--M-C----M--",
-    "M------C----",
-    "-M-M-M-M-M-M",
-    "-C-C-C-C-C-C",
-    "-C------MM--",
-    "M-----M-----",
-    "--M---M---C-"
+    "C-----C-----",
+    "-----M-----M",
+    "--C-----C-M-",
+    "C-MM--CC--C-",
+    "MM-C--MM--M-",
+    "--MM--CC-M-M",
+    "--C--C----M-",
+    "--M--M----C-"
   ],
   "solution": [
-    "MCCMCCMCCMCC",
-    "MCMMCMMCMMCM",
-    "MCCMCCMCCMCC",
-    "CMCMCMCMCMCM",
-    "MCMCMCMCMCMC",
-    "MCMMCMMCMMCM",
-    "MCCMCCMCCMCC",
+    "CMMCMMCMMCMM",
+    "CCMCCMCCMCCM",
+    "CMCCMCCMCCMC",
+    "CCMMCMCCMMCM",
+    "MMCCMCMMCCMC",
+    "CCMMCMCCMMCM",
+    "CMCCMCCMCCMC",
     "MCMMCMMCMMCM"
   ]
 }

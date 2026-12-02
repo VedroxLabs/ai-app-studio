@@ -1,34 +1,34 @@
 {
   "id": 37,
   "pack": 2,
-  "name": "Fern & Ladder",
+  "name": "Twig & Fern",
   "rows": 10,
   "stitches": 12,
   "floatLimit": 2,
   "round": false,
-  "clues": [6,6,6,6,8,4,8,8,4,8],
+  "clues": [4,8,8,8,4,4,6,6,6,8],
   "anchors": [
-    "C-MM--CC--C-",
-    "C-CC--C-CC--",
-    "--MM--CC-M-M",
-    "M-M-M-M-M-M-",
-    "M------C----",
-    "-C-----C-M--",
-    "M------C----",
-    "--C----M-C--",
-    "C------M----",
-    "--C--C----M-"
+    "-C------MM--",
+    "-----M-----M",
+    "M-----M-----",
+    "----C------M",
+    "--M-C----M--",
+    "C-----C-----",
+    "C--C-CC--C-C",
+    "M--MM--C-MM-",
+    "-MM--CC-M-M-",
+    "----C------M"
   ],
   "solution": [
-    "CCMMCMCCMMCM",
-    "CMCCMMCMCCMM",
-    "CCMMCMCCMMCM",
-    "MCMCMCMCMCMC",
-    "MCCMCCMCCMCC",
     "MCMMCMMCMMCM",
+    "CCMCCMCCMCCM",
     "MCCMCCMCCMCC",
-    "CMCCMCCMCCMC",
+    "CCMCCMCCMCCM",
+    "MCMMCMMCMMCM",
     "CMMCMMCMMCMM",
-    "CMCCMCCMCCMC"
+    "CMMCMCCMMCMC",
+    "MCCMMCMCCMMC",
+    "CMMCMCCMMCMC",
+    "CCMCCMCCMCCM"
   ]
 }

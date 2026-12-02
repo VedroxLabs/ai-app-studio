@@ -6,29 +6,29 @@
   "stitches": 12,
   "floatLimit": 3,
   "round": true,
-  "clues": [3,9,3,6,3,6,9,6,9,6],
+  "clues": [9,3,9,6,3,6,3,3,3,3],
   "anchors": [
-    "M----C------",
-    "-----C-----M",
-    "-C----M-----",
-    "M-M-M-M-M-M-",
-    "--C------M--",
-    "M-M-M-M-M-M-",
-    "------C----M",
-    "-C-C-C-C-C-C",
+    "-----C----M-",
+    "----C-----M-",
+    "C-----M-----",
+    "C-C-C-C-C-C-",
+    "---C----M---",
+    "-M-M-M-M-M-M",
+    "----M----C--",
     "-----M----C-",
-    "M-M-M-M-M-M-"
+    "M------C----",
+    "----C------M"
   ],
   "solution": [
+    "CCMCCCMCCCMC",
+    "CMMMCMMMCMMM",
+    "CCMCCCMCCCMC",
+    "CMCMCMCMCMCM",
+    "MMMCMMMCMMMC",
+    "CMCMCMCMCMCM",
     "MCMMMCMMMCMM",
-    "CCCMCCCMCCCM",
-    "MCMMMCMMMCMM",
-    "MCMCMCMCMCMC",
     "MMCMMMCMMMCM",
-    "MCMCMCMCMCMC",
-    "CCCMCCCMCCCM",
-    "MCMCMCMCMCMC",
-    "CMCCCMCCCMCC",
-    "MCMCMCMCMCMC"
+    "MMMCMMMCMMMC",
+    "CMMMCMMMCMMM"
   ]
 }

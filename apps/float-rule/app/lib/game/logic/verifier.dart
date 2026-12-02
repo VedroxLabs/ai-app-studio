@@ -67,33 +67,38 @@ List<String> verifyLevel(
 }
 
 /// Most rows two charts have in common under one whole-chart transform:
-/// a cyclic sideways shift, an optional colour swap and a vertical offset
+/// a cyclic sideways shift, an optional horizontal mirror, an optional
+/// colour swap and a vertical offset
 /// (bands can sit higher or lower). Rows match only at aligned positions,
 /// so common one-row borders do not count as the same motif. Charts of
 /// different widths never match.
 int sharedRows(List<String> a, List<String> b) {
   if (a.isEmpty || b.isEmpty || a.first.length != b.first.length) return 0;
   final w = a.first.length;
-  String transform(String row, int shift, bool swap) {
+  String transform(String row, int shift, bool mirror, bool swap) {
     final buf = StringBuffer();
     for (var i = 0; i < w; i++) {
-      final ch = row[(i + shift) % w];
+      var j = (i + shift) % w;
+      if (mirror) j = w - 1 - j;
+      final ch = row[j];
       buf.write(swap ? (ch == 'C' ? 'M' : 'C') : ch);
     }
     return buf.toString();
   }
 
   var best = 0;
-  for (final swap in const [false, true]) {
-    for (var shift = 0; shift < w; shift++) {
-      final tb = [for (final row in b) transform(row, shift, swap)];
-      for (var d = -(b.length - 1); d < a.length; d++) {
-        var n = 0;
-        for (var i = 0; i < a.length; i++) {
-          final j = i + d;
-          if (j >= 0 && j < tb.length && a[i] == tb[j]) n++;
+  for (final mirror in const [false, true]) {
+    for (final swap in const [false, true]) {
+      for (var shift = 0; shift < w; shift++) {
+        final tb = [for (final row in b) transform(row, shift, mirror, swap)];
+        for (var d = -(b.length - 1); d < a.length; d++) {
+          var n = 0;
+          for (var i = 0; i < a.length; i++) {
+            final j = i + d;
+            if (j >= 0 && j < tb.length && a[i] == tb[j]) n++;
+          }
+          if (n > best) best = n;
         }
-        if (n > best) best = n;
       }
     }
   }
@@ -101,7 +106,7 @@ int sharedRows(List<String> a, List<String> b) {
 }
 
 /// True if two charts share more than half the rows of either one, after
-/// shift and colour swap.
+/// shift, mirror and colour swap.
 bool tooSimilar(List<String> a, List<String> b) {
   final shared = sharedRows(a, b);
   return shared * 2 > a.length || shared * 2 > b.length;
@@ -142,7 +147,7 @@ List<String> verifyCatalogue(
         if (tooSimilar(level.solution, earlier.solution)) {
           problems.add(
             'level ${level.id} shares more than half its rows with level '
-            '${earlier.id} (after shift and colour swap)',
+            '${earlier.id} (after shift, mirror and colour swap)',
           );
         }
       }
