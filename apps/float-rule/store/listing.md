@@ -37,28 +37,28 @@ Adding en-GB as a second listing language with the text below is optional.
 
 ## Full description (≤ 4000 chars)
 
-Character count: 2,534 of 4,000.
+Character count: 2,536 of 4,000.
 
 ```
-A calm logic puzzle built on a real rule from two-colour knitting: a strand of yarn carried behind the work, called a float, must stay short. In Float Rule you fill a chart of stitches, row by row, using two clues and that rule. When the last row is right, the chart turns into knitted stitches.
+A calm logic puzzle built on a real rule from two-colour knitting: a strand of yarn carried behind the work, called a float, must stay short. In Float Rule you fill a chart of stitches using two clues and that rule. When the last row is right, the chart turns into knitted stitches.
 
-How a row works
-• The number at the end of a row says how many dark stitches it needs.
+How to solve a chart
+• The number at the end of each line says how many dark stitches it needs.
 • No colour may run longer than the limit on the badge, for example "max 3".
 • Stitches with a corner mark are pinned and cannot change.
-• Tap a stitch to cycle light, dark, empty. A row turns green with a tick when it is right.
+• Tap a stitch to cycle light, dark, empty. A line turns green with a tick when it is right.
 
-There are no clues along the columns. Every row is worked out on its own, from its count, the float limit and the pinned stitches, so it plays differently from puzzles with number clues on both rows and columns. Every chart has exactly one answer and can be solved by deduction alone, without guessing.
+There are no clues along the columns. Each line is worked out on its own, from its count, the float limit and the pinned stitches, so it plays differently from puzzles with number clues on both rows and columns. Every chart has exactly one answer and can be solved by deduction alone, without guessing.
 
 60 charts in three packs
 • Flat, max 3: twenty charts. The first five introduce one rule at a time.
 • Flat, max 2: twenty wider charts with tighter floats. Opens at 40 stars.
 • In the round: twenty charts where each row is a circle, so a run can wrap from the last stitch to the first. Opens at 90 stars.
 
-Finished charts are small repeating bands of colourwork motifs, with names such as Fir, Rain & Moss, Twig & Ripple or Snowflake & Fern. Every motif and chart was made for this game.
+Finished charts are small repeating bands of colourwork motifs, with names such as Fir, Rain & Moss, Pine & Leaf or Fir & Snowflake. Every motif and chart was made for this game.
 
 Stars and hints
-Finish a chart for one star, add one for using no hints and one for making no mistakes (leaving a row red). Stars open the next pack. Stuck? A hint places one correct stitch, and fixes a wrong one first. You start with 3 hints. After level 3, if you run out, you can choose to watch a short ad for one more when one is available, holding up to 5.
+Finish a chart for one star, add one for using no hints and one for making no mistakes (leaving a row red). Stars open the next pack. Stuck? A hint places one correct stitch, and fixes a wrong one first. You start with 3 hints. After level 3, if you run out, you can choose to watch an optional ad for another hint when one is available, holding up to 5.
 
 Settings and controls
 • A colour-blind palette in Settings: black and cream, with a dot on every dark stitch.
@@ -83,11 +83,13 @@ Copy notes (for the uniqueness and compliance gates):
   - 60 charts, pack names, 40/90-star unlocks, L1–5 one rule each, L21–40 12 stitches
     (pack 1 is 6–10) and max 2, L41–60 in the round: `assets/levels/index.json` and level
     files, `app_test`;
-  - motif names quoted are real level names (L7, L20, L60, and the "Fir" family L2/L4/L41);
+  - motif names quoted are real level names at 17ace93 (Fir L2, Rain & Moss L7, Pine & Leaf
+    L20, Fir & Snowflake L13; checked against handoff 05's old→new list);
     "made for this game" matches ASSETS.md (original, generated) and the in-app Credits;
   - stars rule, hint = one correct stitch and fixes a wrong one first, 3 free hints,
     rewarded hint only after L3 and only when out of hints, cap 5, "when one is available"
-    (no-fill SnackBar): spec, `progress_store.dart`, `rewarded_hint_test`, QA;
+    (no-fill SnackBar); "optional ad for another hint" mirrors the in-app offer text
+    (`Strings.hintAdOffer` at 17ace93): spec, `progress_store.dart`, `rewarded_hint_test`, QA;
   - colour-blind palette, undo, restart, "How to play" button, optional click sound:
     `settings_screen.dart`, `play_screen.dart`;
   - portrait and tap size: QA (portrait lock; stitches ≥ 24 dp from 320 dp phones up);
@@ -104,11 +106,12 @@ Copy notes (for the uniqueness and compliance gates):
   in the privacy policy and Data safety, where disclosure is required.
 - No "best/#1/most/relaxing for everyone/brain training" claims, no ratings, no keyword lists.
   "Calm" describes pace (no timer, no lives), which is true of the build.
-- Screening with `scripts/similarity_check.py`'s cosine (unigram + bigram, short + full
-  description): **0.18** vs the yarn-runway listing, **0.28** vs shaping-steps (shared craft
-  words "row", "stitches"; below the 0.30 review line). Vs `research/competitors.csv`:
-  highest 0.11 (Nonogram.com Color). Name ratio vs competitors: highest 0.44 (Yarn Loop: Knit
-  Puzzle, from shared letters, not words).
+- Screening with `scripts/similarity_check.py`'s cosine (`features()` + `cosine()`, unigram +
+  bigram, short + full description), after the uniqueness auditor's wording tune ("How to
+  solve a chart", "each line", "A line turns green", no "row by row"): **0.218** vs
+  shaping-steps (was 0.283; target < 0.25), **0.153** vs yarn-runway. Vs
+  `research/competitors.csv`: highest 0.117 (Nonogram.com Color). Name ratio vs competitors:
+  highest 0.44 (Yarn Loop: Knit Puzzle, from shared letters, not words).
 
 ## Keywords
 
@@ -146,14 +149,15 @@ Research (2026-12-02, free sources only, no logins):
   Deliberately unlike yarn-runway (charcoal, icon right) and shaping-steps (light oatmeal,
   icon left).
 - Phone screenshots, 1080×1920, 24-bit PNG (no alpha), under `store/screenshots/`:
-  1. `01-chart-in-progress.png`: Level 12 "Cross & Diamond", max 3, five rows solved (green,
+  1. `01-chart-in-progress.png`: Level 12 "Rain & Chain", max 3, five rows solved (green,
      ticks), the sixth partly filled, row counts visible.
-  2. `02-motif-complete.png`: Level 20 "Twig & Ripple" finished: the chart as knitted
+  2. `02-motif-complete.png`: Level 20 "Pine & Leaf" finished: the chart as knitted
      stitches, 3 stars, "No hints used", "No mistakes".
   3. `03-how-to-play.png`: Level 2 overlay "Max 3 in a row" explaining the float limit.
-  4. `04-max-2.png`: Level 25 "Ladder & Ring", max 2, 12 stitches (compact clue column).
+  4. `04-max-2.png`: Level 25 "Twig & Moss", max 2, 12 stitches (compact clue column).
   5. `05-in-the-round.png`: Level 45 "Cross & Lattice", max 3 + round badges.
-  6. `06-colour-blind.png`: Level 8 "Rain" in the colour-blind palette (black + cream, dots).
+  6. `06-colour-blind.png`: Level 8 "Ladder & Chain" in the colour-blind palette (black +
+     cream, dots, black clue numbers).
   7. `07-packs.png`: Menu: Continue · Level 29, pack progress, In the round locked at 90 stars.
 - How they are made: `app/test_store/store_screenshots_test.dart` renders the real app
   widgets (real level files, progress restored through the game's own saved-work format)
@@ -169,9 +173,9 @@ Research (2026-12-02, free sources only, no logins):
 - Rendering caveat: shots come from the Flutter renderer, not a device (no status bar).
   Optional before upload: recapture on an emulator for status-bar realism. Not required by Play.
 - Cosmetic notes for `game-builder` (not gate items): on tall phones the chart sits in the
-  middle of a large empty area (visible in 01, 04–06); in the colour-blind palette the clue
-  number in open rows stays indigo rather than black (06). The yarn-runway PNGs are RGBA;
-  Play asks for no alpha on the feature graphic, so they may need the same flatten step.
+  middle of a large empty area (visible in 01, 04–06). (The colour-blind clue colour noted in
+  the first draft is fixed at 17ace93 and visible in 06.) The yarn-runway and shaping-steps store PNGs were
+  flattened to RGB the same way on 2026-12-02 (lossless; all were fully opaque).
 
 ## Content rating (IARC questionnaire answers)
 Category: Game (puzzle).
