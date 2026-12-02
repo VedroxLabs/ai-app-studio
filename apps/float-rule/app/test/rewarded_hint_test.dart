@@ -3,20 +3,23 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:studio_core/testing.dart';
 
-class SilentAds extends FakeAdsService {
+class ThrowingAds extends FakeAdsService {
   @override
-  Future<void> showRewarded({required void Function() onReward}) async {}
+  Future<RewardedResult> showRewarded({
+    required void Function() onReward,
+  }) async => throw StateError('platform channel gone');
 }
 
 void main() {
-  testWidgets('ads not ready: unavailable at once', (tester) async {
+  testWidgets('ads not ready: unavailable at once, SDK not asked', (
+    tester,
+  ) async {
     var rewards = 0;
-    final outcome = await requestRewarded(
-      FakeAdsService(),
-      onReward: () => rewards++,
-    );
-    expect(outcome, RewardedOutcome.unavailable);
+    final ads = FakeAdsService();
+    final outcome = await requestRewarded(ads, onReward: () => rewards++);
+    expect(outcome, RewardedResult.unavailable);
     expect(rewards, 0);
+    expect(ads.rewardedRequests, 0);
   });
 
   testWidgets('reward earned: rewarded', (tester) async {
@@ -24,35 +27,44 @@ void main() {
     await ads.initialize();
     var rewards = 0;
     final outcome = await requestRewarded(ads, onReward: () => rewards++);
-    expect(outcome, RewardedOutcome.rewarded);
+    expect(outcome, RewardedResult.rewarded);
     expect(rewards, 1);
   });
 
-  testWidgets('no ad within the timeout: unavailable', (tester) async {
-    final ads = SilentAds();
+  testWidgets('no fill / load failure: unavailable', (tester) async {
+    final ads = FakeAdsService()..rewardedResult = RewardedResult.unavailable;
     await ads.initialize();
-    RewardedOutcome? outcome;
-    requestRewarded(ads, onReward: () {}).then((o) => outcome = o);
-    await tester.pump(const Duration(seconds: 9));
-    expect(outcome, isNull);
-    await tester.pump(const Duration(seconds: 2));
-    expect(outcome, RewardedOutcome.unavailable);
+    var rewards = 0;
+    final outcome = await requestRewarded(ads, onReward: () => rewards++);
+    expect(outcome, RewardedResult.unavailable);
+    expect(rewards, 0);
   });
 
-  testWidgets('ad shown then closed without reward: closed, no message', (
+  testWidgets('ad shown then closed without reward: notRewarded', (
     tester,
   ) async {
-    final ads = SilentAds();
+    final ads = FakeAdsService()..rewardedResult = RewardedResult.notRewarded;
     await ads.initialize();
-    RewardedOutcome? outcome;
-    requestRewarded(ads, onReward: () {}).then((o) => outcome = o);
-    await tester.pump();
+    var rewards = 0;
+    final outcome = await requestRewarded(ads, onReward: () => rewards++);
+    expect(outcome, RewardedResult.notRewarded);
+    expect(rewards, 0);
+  });
+
+  testWidgets('notification shade (lifecycle change) does not change the '
+      'outcome', (tester) async {
+    final ads = FakeAdsService()..rewardedResult = RewardedResult.unavailable;
+    await ads.initialize();
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-    // Watching takes longer than the load timeout: still not "unavailable".
-    await tester.pump(const Duration(seconds: 30));
-    expect(outcome, isNull);
+    final outcome = await requestRewarded(ads, onReward: () {});
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-    await tester.pump(const Duration(seconds: 1));
-    expect(outcome, RewardedOutcome.closed);
+    expect(outcome, RewardedResult.unavailable);
+  });
+
+  testWidgets('unexpected error: unavailable, never throws', (tester) async {
+    final ads = ThrowingAds();
+    await ads.initialize();
+    final outcome = await requestRewarded(ads, onReward: () {});
+    expect(outcome, RewardedResult.unavailable);
   });
 }

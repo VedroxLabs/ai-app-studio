@@ -137,7 +137,7 @@ class _PlayScreenState extends State<PlayScreen> {
       ctx.services.ads,
       onReward: ctx.store.addHint,
     );
-    if (outcome == RewardedOutcome.unavailable) {
+    if (outcome == RewardedResult.unavailable) {
       messenger.showSnackBar(
         const SnackBar(content: Text(Strings.noAdAvailable)),
       );

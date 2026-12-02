@@ -47,6 +47,12 @@ class FakeAdsService implements AdsService {
   int disableCalls = 0;
   int interstitialsShown = 0;
   int bannersCreated = 0;
+  int rewardedRequests = 0;
+
+  /// What [showRewarded] reports while ads are ready. [onReward] is called
+  /// only for [RewardedResult.rewarded]. When ads are not ready it always
+  /// reports [RewardedResult.unavailable].
+  RewardedResult rewardedResult = RewardedResult.rewarded;
 
   /// Shared log so tests can assert ordering against [FakeConsentService].
   List<String>? orderLog;
@@ -95,8 +101,13 @@ class FakeAdsService implements AdsService {
   }
 
   @override
-  Future<void> showRewarded({required void Function() onReward}) async {
-    if (_ready) onReward();
+  Future<RewardedResult> showRewarded({
+    required void Function() onReward,
+  }) async {
+    rewardedRequests++;
+    if (!_ready) return RewardedResult.unavailable;
+    if (rewardedResult == RewardedResult.rewarded) onReward();
+    return rewardedResult;
   }
 }
 

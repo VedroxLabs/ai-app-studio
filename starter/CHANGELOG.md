@@ -4,6 +4,20 @@ Owner: platform-core. Every change to `starter/**` or `packages/studio_core` add
 noting whether existing apps must pick it up.
 
 ## Unreleased (2026-12-02)
+- `studio_core` ads (float-rule QA: fragile rewarded-hint heuristic): `AdsService.showRewarded`
+  now returns `Future<RewardedResult>` (`rewarded`, `notRewarded`, `unavailable`; plus
+  `wasShown`), driven by the SDK load and full-screen callbacks via the new internal
+  `RewardedAttempt` state machine. The future completes after the ad is closed, or as soon as
+  no ad can show (not ready, no fill, load error, show failure, or the new load timeout,
+  `GoogleAdsService(rewardedLoadTimeout:)`, default 10 s). An ad that loads after the timeout or
+  after consent withdrawal is disposed, never shown. `onReward` fires at most once.
+  `FakeAdsService` gains `rewardedResult` (default `rewarded`, so old tests behave the same) and
+  `rewardedRequests`. **Compatibility:** callers that `await` and ignore the result are
+  unaffected. Classes that override `showRewarded` with `Future<void>` must change the return
+  type; the only ones were float-rule test fakes, updated here. Note: the future now completes
+  after the ad closes, not when the load call returns.
+  **Pickup:** float-rule `rewarded_hint.dart` now wraps the result (lifecycle listener and 10 s
+  timer removed). shaping-steps and yarn-runway do not use rewarded ads: no change.
 - `studio_core` ads fix (yarn-runway QA attempt 4, defect 1): the banner ad view is now always
   the full banner size whatever system inset reaches the slot (gesture bar; edge-to-edge is
   enforced at targetSdk 36 on Android 15+). New optional `BannerSlot(inline:)`:

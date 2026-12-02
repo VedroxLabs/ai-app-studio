@@ -83,7 +83,10 @@ void main() {
       expect(ads.banners.single.disposeCount, 1);
       expect(await ads.maybeShowInterstitial(isFirstSession: false), isFalse);
       var rewarded = false;
-      await ads.showRewarded(onReward: () => rewarded = true);
+      expect(
+        await ads.showRewarded(onReward: () => rewarded = true),
+        RewardedResult.unavailable,
+      );
       expect(rewarded, isFalse);
 
       // Rebuilds do not bring a banner back.

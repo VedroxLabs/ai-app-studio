@@ -1,70 +1,26 @@
-import 'dart:async';
-
-import 'package:flutter/widgets.dart';
 import 'package:studio_core/studio_core.dart';
 
-/// What happened to an opt-in rewarded ad request.
-enum RewardedOutcome {
-  /// The user earned the reward.
-  rewarded,
+export 'package:studio_core/studio_core.dart' show RewardedResult;
 
-  /// An ad showed and was closed without a reward.
-  closed,
-
-  /// No ad loaded or showed (no fill, network, consent withdrawn).
-  unavailable,
-}
-
-/// Requests a rewarded ad and reports whether one actually appeared.
+/// Requests an opt-in rewarded ad for a hint and reports what happened.
 ///
-/// `AdsService.showRewarded` has no failure callback, so this watches the
-/// app lifecycle: a full-screen ad takes the app out of `resumed`. If that
-/// has not happened within [timeout] and no reward came, the ad is treated
-/// as unavailable. [onReward] is always honoured, even if it arrives late.
-Future<RewardedOutcome> requestRewarded(
+/// Thin wrapper over `AdsService.showRewarded`, which reports the outcome
+/// from the SDK's load and full-screen callbacks (no lifecycle heuristics):
+/// - [RewardedResult.rewarded]: ad shown, [onReward] was called.
+/// - [RewardedResult.notRewarded]: ad shown and closed early; no message.
+/// - [RewardedResult.unavailable]: no ad showed (not ready, no fill, load
+///   error or timeout, show failure). `studio_core` disposes any ad that
+///   loads after its timeout, so a late ad can never appear.
+///
+/// Never throws: an unexpected error is reported as unavailable.
+Future<RewardedResult> requestRewarded(
   AdsService ads, {
   required void Function() onReward,
-  Duration timeout = const Duration(seconds: 10),
 }) async {
-  if (!ads.isReady) return RewardedOutcome.unavailable;
-  final done = Completer<RewardedOutcome>();
-  void finish(RewardedOutcome outcome) {
-    if (!done.isCompleted) done.complete(outcome);
-  }
-
-  var shown = false;
-  Timer? timer;
-  final listener = AppLifecycleListener(
-    onStateChange: (state) {
-      if (state == AppLifecycleState.resumed) {
-        // Ad closed. The reward callback may land just after resume.
-        if (shown) {
-          Timer(
-            const Duration(milliseconds: 500),
-            () => finish(RewardedOutcome.closed),
-          );
-        }
-      } else {
-        shown = true;
-        timer?.cancel();
-      }
-    },
-  );
-  timer = Timer(timeout, () {
-    if (!shown) finish(RewardedOutcome.unavailable);
-  });
+  if (!ads.isReady) return RewardedResult.unavailable;
   try {
-    await ads.showRewarded(
-      onReward: () {
-        onReward();
-        finish(RewardedOutcome.rewarded);
-      },
-    );
+    return await ads.showRewarded(onReward: onReward);
   } catch (_) {
-    finish(RewardedOutcome.unavailable);
+    return RewardedResult.unavailable;
   }
-  final outcome = await done.future;
-  timer.cancel();
-  listener.dispose();
-  return outcome;
 }

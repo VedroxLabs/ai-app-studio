@@ -1,8 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_unit_ids.dart';
 import 'interstitial_pacer.dart';
+import 'rewarded_attempt.dart';
+
+export 'rewarded_attempt.dart' show RewardedResult;
 
 /// Ads facade used by apps. Apps never call the Google Mobile Ads SDK
 /// directly, so placement rules are enforced in one place.
@@ -45,7 +50,14 @@ abstract class AdsService {
   Future<bool> maybeShowInterstitial({required bool isFirstSession});
 
   /// Show an opt-in rewarded ad. Calls [onReward] only if the user earned it.
-  Future<void> showRewarded({required void Function() onReward});
+  ///
+  /// The future completes when the request is over: after the ad is closed
+  /// ([RewardedResult.rewarded] or [RewardedResult.notRewarded]), or as soon
+  /// as it is clear no ad will show ([RewardedResult.unavailable]: not ready,
+  /// no fill, load error, load timeout, show failure). An ad that loads after
+  /// the load timeout is discarded, never shown. Callers that ignore the
+  /// result keep working unchanged.
+  Future<RewardedResult> showRewarded({required void Function() onReward});
 }
 
 /// Production implementation backed by Google Mobile Ads.
@@ -53,10 +65,15 @@ class GoogleAdsService implements AdsService {
   GoogleAdsService({
     this.ids = AdUnitIds.fromEnvironment,
     InterstitialPacer? pacer,
+    this.rewardedLoadTimeout = RewardedAttempt.defaultLoadTimeout,
   }) : pacer = pacer ?? InterstitialPacer();
 
   final AdUnitIds ids;
   final InterstitialPacer pacer;
+
+  /// How long [showRewarded] waits for an ad to load before it reports
+  /// [RewardedResult.unavailable]. A later load is disposed, not shown.
+  final Duration rewardedLoadTimeout;
 
   final ValueNotifier<bool> _readiness = ValueNotifier<bool>(false);
   bool _sdkInitialized = false;
@@ -171,27 +188,57 @@ class GoogleAdsService implements AdsService {
   }
 
   @override
-  Future<void> showRewarded({required void Function() onReward}) async {
-    if (!_ready) return;
-    await RewardedAd.load(
-      adUnitId: ids.rewarded,
-      request: const AdRequest(),
-      rewardedAdLoadCallback: RewardedAdLoadCallback(
-        onAdLoaded: (ad) {
-          // Consent may have been withdrawn while this was loading.
-          if (!_ready) {
-            ad.dispose();
-            return;
-          }
-          ad.fullScreenContentCallback = FullScreenContentCallback(
-            onAdDismissedFullScreenContent: (ad) => ad.dispose(),
-            onAdFailedToShowFullScreenContent: (ad, _) => ad.dispose(),
-          );
-          ad.show(onUserEarnedReward: (_, _) => onReward());
-        },
-        onAdFailedToLoad: (error) =>
-            debugPrint('Rewarded failed to load: $error'),
-      ),
-    );
+  Future<RewardedResult> showRewarded({
+    required void Function() onReward,
+  }) async {
+    if (!_ready) return RewardedResult.unavailable;
+    final attempt = RewardedAttempt(
+      onReward: onReward,
+      isReady: () => _ready,
+      loadTimeout: rewardedLoadTimeout,
+    )..start();
+    try {
+      await RewardedAd.load(
+        adUnitId: ids.rewarded,
+        request: const AdRequest(),
+        rewardedAdLoadCallback: RewardedAdLoadCallback(
+          onAdLoaded: (ad) {
+            // Timed out, or consent withdrawn while this was loading.
+            if (!attempt.adLoaded()) {
+              ad.dispose();
+              return;
+            }
+            ad.fullScreenContentCallback = FullScreenContentCallback(
+              onAdDismissedFullScreenContent: (ad) {
+                ad.dispose();
+                attempt.dismissed();
+              },
+              onAdFailedToShowFullScreenContent: (ad, error) {
+                debugPrint('Rewarded failed to show: $error');
+                ad.dispose();
+                attempt.showFailed();
+              },
+            );
+            unawaited(
+              ad
+                  .show(onUserEarnedReward: (_, _) => attempt.earned())
+                  .catchError((Object error) {
+                    debugPrint('Rewarded show threw: $error');
+                    ad.dispose();
+                    attempt.showFailed();
+                  }),
+            );
+          },
+          onAdFailedToLoad: (error) {
+            debugPrint('Rewarded failed to load: $error');
+            attempt.loadFailed();
+          },
+        ),
+      );
+    } catch (error) {
+      debugPrint('Rewarded load threw: $error');
+      attempt.loadFailed();
+    }
+    return attempt.result;
   }
 }

@@ -73,10 +73,18 @@ Future<void> solveByTaps(WidgetTester tester) async {
   await tester.pump(const Duration(seconds: 1));
 }
 
-/// Ads are ready but no rewarded ad ever loads (no fill).
+/// Ads are ready but no rewarded ad loads (no fill).
 class NoFillAdsService extends FakeAdsService {
-  @override
-  Future<void> showRewarded({required void Function() onReward}) async {}
+  NoFillAdsService() {
+    rewardedResult = RewardedResult.unavailable;
+  }
+}
+
+/// Ads are ready; the rewarded ad shows but is closed before the reward.
+class ClosedEarlyAdsService extends FakeAdsService {
+  ClosedEarlyAdsService() {
+    rewardedResult = RewardedResult.notRewarded;
+  }
 }
 
 void main() {
@@ -182,7 +190,7 @@ void main() {
     expect(store.hints, 1);
   });
 
-  testWidgets('rewarded ad that never loads: SnackBar, no hint', (
+  testWidgets('rewarded ad unavailable: SnackBar at once, no hint', (
     tester,
   ) async {
     final (_, store) = await pumpApp(
@@ -199,10 +207,26 @@ void main() {
     await frames(tester, 4);
     await tester.tap(find.byKey(const Key('watch-ad')));
     await frames(tester, 4);
-    expect(find.text(Strings.noAdAvailable), findsNothing);
-    await tester.pump(const Duration(seconds: 10));
-    await frames(tester, 3);
     expect(find.text(Strings.noAdAvailable), findsOneWidget);
+    expect(store.hints, 0);
+  });
+
+  testWidgets('rewarded ad closed early: no hint, no SnackBar', (tester) async {
+    final (_, store) = await pumpApp(
+      tester,
+      adsService: ClosedEarlyAdsService(),
+      prefs: {
+        'float_rule.hints': 0,
+        'float_rule.stars': '{"1":3,"2":3,"3":3,"4":3,"5":3}',
+      },
+    );
+    await tester.tap(find.byKey(const Key('play')));
+    await frames(tester);
+    await tester.tap(find.byKey(const Key('hint')));
+    await frames(tester, 4);
+    await tester.tap(find.byKey(const Key('watch-ad')));
+    await frames(tester, 4);
+    expect(find.text(Strings.noAdAvailable), findsNothing);
     expect(store.hints, 0);
   });
 
