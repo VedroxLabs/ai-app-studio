@@ -108,23 +108,36 @@ Future<void> scrollToEnd(WidgetTester tester) async {
   }
 }
 
-/// Every button on screen keeps at least [bannerGap] from the banner, with
-/// a divider in between.
-void expectBannerClearOfButtons(WidgetTester tester) {
-  final banner = tester.getRect(find.byType(BannerSlot));
-  final buttons = find.byWidgetPredicate(
-    (w) => w is ButtonStyleButton || w is FloatingActionButton,
-  );
-  expect(buttons, findsWidgets);
+final _buttons = find.byWidgetPredicate(
+  (w) => w is ButtonStyleButton || w is FloatingActionButton,
+);
+
+/// Checks the visible part of the reserved 320 x 50 banner area against every
+/// visible button: at least [bannerGap] apart, with a divider in between.
+/// Returns false when no part of the banner is on screen.
+bool checkBannerClear(WidgetTester tester, Finder list, Rect viewport) {
+  final area = find.byKey(const Key('banner-area'));
+  if (area.evaluate().isEmpty) return false;
+  final full = tester.getRect(area);
+  expect(full.size, bannerSize);
+  final banner = full.intersect(viewport);
+  if (banner.width <= 0 || banner.height <= 0) return false;
+
+  final inList = find
+      .descendant(of: list, matching: _buttons)
+      .evaluate()
+      .toSet();
   final dividerFinder = find.byType(Divider);
   final dividers = [
     for (var i = 0; i < dividerFinder.evaluate().length; i++)
       tester.getRect(dividerFinder.at(i)),
   ];
-  final count = buttons.evaluate().length;
+  final count = _buttons.evaluate().length;
   for (var i = 0; i < count; i++) {
-    final e = buttons.evaluate().elementAt(i);
-    final r = tester.getRect(buttons.at(i));
+    final e = _buttons.evaluate().elementAt(i);
+    var r = tester.getRect(_buttons.at(i));
+    if (inList.contains(e)) r = r.intersect(viewport);
+    if (r.width <= 0 || r.height <= 0) continue; // scrolled out of view
     final below = r.top >= banner.bottom;
     final gap = below ? r.top - banner.bottom : banner.top - r.bottom;
     expect(gap, greaterThanOrEqualTo(bannerGap), reason: '${e.widget}');
@@ -136,6 +149,25 @@ void expectBannerClearOfButtons(WidgetTester tester) {
       reason: 'no divider between banner and ${e.widget}',
     );
   }
+  return true;
+}
+
+/// Sweeps every scroll position in 10 dp steps, from the end of the list back
+/// to the top, and checks the banner against the buttons at each one.
+Future<void> expectBannerClearWhileScrolling(WidgetTester tester) async {
+  expect(_buttons, findsWidgets);
+  final list = find.byType(Scrollable).first;
+  await scrollToEnd(tester);
+  final position = tester.state<ScrollableState>(list).position;
+  final viewport = tester.getRect(list);
+  var checked = 0;
+  for (var p = position.pixels; ; p -= 10) {
+    position.jumpTo(p < 0 ? 0 : p);
+    await tester.pump();
+    if (checkBannerClear(tester, list, viewport)) checked++;
+    if (p <= 0) break;
+  }
+  expect(checked, greaterThan(0), reason: 'banner never came into view');
 }
 
 void main() {
@@ -199,6 +231,7 @@ void main() {
     await runCheck(tester, before: '50', after: '50', needed: '18');
     await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
     await tester.pumpAndSettle();
+    await reveal(tester, find.text(Strings.errAfterNotLess));
     expect(find.text(Strings.errAfterNotLess), findsOneWidget);
     expect(find.byKey(const Key('verdict-headline')), findsNothing);
 
@@ -402,31 +435,52 @@ void main() {
     await tapText(tester, Strings.tryExample);
     await scrollToEnd(tester);
     expect(adsOf(services).bannersCreated, 2);
-    // Saving the first check swaps Projects from the walkthrough to the
-    // list, which re-creates its (off-stage) slot once.
     await tapKey(tester, 'see-verdict');
     await scrollToEnd(tester);
     expect(find.byType(BannerSlot), findsOneWidget);
-    expect(adsOf(services).bannersCreated, 4);
+    expect(adsOf(services).bannersCreated, 3);
     await back(tester);
     await tester.tap(find.byTooltip(Strings.buyEstimate));
     await tester.pumpAndSettle();
     await scrollToEnd(tester);
     expect(find.byType(BannerSlot), findsOneWidget);
-    expect(adsOf(services).bannersCreated, 5);
+    expect(adsOf(services).bannersCreated, 4);
+  });
+
+  testWidgets('Projects keeps its banner when projects are added or deleted', (
+    tester,
+  ) async {
+    final services = await readyServices();
+    await boot(tester, services);
+    expect(adsOf(services).bannersCreated, 1);
+    // Walkthrough → list: same slot.
+    await runCheck(tester, before: '50', after: '47.6', needed: '18');
+    await back(tester);
+    await runCheck(tester, before: '60', after: '57', needed: '5');
+    await back(tester);
+    final afterAdds = adsOf(services).bannersCreated;
+    expect(afterAdds, 1 + 2 + 2); // Projects once; Check and Verdict twice.
+    await tester.tap(find.byTooltip(Strings.delete).first);
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.delete);
+    expect(adsOf(services).bannersCreated, afterAdds);
+    await tester.tap(find.byTooltip(Strings.delete).first);
+    await tester.pumpAndSettle();
+    await tapText(tester, Strings.delete);
+    // Back to the walkthrough: still the same slot.
+    expect(find.text(Strings.emptyTitle), findsOneWidget);
+    expect(adsOf(services).bannersCreated, afterAdds);
   });
 
   group('accidental-click policy: ≥32 dp and a divider between banner and '
-      'buttons', () {
+      'buttons at every scroll position', () {
     testWidgets('Projects, empty state', (tester) async {
       await boot(tester, await readyServices());
       await scrollToEnd(tester);
-      expectBannerClearOfButtons(tester);
+      await expectBannerClearWhileScrolling(tester);
     });
 
-    testWidgets('Projects, long list scrolled to the end (FAB)', (
-      tester,
-    ) async {
+    testWidgets('Projects, long list (pinned New check)', (tester) async {
       SharedPreferences.setMockInitialValues({
         'yarn_runway.projects': jsonEncode([
           for (var i = 0; i < 12; i++)
@@ -436,26 +490,22 @@ void main() {
       await boot(tester, await readyServices());
       await scrollToEnd(tester);
       expect(find.text('Project 11'), findsOneWidget);
-      expectBannerClearOfButtons(tester);
+      await expectBannerClearWhileScrolling(tester);
     });
 
-    testWidgets('Runway check scrolled to the end (See verdict pinned)', (
-      tester,
-    ) async {
+    testWidgets('Runway check (See verdict pinned)', (tester) async {
       await boot(tester, await readyServices());
       await tapText(tester, Strings.tryExample);
       await scrollToEnd(tester);
-      expectBannerClearOfButtons(tester);
+      await expectBannerClearWhileScrolling(tester);
     });
 
-    testWidgets('Verdict scrolled to the end (Re-weigh pinned)', (
-      tester,
-    ) async {
+    testWidgets('Verdict (Re-weigh pinned)', (tester) async {
       await boot(tester, await readyServices());
       await tapText(tester, Strings.tryExample);
       await tapKey(tester, 'see-verdict');
       await scrollToEnd(tester);
-      expectBannerClearOfButtons(tester);
+      await expectBannerClearWhileScrolling(tester);
     });
 
     testWidgets('Verdict on a small phone at 1.3x text', (tester) async {
@@ -467,16 +517,16 @@ void main() {
       await boot(tester, await readyServices());
       await runCheck(tester, before: '50', after: '47.6', needed: '20');
       await scrollToEnd(tester);
-      expectBannerClearOfButtons(tester);
+      await expectBannerClearWhileScrolling(tester);
     });
 
-    testWidgets('Buy estimate scrolled to the end', (tester) async {
+    testWidgets('Buy estimate', (tester) async {
       await boot(tester, await readyServices());
       await tester.tap(find.byTooltip(Strings.buyEstimate));
       await tester.pumpAndSettle();
       await tapText(tester, Strings.addPiece);
       await scrollToEnd(tester);
-      expectBannerClearOfButtons(tester);
+      await expectBannerClearWhileScrolling(tester);
     });
   });
 

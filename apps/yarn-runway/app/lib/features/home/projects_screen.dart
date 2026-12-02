@@ -22,10 +22,6 @@ const Project exampleProject = Project(
   rowsNeeded: 18,
 );
 
-/// Room for the floating New check button (56 dp + 16 dp margin + 16 dp), so
-/// the banner's trailing gap stays clear of it when scrolled to the end.
-const double fabClearance = 88;
-
 class ProjectsScreen extends StatefulWidget {
   const ProjectsScreen({
     super.key,
@@ -41,6 +37,8 @@ class ProjectsScreen extends StatefulWidget {
 }
 
 class _ProjectsScreenState extends State<ProjectsScreen> {
+  final _bannerKey = GlobalKey(debugLabel: 'projects-banner');
+
   @override
   void initState() {
     super.initState();
@@ -95,7 +93,13 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
     // built before StudioBootstrap finishes, so the slot waits for ads
     // readiness and reads the session lazily. It sits at the end of the
     // content, never pinned under the New check button.
-    final banner = ContentBanner(services: services, hideInFirstSession: true);
+    // Global key: the same slot (and banner) survives adding or deleting a
+    // project and the switch between the walkthrough and the list.
+    final banner = ContentBanner(
+      key: _bannerKey,
+      services: services,
+      hideInFirstSession: true,
+    );
     return Scaffold(
       appBar: AppBar(
         title: const Text(AppConfig.appName),
@@ -142,15 +146,36 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
                   onDelete: () => _confirmDelete(p),
                 ),
               banner,
-              const SizedBox(height: fabClearance),
             ],
           );
         },
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _newCheck,
-        icon: const Icon(Icons.scale_outlined),
-        label: const Text(Strings.newCheck),
+      // Pinned, not floating: nothing may ever sit over the in-content
+      // banner, at any scroll position.
+      bottomNavigationBar: SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Divider(height: 1),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                16,
+                actionBarTopPadding,
+                16,
+                8,
+              ),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  key: const Key('new-check'),
+                  onPressed: _newCheck,
+                  icon: const Icon(Icons.scale_outlined),
+                  label: const Text(Strings.newCheck),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -226,7 +251,6 @@ class _Walkthrough extends StatelessWidget {
           ),
         ),
         banner,
-        const SizedBox(height: fabClearance),
       ],
     );
   }

@@ -93,7 +93,12 @@ class _VerdictScreenState extends State<VerdictScreen> {
                   if (project != null) ...[
                     const Divider(height: 1),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                      padding: const EdgeInsets.fromLTRB(
+                        16,
+                        actionBarTopPadding,
+                        16,
+                        8,
+                      ),
                       child: Row(
                         children: [
                           Expanded(
