@@ -132,9 +132,16 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
       ),
       // Policy: no ads on the first screen of the first session.
-      bottomNavigationBar: BannerSlot(
-        ads: services.ads,
-        enabled: services.ads.isReady && !services.session.isFirstSession,
+      // BannerSlot handles ads readiness itself. The rebuild on readiness
+      // re-reads isFirstSession: home is built before StudioBootstrap has
+      // started the session tracker, which reports "first session" until
+      // then, and bootstrap starts the session before ads become ready.
+      bottomNavigationBar: ValueListenableBuilder<bool>(
+        valueListenable: services.ads.readiness,
+        builder: (context, _, _) => BannerSlot(
+          ads: services.ads,
+          enabled: !services.session.isFirstSession,
+        ),
       ),
     );
   }

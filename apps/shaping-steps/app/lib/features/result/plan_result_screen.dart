@@ -193,10 +193,7 @@ class _PlanResultScreenState extends State<PlanResultScreen> {
                 ],
               ),
             ),
-            BannerSlot(
-              ads: widget.services.ads,
-              enabled: widget.services.ads.isReady,
-            ),
+            BannerSlot(ads: widget.services.ads),
           ],
         ),
       ),

@@ -301,10 +301,7 @@ class _NewPlanScreenState extends State<NewPlanScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: BannerSlot(
-        ads: widget.services.ads,
-        enabled: widget.services.ads.isReady,
-      ),
+      bottomNavigationBar: BannerSlot(ads: widget.services.ads),
     );
   }
 }
