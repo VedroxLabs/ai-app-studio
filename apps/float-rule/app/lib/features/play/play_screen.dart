@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flame/game.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -73,8 +74,18 @@ class _PlayScreenState extends State<PlayScreen> {
     });
   }
 
+  /// True while an opt-in rewarded request is loading or showing. Hint is
+  /// disabled meanwhile, so no second sheet or request can start.
+  final ValueNotifier<bool> _adLoading = ValueNotifier<bool>(false);
+
+  @override
+  void dispose() {
+    _adLoading.dispose();
+    super.dispose();
+  }
+
   Future<void> _hint() async {
-    if (_game.puzzle.solved) return;
+    if (_game.puzzle.solved || _adLoading.value) return;
     if (ctx.store.hints > 0) {
       if (_game.useHint()) ctx.store.useHint();
       return;
@@ -131,15 +142,29 @@ class _PlayScreenState extends State<PlayScreen> {
         );
       },
     );
-    if (watch != true || !mounted) return;
+    if (watch != true || !mounted || _adLoading.value) return;
     final messenger = ScaffoldMessenger.of(context);
-    final outcome = await requestRewarded(
-      ctx.services.ads,
-      onReward: ctx.store.addHint,
-    );
+    _adLoading.value = true;
+    RewardedResult outcome;
+    try {
+      outcome = await requestRewarded(
+        ctx.services.ads,
+        onReward: ctx.store.addHint,
+      );
+    } finally {
+      // Cleared on every result (rewarded, not rewarded, unavailable).
+      // After dispose the notifier is gone and the result is dropped.
+      if (mounted) _adLoading.value = false;
+    }
+    if (!mounted) return;
     if (outcome == RewardedResult.unavailable) {
+      // Floats above the Undo/Hint bar so it never covers the buttons.
       messenger.showSnackBar(
-        const SnackBar(content: Text(Strings.noAdAvailable)),
+        const SnackBar(
+          content: Text(Strings.noAdAvailable),
+          behavior: SnackBarBehavior.floating,
+          margin: EdgeInsets.fromLTRB(16, 0, 16, 88),
+        ),
       );
     }
   }
@@ -206,7 +231,12 @@ class _PlayScreenState extends State<PlayScreen> {
                     onNext: _next,
                   )
                 else
-                  _Controls(game: _game, ctx: ctx, onHint: _hint),
+                  _Controls(
+                    game: _game,
+                    ctx: ctx,
+                    adLoading: _adLoading,
+                    onHint: _hint,
+                  ),
               ],
             ),
             if (overlay != null)
@@ -258,19 +288,22 @@ class _Controls extends StatelessWidget {
   const _Controls({
     required this.game,
     required this.ctx,
+    required this.adLoading,
     required this.onHint,
   });
 
   final FloatRuleGame game;
   final GameContext ctx;
+  final ValueListenable<bool> adLoading;
   final VoidCallback onHint;
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([game.changes, ctx.store]),
+      listenable: Listenable.merge([game.changes, ctx.store, adLoading]),
       builder: (context, _) {
         final solved = game.puzzle.solved;
+        final loading = adLoading.value;
         return Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
           child: Row(
@@ -293,13 +326,18 @@ class _Controls extends StatelessWidget {
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(48),
                   ),
-                  onPressed: solved ? null : onHint,
-                  icon: Badge(
-                    label: Text('${ctx.store.hints}'),
-                    backgroundColor: StitchPalette.rust,
-                    child: const Icon(Icons.lightbulb_outline),
-                  ),
-                  label: const Text(Strings.hint),
+                  onPressed: solved || loading ? null : onHint,
+                  icon: loading
+                      ? const SizedBox.square(
+                          dimension: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : Badge(
+                          label: Text('${ctx.store.hints}'),
+                          backgroundColor: StitchPalette.rust,
+                          child: const Icon(Icons.lightbulb_outline),
+                        ),
+                  label: Text(loading ? Strings.loadingAd : Strings.hint),
                 ),
               ),
             ],

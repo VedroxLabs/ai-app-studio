@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flame/game.dart';
 import 'package:float_rule/app/float_rule_app.dart';
 import 'package:float_rule/app/strings.dart';
@@ -74,6 +76,18 @@ Future<void> solveByTaps(WidgetTester tester) async {
 }
 
 /// Ads are ready but no rewarded ad loads (no fill).
+/// Rewarded requests stay pending until the test completes them.
+class PendingRewardedAds extends FakeAdsService {
+  final pending = <(Completer<RewardedResult>, void Function())>[];
+
+  @override
+  Future<RewardedResult> showRewarded({required void Function() onReward}) {
+    final c = Completer<RewardedResult>();
+    pending.add((c, onReward));
+    return c.future;
+  }
+}
+
 class NoFillAdsService extends FakeAdsService {
   NoFillAdsService() {
     rewardedResult = RewardedResult.unavailable;
@@ -228,6 +242,69 @@ void main() {
     await frames(tester, 4);
     expect(find.text(Strings.noAdAvailable), findsNothing);
     expect(store.hints, 0);
+  });
+
+  for (final result in RewardedResult.values) {
+    testWidgets('pending rewarded: Hint shows Loading ad… and is off until '
+        '${result.name}', (tester) async {
+      final ads = PendingRewardedAds();
+      final (_, store) = await pumpApp(
+        tester,
+        adsService: ads,
+        prefs: {
+          'float_rule.hints': 0,
+          'float_rule.stars': '{"1":3,"2":3,"3":3,"4":3,"5":3}',
+        },
+      );
+      await tester.tap(find.byKey(const Key('play')));
+      await frames(tester);
+      await tester.tap(find.byKey(const Key('hint')));
+      await frames(tester, 4);
+      await tester.tap(find.byKey(const Key('watch-ad')));
+      await frames(tester, 4);
+      expect(ads.pending, hasLength(1));
+      expect(find.text(Strings.loadingAd), findsOneWidget);
+      final hint = tester.widget<ButtonStyleButton>(
+        find.byKey(const Key('hint')),
+      );
+      expect(hint.onPressed, isNull);
+
+      final (completer, onReward) = ads.pending.single;
+      if (result == RewardedResult.rewarded) onReward();
+      completer.complete(result);
+      await frames(tester, 4);
+      expect(find.text(Strings.loadingAd), findsNothing);
+      expect(find.text(Strings.hint), findsOneWidget);
+      expect(store.hints, result == RewardedResult.rewarded ? 1 : 0);
+      expect(
+        find.text(Strings.noAdAvailable),
+        result == RewardedResult.unavailable ? findsOneWidget : findsNothing,
+      );
+    });
+  }
+
+  testWidgets('leaving Play while a rewarded ad loads is safe', (tester) async {
+    final ads = PendingRewardedAds();
+    await pumpApp(
+      tester,
+      adsService: ads,
+      prefs: {
+        'float_rule.hints': 0,
+        'float_rule.stars': '{"1":3,"2":3,"3":3,"4":3,"5":3}',
+      },
+    );
+    await tester.tap(find.byKey(const Key('play')));
+    await frames(tester);
+    await tester.tap(find.byKey(const Key('hint')));
+    await frames(tester, 4);
+    await tester.tap(find.byKey(const Key('watch-ad')));
+    await frames(tester, 4);
+    await tester.pageBack();
+    await frames(tester);
+    ads.pending.single.$1.complete(RewardedResult.unavailable);
+    await frames(tester);
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(const Key('play')), findsOneWidget);
   });
 
   testWidgets('pack screen lists levels; settings has the studio tiles', (
