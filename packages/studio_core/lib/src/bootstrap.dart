@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'ads/ads_service.dart';
 import 'analytics/analytics_service.dart';
 import 'consent/consent_service.dart';
+import 'licenses/studio_licenses.dart';
 import 'session/session_tracker.dart';
 
 /// Everything an app needs from the shared core, created once at startup.
@@ -42,6 +43,10 @@ class StudioBootstrap {
   final StudioServices services;
 
   Future<void> run() async {
+    // Local only, no network: make sure bundled-asset licences (Material
+    // Icons, CC BY 4.0) appear on the licence page even if main() did not
+    // call registerStudioLicenses(). Idempotent.
+    registerStudioLicenses();
     await services.session.start();
     await services.consent.gatherConsent();
     if (await services.consent.canRequestAds()) {

@@ -6,6 +6,8 @@ import 'app/studio_app.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Credits bundled assets (Material Icons font, CC BY 4.0) on the licence page.
+  registerStudioLicenses();
   final services = StudioServices.production(
     privacyPolicyUrl: AppConfig.privacyPolicyUrl,
   );

@@ -4,6 +4,19 @@ Owner: platform-core. Every change to `starter/**` or `packages/studio_core` add
 noting whether existing apps must pick it up.
 
 ## Unreleased (2026-12-02)
+- `studio_core` legal fix (legal-screen, shaping-steps defect 2): the bundled Material Icons
+  font (`MaterialIcons-Regular.otf`, shipped because of `uses-material-design: true`) is now
+  credited on the "Open-source licences" page. New exported `registerStudioLicenses()` adds a
+  `LicenseRegistry` entry "Material Icons" with a "by Google, CC BY 4.0" credit line and the
+  exact text of the SDK's `material_fonts/MaterialIcons_LICENSE.txt` (bundled as a Dart string in
+  `lib/src/licenses/material_icons_license_text.dart`; a test checks it byte-for-byte against
+  `$FLUTTER_ROOT`). Idempotent. `StudioBootstrap.run()` calls it first (local only, before
+  consent; consent → ads order unchanged), so **existing apps pick it up on their next build
+  with no code change**. Both starters' `main()` also call it before `runApp`; apps may add the
+  same line (optional). Not covered here: the app's own Credits text and ASSETS.md rows (app
+  owners; see `apps/shaping-steps/handoffs/05-platform-core-to-flutter-builder.md`). Note:
+  the entry is added at runtime, so it shows in `showLicensePage` but not in the build-time
+  `NOTICES.Z` file. Tests: `packages/studio_core/test/licenses_test.dart`.
 - `studio_core` fix: `BannerSlot` now listens to the new `AdsService.readiness`
   (`ValueListenable<bool>`) and requests a banner when ads become ready after the first frame.
   Before, a slot built before `StudioBootstrap` finished never showed a banner (returning users

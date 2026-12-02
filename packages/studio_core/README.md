@@ -11,6 +11,7 @@ Shared services for every studio app and game. Owner: **platform-core** agent.
 | `BannerSlot` | Banner widget that can be disabled per screen |
 | `ConsentService` / `UmpConsentService` | Google UMP consent + privacy options form |
 | `StudioSettingsTiles` | Privacy policy link, privacy options, licences (required on every Settings screen) |
+| `registerStudioLicenses()` | Adds the Material Icons font licence (CC BY 4.0, exact SDK text) to the licence page. Called by `StudioBootstrap.run()` and by starter `main()` |
 | `AnalyticsService` | Debug-only logger until a Firebase project exists |
 | `testing.dart` | Fakes for app tests |
 

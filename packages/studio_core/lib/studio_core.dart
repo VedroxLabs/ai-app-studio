@@ -11,5 +11,6 @@ export 'src/ads/interstitial_pacer.dart';
 export 'src/analytics/analytics_service.dart';
 export 'src/bootstrap.dart';
 export 'src/consent/consent_service.dart';
+export 'src/licenses/studio_licenses.dart';
 export 'src/session/session_tracker.dart';
 export 'src/settings/studio_settings_tiles.dart';
