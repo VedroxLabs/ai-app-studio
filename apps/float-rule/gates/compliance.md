@@ -1,18 +1,74 @@
 ---
 gate: compliance
 app: float-rule
-verdict: BLOCK
+verdict: PASS
 reviewer: compliance-gate
 date: 2026-12-02
-attempt: 3
+attempt: 4
 ---
 
 # Compliance gate: Float Rule
 
 ## Verdict
-**BLOCK (attempt 3, delta check of the rewarded flow at 99e3f6c)**: the on-demand rewarded request can still be loading while the rest of the app carries on. Nothing stops an interstitial, a level change or a screen change during that load. So a rewarded full-screen ad can appear stacked on or right after an interstitial, or pop up on a screen the user has moved to. That is a surprise or back-to-back full-screen ad (checklist C22/C23; AdMob's unexpected-ad rules). The rest of the rewarded change passes: the offer is opt-in, consent is gated, only test IDs are used, late loads are discarded and only one request can run at a time. Fix Defect 1 (platform-core + game-builder), then re-run QA and compliance.
+**PASS (scoped to `ready-to-publish` only), attempt 4 at 3de2520**: attempt-3 Defect 1 is fixed. studio_core (cd98a9f) now allows only one full-screen ad at a time:
+- no interstitial while a rewarded request is loading or showing;
+- no rewarded request while an interstitial is showing;
+- `cancelRewarded()` disposes a load that completes after cancel.
+
+The Play screen (3de2520) makes the rewarded load modal, with Cancel and `PopScope`, and cancels on solve, Next, Levels, Restart, back and dispose. The opt-in offer, consent gating and test-ID-only handling are unchanged. shaping-steps' and yarn-runway's interstitials keep their rules and gain only a stricter "not while another full-screen ad is in progress" check, and their CI is green. Release preconditions RP-1 to RP-9 still apply before any upload.
+
+_Attempt 3 verdict (superseded):_ **BLOCK (attempt 3, delta check of the rewarded flow at 99e3f6c)**: the on-demand rewarded request can still be loading while the rest of the app carries on. Nothing stops an interstitial, a level change or a screen change during that load. So a rewarded full-screen ad can appear stacked on or right after an interstitial, or pop up on a screen the user has moved to. That is a surprise or back-to-back full-screen ad (checklist C22/C23; AdMob's unexpected-ad rules). The rest of the rewarded change passes: the offer is opt-in, consent is gated, only test IDs are used, late loads are discarded and only one request can run at a time. Fix Defect 1 (platform-core + game-builder), then re-run QA and compliance.
 
 _Attempt 2 verdict (superseded):_ **PASS (scoped to `ready-to-publish` only), attempt 2 at dedd50a (app code as QA-verified at 4fae284)**: the handoff 05/06 changes (new rewarded-offer text, scrollable out-of-hints sheet, corrected `hintsLater` text, colour-blind clue colour, regenerated levels, refreshed listing and screenshots) change no ad placement, no ad gating, no SDK, no permission and no data flow. The opt-in flow is intact, and the listing, Data safety and policy are still consistent. Attempt 1 follows: all 60 items pass or are n/a with a reason, checked against the app at 39cbbe7 (no shipped code changed after the QA-verified b4e880e) and the store package committed by growth-publisher in cf907b2. The code, the merged release manifest, Data safety, the privacy policy and the listing agree with each other. This is **not** a release approval. Uploading to any Play track needs a new compliance attempt against the signed release AAB, with RP-1 to RP-9 evidenced (same scope as `apps/yarn-runway/gates/compliance.md` and the 2026-12-02 decision-log entry).
+
+## Attempt 4 delta check: fixes (a) and (b) (2026-12-02)
+- **Scope:** `git diff 99e3f6c 3de2520`. Commits:
+  - cd98a9f: studio_core `FullScreenCoordinator` and `cancelRewarded` (handoff 09)
+  - 76023bd: QA attempt 6 BLOCK on SnackBar inset, not a compliance item
+  - 3de2520: float-rule modal load with Cancel, cancel wiring, and a measured SnackBar margin (handoff 10)
+
+  HEAD is 3de2520. The working tree has only this file and QA attempt 7's untracked `test/qa/qa_ad_loading_overlay_test.dart`. QA attempt 7 is running in parallel and was not read.
+- **Unchanged (diff empty):**
+  - `ad_unit_ids.dart`
+  - `bootstrap.dart`
+  - `consent/`
+  - studio_core `pubspec.yaml`
+  - float-rule `android/`, `pubspec.yaml` and `pubspec.lock`
+
+  So consent-before-ads (C19), test IDs (C29) and permissions (B11 to B13) are as verified before.
+- **(a) studio_core, `full_screen_coordinator.dart` and `ads_service.dart`:**
+  - `GoogleAdsService` holds a single `FullScreenCoordinator`.
+  - `maybeShowInterstitial` returns `false` if `isBusy` (a rewarded request is in flight or an interstitial is showing), checks the pacer, then `tryBeginInterstitial()`.
+  - Busy is cleared only in the interstitial's dismissed or failed callbacks, or if `show()` throws, which now returns `false` instead of throwing.
+  - `showRewarded` goes through `requestRewarded`. It returns `unavailable` with no load if not ready or busy, so there is no second rewarded request and no rewarded during an interstitial.
+  - `RewardedAttempt.onSettled` clears the in-flight state synchronously on every outcome (rewarded, not rewarded, unavailable, cancelled, timeout).
+  - `cancel()` before load settles as `cancelled` and makes a later `adLoaded()` return `false`, so the late ad is disposed. Once the ad is showing, `cancel()` is a no-op, which is correct: a displayed ad is not retracted, and the user is not interacting with the app meanwhile.
+  - Failure modes fail safe: a stuck busy state means fewer ads, never more.
+  - Tests: `full_screen_coordinator_test` (13 cases) and `fake_ads_full_screen_test` (9) cover each direction, cancel, timeout, throw and consent withdrawal mid-load. `FakeAdsService` uses the same coordinator, so app tests exercise the production rules.
+- **(b) float-rule `play_screen.dart`:**
+  - While `_adLoading` is set, `_AdLoadingOverlay` (a non-dismissible `ModalBarrier` over the whole Scaffold, AppBar included) blocks the board, Undo, Hint, Restart and How to play. It shows "Loading ad…" with **Cancel**.
+  - `PopScope(canPop: !loading)` turns system or predictive back into Cancel.
+  - `_cancelRewarded()` runs on Cancel, `_onSolved`, `_next` (before `beforeNextLevel`), `_levels`, `_restart` and `dispose()`.
+  - Tests in `rewarded_modal_test` cover modal blocking, Cancel with a late load discarded, the three attempt-3 sequences (Watch ad, solve, Next: no overlap; Watch ad, back or leave: no ad over Pack; interstitial showing: rewarded unavailable) and Restart/Levels cancel. `qa_rewarded_inflight_test` passes.
+- **Sequences from attempt 3:**
+  1. Solving or tapping Next during a load is impossible because the board is blocked. Even if it happened, `_next` cancels and the coordinator refuses the interstitial while busy.
+  2. Leaving the screen means back cancels, dispose cancels, and the late load is disposed.
+  3. Mid-tap during load is impossible because the screen is modal.
+
+  After a rewarded ad closes, the player must keep solving (the reward is only a hint) before Next can offer an interstitial, so the two are never back-to-back.
+- **Opt-in (C25, C30):** unchanged. A request is made only after "Watch ad". The offer text is as in attempt 2. `cancelled` and `notRewarded` show no message, and `unavailable` shows the floating SnackBar.
+- **Impact on shaping-steps and yarn-runway:**
+  - Both call `maybeShowInterstitial(isFirstSession: false)` from `naturalBreak` / `leftVerdict`, after their own `isFirstSession` early return. That is unchanged and correct.
+  - Neither uses rewarded ads, so the only new refusal for them is "an interstitial is already on screen". That is stricter and harmless.
+  - `show()` throwing now returns `false` instead of propagating, which is safer.
+  - The `AdsService` interface gained `isFullScreenBusy` and `cancelRewarded`. The only implementers are `GoogleAdsService` and `FakeAdsService`. Every test fake in the repo `extends FakeAdsService`, and neither app's `lib/` implements `AdsService`.
+  - Pacer, placement, first-session and banner code are unchanged, so their compliance C21 to C24 results stand.
+  - CI at 3de2520:
+    - app-ci 46896230528 (workflow_dispatch): build and tests success for yarn-runway, float-rule and shaping-steps, plus emulator smoke on API 24 and API 34 for all three.
+    - app-ci 46896248051 (PR): build success for all three.
+    - starter-ci 46896248250: core, starter app and starter game success.
+    - studio-checks 46896248093: success.
+- **Checklist changes in attempt 4:** C22 [x] and C23 [x] restored. C19, C25, C29 and C30 [x] re-confirmed. All other items stand as in attempts 1 and 2.
 
 ## Attempt 3 delta check: rewarded flow (2026-12-02)
 - **Scope:** `git diff dedd50a 99e3f6c`. Commits:
@@ -315,7 +371,9 @@ Policy checks (2026-12-02):
 - WebFetch 2026-12-02: Play Policy Center index (robots unreachable), Play Console Help 11926878 and 13392821, and the AdMob Play data disclosure page.
 
 ## Defects (required if not PASS)
-1. **A rewarded ad can overlap or follow an interstitial and can appear on a screen the user has left (attempt 3, C22/C23).**
+None open. Attempt-3 Defect 1 was **resolved in attempt 4** (cd98a9f + 3de2520; see the attempt-4 section). Its original text is kept below for the record.
+
+1. **(Resolved) A rewarded ad can overlap or follow an interstitial and can appear on a screen the user has left (attempt 3, C22/C23).**
    - **What is wrong:** during the rewarded load window, nothing stops the user from finishing the chart and tapping Next (an interstitial can fire, and the rewarded ad then shows over or after it), or from leaving the Play screen (the rewarded ad then shows on Pack or the next level). The "Loading ad…" indicator vanishes when the Complete panel replaces the controls.
    - **Remediation, all three required:**
      - **(a) platform-core, `packages/studio_core/lib/src/ads/ads_service.dart` and `rewarded_attempt.dart`:**
@@ -348,5 +406,6 @@ Policy checks (2026-12-02):
    - a passing `release_check.py`
    - fresh target-API and Data-safety policy checks
 7. **Commit:** the attempt-2 edits to this gate file are uncommitted. The Orchestrator commits them.
+10. **Attempt 4 portfolio note:** the full-screen coordinator now ships in studio_core for shaping-steps and yarn-runway. CI is green for both (builds, tests, emulator smoke). Their next QA or pre-upload compliance pass should cite cd98a9f as the studio_core version they were checked against. No compliance re-run is needed for them now: the change only adds a refusal and does not alter placement, pacing or first-session rules.
 9. **Attempt 3 portfolio impact:** fix (a) changes shared studio_core interstitial gating. shaping-steps and yarn-runway have no rewarded format, so for them the "busy" state is never set by a rewarded request. Their QA should still re-run the studio_core tests when they pick up the change.
 8. **Outside float-rule (attempt 2):** 65100e4 re-encoded the yarn-runway and shaping-steps store PNGs to RGB (growth-publisher calls it lossless). Their compliance F56–F58 results cite PNG headers only, so this does not reopen them. A quick visual check is still prudent at their pre-upload compliance attempt.
