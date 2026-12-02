@@ -10,12 +10,35 @@ abstract class AdsService {
   /// True once the SDK is initialised. This happens only after consent allows it.
   bool get isReady;
 
+  /// Listenable view of [isReady]. Widgets that are built before
+  /// [StudioBootstrap] finishes (for example [BannerSlot] on the first screen)
+  /// listen to this so they update when ads become ready.
+  ///
+  /// It flips to true only inside [initialize], which [StudioBootstrap] calls
+  /// only after consent allows ads, so listening never bypasses consent.
+  ValueListenable<bool> get readiness;
+
   /// Initialise the SDK. [StudioBootstrap] calls this only after
   /// `ConsentService.canRequestAds` is true.
   Future<void> initialize();
 
+  /// Stops all ads for the rest of the session, e.g. after the user withdraws
+  /// consent in the privacy options form. [isReady] and [readiness] become
+  /// false (so [BannerSlot]s free their banners), any preloaded interstitial
+  /// is discarded, and interstitials and rewarded ads are refused until
+  /// [initialize] is called again under valid consent. Idempotent.
+  Future<void> disable();
+
   /// Creates a banner for [BannerSlot], or null if ads are not ready.
-  BannerAd? createBanner({required void Function() onLoaded});
+  ///
+  /// Ownership: the caller owns the returned banner and must dispose it once.
+  /// If [onFailed] is given and the banner fails to load, the service calls
+  /// it and does **not** dispose the banner (the caller does). Without
+  /// [onFailed] the service disposes a failed banner itself, as before.
+  BannerAd? createBanner({
+    required void Function() onLoaded,
+    void Function()? onFailed,
+  });
 
   /// Show an interstitial at a natural break if the pacer allows it.
   /// Returns true if an ad was shown.
@@ -35,23 +58,60 @@ class GoogleAdsService implements AdsService {
   final AdUnitIds ids;
   final InterstitialPacer pacer;
 
-  bool _ready = false;
+  final ValueNotifier<bool> _readiness = ValueNotifier<bool>(false);
+  bool _sdkInitialized = false;
   InterstitialAd? _interstitial;
+
+  bool get _ready => _readiness.value;
 
   @override
   bool get isReady => _ready;
 
   @override
+  ValueListenable<bool> get readiness => _readiness;
+
+  @override
   Future<void> initialize() async {
     if (_ready) return;
-    await MobileAds.instance.initialize();
-    await MobileAds.instance.updateRequestConfiguration(
-      RequestConfiguration(maxAdContentRating: MaxAdContentRating.pg),
-    );
-    _ready = true;
-    pacer.startSession();
+    if (!_sdkInitialized) {
+      await MobileAds.instance.initialize();
+      await MobileAds.instance.updateRequestConfiguration(
+        RequestConfiguration(maxAdContentRating: MaxAdContentRating.pg),
+      );
+      _sdkInitialized = true;
+      // Only once per app run: re-enabling after a consent change must not
+      // reset the pacer's caps.
+      pacer.startSession();
+    }
+    _readiness.value = true;
     _preloadInterstitial();
   }
+
+  @override
+  Future<void> disable() async {
+    if (!_ready && _interstitial == null) return;
+    _readiness.value = false;
+    final ad = _interstitial;
+    _interstitial = null;
+    await ad?.dispose();
+  }
+
+  /// Banner listener with single ownership of failed ads. See [createBanner].
+  @visibleForTesting
+  static BannerAdListener bannerListener({
+    required void Function() onLoaded,
+    void Function()? onFailed,
+  }) => BannerAdListener(
+    onAdLoaded: (_) => onLoaded(),
+    onAdFailedToLoad: (ad, error) {
+      debugPrint('Banner failed to load: $error');
+      if (onFailed != null) {
+        onFailed();
+      } else {
+        ad.dispose();
+      }
+    },
+  );
 
   void _preloadInterstitial() {
     if (!_ready) return;
@@ -59,7 +119,14 @@ class GoogleAdsService implements AdsService {
       adUnitId: ids.interstitial,
       request: const AdRequest(),
       adLoadCallback: InterstitialAdLoadCallback(
-        onAdLoaded: (ad) => _interstitial = ad,
+        onAdLoaded: (ad) {
+          // Consent may have been withdrawn while this was loading.
+          if (!_ready) {
+            ad.dispose();
+            return;
+          }
+          _interstitial = ad;
+        },
         onAdFailedToLoad: (error) {
           debugPrint('Interstitial failed to load: $error');
           _interstitial = null;
@@ -69,19 +136,16 @@ class GoogleAdsService implements AdsService {
   }
 
   @override
-  BannerAd? createBanner({required void Function() onLoaded}) {
+  BannerAd? createBanner({
+    required void Function() onLoaded,
+    void Function()? onFailed,
+  }) {
     if (!_ready) return null;
     return BannerAd(
       adUnitId: ids.banner,
       size: AdSize.banner,
       request: const AdRequest(),
-      listener: BannerAdListener(
-        onAdLoaded: (_) => onLoaded(),
-        onAdFailedToLoad: (ad, error) {
-          debugPrint('Banner failed to load: $error');
-          ad.dispose();
-        },
-      ),
+      listener: bannerListener(onLoaded: onLoaded, onFailed: onFailed),
     )..load();
   }
 
@@ -114,6 +178,11 @@ class GoogleAdsService implements AdsService {
       request: const AdRequest(),
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
+          // Consent may have been withdrawn while this was loading.
+          if (!_ready) {
+            ad.dispose();
+            return;
+          }
           ad.fullScreenContentCallback = FullScreenContentCallback(
             onAdDismissedFullScreenContent: (ad) => ad.dispose(),
             onAdFailedToShowFullScreenContent: (ad, _) => ad.dispose(),

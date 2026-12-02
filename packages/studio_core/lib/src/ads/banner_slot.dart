@@ -5,8 +5,17 @@ import 'ads_service.dart';
 
 /// A fixed-height slot that shows a banner when ads are allowed.
 ///
-/// Renders nothing when [enabled] is false. Use that on the first screen of
-/// the first session, on splash screens, and on settings screens.
+/// The slot listens to [AdsService.readiness], so it can be built before
+/// [StudioBootstrap] finishes: it stays empty until ads are ready (which
+/// happens only after consent allows ads) and then requests a banner. If
+/// ads are disabled later (consent withdrawn), it disposes its banner.
+/// The slot owns its banner and disposes it exactly once.
+///
+/// Renders nothing when [enabled] is false, whatever the ads state. Use that
+/// on the first screen of the first session, on splash screens, and on
+/// settings screens. Callers no longer need to pass `ads.isReady` in
+/// [enabled]; doing so still compiles and is safe, but a slot built before
+/// bootstrap finishes then stays empty until its parent rebuilds.
 class BannerSlot extends StatefulWidget {
   const BannerSlot({super.key, required this.ads, this.enabled = true});
 
@@ -19,30 +28,84 @@ class BannerSlot extends StatefulWidget {
 
 class _BannerSlotState extends State<BannerSlot> {
   BannerAd? _banner;
+  bool _requested = false; // Reset only when the slot should hide.
   bool _loaded = false;
 
   @override
   void initState() {
     super.initState();
-    if (widget.enabled) {
-      _banner = widget.ads.createBanner(
-        onLoaded: () {
-          if (mounted) setState(() => _loaded = true);
-        },
-      );
+    widget.ads.readiness.addListener(_onReadinessChanged);
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(BannerSlot oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.ads, widget.ads)) {
+      oldWidget.ads.readiness.removeListener(_onReadinessChanged);
+      widget.ads.readiness.addListener(_onReadinessChanged);
+      _release();
     }
+    _sync(); // A rebuild follows didUpdateWidget, so no setState needed.
+  }
+
+  void _onReadinessChanged() {
+    if (mounted) setState(_sync);
+  }
+
+  bool get _shouldShow => widget.enabled && widget.ads.isReady;
+
+  /// Requests a banner when the slot should show one and releases it when it
+  /// should not. Idempotent. Callers handle the rebuild.
+  void _sync() {
+    if (!_shouldShow) {
+      _release();
+      return;
+    }
+    if (_requested) return;
+    _requested = true;
+    BannerAd? created;
+    created = widget.ads.createBanner(
+      onLoaded: () {
+        if (mounted && identical(_banner, created)) {
+          setState(() => _loaded = true);
+        }
+      },
+      // This slot owns the banner, so it disposes a failed one exactly once.
+      // _requested stays true: no retry loop on every parent rebuild.
+      onFailed: () {
+        if (mounted && identical(_banner, created)) {
+          setState(_disposeBanner);
+        }
+      },
+    );
+    _banner = created;
+  }
+
+  /// Idempotent: clears the reference before disposing.
+  void _disposeBanner() {
+    final banner = _banner;
+    _banner = null;
+    _loaded = false;
+    banner?.dispose();
+  }
+
+  void _release() {
+    _disposeBanner();
+    _requested = false;
   }
 
   @override
   void dispose() {
-    _banner?.dispose();
+    widget.ads.readiness.removeListener(_onReadinessChanged);
+    _release();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final banner = _banner;
-    if (!widget.enabled || banner == null || !_loaded) {
+    if (!_shouldShow || banner == null || !_loaded) {
       return const SizedBox.shrink();
     }
     return SafeArea(

@@ -78,10 +78,11 @@ class _HomeScreenState extends State<HomeScreen> {
           );
         },
       ),
-      // Policy: no ads on the first screen of the first session.
+      // Policy: no ads on the first screen of the first session. BannerSlot
+      // waits for ads readiness (consent-gated) itself, so don't pass isReady.
       bottomNavigationBar: BannerSlot(
         ads: services.ads,
-        enabled: services.ads.isReady && !services.session.isFirstSession,
+        enabled: !services.session.isFirstSession,
       ),
     );
   }

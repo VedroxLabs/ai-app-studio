@@ -3,6 +3,38 @@
 Owner: platform-core. Every change to `starter/**` or `packages/studio_core` adds a line here,
 noting whether existing apps must pick it up.
 
+## Unreleased (2026-12-02)
+- `studio_core` fix: `BannerSlot` now listens to the new `AdsService.readiness`
+  (`ValueListenable<bool>`) and requests a banner when ads become ready after the first frame.
+  Before, a slot built before `StudioBootstrap` finished never showed a banner (returning users
+  on the home screen). Consent still gates ads: readiness flips only in `initialize()`, which
+  bootstrap calls only after UMP allows ads. `enabled: false` still forces the slot off.
+  Backward compatible: `BannerSlot(ads:, enabled:)` is unchanged; `FakeAdsService` and
+  `GoogleAdsService` implement `readiness` (custom `AdsService` implementations must add it;
+  none exist in apps). New tests in `packages/studio_core/test/banner_slot_test.dart`.
+- `studio_core` compliance fix: withdrawing consent in the privacy options form now stops ads
+  for the rest of the session. The `StudioSettingsTiles` "Privacy options" tile calls the new
+  `StudioBootstrap.showPrivacyOptions()`, which shows the UMP form and then calls
+  `applyConsent()`: if `canRequestAds()` is false (or the check throws), it calls the new
+  `AdsService.disable()`. Readiness goes false, `BannerSlot` disposes its banner, the preloaded
+  interstitial is discarded, and interstitials/rewarded ads are refused (loads still in flight
+  are disposed on arrival). Re-granting consent re-enables ads without resetting pacer caps.
+  New tests in `packages/studio_core/test/consent_withdrawal_test.dart`.
+- `studio_core` fix: a banner that fails to load is no longer disposed twice. `createBanner`
+  takes an optional `onFailed`; when it is given, the caller (`BannerSlot`) owns and disposes
+  the failed banner exactly once and does not retry on rebuilds. Without it the service
+  disposes as before. `BannerSlot` disposal is idempotent.
+- API additions (`AdsService.disable()`, `createBanner(onFailed:)`) are implemented by
+  `GoogleAdsService` and `FakeAdsService`. Custom `AdsService` implementations would need them;
+  none exist in apps. No app call-site changes are needed for these two fixes.
+- `flutter_app` starter: call sites no longer pass `ads.isReady` in `enabled`
+  (home: `enabled: !services.session.isFirstSession`; detail: default). Tests cover
+  bootstrap-after-runApp, consent denied and first session. `flame_game` has no banner; unchanged.
+- **Existing apps:** pick up the core fix automatically on next build. To get banners on
+  screens built before bootstrap finishes (home), drop `services.ads.isReady &&` from
+  `enabled:`. Old call sites compile and stay safe (no ad shown early) but remain hidden on
+  those screens until the parent rebuilds.
+
 ## 0.1.0 (2026-12-01)
 - Initial `studio_core` package: UMP consent → ads bootstrap order, `InterstitialPacer`
   (90 s cap, first-session guard), test ad IDs by default, settings compliance tiles, analytics facade.

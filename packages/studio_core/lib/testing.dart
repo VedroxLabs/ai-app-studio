@@ -3,6 +3,7 @@
 /// `import 'package:studio_core/testing.dart';`
 library;
 
+import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'studio_core.dart';
@@ -38,8 +39,11 @@ class FakeAdsService implements AdsService {
     : pacer = pacer ?? InterstitialPacer();
 
   final InterstitialPacer pacer;
-  bool _ready = false;
+  final ValueNotifier<bool> _readiness = ValueNotifier<bool>(false);
+  bool get _ready => _readiness.value;
+  bool _sessionStarted = false;
   int initializeCalls = 0;
+  int disableCalls = 0;
   int interstitialsShown = 0;
   int bannersCreated = 0;
 
@@ -50,15 +54,31 @@ class FakeAdsService implements AdsService {
   bool get isReady => _ready;
 
   @override
+  ValueListenable<bool> get readiness => _readiness;
+
+  @override
   Future<void> initialize() async {
     initializeCalls++;
     orderLog?.add('ads.initialize');
-    _ready = true;
-    pacer.startSession();
+    if (!_sessionStarted) {
+      _sessionStarted = true;
+      pacer.startSession();
+    }
+    _readiness.value = true;
   }
 
   @override
-  BannerAd? createBanner({required void Function() onLoaded}) {
+  Future<void> disable() async {
+    disableCalls++;
+    orderLog?.add('ads.disable');
+    _readiness.value = false;
+  }
+
+  @override
+  BannerAd? createBanner({
+    required void Function() onLoaded,
+    void Function()? onFailed,
+  }) {
     bannersCreated++;
     return null; // No platform views in tests.
   }

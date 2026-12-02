@@ -50,7 +50,9 @@ class _StudioSettingsTilesState extends State<StudioSettingsTiles> {
             leading: const Icon(Icons.tune),
             title: const Text('Privacy options'),
             subtitle: const Text('Change your ad consent choices'),
-            onTap: widget.services.consent.showPrivacyOptions,
+            // Applies the new choice to ads right away (consent withdrawal
+            // stops ads for the rest of the session).
+            onTap: StudioBootstrap(widget.services).showPrivacyOptions,
           ),
         ListTile(
           leading: const Icon(Icons.description_outlined),
