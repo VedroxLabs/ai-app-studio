@@ -12,3 +12,9 @@ Updated by the Orchestrator every session. WIP limit: **3** apps between `spec` 
 ## Registry status values
 `proposed` → `approved` (pre-check PASS) → `in-build` → `shipped-ready` (all gates PASS) →
 `ready-to-publish` (listing done) → `live` → `killed` · or `rejected` at any stage.
+
+### Approved backlog (waiting for a WIP slot; spec starts when one of the three above reaches ready-to-publish)
+| Slug | Kind | Stage | Note |
+|---|---|---|---|
+| hook-across | app (simple) | pre-check PASS (19/25) | Keep dialect detection with evidence and the diff view; no tracker |
+| round-repeat | app (mid) | pre-check PASS (17/25) | Keep the multi-band solver and seam view; no float wording; add the knitcalcs and tapestry calculators to competitors.csv before the final gate |
