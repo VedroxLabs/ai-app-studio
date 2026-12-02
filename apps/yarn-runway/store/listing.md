@@ -15,7 +15,7 @@ privacy-policy URL, a support email, and human review of the US-state privacy se
 | Tags | Knitting; Crochet; Crafts; Hobbies; Tools. Pick the closest matches from Play Console's fixed tag list at upload | up to 5 |
 | Contact email | `{{SUPPORT_EMAIL}}`: **not created yet** (Founder account item, docs/tools-and-accounts.md #7) | |
 | Privacy policy URL | `{{PRIVACY_URL}}`: **no public URL exists yet.** Hosting is a Founder account item (docs/tools-and-accounts.md #5). Source text: `store/privacy-policy.md`. The release build must pass the same URL with `--dart-define=PRIVACY_POLICY_URL=...` (`AppConfig.privacyPolicyUrl` still defaults to `https://example.com/privacy`) | public |
-| Target audience | 13–15, 16–17, 18+ (no under-13 in pilot; not in the Families programme). See open item 6 on 13–15 and US-state law | |
+| Target audience | 16–17, 18+ (pilot decision: 16+; not in the Families programme) | |
 | Contains ads | Yes (Google AdMob banners; one capped interstitial when leaving the Verdict screen) | |
 | In-app purchases | No | |
 | Website | none | |
@@ -23,11 +23,11 @@ privacy-policy URL, a support email, and human review of the US-state privacy se
 Title choice: the brand plus a plain question. It deliberately avoids the suffixes that many
 listings in this niche share: "Knitting & Crochet" / "Knit & Crochet" (StashBot, Woolsy,
 My Row Counter, Yarnify), "Calculator" (Knitting Calculator, Amidoria, Yarn Amount
-Calculator) and our own "Knit Calculator" on `shaping-steps`.
+Calculator) and the "Knit" wording in our own `shaping-steps` title ("Shaping Steps: Knit Row Plans").
 
 ## Full description (≤ 4000 chars)
 
-Character count: 2,715 of 4,000.
+Character count: 2,697 of 4,000.
 
 ```
 Halfway through the last ball and worried you will run out of yarn? Yarn Runway answers a single question: is there enough yarn left to reach the end of this piece? All it needs is a kitchen scale and a few minutes of your knitting or crochet.
@@ -60,7 +60,7 @@ Details
 • Grams or ounces, centimetres or inches. Switching units does not change the answer.
 • Results are estimates and are marked with ~. Remaining yarn is always rounded down.
 • Your checks and readings are saved only on your phone, and the calculations run offline. No sign-in is needed.
-• Free, with ads from Google AdMob. Settings never shows ads, and your first session has no full-screen ads and no banner on the home screen.
+• Free, with ads. Settings never shows ads, and your first session has no full-screen ads and no banner on the home screen.
 ```
 
 Copy notes (for the uniqueness and compliance gates):
@@ -171,7 +171,7 @@ portfolio spam risk).
    `privacy-policy.md`. Its opt-out description is only true if the AdMob account has a
    US-states regulations message published in Privacy & messaging, so the UMP
    "Privacy options" entry appears for US users. Set that up when AdMob is created (#2).
-6. For the reviewer: some US-state laws (e.g. CCPA) require opt-in before "selling/sharing"
-   data of users known to be under 16. The app does not ask for age, but the declared Play
-   target audience includes 13–15. Options are to keep it (relying on no actual knowledge of
-   age) or declare 16+ only. Flagged for compliance-gate / counsel; not decided here.
+6. ~~Target audience 13–15 vs US-state under-16 opt-in rules.~~ **Closed 2026-12-02:**
+   Orchestrator decision, target audience 16+ (pilot decision recorded in
+   `studio/decisions/log.md`; compliance gate defect 1). Listing, privacy policy and Data
+   safety updated to 16+.

@@ -115,8 +115,8 @@ and define "selling", "sharing" and "targeted advertising" broadly.
   policies linked above.
 
 ## Children
-The App is for teenagers and adults. It is not directed to children under 13, and we do not
-knowingly collect personal information from children under 13. The App does not ask for your
+The App is intended for people aged 16 and over. It is not directed to children under 13,
+and we do not knowingly collect information from children. The App does not ask for your
 age.
 
 ## Your choices and requests

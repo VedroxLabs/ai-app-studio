@@ -26,7 +26,7 @@ Basis:
 | Do you provide a way for users to request that their data is deleted? | **No.** We hold no user data. Ad data is held by Google; users can reset or delete the advertising ID and use Google's tools. The privacy policy says this and offers the support email. (The compliance-gate may switch this to "Yes" with the support email once #7 exists; it must match the policy either way.) |
 | Does your app allow users to create an account? | **No** |
 | Independent security review | Not done (optional) |
-| Committed to Play Families Policy | **No** (not in Families; target audience 13+) |
+| Committed to Play Families Policy | **No** (not in Families; declared target audience 16+) |
 
 ## Section 2: Data types (Collected **and** Shared, recipient Google)
 
@@ -81,6 +81,10 @@ updated. This draft does not change app code.
 ## Must stay consistent with
 - `store/privacy-policy.md`: same four SDK data groups, no developer collection, local
   storage, Android backup, deletion routes, US-state sale/share wording.
-- Manifest permissions on the release AAB: expected `INTERNET`, `ACCESS_NETWORK_STATE` and
-  `com.google.android.gms.permission.AD_ID` (merged from the ads SDK). Compliance-gate confirms
-  with `apkanalyzer`.
+- Manifest permissions on the release build, verified in `gates/qa.md` (app-ci run
+  46812203876, CI job 143225026412): `INTERNET`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`,
+  `FOREGROUND_SERVICE`, `com.google.android.gms.permission.AD_ID`,
+  `android.permission.ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`,
+  `ACCESS_ADSERVICES_TOPICS` and `<applicationId>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`.
+  All are merged from the Google SDKs and AndroidX; the app declares none.
+  Re-confirm on the signed AAB.

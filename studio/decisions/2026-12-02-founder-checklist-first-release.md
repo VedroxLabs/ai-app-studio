@@ -8,11 +8,16 @@ WIPO Brand DB and EUIPO TMview block automated clients. USPTO was searched by th
 2. https://www.tmdn.org/tmview: run the same searches.
 3. Save screenshots to `apps/shaping-steps/research/` (or just reply "nothing found").
 4. Confirm that the unrelated, unregistered therapy business "Shaping Steps ABA" (Austin, TX) is acceptable.
-Repeat for "Yarn Runway" when that app reaches the legal gate.
+5. **Yarn Runway** (legal gate attempt 1, 2026-12-02). The agent searched USPTO: there is no "Yarn Runway" mark. Repeat steps 1–3 with these queries: `yarn runway`, `yarnrunway`, `enough yarn`. Then scan live `runway` marks in classes 9, 28 and 41 for any that name knitting, crafts or yarn software. Save screenshots to `apps/yarn-runway/research/`.
+6. **Yarn Runway: decide on "RUNWAY".** The USPTO search found two marks to weigh, though neither is identical:
+   - **RUNWAY** (Runway AI, Inc., reg. from sn 97220795). Live in class 9/41/42 for AI video-editing software and apps.
+   - **PROJECT RUNWAY** (Le Film Distribution / Spyglass, sn 88806280, 87467809 and 99385429). A famous fashion TV franchise, live in class 9/41 for media and video games.
+
+   "Yarn" is descriptive for our app, so "Runway" is the distinctive word. Many unrelated live "… RUNWAY" marks exist alongside each other in class 9/41 (for example SUPER RUNWAY, RUNWAY SDK and CALORIE RUNWAY), which suggests each one is protected only narrowly. The agent's view is that the risk is low to moderate, but it is not a lawyer. You or counsel should either accept the name in writing or order a rename. A rename is cheap now and becomes costly after launch.
 
 ## H2. First-release legal sign-off (you or counsel)
 1. Read `templates/privacy-policy.md` and `checklists/legal-screen.md` once.
-2. Approve or edit the "US states" section in `apps/shaping-steps/store/privacy-policy.md` (marked HUMAN REVIEW REQUIRED). The reviewer should answer:
+2. Approve or edit the "US states" section in `apps/shaping-steps/store/privacy-policy.md` and the matching "US state privacy rights" section in `apps/yarn-runway/store/privacy-policy.md` (both marked HUMAN REVIEW REQUIRED; the wording is nearly identical). The reviewer should answer:
    - Is a "Do Not Sell or Share" link needed?
    - How are Global Privacy Control signals handled?
    - Does the policy work as a notice at collection?
