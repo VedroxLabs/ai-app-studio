@@ -84,7 +84,7 @@ Copy notes (for the uniqueness and compliance gates):
     (pack 1 is 6–10) and max 2, L41–60 in the round: `assets/levels/index.json` and level
     files, `app_test`;
   - motif names quoted are real level names at 17ace93 (Fir L2, Rain & Moss L7, Pine & Leaf
-    L20, Fir & Snowflake L13; checked against handoff 05's old→new list);
+    L20, Fir & Snowflake L13; re-checked at 4fae284 against handoffs 05 and 06);
     "made for this game" matches ASSETS.md (original, generated) and the in-app Credits;
   - stars rule, hint = one correct stitch and fixes a wrong one first, 3 free hints,
     rewarded hint only after L3 and only when out of hints, cap 5, "when one is available"
@@ -149,13 +149,13 @@ Research (2026-12-02, free sources only, no logins):
   Deliberately unlike yarn-runway (charcoal, icon right) and shaping-steps (light oatmeal,
   icon left).
 - Phone screenshots, 1080×1920, 24-bit PNG (no alpha), under `store/screenshots/`:
-  1. `01-chart-in-progress.png`: Level 12 "Rain & Chain", max 3, five rows solved (green,
+  1. `01-chart-in-progress.png`: Level 12 "Lattice & Bird", max 3, five rows solved (green,
      ticks), the sixth partly filled, row counts visible.
   2. `02-motif-complete.png`: Level 20 "Pine & Leaf" finished: the chart as knitted
      stitches, 3 stars, "No hints used", "No mistakes".
   3. `03-how-to-play.png`: Level 2 overlay "Max 3 in a row" explaining the float limit.
   4. `04-max-2.png`: Level 25 "Twig & Moss", max 2, 12 stitches (compact clue column).
-  5. `05-in-the-round.png`: Level 45 "Cross & Lattice", max 3 + round badges.
+  5. `05-in-the-round.png`: Level 45 "Ripple & Cross II", max 3 + round badges.
   6. `06-colour-blind.png`: Level 8 "Ladder & Chain" in the colour-blind palette (black +
      cream, dots, black clue numbers).
   7. `07-packs.png`: Menu: Continue · Level 29, pack progress, In the round locked at 90 stars.
