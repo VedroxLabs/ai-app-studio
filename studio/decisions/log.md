@@ -6,3 +6,5 @@ escalation briefs (`YYYY-MM-DD-<topic>.md` in this folder).
 | Date | Decision | Matrix row | Decided by | Link |
 |---|---|---|---|---|
 | 2026-12-01 | Pilot setup: 12 agents, Android-first, $0 budget, 2–3 apps/week, Founder approves only §6.4 one-way doors | – | Founder | handbook §6.4 |
+| 2026-12-02 | Pilot niche: knitting & crochet (adult hobby, offline tools, weak Android competition). First 3 of 5 pilot apps: shaping-steps (simple), yarn-runway (simple), float-rule (game). Remaining slots: 1 simple (US/UK crochet term translator) and 1 mid (colourwork chart maker), after these ship | 1, 8 | Orchestrator | apps/*/concept.md |
+| 2026-12-02 | WIP is at the limit (3 in spec→publish). Order of build: shaping-steps, yarn-runway, then float-rule | – | Orchestrator | studio/registry/board.md |

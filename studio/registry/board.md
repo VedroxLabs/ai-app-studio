@@ -5,7 +5,9 @@ Updated by the Orchestrator every session. WIP limit: **3** apps between `spec` 
 
 | Slug | Kind | Stage | Owner agent | Blocked by | Gate attempts | Updated |
 |---|---|---|---|---|---|---|
-| _(none yet)_ | | | | | | |
+| shaping-steps | app (simple) | spec done → art + build | asset-art, flutter-builder | – | 0 | 2026-12-02 |
+| yarn-runway | app (simple) | spec done → art + build | asset-art, flutter-builder | – | 0 | 2026-12-02 |
+| float-rule | game | spec done → art + build | asset-art, game-builder | – | 0 | 2026-12-02 |
 
 ## Registry status values
 `proposed` → `approved` (pre-check PASS) → `in-build` → `shipped-ready` (all gates PASS) →
