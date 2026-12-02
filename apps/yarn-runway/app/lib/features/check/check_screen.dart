@@ -3,6 +3,7 @@ import 'package:studio_core/studio_core.dart';
 
 import '../../app/strings.dart';
 import '../../app/theme.dart';
+import '../ads/content_banner.dart';
 import '../projects/project.dart';
 import '../runway/runway.dart';
 import '../storage/app_store.dart';
@@ -266,7 +267,7 @@ class _CheckScreenState extends State<CheckScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text(Strings.checkTitle)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
         children: [
           TextField(
             key: const Key('field-name'),
@@ -396,6 +397,7 @@ class _CheckScreenState extends State<CheckScreen> {
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             ),
+          ContentBanner(services: widget.services),
         ],
       ),
       // The action stays on screen however long the form gets.
@@ -403,6 +405,7 @@ class _CheckScreenState extends State<CheckScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            const Divider(height: 1),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
               child: SizedBox(
@@ -415,7 +418,6 @@ class _CheckScreenState extends State<CheckScreen> {
                 ),
               ),
             ),
-            BannerSlot(ads: widget.services.ads),
           ],
         ),
       ),

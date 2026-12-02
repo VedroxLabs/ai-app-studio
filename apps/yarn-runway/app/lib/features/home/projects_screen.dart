@@ -4,6 +4,7 @@ import 'package:studio_core/studio_core.dart';
 import '../../app/app_config.dart';
 import '../../app/strings.dart';
 import '../../app/theme.dart';
+import '../ads/content_banner.dart';
 import '../buy/buy_screen.dart';
 import '../check/check_screen.dart';
 import '../projects/project.dart';
@@ -20,6 +21,10 @@ const Project exampleProject = Project(
   colours: [YarnColour(before: 50, after: 47.6)],
   rowsNeeded: 18,
 );
+
+/// Room for the floating New check button (56 dp + 16 dp margin + 16 dp), so
+/// the banner's trailing gap stays clear of it when scrolled to the end.
+const double fabClearance = 88;
 
 class ProjectsScreen extends StatefulWidget {
   const ProjectsScreen({
@@ -86,6 +91,11 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
   @override
   Widget build(BuildContext context) {
     final services = widget.services;
+    // Policy: no ads on this screen during the first session. Projects is
+    // built before StudioBootstrap finishes, so the slot waits for ads
+    // readiness and reads the session lazily. It sits at the end of the
+    // content, never pinned under the New check button.
+    final banner = ContentBanner(services: services, hideInFirstSession: true);
     return Scaffold(
       appBar: AppBar(
         title: const Text(AppConfig.appName),
@@ -109,10 +119,13 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
         builder: (context, _) {
           final projects = widget.store.projects;
           if (projects.isEmpty) {
-            return _Walkthrough(onExample: () => _newCheck(exampleProject));
+            return _Walkthrough(
+              onExample: () => _newCheck(exampleProject),
+              banner: banner,
+            );
           }
           return ListView(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
@@ -128,6 +141,8 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
                   onTap: () => _open(p),
                   onDelete: () => _confirmDelete(p),
                 ),
+              banner,
+              const SizedBox(height: fabClearance),
             ],
           );
         },
@@ -137,23 +152,16 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
         icon: const Icon(Icons.scale_outlined),
         label: const Text(Strings.newCheck),
       ),
-      // Policy: no ads on this screen during the first session. Projects is
-      // built before StudioBootstrap finishes, so BannerSlot waits for ads
-      // readiness and reads the session lazily (never `ads.isReady` here).
-      bottomNavigationBar: BannerSlot(
-        ads: services.ads,
-        session: services.session,
-        hideInFirstSession: true,
-      ),
     );
   }
 }
 
 /// Empty state: the three-step method, shown with the worked example.
 class _Walkthrough extends StatelessWidget {
-  const _Walkthrough({required this.onExample});
+  const _Walkthrough({required this.onExample, required this.banner});
 
   final VoidCallback onExample;
+  final Widget banner;
 
   @override
   Widget build(BuildContext context) {
@@ -177,7 +185,7 @@ class _Walkthrough extends StatelessWidget {
       ),
     );
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 120),
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
       children: [
         Text(Strings.emptyTitle, style: text.headlineSmall),
         const SizedBox(height: 8),
@@ -217,6 +225,8 @@ class _Walkthrough extends StatelessWidget {
             ),
           ),
         ),
+        banner,
+        const SizedBox(height: fabClearance),
       ],
     );
   }

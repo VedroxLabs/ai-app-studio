@@ -1,0 +1,68 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:studio_core/studio_core.dart';
+
+/// Minimum clear space between a banner and any button (accidental-click
+/// policy). A divider is drawn inside this space as well.
+const double bannerGap = 32;
+
+/// A banner that lives at the end of a screen's scrolling content, never
+/// pinned under action buttons.
+///
+/// It keeps [bannerGap] plus a divider above and below, and stays alive when
+/// scrolled out of view so the banner is not re-requested on every scroll.
+/// [BannerSlot] itself waits for consent-gated ads readiness and, with
+/// [hideInFirstSession], reads the session lazily.
+class ContentBanner extends StatefulWidget {
+  const ContentBanner({
+    super.key,
+    required this.services,
+    this.hideInFirstSession = false,
+  });
+
+  final StudioServices services;
+  final bool hideInFirstSession;
+
+  @override
+  State<ContentBanner> createState() => _ContentBannerState();
+}
+
+class _ContentBannerState extends State<ContentBanner>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    final services = widget.services;
+    return ValueListenableBuilder<bool>(
+      valueListenable: services.ads.readiness,
+      builder: (context, ready, _) {
+        final show =
+            ready &&
+            !(widget.hideInFirstSession && services.session.isFirstSession);
+        // The children never change, only the divider colour: swapping the
+        // tree around BannerSlot would recreate it and request a second
+        // banner.
+        final divider = Divider(
+          height: 1,
+          color: show ? null : Colors.transparent,
+        );
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: bannerGap),
+            divider,
+            BannerSlot(
+              ads: services.ads,
+              session: services.session,
+              hideInFirstSession: widget.hideInFirstSession,
+            ),
+            divider,
+            const SizedBox(height: bannerGap),
+          ],
+        );
+      },
+    );
+  }
+}

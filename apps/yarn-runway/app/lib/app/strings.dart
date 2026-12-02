@@ -27,8 +27,8 @@ class Strings {
   static const String buyEstimate = 'Buy estimate';
   static const String emptyTitle = 'Will this ball make it?';
   static const String emptyBody =
-      'Three weighings on a kitchen scale tell you how many rows your yarn '
-      'still covers, before you start the next one.';
+      'Weigh the ball, work one row, weigh it again: those two kitchen-scale '
+      'readings tell you how many rows your yarn still covers.';
   static const String howTitle = 'How a check works';
   static const String how1 = 'Weigh the ball: 50 g';
   static const String how2 = 'Work one row';
@@ -216,5 +216,7 @@ class Strings {
   static const String creditsBody =
       'Yarn Runway is made by a small independent studio. The runway and '
       'estimate maths are our own. Built with Flutter and open-source '
-      'packages (see Open-source licences).';
+      'packages (see Open-source licences).\n\n'
+      'Material Icons by Google, licensed under CC BY 4.0 '
+      '(https://creativecommons.org/licenses/by/4.0/).';
 }

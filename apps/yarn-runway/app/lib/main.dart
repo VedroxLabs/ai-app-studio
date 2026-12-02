@@ -6,6 +6,8 @@ import 'app/studio_app.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Lists the Material Icons font (CC BY 4.0) on the licences page.
+  registerStudioLicenses();
   final services = StudioServices.production(
     privacyPolicyUrl: AppConfig.privacyPolicyUrl,
   );

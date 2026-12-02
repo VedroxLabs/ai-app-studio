@@ -1,10 +1,16 @@
+import 'dart:convert';
+
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart'
+    show ButtonStyleButton, Divider, FloatingActionButton;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:studio_core/studio_core.dart';
 import 'package:studio_core/testing.dart';
 import 'package:yarn_runway/app/strings.dart';
 import 'package:yarn_runway/app/studio_app.dart';
+import 'package:yarn_runway/features/ads/content_banner.dart';
+import 'package:yarn_runway/features/home/projects_screen.dart';
 
 Future<StudioServices> readyServices({
   bool firstSession = false,
@@ -94,6 +100,44 @@ Future<void> back(WidgetTester tester) async {
 String headline(WidgetTester tester) =>
     tester.widget<Text>(find.byKey(const Key('verdict-headline'))).data!;
 
+Future<void> scrollToEnd(WidgetTester tester) async {
+  final list = find.byType(Scrollable).first;
+  for (var i = 0; i < 8; i++) {
+    await tester.drag(list, const Offset(0, -1500));
+    await tester.pumpAndSettle();
+  }
+}
+
+/// Every button on screen keeps at least [bannerGap] from the banner, with
+/// a divider in between.
+void expectBannerClearOfButtons(WidgetTester tester) {
+  final banner = tester.getRect(find.byType(BannerSlot));
+  final buttons = find.byWidgetPredicate(
+    (w) => w is ButtonStyleButton || w is FloatingActionButton,
+  );
+  expect(buttons, findsWidgets);
+  final dividerFinder = find.byType(Divider);
+  final dividers = [
+    for (var i = 0; i < dividerFinder.evaluate().length; i++)
+      tester.getRect(dividerFinder.at(i)),
+  ];
+  final count = buttons.evaluate().length;
+  for (var i = 0; i < count; i++) {
+    final e = buttons.evaluate().elementAt(i);
+    final r = tester.getRect(buttons.at(i));
+    final below = r.top >= banner.bottom;
+    final gap = below ? r.top - banner.bottom : banner.top - r.bottom;
+    expect(gap, greaterThanOrEqualTo(bannerGap), reason: '${e.widget}');
+    final lo = below ? banner.bottom : r.bottom;
+    final hi = below ? r.top : banner.top;
+    expect(
+      dividers.any((d) => d.center.dy >= lo && d.center.dy <= hi),
+      isTrue,
+      reason: 'no divider between banner and ${e.widget}',
+    );
+  }
+}
+
 void main() {
   setUp(() {
     SharedPreferences.resetStatic();
@@ -153,6 +197,8 @@ void main() {
   ) async {
     await boot(tester, await readyServices());
     await runCheck(tester, before: '50', after: '50', needed: '18');
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+    await tester.pumpAndSettle();
     expect(find.text(Strings.errAfterNotLess), findsOneWidget);
     expect(find.byKey(const Key('verdict-headline')), findsNothing);
 
@@ -354,13 +400,84 @@ void main() {
     await boot(tester, services);
     expect(adsOf(services).bannersCreated, 1);
     await tapText(tester, Strings.tryExample);
+    await scrollToEnd(tester);
     expect(adsOf(services).bannersCreated, 2);
+    // Saving the first check swaps Projects from the walkthrough to the
+    // list, which re-creates its (off-stage) slot once.
     await tapKey(tester, 'see-verdict');
-    expect(adsOf(services).bannersCreated, 3);
+    await scrollToEnd(tester);
+    expect(find.byType(BannerSlot), findsOneWidget);
+    expect(adsOf(services).bannersCreated, 4);
     await back(tester);
     await tester.tap(find.byTooltip(Strings.buyEstimate));
     await tester.pumpAndSettle();
-    expect(adsOf(services).bannersCreated, 4);
+    await scrollToEnd(tester);
+    expect(find.byType(BannerSlot), findsOneWidget);
+    expect(adsOf(services).bannersCreated, 5);
+  });
+
+  group('accidental-click policy: ≥32 dp and a divider between banner and '
+      'buttons', () {
+    testWidgets('Projects, empty state', (tester) async {
+      await boot(tester, await readyServices());
+      await scrollToEnd(tester);
+      expectBannerClearOfButtons(tester);
+    });
+
+    testWidgets('Projects, long list scrolled to the end (FAB)', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({
+        'yarn_runway.projects': jsonEncode([
+          for (var i = 0; i < 12; i++)
+            exampleProject.copyWith(id: '$i', name: 'Project $i').toJson(),
+        ]),
+      });
+      await boot(tester, await readyServices());
+      await scrollToEnd(tester);
+      expect(find.text('Project 11'), findsOneWidget);
+      expectBannerClearOfButtons(tester);
+    });
+
+    testWidgets('Runway check scrolled to the end (See verdict pinned)', (
+      tester,
+    ) async {
+      await boot(tester, await readyServices());
+      await tapText(tester, Strings.tryExample);
+      await scrollToEnd(tester);
+      expectBannerClearOfButtons(tester);
+    });
+
+    testWidgets('Verdict scrolled to the end (Re-weigh pinned)', (
+      tester,
+    ) async {
+      await boot(tester, await readyServices());
+      await tapText(tester, Strings.tryExample);
+      await tapKey(tester, 'see-verdict');
+      await scrollToEnd(tester);
+      expectBannerClearOfButtons(tester);
+    });
+
+    testWidgets('Verdict on a small phone at 1.3x text', (tester) async {
+      tester.view.physicalSize = const Size(1080, 1920);
+      tester.view.devicePixelRatio = 3;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await boot(tester, await readyServices());
+      await runCheck(tester, before: '50', after: '47.6', needed: '20');
+      await scrollToEnd(tester);
+      expectBannerClearOfButtons(tester);
+    });
+
+    testWidgets('Buy estimate scrolled to the end', (tester) async {
+      await boot(tester, await readyServices());
+      await tester.tap(find.byTooltip(Strings.buyEstimate));
+      await tester.pumpAndSettle();
+      await tapText(tester, Strings.addPiece);
+      await scrollToEnd(tester);
+      expectBannerClearOfButtons(tester);
+    });
   });
 
   testWidgets('settings: units, bind-off, policy, licences, credits, no ads', (

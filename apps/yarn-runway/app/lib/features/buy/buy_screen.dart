@@ -3,6 +3,7 @@ import 'package:studio_core/studio_core.dart';
 
 import '../../app/strings.dart';
 import '../../app/theme.dart';
+import '../ads/content_banner.dart';
 import '../storage/app_store.dart';
 import '../units/units.dart';
 import '../verdict/verdict_widgets.dart';
@@ -114,7 +115,7 @@ class _BuyScreenState extends State<BuyScreen> {
           ),
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               children: [
                 Text(Strings.buyIntro, style: text.bodyLarge),
                 const SizedBox(height: 16),
@@ -147,24 +148,30 @@ class _BuyScreenState extends State<BuyScreen> {
                 const SizedBox(height: 20),
                 Text(Strings.piecesTitle, style: text.titleMedium),
                 for (var i = 0; i < _pieces.length; i++) ...[
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          Strings.pieceName(i),
-                          style: text.labelLarge,
+                  SizedBox(height: i == 0 ? 0 : 12),
+                  // A fixed-height header with clear space below, so the
+                  // piece name never crowds the Width field's label.
+                  SizedBox(
+                    height: 48,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            Strings.pieceName(i),
+                            style: text.titleSmall,
+                          ),
                         ),
-                      ),
-                      if (_pieces.length > 1)
-                        IconButton(
-                          tooltip: Strings.removePiece,
-                          icon: const Icon(Icons.remove_circle_outline),
-                          onPressed: () =>
-                              setState(() => _pieces.removeAt(i).dispose()),
-                        ),
-                    ],
+                        if (_pieces.length > 1)
+                          IconButton(
+                            tooltip: Strings.removePiece,
+                            icon: const Icon(Icons.remove_circle_outline),
+                            onPressed: () =>
+                                setState(() => _pieces.removeAt(i).dispose()),
+                          ),
+                      ],
+                    ),
                   ),
+                  const SizedBox(height: 12),
                   pair(
                     NumberField(
                       key: Key('buy-p$i-w'),
@@ -231,13 +238,12 @@ class _BuyScreenState extends State<BuyScreen> {
                   label: '${_extra.round()} %',
                   onChanged: (v) => setState(() => _extra = v),
                 ),
+                ContentBanner(services: widget.services),
               ],
             ),
           ),
         ],
       ),
-      // BannerSlot waits for (consent-gated) ads readiness itself.
-      bottomNavigationBar: BannerSlot(ads: widget.services.ads),
     );
   }
 }

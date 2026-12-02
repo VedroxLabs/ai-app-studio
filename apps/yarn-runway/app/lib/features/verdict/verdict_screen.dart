@@ -4,6 +4,7 @@ import 'package:studio_core/studio_core.dart';
 import '../../app/strings.dart';
 import '../../app/theme.dart';
 import '../ads/ad_breaks.dart';
+import '../ads/content_banner.dart';
 import '../projects/project.dart';
 import '../runway/runway.dart';
 import '../storage/app_store.dart';
@@ -89,7 +90,8 @@ class _VerdictScreenState extends State<VerdictScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (project != null)
+                  if (project != null) ...[
+                    const Divider(height: 1),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                       child: Row(
@@ -114,7 +116,7 @@ class _VerdictScreenState extends State<VerdictScreen> {
                         ],
                       ),
                     ),
-                  BannerSlot(ads: widget.services.ads),
+                  ],
                 ],
               ),
             ),
@@ -154,7 +156,7 @@ class _VerdictScreenState extends State<VerdictScreen> {
         : '${r.rowsLeft < 0 ? 0 : r.rowsLeft}';
 
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       children: [
         Container(
           padding: const EdgeInsets.all(20),
@@ -278,6 +280,8 @@ class _VerdictScreenState extends State<VerdictScreen> {
           Strings.weighedTimes(project.weighings),
           style: theme.textTheme.bodySmall,
         ),
+        // Away from the pinned Re-weigh buttons (accidental-click policy).
+        ContentBanner(services: widget.services),
       ],
     );
   }
