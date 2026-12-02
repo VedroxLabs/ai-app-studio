@@ -3,6 +3,7 @@ import 'package:studio_core/studio_core.dart';
 
 import '../../app/strings.dart';
 import '../ads/ad_breaks.dart';
+import '../plan/plan_models.dart';
 import '../plan/plan_text.dart';
 import '../storage/app_store.dart';
 import 'screen_awake.dart';
@@ -28,6 +29,20 @@ class WorkScreen extends StatefulWidget {
 
 class _WorkScreenState extends State<WorkScreen> {
   bool _completedThisVisit = false;
+
+  // A plan's spec never changes, so compute it once per terminology rather
+  // than on every tap.
+  ComputedPlan? _plan;
+  Terminology? _planTerminology;
+
+  ComputedPlan _computed(SavedPlan plan) {
+    final term = widget.store.terminology;
+    if (_plan == null || _planTerminology != term) {
+      _plan = computePlan(plan.spec, terminology: term);
+      _planTerminology = term;
+    }
+    return _plan!;
+  }
 
   @override
   void initState() {
@@ -81,10 +96,7 @@ class _WorkScreenState extends State<WorkScreen> {
           if (plan == null) {
             return Scaffold(appBar: AppBar());
           }
-          final computed = computePlan(
-            plan.spec,
-            terminology: widget.store.terminology,
-          );
+          final computed = _computed(plan);
           final keepOn = widget.store.keepScreenOn;
           return Scaffold(
             appBar: AppBar(

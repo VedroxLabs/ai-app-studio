@@ -31,7 +31,7 @@ class OverRowsPlan {
     required this.runs,
     required this.shapingRows,
     required this.countsAfterRow,
-  });
+  }) : _shapingSet = shapingRows.toSet();
 
   final int start;
   final int target;
@@ -49,9 +49,12 @@ class OverRowsPlan {
   /// Stitch count after each row; `countsAfterRow[i]` is after row `i + 1`.
   final List<int> countsAfterRow;
 
+  final Set<int> _shapingSet;
+
   bool get isIncrease => target > start;
 
-  bool isShapingRow(int row) => shapingRows.contains(row);
+  /// O(1) lookup, so building a plan stays O(rows).
+  bool isShapingRow(int row) => _shapingSet.contains(row);
 
   /// Stitch count before working [row] (1-based).
   int countBeforeRow(int row) => row <= 1 ? start : countsAfterRow[row - 2];
@@ -104,6 +107,12 @@ OverRowsPlan shapeOverRows({
   if (target < 1) throw const PlanException(PlanErrorCode.targetTooSmall);
   if (start == target) throw const PlanException(PlanErrorCode.noChange);
   if (rows < 1) throw const PlanException(PlanErrorCode.rowsTooSmall);
+  checkStitchLimit([start, target]);
+  if (rows > PlanLimits.maxRows) {
+    throw const PlanException(PlanErrorCode.rowsOverLimit, {
+      'max': PlanLimits.maxRows,
+    });
+  }
   if (perRow < 1) throw const PlanException(PlanErrorCode.perRowTooSmall);
 
   final change = (target - start).abs();
@@ -140,10 +149,11 @@ OverRowsPlan shapeOverRows({
   }
 
   final increase = target > start;
+  final shapingSet = shapingRows.toSet();
   final counts = <int>[];
   var count = start;
   for (var r = 1; r <= rows; r++) {
-    if (shapingRows.contains(r)) {
+    if (shapingSet.contains(r)) {
       if (placement == Placement.evenly) {
         // Throws tooManyInRow if this row can't take the spread.
         spaceInRow(

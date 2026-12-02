@@ -33,6 +33,19 @@ class PlanResultScreen extends StatefulWidget {
 class _PlanResultScreenState extends State<PlanResultScreen> {
   bool _busy = false;
 
+  // Computed once per terminology, not on every build.
+  ComputedPlan? _plan;
+  Terminology? _planTerminology;
+
+  ComputedPlan _computed() {
+    final term = widget.store.terminology;
+    if (_plan == null || _planTerminology != term) {
+      _plan = computePlan(widget.spec, terminology: term);
+      _planTerminology = term;
+    }
+    return _plan!;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -74,10 +87,7 @@ class _PlanResultScreenState extends State<PlanResultScreen> {
     final saved = widget.savedId == null
         ? null
         : widget.store.byId(widget.savedId!);
-    final plan = computePlan(
-      widget.spec,
-      terminology: widget.store.terminology,
-    );
+    final plan = _computed();
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final current = saved?.step;

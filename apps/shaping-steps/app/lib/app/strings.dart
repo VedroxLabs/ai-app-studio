@@ -79,6 +79,14 @@ class Strings {
   static String errBandTooNarrow(int min) =>
       'The band is too narrow. These buttonholes need at least $min '
       'stitches.';
+  static String errStitchesOverLimit(int max) =>
+      'That is more stitches than this app plans for. Use at most $max '
+      'stitches.';
+  static String errRowsOverLimit(int max) =>
+      'That is more rows than this app plans for. Use at most $max rows.';
+  static String errHolesOverLimit(int max) => 'Use at most $max buttonholes.';
+  static String errHoleSizeOverLimit(int max) =>
+      'Each buttonhole can use at most $max stitches.';
   static const String errInternal =
       'Something went wrong with this plan. Please check the numbers.';
 

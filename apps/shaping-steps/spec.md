@@ -43,7 +43,8 @@ Mood: calm, tactile, readable at arm's length on a lap. Palette idea: warm oatme
 5. Work mode survives an app restart on the same row; undo goes back one row.
 6. Unit tests cover all three algorithms with ≥ 10 cases each.
 7. No ad is shown in Work mode or on the first screen of the first session.
-8. App passes `checklists/qa-release.md`.
+8. Input limits: stitches ≤ 2000, rows ≤ 2000, buttonholes ≤ 100, stitches per buttonhole ≤ 20. Over-limit input shows a clear error, and the largest allowed plan computes in < 200 ms (added after QA attempt 1).
+9. App passes `checklists/qa-release.md`.
 
 ## Acceptance (filled by product-spec after build)
 | Criterion | Result | Note |

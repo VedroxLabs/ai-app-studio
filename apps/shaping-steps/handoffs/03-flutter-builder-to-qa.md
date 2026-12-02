@@ -42,3 +42,11 @@
 1. Run `checklists/qa-release.md`, including the manual items at 1.3× font (an automated 1.3× small-phone smoke test is in test/app_test.dart) and dark mode.
 2. Confirm `flutter build apk --debug` and the emulator smoke test on the `app-ci` run and record the link in `gates/qa.md`.
 3. Check each spec acceptance criterion against the tests listed above.
+
+## Rework 1 (2026-12-02): QA defect 1 (O(rows²) plan on the UI thread)
+- (a) O(rows): `OverRowsPlan.isShapingRow` and the count loop in `shapeOverRows` now use a `Set<int>` (lib/features/plan/over_rows.dart). Largest allowed plan (2000 → 1 sts, one edge, 2000 rows) computes in ~15 ms cold / ~5 ms warm (JIT, local).
+- (b) Input limits in `PlanLimits` (lib/features/plan/plan_models.dart): stitches ≤ 2000 (start, target, band), rows ≤ 2000, buttonholes ≤ 100, stitches per buttonhole ≤ 20. Over-limit input throws `PlanException` with new codes (`stitchesOverLimit`, `rowsOverLimit`, `holesOverLimit`, `holeSizeOverLimit`); messages in lib/app/strings.dart, shown in the New plan error card. Number fields now accept at most 4 digits.
+- (c) Caching: Plan result and Work mode compute the plan once per terminology (kept in State) instead of on every build/tap. `AppStore.load` uses new `planStepCount(spec)` (runs and validates the calculator, builds no text).
+- (d) Tests: new test/plan/limits_test.dart (every max-limit plan < 100 ms warm, a cold one < 200 ms; over-limit stitches/rows/holes/hole size give the right message; exactly-at-limit allowed; `planStepCount` matches `computePlan`) and a widget test "over-limit input shows an error, not a plan" in test/app_test.dart. QA's test/qa_dark_mode_test.dart kept unchanged.
+- Commands (from apps/shaping-steps/app, Flutter 3.50.1): `flutter pub get` OK; `dart format --set-exit-if-changed lib test` 26 files, 0 changed; `flutter analyze` No issues found; `flutter test` 66 passed, 0 failed, 0 skipped. `flutter build apk --debug` not run locally (no Android SDK); needs the app-ci re-run. No Android or studio_core changes in this rework.
+- Ask for product-spec: record the limits above in the spec acceptance table.

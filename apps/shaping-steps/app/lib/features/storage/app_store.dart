@@ -50,7 +50,7 @@ class SavedPlan {
       final spec = PlanSpec.fromJson(
         (map['spec']! as Map).cast<String, Object?>(),
       );
-      final total = computePlan(spec).steps.length;
+      final total = planStepCount(spec);
       return SavedPlan(
         id: map['id']! as String,
         name: map['name']! as String,
@@ -121,7 +121,7 @@ class AppStore extends ChangeNotifier {
       name: name,
       spec: spec,
       step: 0,
-      total: computePlan(spec).steps.length,
+      total: planStepCount(spec),
     );
     _plans.insert(0, plan);
     await _savePlans();

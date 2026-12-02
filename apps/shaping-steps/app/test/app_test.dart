@@ -93,6 +93,19 @@ void main() {
     expect(find.text(Strings.resultTitle), findsNothing);
   });
 
+  testWidgets('over-limit input shows an error, not a plan', (tester) async {
+    await boot(tester, await readyServices());
+    await tapText(tester, Strings.newPlan);
+    await tester.enterText(find.byKey(const Key('field-start')), '9999');
+    await tester.enterText(find.byKey(const Key('field-target')), '1');
+    await tester.enterText(find.byKey(const Key('field-rows')), '9999');
+    await tapText(tester, Strings.placeOneEdge);
+    await tapText(tester, Strings.calculate);
+    expect(find.byKey(const Key('plan-error')), findsOneWidget);
+    expect(find.text(Strings.errStitchesOverLimit(2000)), findsOneWidget);
+    expect(find.text(Strings.resultTitle), findsNothing);
+  });
+
   testWidgets('work mode: advance, undo, and no ads', (tester) async {
     final services = await readyServices();
     await boot(tester, services);

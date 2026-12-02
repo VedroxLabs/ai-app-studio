@@ -53,6 +53,17 @@ ButtonholePlan spaceButtonholes({
   if (bandSts < 1) throw const PlanException(PlanErrorCode.startTooSmall);
   if (holes < 1) throw const PlanException(PlanErrorCode.holesTooFew);
   if (holeSts < 1) throw const PlanException(PlanErrorCode.holeSizeInvalid);
+  checkStitchLimit([bandSts]);
+  if (holes > PlanLimits.maxHoles) {
+    throw const PlanException(PlanErrorCode.holesOverLimit, {
+      'max': PlanLimits.maxHoles,
+    });
+  }
+  if (holeSts > PlanLimits.maxHoleSts) {
+    throw const PlanException(PlanErrorCode.holeSizeOverLimit, {
+      'max': PlanLimits.maxHoleSts,
+    });
+  }
 
   final minBand = holes * holeSts + holes + 1;
   if (bandSts < minBand) {

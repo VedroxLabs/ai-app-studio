@@ -94,6 +94,7 @@ InRowPlan spaceInRow({
   if (start < 1) throw const PlanException(PlanErrorCode.startTooSmall);
   if (target < 1) throw const PlanException(PlanErrorCode.targetTooSmall);
   if (start == target) throw const PlanException(PlanErrorCode.noChange);
+  checkStitchLimit([start, target]);
 
   final increase = target > start;
   final changes = (target - start).abs();

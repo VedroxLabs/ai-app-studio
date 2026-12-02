@@ -32,6 +32,28 @@ enum PlanErrorCode {
   holesTooFew,
   holeSizeInvalid,
   bandTooNarrow,
+  stitchesOverLimit,
+  rowsOverLimit,
+  holesOverLimit,
+  holeSizeOverLimit,
+}
+
+/// Input limits. Well beyond any real knitting or crochet piece, and small
+/// enough that every plan computes in a few milliseconds on the UI thread.
+class PlanLimits {
+  static const int maxStitches = 2000;
+  static const int maxRows = 2000;
+  static const int maxHoles = 100;
+  static const int maxHoleSts = 20;
+}
+
+/// Throws [PlanErrorCode.stitchesOverLimit] if any count is too large.
+void checkStitchLimit(Iterable<int> counts) {
+  if (counts.any((c) => c > PlanLimits.maxStitches)) {
+    throw const PlanException(PlanErrorCode.stitchesOverLimit, {
+      'max': PlanLimits.maxStitches,
+    });
+  }
 }
 
 /// A user-input problem. The UI turns [code] and [values] into a message.

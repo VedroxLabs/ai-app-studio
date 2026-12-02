@@ -161,7 +161,7 @@ class _NewPlanScreenState extends State<NewPlanScreen> {
         keyboardType: TextInputType.number,
         inputFormatters: [
           FilteringTextInputFormatter.digitsOnly,
-          LengthLimitingTextInputFormatter(5),
+          LengthLimitingTextInputFormatter(4),
         ],
         textInputAction: TextInputAction.next,
       ),

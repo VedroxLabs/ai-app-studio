@@ -276,6 +276,39 @@ ComputedPlan computePlan(
   }
 }
 
+/// Number of steps in [spec]'s plan. Runs (and so validates) the calculator
+/// but builds no text, so loading saved plans stays cheap. Throws
+/// [PlanException] like [computePlan].
+int planStepCount(PlanSpec spec) {
+  switch (spec.kind) {
+    case PlanKind.inRow:
+      final p = spaceInRow(
+        start: spec.start,
+        target: spec.target,
+        craft: spec.craft,
+        fabric: spec.fabric,
+      );
+      return p.changes + (p.trailing > 0 ? 1 : 0);
+    case PlanKind.overRows:
+      return shapeOverRows(
+        start: spec.start,
+        target: spec.target,
+        rows: spec.rows,
+        perRow: spec.changesPerShapingRow,
+        placement: spec.placement,
+        craft: spec.craft,
+        fabric: spec.fabric,
+      ).rows;
+    case PlanKind.buttonholes:
+      return spaceButtonholes(
+            bandSts: spec.start,
+            holes: spec.holes,
+            holeSts: spec.holeSts,
+          ).holes +
+          2;
+  }
+}
+
 /// A user-facing message for a calculator error.
 String errorMessage(PlanException e) {
   final v = e.values;
@@ -301,6 +334,18 @@ String errorMessage(PlanException e) {
     PlanErrorCode.holesTooFew => Strings.errHolesTooFew,
     PlanErrorCode.holeSizeInvalid => Strings.errHoleSizeInvalid,
     PlanErrorCode.bandTooNarrow => Strings.errBandTooNarrow(v['min'] ?? 0),
+    PlanErrorCode.stitchesOverLimit => Strings.errStitchesOverLimit(
+      v['max'] ?? PlanLimits.maxStitches,
+    ),
+    PlanErrorCode.rowsOverLimit => Strings.errRowsOverLimit(
+      v['max'] ?? PlanLimits.maxRows,
+    ),
+    PlanErrorCode.holesOverLimit => Strings.errHolesOverLimit(
+      v['max'] ?? PlanLimits.maxHoles,
+    ),
+    PlanErrorCode.holeSizeOverLimit => Strings.errHoleSizeOverLimit(
+      v['max'] ?? PlanLimits.maxHoleSts,
+    ),
   };
 }
 
