@@ -4,99 +4,86 @@ app: float-rule
 verdict: PASS
 reviewer: uniqueness-auditor
 date: 2026-12-02
-attempt: 1
+attempt: 2
 ---
 
 # Uniqueness gate (final, pre-ship): Float Rule
 
 ## Verdict
-**PASS**: every hard check passes, and the score is **84/100** (80 needed). The cross-app and store checks are clear. Three findings cost points but do not block: two motif tiles that are really one, a palette close to shaping-steps' palette, and store copy that sits just under the review line.
+**PASS**: every hard check passes, and the score is **87/100** (80 needed). Attempt 1 scored 84.
+- The defects from attempt 1 are fixed:
+  - The Snowflake tile is no longer a copy of Diamond.
+  - The L52/L55/L60 duplicates are gone.
+  - The store copy now sits well under the review line.
+- One small content-variety gap remains. It does not block (see Content set and Notes).
 
-**Scope (at commit cf907b2):**
-- **float-rule:** concept.md, spec.md (difficulty line), research/competitors.csv, gates/uniqueness-precheck.md, gates/qa.md (header), handoffs/04, ASSETS.md, app/lib (theme.dart, game/stitch_palette.dart, play_screen.dart sound call), app/tool/motifs.dart, all 60 files in app/assets/levels/ plus index.json, store/listing.md, store/icon-512.png, store/feature-graphic.png, and store/screenshots (01, 02 and 07 viewed).
+**Scope (at commit 65100e4):**
+- **Re-checked for this attempt:**
+  - handoffs/05
+  - app/tool/motifs.dart
+  - the similarity rules in app/lib/game/logic/verifier.dart
+  - all 60 files in app/assets/levels/
+  - the level names in ASSETS.md
+  - store/listing.md (diff from d6cda4d)
+  - store/icon-512.png (unchanged since attempt 1)
+  - store/screenshots/02 (viewed)
+- **Carried over from attempt 1:** everything else is unchanged since d6cda4d. That covers concept, competitors, icon, feature graphic, palette and screen flow. The app/lib diff only touches strings, the clue colour and the verifier.
 - **Portfolio comparison:**
-  - shaping-steps: palette #F3ECE2;#1F5C5B;#C4673F, icon pHash `be9dc164915a3d85`, listing, icon, screenshot 01.
+  - shaping-steps: palette #F3ECE2;#1F5C5B;#C4673F, icon pHash `be9dc164915a3d85`, listing.
   - yarn-runway: palette #A9D3EE;#2E3338;#F2C230, icon pHash `b949c7b238cdc361`, listing.
-- **Not read:** gates/compliance.md (it exists, PASS per gate_status.py, but I did not review it) and gates/legal.md (does not exist yet).
+- **Not read:** gates/compliance.md and gates/legal.md.
 
 ## Hard checks (any fail means BLOCK)
 
 | Check | Threshold | Result |
 |---|---|---|
-| Text similarity vs own portfolio (`similarity_check.py`) | < 0.45 | **PASS**: concept 0.146 (shaping-steps), 0.104 (yarn-runway). Store copy (short + full description) 0.282 vs shaping-steps' listing and 0.182 vs yarn-runway's listing. The full description alone scores 0.281 and 0.178. The short descriptions score 0.000 against both |
-| Text similarity vs store competitors (`similarity_check.py`) | < 0.60 | **PASS**: concept highest 0.283 (Knitzle Sort: Yarn Puzzle). Store copy vs the competitors.csv summaries: highest 0.114 (Nonogram.com Color). Store copy vs five more store apps found at this gate: highest 0.216 (Knithub: Colorwork Charts, a chart-design tool) |
-| Icon perceptual hash distance vs our icons | ≥ 12 (64-bit pHash) | **PASS**: pHash `dbd92464d3931ccc`. Distance 22 vs shaping-steps (`be9dc164915a3d85`) and 38 vs yarn-runway (`b949c7b238cdc361`) |
-| Name not identical/confusingly similar to a Play app in the same category | – | **PASS**: no app named "Float Rule", "FloatRule" or "Colourwork/Colorwork Logic" was found on Play or the App Store. Nearest names: **Float Sort** (Onetap Global, `onetap.game.floatsort`, Android Puzzle, 3D bath-toy match-3 sort; ratio 0.70 vs "Float Rule", 0.42 vs the full title) and **Float: Puzzle** (iOS only, tile fill; 0.78 bare, 0.44 full). "Float" is a common word and is the knitting term the game is built on. The second words differ (Rule vs Sort/Puzzle), and the full title adds "Colourwork Logic". Theme and art differ completely, so there is no store confusion. Trademark clearance belongs to the legal gate |
-| No third-party IP in name, icon, art, audio or content | – | **PASS**: the icon and SVGs are hand-written originals (ASSETS.md). The 26 motif tiles in tool/motifs.dart are original small geometric/nature repeats, and the 60 levels are generated from them. There are no regional style names or brand names in level names, store copy or graphics. "Fair Isle" and "Scandinavian" appear only in code comments (motifs.dart:5, theme.dart:5), which users never see. Audio is only the platform `SystemSound.click`. The screenshots and feature graphic show only the app's own widgets |
+| Text similarity vs own portfolio (`similarity_check.py`) | < 0.45 | **PASS**: concept 0.146 (shaping-steps), 0.104 (yarn-runway). Store copy (short + full description): **0.218** vs shaping-steps (0.282 at attempt 1) and 0.153 vs yarn-runway. The full description alone scores 0.223 and 0.153. The short descriptions score 0.000 against both |
+| Text similarity vs store competitors (`similarity_check.py`) | < 0.60 | **PASS**: concept highest 0.283 (Knitzle Sort: Yarn Puzzle). Store copy vs the competitors.csv summaries: highest 0.117 (Nonogram.com Color). Store copy vs the five extra store apps from attempt 1: highest 0.176 (Knithub: Colorwork Charts) |
+| Icon perceptual hash distance vs our icons | ≥ 12 (64-bit pHash) | **PASS**: pHash `dbd92464d3931ccc`, unchanged. Distance 22 vs shaping-steps and 38 vs yarn-runway |
+| Name not identical/confusingly similar to a Play app in the same category | – | **PASS** (unchanged from attempt 1): no app named "Float Rule" or "Colourwork/Colorwork Logic" on Play or the App Store. Nearest are Float Sort (Onetap, Android Puzzle, bath-toy match sort; name ratio 0.70 bare, 0.42 vs full title) and Float: Puzzle (iOS only; 0.78 bare, 0.44 full). The second word, the theme and the art all differ. Trademark clearance belongs to the legal gate |
+| No third-party IP in name, icon, art, audio or content | – | **PASS**: the redrawn Snowflake tile (`#...#.` / `.#.#..` / `#.#..#` / `.#.#..` / `#...#.`) is an original X-shaped flake. The level names are original nature/geometric words. The new hint strings name no third party. The listing's example names are real level names: Fir L2, Rain & Moss L7, Pine & Leaf L20, Fir & Snowflake L13 |
 | Concept registered in `studio/registry/concepts.csv` | – | **PASS**: row `float-rule` present (status `in-build`) |
 
 ## Scored dimensions
 
 | Dimension | Max | Score | Note |
 |---|---|---|---|
-| Core loop / main function | 25 | 21 | Each row is solved on its own from three things: a dark-stitch count at the row end, a max-run "float" limit, and pinned stitches. There are no column clues, and pack 3 adds wrap-around rows. Finished rows render as knitted stitches. Neither of our apps is a game. Every knit/yarn game found on the store is a sort, untangle, connect or match game: Wool Knit, Knitzle Sort, Knit Craze, Yarnation, Yarn Loop, Yarnzle Stitch, Knit Puzzle (Brew), Float Sort, Color Pump/Weave. None uses yarn-sort mechanics, and the game avoids them. It loses 4 points because the rules are built from public logic-genre parts: a run-length limit with pre-filled cells is the Takuzu/Binairo rule (e.g. Binaire: "no more than two identical numbers together", but with equal counts and column rules), and the row count clue comes from nonograms. Knitgram (iOS) already puts a knit skin on a nonogram. The combination is new, but each piece is familiar |
-| Content set | 20 | 16 | There are 60 levels, above the 50 quota. All are generated from 26 original tiles. No two solutions are identical, even allowing for shift, mirror or colour swap. Every level is verified to have one unique solution (QA re-ran `--verify`). Nothing is shared with our other apps. It loses 4 points because of the regenerated L51–60: **the "Snowflake" tile is the "Diamond" tile moved 3 stitches sideways** (motifs.dart; each row is an exact 3-stitch rotation). In round rows that shift makes no visible difference. As a result: (a) L52 "Diamond & Seed" and L55 "Snowflake & Seed" are the same motif pair. All 10 rows of L52 appear in L55 when colours are swapped, and L55 adds one row. (b) The top band of L60 "Snowflake & Fern" (rows 1–5) is identical byte for byte to L52's top band. (c) The shared tile also appears in L12, L47 and L56. Band reuse inside pack 3 is also high: L58 "Cross & Wave" and L59 "Fir & Wave" share 10 of 11 rows in order (allowing for shift and colour swap). The puzzles still differ (clues and pins differ), so this is a variety defect, not a uniqueness breach |
-| Visual identity (palette, typography, icon silhouette) | 15 | 11 | The icon is a cream knit-V diamond with a rust plus-shaped centre on deep indigo. Shaping-steps' icon is a teal/terracotta V-stitch staircase on oatmeal. pHash distance is 22, and at thumbnail size one icon reads dark and the other light. The feature graphic is indigo with the icon on the left; shaping-steps' is light oatmeal. It loses 4 points: <br>• Both icons use a knit "V" stitch grid with a rust accent. <br>• Two of the three palette colours are near-duplicates of shaping-steps' palette (CIELAB ΔE): cream #F4EEDC vs #F3ECE2 is ΔE 4.1, and rust #B5532E vs #C4673F is ΔE 7.5. <br>• Both UIs sit on a pale beige page (#E9E3D1 vs #F3ECE2). <br>• Both use Roboto. <br>The primary/ground colour (indigo #2B2D6E) is distinct from both other apps. Nothing comes close to yarn-runway |
-| Screen flow / UX | 15 | 14 | The game flow is Menu (knitted band, Continue) → Pack → Play (board, float badge, clue chips, Undo/Hint) → Complete panel (motif name, stars) → Next. This is not the starter list → input → result skeleton that shaping-steps and yarn-runway share. It loses 1 point for the shared settings/consent tiles from studio_core |
-| Name & store copy | 10 | 8 | "Float Rule" is distinct within our portfolio (title ratios 0.18 and 0.34). The copy is written from the game's own strings and is not templated: the section structure and wording differ from shaping-steps. It loses 2 points: <br>• "Float" is also the first word of Float Sort, a Puzzle game on Android. <br>• The copy scores 0.282 vs shaping-steps, only 0.018 under the 0.30 review line (see Notes) |
-| Audio / feel | 5 | 5 | There is no SFX set, only an optional platform click. The calm, untimed, no-lives deduction pace suits the knitting theme, and finished rows turn into stitches |
-| Audience / positioning | 10 | 9 | Adults who like logic puzzles and knitters who know colourwork. The reason to pick it is clear: real deduction instead of hypercasual sorting. It loses 1 point because it is our third app in the knitting niche |
-| **Total** | **100** | **84** | |
+| Core loop / main function | 25 | 21 | Unchanged. It loses 4 points: <br>• Each row is solved on its own from a row-end dark-stitch count, a float (max-run) limit and pinned stitches, with no column clues and with wrap-around rounds. Neither of our apps does this, and no knit/yarn store game does. Those are all sort, untangle, connect or match games, and no yarn sort mechanic is used here. <br>• But the parts are familiar from public logic genres: the Takuzu/Binairo run-length limit with givens, and the nonogram row count. Knitgram (iOS) is a knit-themed nonogram |
+| Content set | 20 | 18 | There are 60 levels, above the 50 quota. All come from 26 original tiles and none is shared with our other apps. <br>• **Re-run of the repetition check:** <br>  – no two tiles are equivalent, even allowing for shift, mirror, colour swap or vertical rotation after widening to a common width <br>  – no duplicate level names <br>  – no duplicate solutions, allowing for shift (round levels), mirror or colour swap <br>  – the builder's own rule (shared aligned rows under one whole-chart shift, colour swap and vertical offset) finds **0** pairs that share more than half their rows. <br>• It loses 2 points because the verifier leaves out the **horizontal mirror**. The tile check allows for it, but the level check does not. Allowing for the mirror, 4 pairs go over the more-than-half line: <br>  – L25 "Twig & Moss" / L27 "Twig & Moss II": 5 of 8 rows (flat, mirrored and colour-swapped) <br>  – L43 "Cross & Snowflake" / L48 "Snowflake & Cross": 5 of 8 <br>  – L46 "Rain & Fir" / L60 "Leaf & Rain II": 5 of 9 <br>  – L47 "Lattice & Seed II" / L53 "Zigzag & Lattice": 6 of 9 <br>• Each of these pairs shares a named tile, so it reads as the same band reused, not a copied level. The clues and pins differ, and so do the other bands. <br>• Most pack 3 rows have a period of 4 or less (167 of 196), which explains why its looser row-by-row matches score high. That is a feature of short-repeat colourwork, not duplication |
+| Visual identity (palette, typography, icon silhouette) | 15 | 11 | Unchanged. It loses 4 points: <br>• The icon is a knit-V diamond on indigo, at pHash distance 22 from shaping-steps' V-stitch staircase on oatmeal. Both use knit "V" stitches with a rust accent. <br>• Cream #F4EEDC and rust #B5532E are ΔE 4.1 and ΔE 7.5 from shaping-steps' #F3ECE2 and #C4673F. <br>• Both UIs sit on a pale beige page. <br>• Both use Roboto. <br>The indigo main colour is distinct. The colour-blind clue numbers are now black (new `clueText`), which is an accessibility fix and has no identity impact |
+| Screen flow / UX | 15 | 14 | Unchanged: Menu → Pack → Play → Complete → Next. This is not the starter list → input → result skeleton. It loses 1 point for the shared studio_core settings tiles |
+| Name & store copy | 10 | 9 | The copy now scores 0.218 vs shaping-steps (0.282 before), with room under the 0.30 line. The four requested wording changes were applied in full, the copy is still accurate, and the release notes are unchanged. It loses 1 point for "Float" being shared with Float Sort (Android Puzzle) |
+| Audio / feel | 5 | 5 | Unchanged: only an optional platform click, and a calm, untimed deduction pace |
+| Audience / positioning | 10 | 9 | Unchanged: adults who like logic puzzles and knitters. It loses 1 point because it is our third app in the knitting niche |
+| **Total** | **100** | **87** | |
 
 ## Evidence
-- `python3 scripts/similarity_check.py apps/float-rule/concept.md --registry studio/registry/concepts.csv --competitors apps/float-rule/research/competitors.csv` printed `Verdict: PASS` (exit 0).
-  - Own apps: 0.146 shaping-steps (name 0.26), 0.104 yarn-runway (name 0.38).
-  - Store: 0.283 Knitzle Sort, 0.256 Knit Craze, 0.227 Wool Knit, 0.223 Yarn Loop (name 0.44), 0.220 Pic-a-Pix Color.
-- `python3 scripts/similarity_check.py --icons apps/float-rule/store/icon-512.png --json` printed `PASS`, hash `dbd92464d3931ccc`, nearest `apps/shaping-steps/store/icon-512.png` at distance 22, then yarn-runway at 38.
-- Store copy: I used `similarity_check.features`/`cosine` on the extracted short and full descriptions of all three listings and on the competitors.csv summary + keywords. Titles were compared with `name_ratio`. Results are in the table above.
-  - The overlap with shaping-steps is almost all one word: "row" contributes 117 of the dot product (9 uses here, 13 in shaping-steps). Next come "one" (45), "stitch" (24) and "every" (21).
-- Level content: a scratch script read all 60 level files, compared solutions under cyclic shift (round levels only), global colour swap and row-order LCS, and checked the tile list in tool/motifs.dart for equivalent tiles.
-  - The only equivalent tile pair is Diamond = Snowflake.
-  - No duplicate level names. No duplicate solutions. Strict matching found no near-duplicate levels in packs 1–2.
-  - The pack 3 pairs listed above are the only ones with 80% or more shared rows.
-  - L51–60 names in the level files match ASSETS.md, and L1–50 are unchanged since build (handoff 04).
-- Web searches on 2026-12-02 (no logins):
-  - `"Float Rule" game app`
-  - `site:play.google.com "Float Rule" OR "FloatRule" OR "Colourwork Logic" OR "Colorwork Logic"`
-  - `site:play.google.com knitting logic puzzle colorwork chart game`
-  - `knit puzzle yarn game Google Play top 2026 Knit Out Yarn Sort`
-  - `knitting nonogram logic puzzle app stitch chart deduction game android`
-  - `Takuzu Binairo app Google Play ...`
-
-  Store pages I opened:
-  - Knithub: Colorwork Charts (Play, Art & Design, a design tool)
-  - Yarnzle Stitch (sort)
-  - Knit Puzzle by Brew Games (drag/connect)
-  - Color Pump Puzzle (sort)
-  - Knitgram (iOS knit nonogram)
-  - Binaire: Binary Puzzle (Takuzu)
-  - Float Sort (Onetap, Android)
-  - Float: Puzzle (iOS only)
-
-  None of these uses a float limit with row-only count clues.
+- `python3 scripts/similarity_check.py apps/float-rule/concept.md --registry studio/registry/concepts.csv --competitors apps/float-rule/research/competitors.csv` printed `Verdict: PASS` (exit 0). The figures are the same as attempt 1, because the concept is unchanged.
+- `python3 scripts/similarity_check.py --icons apps/float-rule/store/icon-512.png --json` printed `PASS`, hash `dbd92464d3931ccc`, nearest shaping-steps at distance 22 and yarn-runway at 38. The icon, the feature graphic and app/assets/icon are unchanged since d6cda4d.
+- Store copy: `similarity_check.features`/`cosine` on the extracted short + full description of each listing and on each competitor's summary + keywords. That gives 0.218 vs shaping-steps, 0.153 vs yarn-runway and 0.117 for the top competitor.
+- Repetition check: a scratch script, independent of the Dart verifier, read all 60 levels and tool/motifs.dart. It ran:
+  1. **Tile equivalence.** Each tile pair was widened to a common width and compared allowing for cyclic shift, mirror, colour swap and vertical rotation. Result: none.
+  2. **Duplicate names and solutions.** Result: none.
+  3. **The builder's aligned rule:** one whole-chart shift (round levels only), a colour swap and a vertical offset, counting pairs that share more than half their rows. Result: 0 pairs.
+  4. **Check 3 plus a horizontal mirror.** Result: the 4 pairs listed above.
+  5. **A looser row-by-row LCS** allowing independent cyclic shifts, for context. In pack 3 the top pair is L58/L60 at 9 of 11 rows. This is driven by period-4 rows, and neither the aligned check nor the mirror check flags that pair.
+- The level names in ASSETS.md match all 60 level files (0 mismatches). Screenshot 02 shows L20 "Pine & Leaf", as the listing says.
 
 ## Registry data (to record when the row moves to `shipped-ready`)
-- palette: `#2B2D6E;#F4EEDC;#B5532E` (UI page `#E9E3D1`; colour-blind alternate is black + cream with dots)
+- palette: `#2B2D6E;#F4EEDC;#B5532E` (UI page `#E9E3D1`; colour-blind alternate is black + cream with dots and black clue numbers)
 - icon_hash: `dbd92464d3931ccc` (pHash, store/icon-512.png)
-- differentiator: "Row-only deduction under a knitting float limit: dark-stitch count + max-run rule + pinned stitches, wrap-around rounds, no column clues"
+- differentiator: "Row-only deduction under a knitting float limit: dark-stitch count + max-run rule + pinned stitches, wrap-around rounds, no column clues; 60 levels from 26 original non-equivalent tiles"
 
 I have not changed the registry status. The orchestrator must confirm that all four gates PASS before the row is set to `shipped-ready`.
 
 ## Notes
-- **Listing copy vs shaping-steps (0.282):** retuning is not required for this gate, because the score is under 0.30. I recommend it anyway (growth-publisher, copy only). The margin is 0.018, and any later edit that adds "row" would push the score into manual review. These four wording changes lower it to **0.222**, and I re-measured them:
-  1. "How a row works" → "How to solve a chart"
-  2. drop ", row by row," from the first paragraph
-  3. "Every row is worked out on its own" → "Each line is worked out on its own"
-  4. "A row turns green" → "A line turns green", and "The number at the end of a row" → "The number at the end of each line"
-
-  Making only the first three changes gives 0.241. Re-run the cosine after any edit.
-- **Content variety fix (game-builder, non-blocking, do before v1.1 or during any level regeneration):**
-  - Redraw or remove the "Snowflake" tile in tool/motifs.dart so it is no longer the Diamond tile shifted by 3 stitches. Then regenerate the levels that use it (L47, L55, L60; L12/L52/L56 use Diamond).
-  - Consider a rule in gen_levels.dart that rejects tile pairs that are equal up to rotation, and levels that share 80% or more of their rows with an earlier level.
-  - If L60's name changes, update the listing's example "Snowflake & Fern" and ASSETS.md to match.
+- **Mirror gap (game-builder, non-blocking, next level regeneration):**
+  - Add the horizontal mirror to `sharedRows` in app/lib/game/logic/verifier.dart, so that it matches `duplicateTiles()`.
+  - Then regenerate and resolve L25/L27, L43/L48, L46/L60 and L47/L53.
   - Any regeneration of levels must come back through this gate.
-- Palette: future studio apps in the knitting niche should avoid the cream + rust/terracotta pair. That pair is now used by two of our three apps.
-- Housekeeping, not a defect: the code comments "Fair Isle" (motifs.dart:5) and "Scandinavian" (theme.dart:5) do not reach users. The legal gate may still want them neutralised.
-- The decisions log mentions a future "colourwork chart maker". It must be checked against this app: it is the same niche, it would also show charts, and the name must avoid "Colourwork Logic".
+- Palette: future knitting apps from the studio should avoid the cream + rust/terracotta pair, which two of our three apps now use.
+- Housekeeping: the "Fair Isle" (motifs.dart) and "Scandinavian" (theme.dart) code comments are not seen by users. The legal gate may still want them neutralised.
+- A future "colourwork chart maker" (decisions log) must be checked against this app, and its name must avoid "Colourwork Logic".
 - Keep the release plan's rule: never ship on the same day as shaping-steps or yarn-runway.
 - Re-run this gate if the title, icon, description or level set changes before upload.
+- Not part of this gate: `apps/float-rule/app/test/qa/zz_probe_test.dart` is untracked in the working tree. It was not created by this gate.
