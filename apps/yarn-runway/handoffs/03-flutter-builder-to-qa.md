@@ -79,3 +79,12 @@
 - QA's test/qa/qa_banner_scroll_test.dart is kept, with two minimal adaptations, both marked with comments: (1) it finds the pinned `new-check` button instead of the FAB; (2) the `reason:` string is guarded, because `overlaps.first` was evaluated while building the message and threw `StateError` whenever `overlaps` was empty, so the test could never pass. The sweep, the 320 × 50 model and the assertions are unchanged, and it passes.
 - Store screenshots regenerated (01-projects now shows the pinned button; the run also rewrote store/feature-graphic.png).
 - DoD: `flutter pub get` OK; `dart format --set-exit-if-changed lib test test_store` 0 changed; `flutter analyze` no issues; `flutter test` 101 passed, 0 failed; `validate_repo.py` passed. APK build is left to `app-ci`.
+
+## Rework 4 (2026-12-02): QA attempt 4 follow-up (edge-to-edge insets)
+- Buy estimate: the ListView bottom padding is now `MediaQuery.paddingOf(context).bottom + 16`, so the end of the list (the banner's trailing gap) sits above the system navigation bar at targetSdk 36 edge-to-edge.
+- Checked the other scrolling screens. Projects (list and walkthrough), Runway check and Verdict have a pinned bottom bar whose `SafeArea` consumes the inset (Scaffold removes it from the body). Their lists still add `MediaQuery.paddingOf(context).bottom` defensively. Settings uses ListView's automatic safe-area padding (no explicit padding).
+- Kept platform-core's `content_banner.dart` change (`MediaQuery.removePadding` + `inline: true`) as is.
+- New tests (test/app_test.dart, group "edge-to-edge"): with a 48 dp bottom system inset, the Buy estimate and Settings lists end above it, the pinned New check / See verdict buttons sit above it, and the Check banner keeps ≥ 32 dp from the bar.
+- Verdict margin slider: results were already cached per margin value. While dragging, Verdict reuses one project copy per slider value, and `AppStore.resultFor` memoises per project copy and bind-off allowance (Rework 1), so each value is computed once. No change needed.
+- Store screenshots unchanged: the screenshot test passes against the existing goldens, so they were not regenerated.
+- DoD: `dart format --set-exit-if-changed lib test test_store` 0 changed; `flutter analyze` no issues; `flutter test` 108 passed, 0 failed (incl. test/qa/*); `validate_repo.py` passed. APK build is left to `app-ci`.

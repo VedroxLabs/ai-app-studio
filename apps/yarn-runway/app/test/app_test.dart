@@ -602,4 +602,57 @@ void main() {
     expect(find.text(Strings.short), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  group('edge-to-edge: lists end above the system navigation bar', () {
+    Future<void> setInset(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1080, 2070);
+      tester.view.devicePixelRatio = 3;
+      tester.view.padding = const FakeViewPadding(bottom: 48 * 3);
+      tester.view.viewPadding = const FakeViewPadding(bottom: 48 * 3);
+      addTearDown(tester.view.reset);
+    }
+
+    const screenBottom = 690.0;
+    const inset = 48.0;
+
+    testWidgets('Buy estimate', (tester) async {
+      await setInset(tester);
+      await boot(tester, await readyServices());
+      await tester.tap(find.byTooltip(Strings.buyEstimate));
+      await tester.pumpAndSettle();
+      await scrollToEnd(tester);
+      final area = tester.getRect(find.byKey(const Key('banner-area')));
+      expect(area.bottom + bannerGap, lessThanOrEqualTo(screenBottom - inset));
+    });
+
+    testWidgets('Settings', (tester) async {
+      await setInset(tester);
+      await boot(tester, await readyServices());
+      await tester.tap(find.byTooltip(Strings.settingsTitle));
+      await tester.pumpAndSettle();
+      await scrollToEnd(tester);
+      final last = tester.getRect(find.text(Strings.credits));
+      expect(last.bottom, lessThanOrEqualTo(screenBottom - inset));
+    });
+
+    testWidgets('screens with a pinned bar keep it above the inset', (
+      tester,
+    ) async {
+      await setInset(tester);
+      await boot(tester, await readyServices());
+      for (final key in ['new-check']) {
+        final r = tester.getRect(find.byKey(Key(key)));
+        expect(r.bottom, lessThanOrEqualTo(screenBottom - inset));
+      }
+      await tapText(tester, Strings.tryExample);
+      await scrollToEnd(tester);
+      expect(
+        tester.getRect(find.byKey(const Key('see-verdict'))).bottom,
+        lessThanOrEqualTo(screenBottom - inset),
+      );
+      final area = tester.getRect(find.byKey(const Key('banner-area')));
+      final bar = tester.getRect(find.byKey(const Key('see-verdict')));
+      expect(area.bottom + bannerGap, lessThanOrEqualTo(bar.top));
+    });
+  });
 }

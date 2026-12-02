@@ -4,6 +4,24 @@ Owner: platform-core. Every change to `starter/**` or `packages/studio_core` add
 noting whether existing apps must pick it up.
 
 ## Unreleased (2026-12-02)
+- `studio_core` ads fix (yarn-runway QA attempt 4, defect 1): the banner ad view is now always
+  the full banner size whatever system inset reaches the slot (gesture bar; edge-to-edge is
+  enforced at targetSdk 36 on Android 15+). New optional `BannerSlot(inline:)`:
+  - `null` (default) auto-detects: inline inside a vertical `Scrollable`, bottom bar otherwise.
+    A horizontal `PageView` does not count.
+  - Bottom bar: unchanged, `SafeArea(top: false)` outside the exact-size ad box, so the slot
+    is ad height + inset tall.
+  - Inline: no SafeArea, and `MediaQuery.removePadding` below the slot, so a parent box of
+    exactly 50 dp holds the whole ad (before, a fixed 50 dp parent squeezed the ad to about
+    26 dp).
+
+  Layout is in the new `@visibleForTesting BannerSlotFrame`; tests use a 24 dp inset for
+  bottom bar, inline, forced modes and PageView. Backward compatible.
+  **Pickup:** shaping-steps needs no change (its inline Plan result banner sits in a Scaffold
+  with a `bottomNavigationBar`, so the body sees no bottom inset, and it has no fixed parent
+  box). yarn-runway's `ContentBanner` got a minimal call-site change, because QA's test
+  measures the inset at the `BannerSlot` element, which is above anything `studio_core` can
+  wrap: `MediaQuery.removePadding` around `BannerSlot` plus `inline: true`.
 - `studio_core` ads fix (QA attempt 3, shaping-steps): `BannerSlot` now keeps itself alive in
   lazy lists (`AutomaticKeepAliveClientMixin`). Before, a slot inside `ListView.builder` was
   disposed when scrolled off and requested a new banner when scrolled back, so user scrolling

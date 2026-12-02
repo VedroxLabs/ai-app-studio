@@ -129,7 +129,12 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
             );
           }
           return ListView(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+            padding: EdgeInsets.fromLTRB(
+              12,
+              12,
+              12,
+              MediaQuery.paddingOf(context).bottom,
+            ),
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
@@ -210,7 +215,12 @@ class _Walkthrough extends StatelessWidget {
       ),
     );
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+      padding: EdgeInsets.fromLTRB(
+        20,
+        24,
+        20,
+        MediaQuery.paddingOf(context).bottom,
+      ),
       children: [
         Text(Strings.emptyTitle, style: text.headlineSmall),
         const SizedBox(height: 8),

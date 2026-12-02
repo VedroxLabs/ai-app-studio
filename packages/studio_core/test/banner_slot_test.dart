@@ -20,6 +20,7 @@ StudioServices _services({required bool allowAds, FakeAdsService? ads}) =>
 
 void main() {
   _lazyListTests();
+  _insetTests();
 
   testWidgets('banner is requested once ads become ready after build', (
     tester,
@@ -221,5 +222,145 @@ void _lazyListTests() {
     await tester.drag(find.byType(ListView), const Offset(0, 8000));
     await tester.pumpAndSettle();
     expect(ads.bannersCreated, 2, reason: 'proves the list really disposes');
+  });
+}
+
+/// 360 x 780 dp phone with a 24 dp gesture-navigation inset at the bottom.
+Widget _phone(Widget child) => Directionality(
+  textDirection: TextDirection.ltr,
+  child: MediaQuery(
+    data: const MediaQueryData(
+      size: Size(360, 780),
+      padding: EdgeInsets.only(bottom: 24),
+      viewPadding: EdgeInsets.only(bottom: 24),
+    ),
+    child: child,
+  ),
+);
+
+const _adKey = Key('ad');
+const _ad = ColoredBox(key: _adKey, color: Color(0xFF000000));
+const _banner = Size(320, 50);
+
+void _insetTests() {
+  setUp(() {
+    final view =
+        TestWidgetsFlutterBinding.instance.platformDispatcher.implicitView!;
+    view.physicalSize = const Size(360, 780);
+    view.devicePixelRatio = 1;
+    addTearDown(view.reset);
+  });
+
+  testWidgets('bottom bar with 24 dp inset: full 50 dp ad, inset below it', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _phone(
+        const Align(
+          alignment: Alignment.bottomCenter,
+          child: BannerSlotFrame(size: _banner, child: _ad),
+        ),
+      ),
+    );
+    expect(tester.getSize(find.byKey(_adKey)), _banner);
+    expect(tester.getSize(find.byType(BannerSlotFrame)).height, 50 + 24);
+    expect(tester.getBottomLeft(find.byKey(_adKey)).dy, 780 - 24);
+  });
+
+  testWidgets('inline in a list with 24 dp inset: full ad in a 50 dp box', (
+    tester,
+  ) async {
+    late BuildContext adContext;
+    await tester.pumpWidget(
+      _phone(
+        ListView(
+          padding: const EdgeInsets.fromLTRB(
+            16,
+            8,
+            16,
+            0,
+          ), // Inset not consumed.
+          children: [
+            const SizedBox(height: 100),
+            Center(
+              child: SizedBox(
+                width: 320,
+                height: 50, // Parent reserves exactly the ad height.
+                child: BannerSlotFrame(
+                  size: _banner,
+                  child: Builder(
+                    builder: (context) {
+                      adContext = context;
+                      return _ad;
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    expect(tester.getSize(find.byKey(_adKey)), _banner);
+    expect(MediaQuery.paddingOf(adContext), EdgeInsets.zero);
+    expect(
+      BannerSlotFrame.resolveInline(adContext, null),
+      isTrue,
+      reason: 'auto-detected from the vertical Scrollable',
+    );
+  });
+
+  testWidgets('inline: true outside a list still keeps the full ad size', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _phone(
+        const Center(
+          child: SizedBox(
+            width: 320,
+            height: 50,
+            child: BannerSlotFrame(size: _banner, inline: true, child: _ad),
+          ),
+        ),
+      ),
+    );
+    expect(tester.getSize(find.byKey(_adKey)), _banner);
+  });
+
+  testWidgets('inline: false inside a list forces bottom-bar layout', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _phone(
+        ListView(
+          padding: EdgeInsets.zero, // Inset not consumed by the list.
+          children: const [
+            Center(
+              child: BannerSlotFrame(size: _banner, inline: false, child: _ad),
+            ),
+          ],
+        ),
+      ),
+    );
+    expect(tester.getSize(find.byKey(_adKey)), _banner);
+    expect(tester.getSize(find.byType(BannerSlotFrame)).height, 50 + 24);
+  });
+
+  testWidgets('a horizontal PageView does not make a bottom bar inline', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _phone(
+        PageView(
+          children: const [
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: BannerSlotFrame(size: _banner, child: _ad),
+            ),
+          ],
+        ),
+      ),
+    );
+    expect(tester.getSize(find.byType(BannerSlotFrame)).height, 50 + 24);
   });
 }

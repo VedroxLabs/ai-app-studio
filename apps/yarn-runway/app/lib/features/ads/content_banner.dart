@@ -67,10 +67,21 @@ class _ContentBannerState extends State<ContentBanner>
               key: const Key('banner-area'),
               width: bannerSize.width,
               height: show ? bannerSize.height : 0,
-              child: BannerSlot(
-                ads: services.ads,
-                session: services.session,
-                hideInFirstSession: widget.hideInFirstSession,
+              // Inline banner: system insets must not reach the 50 dp ad
+              // area (gesture bar under edge-to-edge). BannerSlot also
+              // lays out inline inside lists; this makes it explicit.
+              child: MediaQuery.removePadding(
+                context: context,
+                removeLeft: true,
+                removeTop: true,
+                removeRight: true,
+                removeBottom: true,
+                child: BannerSlot(
+                  ads: services.ads,
+                  session: services.session,
+                  hideInFirstSession: widget.hideInFirstSession,
+                  inline: true,
+                ),
               ),
             ),
             divider,

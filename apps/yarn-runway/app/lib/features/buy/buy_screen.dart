@@ -115,7 +115,14 @@ class _BuyScreenState extends State<BuyScreen> {
           ),
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              // Edge-to-edge: keep the end of the list above the system
+              // navigation bar (no bottom bar on this screen consumes it).
+              padding: EdgeInsets.fromLTRB(
+                16,
+                8,
+                16,
+                MediaQuery.paddingOf(context).bottom + 16,
+              ),
               children: [
                 Text(Strings.buyIntro, style: text.bodyLarge),
                 const SizedBox(height: 16),

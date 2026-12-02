@@ -267,7 +267,12 @@ class _CheckScreenState extends State<CheckScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text(Strings.checkTitle)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+        padding: EdgeInsets.fromLTRB(
+          16,
+          16,
+          16,
+          MediaQuery.paddingOf(context).bottom,
+        ),
         children: [
           TextField(
             key: const Key('field-name'),

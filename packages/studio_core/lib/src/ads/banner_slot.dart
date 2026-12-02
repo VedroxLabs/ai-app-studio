@@ -31,6 +31,18 @@ import 'ads_service.dart';
 /// and back does not dispose the banner and request a new one. Otherwise user
 /// scrolling would refresh ads faster than AdMob's 30 s minimum. Outside lazy
 /// lists keep-alive has no effect.
+///
+/// Placement and system insets ([inline]): the ad view is always the full
+/// banner size (for example 320 x 50 dp), whatever inset reaches the slot.
+/// - Bottom bar (`Scaffold.bottomNavigationBar`): the slot adds the bottom
+///   system inset (gesture bar, which edge-to-edge exposes on Android 15+
+///   at targetSdk 36) *below* the ad, so its height is ad height + inset.
+/// - Inline (inside scrolling content): no inset is added and the
+///   inherited `MediaQuery` padding is removed below the slot, so a parent
+///   box of exactly the ad height holds the whole ad.
+/// By default ([inline] null) the slot picks inline when it sits inside a
+/// vertical [Scrollable] and bottom bar otherwise. Pass `inline: true` or
+/// `false` to force either one.
 class BannerSlot extends StatefulWidget {
   const BannerSlot({
     super.key,
@@ -39,6 +51,7 @@ class BannerSlot extends StatefulWidget {
     this.session,
     this.hideInFirstSession = false,
     this.keepAlive = true,
+    this.inline,
   }) : assert(
          !hideInFirstSession || session != null,
          'hideInFirstSession needs a session tracker',
@@ -57,6 +70,11 @@ class BannerSlot extends StatefulWidget {
   /// view. Set false only if the slot is never inside a lazy list and you
   /// want it disposed eagerly; default true.
   final bool keepAlive;
+
+  /// `true`: inline in content (no inset added, MediaQuery padding removed).
+  /// `false`: bottom bar (bottom inset added below the ad). `null` (default):
+  /// inline when inside a vertical [Scrollable], bottom bar otherwise.
+  final bool? inline;
 
   @override
   State<BannerSlot> createState() => _BannerSlotState();
@@ -156,13 +174,50 @@ class _BannerSlotState extends State<BannerSlot>
     if (!_shouldShow || banner == null || !_loaded) {
       return const SizedBox.shrink();
     }
-    return SafeArea(
-      top: false,
-      child: SizedBox(
-        width: banner.size.width.toDouble(),
-        height: banner.size.height.toDouble(),
-        child: AdWidget(ad: banner),
-      ),
+    return BannerSlotFrame(
+      size: Size(banner.size.width.toDouble(), banner.size.height.toDouble()),
+      inline: widget.inline,
+      child: AdWidget(ad: banner),
     );
+  }
+}
+
+/// The layout [BannerSlot] puts around a loaded ad: an exact [size] box for
+/// the ad, plus the bottom system inset below it in a bottom bar, or with
+/// `MediaQuery` padding removed when inline. See [BannerSlot.inline].
+///
+/// Public so tests (which cannot load real ads) can check the geometry.
+@visibleForTesting
+class BannerSlotFrame extends StatelessWidget {
+  const BannerSlotFrame({
+    super.key,
+    required this.size,
+    required this.child,
+    this.inline,
+  });
+
+  final Size size;
+  final Widget child;
+  final bool? inline;
+
+  /// Whether a frame at [context] lays out inline for the given [inline].
+  static bool resolveInline(BuildContext context, bool? inline) =>
+      inline ?? Scrollable.maybeOf(context, axis: Axis.vertical) != null;
+
+  @override
+  Widget build(BuildContext context) {
+    final ad = SizedBox.fromSize(size: size, child: child);
+    if (resolveInline(context, inline)) {
+      return MediaQuery.removePadding(
+        context: context,
+        removeLeft: true,
+        removeTop: true,
+        removeRight: true,
+        removeBottom: true,
+        child: ad,
+      );
+    }
+    // Bottom bar: the inset goes outside the ad box, never into it.
+    return SafeArea(top: false, child: ad);
   }
 }

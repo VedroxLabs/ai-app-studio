@@ -161,7 +161,14 @@ class _VerdictScreenState extends State<VerdictScreen> {
         : '${r.rowsLeft < 0 ? 0 : r.rowsLeft}';
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      // The pinned bar normally consumes the system inset; include
+      // whatever is left so the list never ends under the navigation bar.
+      padding: EdgeInsets.fromLTRB(
+        16,
+        16,
+        16,
+        MediaQuery.paddingOf(context).bottom,
+      ),
       children: [
         Container(
           padding: const EdgeInsets.all(20),
