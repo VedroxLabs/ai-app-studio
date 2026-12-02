@@ -1,0 +1,18 @@
+# studio_core
+
+Shared services for every studio app and game. Owner: **platform-core** agent.
+
+| Module | What it enforces |
+|---|---|
+| `StudioBootstrap` | Order: session → UMP consent → ads init (only if `canRequestAds`) |
+| `AdsService` / `GoogleAdsService` | Apps never call the ads SDK directly. Content rating capped at PG |
+| `InterstitialPacer` | ≥ 90 s between interstitials, none in the first 90 s of the first session, max per session |
+| `AdUnitIds` | Test IDs by default. Real IDs only via `--dart-define` from CI secrets |
+| `BannerSlot` | Banner widget that can be disabled per screen |
+| `ConsentService` / `UmpConsentService` | Google UMP consent + privacy options form |
+| `StudioSettingsTiles` | Privacy policy link, privacy options, licences (required on every Settings screen) |
+| `AnalyticsService` | Debug-only logger until a Firebase project exists |
+| `testing.dart` | Fakes for app tests |
+
+Apps depend on this package by path. Builders must not edit it. Request changes from
+platform-core.

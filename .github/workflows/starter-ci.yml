@@ -1,0 +1,95 @@
+name: starter-ci
+
+# Builds the shared core and both starters exactly as a new app would be
+# scaffolded. Path-filtered to save free Actions minutes (private repo).
+on:
+  pull_request:
+    paths:
+      - "packages/**"
+      - "starter/**"
+      - "scripts/new_app.py"
+      - ".github/workflows/starter-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "packages/**"
+      - "starter/**"
+      - "scripts/new_app.py"
+      - ".github/workflows/starter-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.50.1"
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: packages/studio_core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze
+      - run: flutter test
+
+  starter:
+    needs: core
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [app, game]
+        include:
+          - kind: app
+            dir: starter/flutter_app
+          - kind: game
+            dir: starter/flame_game
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Starter itself is formatted, clean and tested
+        working-directory: ${{ matrix.dir }}
+        run: |
+          flutter pub get
+          dart format --output=none --set-exit-if-changed lib test
+          flutter analyze
+          flutter test
+      - name: Scaffold a throwaway app with new_app.py
+        run: python3 scripts/new_app.py ci-smoke-${{ matrix.kind }} --name "CI Smoke" --kind ${{ matrix.kind }} --out "$RUNNER_TEMP/smoke"
+      - name: Scaffolded app passes analyze, test and builds an APK
+        working-directory: ${{ runner.temp }}/smoke
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+          flutter build apk --debug
+      - name: AdMob test App ID is in the merged manifest
+        working-directory: ${{ runner.temp }}/smoke
+        run: |
+          grep -R "ca-app-pub-3940256099942544~3347511713" build/app/intermediates/merged_manifests* \
+            || grep -R "ca-app-pub-3940256099942544~3347511713" build/app/intermediates/merged_manifest* \
+            || { echo "AdMob APPLICATION_ID missing from merged manifest"; exit 1; }
