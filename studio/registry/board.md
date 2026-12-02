@@ -7,7 +7,7 @@ Updated by the Orchestrator every session. WIP limit: **3** apps between `spec` 
 |---|---|---|---|---|---|---|
 | shaping-steps | app (simple) | QA, compliance, uniqueness PASS; legal blocked on Founder items H1–H2 | Founder | studio/decisions/2026-12-02-founder-checklist-first-release.md | 4 | 2026-12-02 |
 | yarn-runway | app (simple) | QA, compliance, uniqueness PASS; legal blocked on Founder items H1-5, H1-6, H2 | Founder | studio/decisions/2026-12-02-founder-checklist-first-release.md | 5 | 2026-12-02 |
-| float-rule | game | spec done → art + build | asset-art, game-builder | – | 0 | 2026-12-02 |
+| float-rule | game | QA PASS; listing drafted; compliance, uniqueness, legal running | compliance-gate, uniqueness-auditor, legal-screen | – | 1 | 2026-12-02 |
 
 ## Registry status values
 `proposed` → `approved` (pre-check PASS) → `in-build` → `shipped-ready` (all gates PASS) →
