@@ -1,0 +1,44 @@
+# Handoff 03: flutter-builder → qa
+
+- **App:** `shaping-steps` · **Stage:** build → qa · **Date:** 2026-12-02
+
+## Delivered
+- apps/shaping-steps/app/lib/features/plan/plan_models.dart: pure-Dart types (PlanSpec, enums, PlanException, StitchCountError, balancedSplit)
+- apps/shaping-steps/app/lib/features/plan/in_row.dart: (a) in-row even spacing, balanced remainder method, internal stitch check
+- apps/shaping-steps/app/lib/features/plan/over_rows.dart: (b) over-rows two-interval shaping (every (a+1)th ×k, then every a-th ×m; last shaping row = last row), internal stitch check
+- apps/shaping-steps/app/lib/features/plan/buttonholes.dart: (c) buttonhole spacing, equal edge margins ±1 and gaps ±1, internal stitch check
+- apps/shaping-steps/app/lib/features/plan/plan_text.dart: knit/crochet and US/UK wording, summary line, stitch-check line, numbered steps, error messages
+- apps/shaping-steps/app/lib/features/storage/app_store.dart: local-only storage (shared_preferences) for plans, progress, terminology, keep-screen-on
+- apps/shaping-steps/app/lib/features/home/home_screen.dart: Plans (home) with empty state + "Try this example"
+- apps/shaping-steps/app/lib/features/new_plan/new_plan_screen.dart: New plan (Across a row / Over rows / Buttonholes)
+- apps/shaping-steps/app/lib/features/result/plan_result_screen.dart: Plan result (summary, stitch check, row list, Save / Start working)
+- apps/shaping-steps/app/lib/features/work/work_screen.dart + screen_awake.dart: Work mode (tap anywhere to advance, undo, keep-screen-on toggle, completion screen, no ads)
+- apps/shaping-steps/app/lib/features/settings/settings_screen.dart: US/UK terminology + studio_core StudioSettingsTiles (privacy policy, privacy options, licences) + Credits
+- apps/shaping-steps/app/lib/features/ads/ad_breaks.dart: interstitial helper (adds "never in first session" on top of the shared pacer)
+- apps/shaping-steps/app/lib/app/strings.dart, theme.dart (oatmeal #F3ECE2 / teal #1F5C5B / terracotta #C4673F, dark variant), studio_app.dart
+- apps/shaping-steps/app/android/app/src/main/kotlin/com/vedroxlabs/shaping_steps/MainActivity.kt: one MethodChannel `shaping_steps/screen` that sets/clears FLAG_KEEP_SCREEN_ON (no permission, no package)
+- apps/shaping-steps/app/test/plan/*.dart (unit), test/app_test.dart (widget), test/studio_policy_test.dart (consent order + pacer)
+- Removed starter placeholder: assets/content/items.json, ContentItem, DetailScreen; asset entry removed from pubspec.yaml and row removed from ASSETS.md
+
+## Definition of done (met?)
+- [x] `flutter pub get`: OK
+- [x] `dart format --set-exit-if-changed lib test`: 0 changed
+- [x] `flutter analyze`: No issues found
+- [x] `flutter test`: 58 passed, 0 failed, 0 skipped
+- [ ] `flutter build apk --debug`: NOT run (no Android SDK in the build sandbox). Must be confirmed by the `app-ci` workflow after the orchestrator pushes; it also compiles the edited MainActivity.kt.
+- [x] Unit tests ≥ 10 per algorithm: in-row 11, over-rows 11, buttonholes 10 (+8 wording tests), each with an exhaustive/random sweep asserting the stitch check
+- [x] AC1 (64→72), AC2 (60→48 each end / 40 rows → 6 shaping rows, last on row 40, ends at 48), AC3 (80→50 each end / 10 rows → error, no plan; also widget-tested), AC4 (7 holes on 100 sts), AC5 (restart keeps row, undo), AC7 (no banner on first screen of first session; no BannerSlot / interstitial in Work mode) all covered by tests
+- [x] No new Android permissions; no data collection; ads only via studio_core (BannerSlot, maybeShowInterstitial); test ad IDs untouched
+- [x] Only new pub.dev dependency: shared_preferences ^2.5.6 (BSD-3-Clause), recorded in ASSETS.md
+- [x] `python3 scripts/validate_repo.py`: passed
+
+## Open issues / risks
+- APK build unverified locally (see above).
+- Keep-screen-on uses a small MainActivity channel instead of wakelock_plus, because wakelock_plus pulls in `dbus` (MPL-2.0), which is not on the permissive list.
+- Keep-screen-on defaults to ON in Work mode (user can toggle; setting persisted).
+- Over-rows shaping does not force shaping onto right-side rows; intervals can be odd (e.g. every 7th row). Wording is generic ("Dec 1 at each end").
+
+## Asks of the receiver
+1. Run `checklists/qa-release.md`, including the manual items at 1.3× font (an automated 1.3× small-phone smoke test is in test/app_test.dart) and dark mode.
+2. Confirm `flutter build apk --debug` and the emulator smoke test on the `app-ci` run and record the link in `gates/qa.md`.
+3. Check each spec acceptance criterion against the tests listed above.

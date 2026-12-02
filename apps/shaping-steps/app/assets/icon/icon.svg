@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <!-- Shaping Steps full icon (background + foreground). Original work, studio. -->
+  <rect width="108" height="108" fill="#F3ECE2"/>
+  <g fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30.8 69.3 L34.0 75.1 L37.2 69.3" stroke="#1F5C5B"/>
+    <path d="M40.8 69.3 L44.0 75.1 L47.2 69.3" stroke="#1F5C5B"/>
+    <path d="M50.8 69.3 L54.0 75.1 L57.2 69.3" stroke="#1F5C5B"/>
+    <path d="M60.8 69.3 L64.0 75.1 L67.2 69.3" stroke="#1F5C5B"/>
+    <path d="M70.8 69.3 L74.0 75.1 L77.2 69.3" stroke="#C4673F"/>
+    <path d="M30.8 60.3 L34.0 66.1 L37.2 60.3" stroke="#1F5C5B"/>
+    <path d="M40.8 60.3 L44.0 66.1 L47.2 60.3" stroke="#1F5C5B"/>
+    <path d="M50.8 60.3 L54.0 66.1 L57.2 60.3" stroke="#1F5C5B"/>
+    <path d="M60.8 60.3 L64.0 66.1 L67.2 60.3" stroke="#C4673F"/>
+    <path d="M30.8 51.3 L34.0 57.1 L37.2 51.3" stroke="#1F5C5B"/>
+    <path d="M40.8 51.3 L44.0 57.1 L47.2 51.3" stroke="#1F5C5B"/>
+    <path d="M50.8 51.3 L54.0 57.1 L57.2 51.3" stroke="#C4673F"/>
+    <path d="M30.8 42.3 L34.0 48.1 L37.2 42.3" stroke="#1F5C5B"/>
+    <path d="M40.8 42.3 L44.0 48.1 L47.2 42.3" stroke="#C4673F"/>
+    <path d="M30.8 33.3 L34.0 39.1 L37.2 33.3" stroke="#C4673F"/>
+  </g>
+  <path d="M81.5 76.5 L81.5 67.5 L71.5 67.5 L71.5 67.5 L71.5 58.5 L61.5 58.5 L61.5 58.5 L61.5 49.5 L51.5 49.5 L51.5 49.5 L51.5 40.5 L41.5 40.5 L41.5 40.5 L41.5 31.5" fill="none" stroke="#C4673F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+</svg>
