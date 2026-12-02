@@ -14,3 +14,4 @@ escalation briefs (`YYYY-MM-DD-<topic>.md` in this folder).
 - 2026-12-02: Studio-wide rule: no interstitial anywhere in a user's first session (float-rule aligned with shaping-steps/yarn-runway). Float Rule phones locked to portrait; chart cells floor 24 dp.
 - 2026-12-02: float-rule: mirror-aware level similarity (4 pairs over threshold incl. mirror) deferred to next level regeneration; uniqueness PASS 87/100 without it.
 - 2026-12-02: float-rule difficulty ordering within packs (L15 gap-rule bump, soft pack ends) deferred to v1.1; not a ship defect per QA attempt 4.
+- 2026-12-02: Founder 'good to go' recorded as name acceptance + H2 sign-off; trademark-search completion being confirmed before legal attempt 3.

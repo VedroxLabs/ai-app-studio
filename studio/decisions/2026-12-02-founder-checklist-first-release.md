@@ -28,3 +28,10 @@ WIPO Brand DB and EUIPO TMview block automated clients. USPTO was searched by th
 
 ## Release preconditions (when you are ready to publish; see gates/compliance.md RP-1 to RP-10)
 Play Console ($25, decision #15), AdMob, public policy hosting, support email and developer name, an upload signing key. After that, compliance runs again on the signed bundle.
+
+## Founder response, 2026-12-02 13:16 UTC
+"It's good to go" (Vedrox Labs, project chat, in reply to the checklist summary). Recorded as:
+- H1-4, H1-6, H1-8: names accepted as-is ("Shaping Steps", "Yarn Runway", "Float Rule").
+- H2-1, H2-2: privacy-policy US-state sections approved as written.
+- H2-3: still open. It is done when AdMob is created, and is tracked as a release precondition.
+- H1-1/2/3/5/7: unclear whether the WIPO/TMview/USPTO searches were run. Confirmation was asked in the pilot thread. Legal stays BLOCK on these until answered.
