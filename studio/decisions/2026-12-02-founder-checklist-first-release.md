@@ -1,4 +1,4 @@
-# Founder checklist before the first release (shaping-steps, then yarn-runway)
+# Founder checklist before the first release (shaping-steps, then yarn-runway, then float-rule)
 
 Status 2026-12-02: shaping-steps has QA, Compliance and Uniqueness PASS. Legal is blocked only on the human items below. None of them is urgent: nothing can be published until the Play Console account exists.
 
@@ -15,9 +15,12 @@ WIPO Brand DB and EUIPO TMview block automated clients. USPTO was searched by th
 
    "Yarn" is descriptive for our app, so "Runway" is the distinctive word. Many unrelated live "… RUNWAY" marks exist alongside each other in class 9/41 (for example SUPER RUNWAY, RUNWAY SDK and CALORIE RUNWAY), which suggests each one is protected only narrowly. The agent's view is that the risk is low to moderate, but it is not a lawyer. You or counsel should either accept the name in writing or order a rename. A rename is cheap now and becomes costly after launch.
 
+7. **Float Rule** (legal gate attempt 1, 2026-12-02). Search "float rule", "floatrule" and "colourwork logic" / "colorwork logic" in all three databases: https://tmsearch.uspto.gov (the agent could not run this one this time), https://branddb.wipo.int and https://www.tmdn.org/tmview. Then scan live `float` marks in classes 9, 28 and 41 for any that cover game or puzzle software. In particular, open USPTO reg. 7077531 (FLOAT, Alpha Co., Ltd., class 9; the agent could not see its goods) and check whether it covers software or games. Save screenshots to `apps/float-rule/research/` (or just reply "nothing found").
+8. **Float Rule: accept the name or order a rename.** Web and store searches found no app or mark called "Float Rule". "Float" is a common word in game titles (for example "Float: Puzzle", an iOS tile-filling puzzle by Chengdu Yimiao, and "Float Sort", an Android sorting puzzle by Onetap Global), but none of these is a registered mark the agent could find. In our name "float" is the knitting term the game teaches. The agent's view is that the risk is low, but it is not a lawyer. If step 7 finds nothing that covers games, write "accept Float Rule". Otherwise, order a rename; the uniqueness and legal gates then re-run on the new name.
+
 ## H2. First-release legal sign-off (you or counsel)
 1. Read `templates/privacy-policy.md` and `checklists/legal-screen.md` once.
-2. Approve or edit the "US states" section in `apps/shaping-steps/store/privacy-policy.md` and the matching "US state privacy rights" section in `apps/yarn-runway/store/privacy-policy.md` (both marked HUMAN REVIEW REQUIRED; the wording is nearly identical). The reviewer should answer:
+2. Approve or edit the "US states" section in `apps/shaping-steps/store/privacy-policy.md`, the matching "US state privacy rights" section in `apps/yarn-runway/store/privacy-policy.md`, and the same section in `apps/float-rule/store/privacy-policy.md` (all marked HUMAN REVIEW REQUIRED; the wording is nearly identical). The reviewer should answer:
    - Is a "Do Not Sell or Share" link needed?
    - How are Global Privacy Control signals handled?
    - Does the policy work as a notice at collection?
