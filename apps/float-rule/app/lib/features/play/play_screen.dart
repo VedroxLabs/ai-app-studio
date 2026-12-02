@@ -9,6 +9,7 @@ import '../../app/strings.dart';
 import '../../game/float_rule_game.dart';
 import '../../game/logic/level_data.dart';
 import '../../game/stitch_palette.dart';
+import '../ads/rewarded_hint.dart';
 import 'complete_panel.dart';
 import 'tutorial_overlay.dart';
 
@@ -120,7 +121,16 @@ class _PlayScreenState extends State<PlayScreen> {
       ),
     );
     if (watch != true || !mounted) return;
-    await ctx.services.ads.showRewarded(onReward: ctx.store.addHint);
+    final messenger = ScaffoldMessenger.of(context);
+    final outcome = await requestRewarded(
+      ctx.services.ads,
+      onReward: ctx.store.addHint,
+    );
+    if (outcome == RewardedOutcome.unavailable) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text(Strings.noAdAvailable)),
+      );
+    }
   }
 
   Future<void> _next() async {

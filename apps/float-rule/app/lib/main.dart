@@ -3,11 +3,13 @@ import 'package:studio_core/studio_core.dart';
 
 import 'app/app_config.dart';
 import 'app/float_rule_app.dart';
+import 'app/orientation.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Lists the Material Icons font (CC BY 4.0) on the licences page.
   registerStudioLicenses();
+  await lockPortrait();
   final services = StudioServices.production(
     privacyPolicyUrl: AppConfig.privacyPolicyUrl,
   );

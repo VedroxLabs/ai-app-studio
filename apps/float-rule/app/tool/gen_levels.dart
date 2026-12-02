@@ -171,14 +171,16 @@ List<Plan> buildPlan() {
       ),
     );
   }
-  // L41-60: in the round, 12-16 stitches, minimal anchors.
+  // L41-60: in the round, 12 stitches, minimal anchors.
   for (var i = 0; i < 20; i++) {
     plans.add(
       Plan(
         id: 41 + i,
         pack: 3,
-        width: i < 10 ? 12 : 16,
-        rows: 8 + (i % 10) ~/ 4,
+        // 12 stitches throughout so stitches stay >= 24 dp on a 320 dp
+        // phone; L51-60 grow taller instead of wider.
+        width: 12,
+        rows: i < 10 ? 8 + i ~/ 4 : 10 + (i - 10) ~/ 4,
         floatLimit: 3,
         round: true,
         config: const SolverConfig(),

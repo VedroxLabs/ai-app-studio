@@ -18,11 +18,12 @@ Future<(FakeAdsService, ProgressStore)> pumpApp(
   WidgetTester tester, {
   Map<String, Object> prefs = const {},
   bool adsReady = true,
+  FakeAdsService? adsService,
 }) async {
   // ignore: invalid_use_of_visible_for_testing_member
   SharedPreferences.resetStatic();
   SharedPreferences.setMockInitialValues(prefs);
-  final ads = FakeAdsService();
+  final ads = adsService ?? FakeAdsService();
   if (adsReady) await ads.initialize();
   final store = await ProgressStore.load();
   await tester.pumpWidget(
@@ -70,6 +71,12 @@ Future<void> solveByTaps(WidgetTester tester) async {
     }
   }
   await tester.pump(const Duration(seconds: 1));
+}
+
+/// Ads are ready but no rewarded ad ever loads (no fill).
+class NoFillAdsService extends FakeAdsService {
+  @override
+  Future<void> showRewarded({required void Function() onReward}) async {}
 }
 
 void main() {
@@ -173,6 +180,30 @@ void main() {
     await tester.tap(find.byKey(const Key('watch-ad')));
     await frames(tester, 4);
     expect(store.hints, 1);
+  });
+
+  testWidgets('rewarded ad that never loads: SnackBar, no hint', (
+    tester,
+  ) async {
+    final (_, store) = await pumpApp(
+      tester,
+      adsService: NoFillAdsService(),
+      prefs: {
+        'float_rule.hints': 0,
+        'float_rule.stars': '{"1":3,"2":3,"3":3,"4":3,"5":3}',
+      },
+    );
+    await tester.tap(find.byKey(const Key('play')));
+    await frames(tester);
+    await tester.tap(find.byKey(const Key('hint')));
+    await frames(tester, 4);
+    await tester.tap(find.byKey(const Key('watch-ad')));
+    await frames(tester, 4);
+    expect(find.text(Strings.noAdAvailable), findsNothing);
+    await tester.pump(const Duration(seconds: 10));
+    await frames(tester, 3);
+    expect(find.text(Strings.noAdAvailable), findsOneWidget);
+    expect(store.hints, 0);
   });
 
   testWidgets('pack screen lists levels; settings has the studio tiles', (

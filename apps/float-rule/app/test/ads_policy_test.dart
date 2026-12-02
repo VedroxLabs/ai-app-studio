@@ -101,20 +101,30 @@ void main() {
       expect(ads.interstitialsShown, 2);
     });
 
-    test('first session: also nothing in its first 90 s', () async {
+    test('studio rule: never in the first session', () async {
+      final session = FakeSessionTracker(firstSession: true);
       final ads1 = FakeAdsService(pacer: InterstitialPacer(clock: () => now));
       await ads1.initialize();
       final ctx1 = GameContext(
-        services: servicesWith(ads1, firstSession: true),
+        services: StudioServices(
+          consent: FakeConsentService(),
+          ads: ads1,
+          analytics: RecordingAnalyticsService(),
+          session: session,
+          privacyPolicyUrl: 'https://example.com/privacy',
+        ),
         store: ctx.store,
         catalog: catalog,
       );
-      for (var id = 1; id <= 3; id++) {
+      for (var id = 1; id <= 10; id++) {
         await ctx1.store.recordResult(id, 3);
         ctx1.adBreaks.levelCompleted();
+        now = now.add(const Duration(minutes: 10));
+        expect(await ctx1.adBreaks.beforeNextLevel(), isFalse, reason: 'L$id');
       }
-      expect(await ctx1.adBreaks.beforeNextLevel(), isFalse);
-      now = now.add(const Duration(seconds: 91));
+      expect(ads1.interstitialsShown, 0);
+      // The signal is read lazily: from the next session on, allowed.
+      session.firstSession = false;
       expect(await ctx1.adBreaks.beforeNextLevel(), isTrue);
     });
   });

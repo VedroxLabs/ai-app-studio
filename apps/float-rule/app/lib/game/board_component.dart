@@ -22,6 +22,17 @@ class BoardComponent extends PositionComponent
   static const double _padding = 12;
   static const double _maxCell = 56;
 
+  // Compact layout, used when the wide clue chips would shrink stitches
+  // below [_wideMinCell]: a narrow fixed clue column (number only, a tick
+  // once the row is right) and thin margins. Keeps 12-stitch rows at
+  // >= 24 dp on a 320 dp phone.
+  static const double _wideMinCell = 30;
+  static const double _compactPadding = 2;
+  static const double _compactClue = 24;
+  static const double _compactGap = 2;
+
+  bool _compact = false;
+
   double _cell = 0;
   double _ox = 0;
   double _oy = 0;
@@ -107,6 +118,9 @@ class BoardComponent extends PositionComponent
   /// Stitch size in logical pixels (tests and layout checks).
   double get cellSize => _cell;
 
+  /// True when the narrow clue column is in use.
+  bool get compact => _compact;
+
   @override
   Future<void> onLoad() async {
     final p = game.palette;
@@ -130,14 +144,23 @@ class BoardComponent extends PositionComponent
 
   void _layout(double width, double height) {
     final puzzle = game.puzzle;
-    final cols = puzzle.stitches + _clueColumns;
-    var cell = (width - 2 * _padding) / cols;
-    final byHeight = (height - 2 * _padding) / puzzle.rows;
+    final n = puzzle.stitches;
+    var cell = (width - 2 * _padding) / (n + _clueColumns);
+    var pad = _padding;
+    _compact = cell < _wideMinCell;
+    if (_compact) {
+      pad = _compactPadding;
+      cell = (width - 2 * pad - _compactClue - _compactGap) / n;
+    }
+    final byHeight = (height - 2 * pad) / puzzle.rows;
     if (byHeight < cell) cell = byHeight;
     if (cell > _maxCell) cell = _maxCell;
     if (cell < 1) cell = 1;
     _cell = cell;
-    _ox = (width - cell * cols) / 2;
+    final total = _compact
+        ? cell * n + _compactGap + _compactClue
+        : cell * (n + _clueColumns);
+    _ox = (width - total) / 2;
     _oy = (height - cell * puzzle.rows) / 2;
 
     for (final t in _clueDark) {
@@ -166,13 +189,16 @@ class BoardComponent extends PositionComponent
           Radius.circular(cell * 0.16),
         ),
       );
-      final chipLeft = _ox + gridWidth + cell * 0.25;
+      final chipLeft = _compact
+          ? _ox + gridWidth + _compactGap
+          : _ox + gridWidth + cell * 0.25;
+      final chipWidth = _compact ? _compactClue : cell * 2.3;
       final chip = RRect.fromLTRBR(
         chipLeft,
         y + cell * 0.12,
-        chipLeft + cell * 2.3,
+        chipLeft + chipWidth,
         y + cell * 0.88,
-        Radius.circular(cell * 0.38),
+        Radius.circular(_compact ? cell * 0.2 : cell * 0.38),
       );
       _chip.add(chip);
       _swatch.add(
@@ -184,7 +210,11 @@ class BoardComponent extends PositionComponent
         ),
       );
       _swatchCentre.add(_swatch.last.center);
-      _iconAt.add(Offset(chipLeft + cell * 1.68, y + cell * 0.27));
+      _iconAt.add(
+        _compact
+            ? Offset(chipLeft + (chipWidth - cell * 0.46) / 2, y + cell * 0.27)
+            : Offset(chipLeft + cell * 1.68, y + cell * 0.27),
+      );
       final clue = '${puzzle.specs[r].contrast}';
       final dark = TextPainter(
         text: TextSpan(
@@ -210,7 +240,14 @@ class BoardComponent extends PositionComponent
       )..layout();
       _clueDark.add(dark);
       _clueLight.add(light);
-      _clueAt.add(Offset(chipLeft + cell * 0.7, y + (cell - dark.height) / 2));
+      _clueAt.add(
+        Offset(
+          _compact
+              ? chipLeft + (chipWidth - dark.width) / 2
+              : chipLeft + cell * 0.7,
+          y + (cell - dark.height) / 2,
+        ),
+      );
     }
     _rowValid.strokeWidth = cell * 0.08;
     _rowBroken.strokeWidth = cell * 0.08;
@@ -310,13 +347,21 @@ class BoardComponent extends PositionComponent
         text = _clueDark[r];
     }
     canvas.drawRRect(_chip[r], chipPaint);
-    // Swatch: "this many contrast stitches".
-    canvas.drawRect(_swatch[r], _contrastFill);
-    if (game.palette.markContrast) {
-      canvas.drawCircle(_swatchCentre[r], _cell * 0.06, _marker);
+    if (_compact) {
+      // Number only; a right row shows a tick instead (shape, not colour).
+      if (state != RowState.valid) {
+        text.paint(canvas, _clueAt[r]);
+        return;
+      }
+    } else {
+      // Swatch: "this many contrast stitches".
+      canvas.drawRect(_swatch[r], _contrastFill);
+      if (game.palette.markContrast) {
+        canvas.drawCircle(_swatchCentre[r], _cell * 0.06, _marker);
+      }
+      text.paint(canvas, _clueAt[r]);
+      if (state == RowState.open) return;
     }
-    text.paint(canvas, _clueAt[r]);
-    if (state == RowState.open) return;
     canvas.save();
     final at = _iconAt[r];
     canvas.translate(at.dx, at.dy);

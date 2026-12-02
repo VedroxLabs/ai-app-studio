@@ -62,16 +62,16 @@ file under `app/assets/` is missing from this table.
 | assets/levels/level_048.json | level data (pack 3, "Rain & Pine") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
 | assets/levels/level_049.json | level data (pack 3, "Cross & Chain II") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
 | assets/levels/level_050.json | level data (pack 3, "Cross & Checks") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
-| assets/levels/level_051.json | level data (pack 3, "Fir & Cross") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
-| assets/levels/level_052.json | level data (pack 3, "Lattice & Seed II") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
-| assets/levels/level_053.json | level data (pack 3, "Rain III") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
-| assets/levels/level_054.json | level data (pack 3, "Fir & Chain") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
-| assets/levels/level_055.json | level data (pack 3, "Cross & Seed") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
-| assets/levels/level_056.json | level data (pack 3, "Fir & Checks") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
-| assets/levels/level_057.json | level data (pack 3, "Cross & Lattice II") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
-| assets/levels/level_058.json | level data (pack 3, "Cross II") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
-| assets/levels/level_059.json | level data (pack 3, "Cross & Seed II") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
-| assets/levels/level_060.json | level data (pack 3, "Fir & Seed II") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
+| assets/levels/level_051.json | level data (pack 3, "Fir & Rain") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
+| assets/levels/level_052.json | level data (pack 3, "Diamond & Seed") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
+| assets/levels/level_053.json | level data (pack 3, "Zigzag & Lattice") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
+| assets/levels/level_054.json | level data (pack 3, "Ring & Leaf") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
+| assets/levels/level_055.json | level data (pack 3, "Snowflake & Seed") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
+| assets/levels/level_056.json | level data (pack 3, "Fir & Diamond") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
+| assets/levels/level_057.json | level data (pack 3, "Pine & Seed") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
+| assets/levels/level_058.json | level data (pack 3, "Cross & Wave") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
+| assets/levels/level_059.json | level data (pack 3, "Fir & Wave") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
+| assets/levels/level_060.json | level data (pack 3, "Snowflake & Fern") | original, generated | Original (studio) | app/tool/gen_levels.dart + app/tool/motifs.dart | game-builder | no |
 | assets/icon/icon.svg | icon source (SVG) | original | Original (studio) | hand-written SVG; rendered with cairosvg 2.9.1 + Pillow | asset-art | no |
 | assets/icon/icon-foreground.svg | icon source (SVG) | original | Original (studio) | hand-written SVG; rendered with cairosvg 2.9.1 + Pillow | asset-art | no |
 | assets/icon/icon-background.svg | icon source (SVG) | original | Original (studio) | hand-written SVG; rendered with cairosvg 2.9.1 + Pillow | asset-art | no |

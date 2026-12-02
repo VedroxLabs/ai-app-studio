@@ -69,7 +69,8 @@ void main() {
         expect(l.floatLimit, 2, reason: 'pack 2 is max 2');
         expect(l.round, isFalse);
       } else {
-        expect(l.stitches, inInclusiveRange(12, 16), reason: 'L$id width');
+        // Spec 12-16; 12 so stitches stay >= 24 dp on a 320 dp phone.
+        expect(l.stitches, 12, reason: 'L$id width');
         expect(l.round, isTrue, reason: 'pack 3 is in the round');
       }
     }

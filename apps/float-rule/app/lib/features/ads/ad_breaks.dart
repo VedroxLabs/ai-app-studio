@@ -4,9 +4,11 @@ import '../progress/progress_store.dart';
 
 /// The game's only interstitial placement: Complete → Next.
 ///
-/// On top of the shared [InterstitialPacer] (≥ 90 s apart, nothing in the
-/// first 90 s of a first session) the spec adds: never before level 3 is
-/// finished, and at least [minLevelsApart] levels between interstitials.
+/// On top of the shared [InterstitialPacer] (≥ 90 s apart) the spec adds:
+/// never before level 3 is finished, and at least [minLevelsApart] levels
+/// between interstitials. Studio rule (same as our other apps): no
+/// interstitial at all in the user's first session, read lazily from the
+/// studio_core [SessionTracker].
 class AdBreaks {
   AdBreaks({required this.services, required this.store});
 
@@ -22,6 +24,7 @@ class AdBreaks {
   /// Call when the player taps Next. Returns true if an ad was shown.
   Future<bool> beforeNextLevel() async {
     if (!store.adsAllowed) return false;
+    if (services.session.isFirstSession) return false;
     if (_levelsSinceLast < minLevelsApart) return false;
     final shown = await services.ads.maybeShowInterstitial(
       isFirstSession: services.session.isFirstSession,

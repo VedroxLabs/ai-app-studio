@@ -26,6 +26,8 @@ class Strings {
   static const String hintsLater =
       'Hints come back as you play further. Try counting the gaps.';
   static const String watchAd = 'Watch ad';
+  static const String noAdAvailable =
+      'No ad available right now, try again later';
   static const String notNow = 'Not now';
   static const String loading = 'Casting on…';
   static const String loadFailed =
