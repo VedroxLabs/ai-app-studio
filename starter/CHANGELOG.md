@@ -4,6 +4,34 @@ Owner: platform-core. Every change to `starter/**` or `packages/studio_core` add
 noting whether existing apps must pick it up.
 
 ## Unreleased (2026-12-02)
+- `studio_core` ads (float-rule compliance attempt 3 BLOCK, Defect 1 fix (a)): one full-screen ad
+  at a time, plus rewarded cancel. Both `GoogleAdsService` and `FakeAdsService` use the new
+  internal `FullScreenCoordinator`, so app tests run the production rules.
+  - While a rewarded request is loading or showing, `maybeShowInterstitial` returns false and
+    shows nothing.
+  - While an interstitial is on screen (show until dismissed or failed to show), `showRewarded`
+    returns `unavailable` without loading. A second concurrent rewarded request is also
+    `unavailable`.
+  - New `AdsService.isFullScreenBusy` and `AdsService.cancelRewarded()`. Cancelling before the
+    ad loads completes the request with the new `RewardedResult.cancelled`, and a load that
+    completes later is disposed, never shown. After the ad has loaded (it is on screen), cancel
+    is a no-op that returns false.
+  - `FakeAdsService` gains:
+    - `holdRewardedLoad` and `completeRewardedLoad()`. Never completing models a load that
+      never completes, which then ends by timeout or cancel.
+    - `holdInterstitial` and `dismissInterstitial()`.
+    - `rewardedLoadTimeout`, `rewardedShown`, `lateRewardedDiscarded`, `isRewardedLoadPending`,
+      `isRewardedInFlight` and `isInterstitialShowing`.
+
+    Defaults keep the old instant behaviour.
+
+  **Compatibility:** `showRewarded`'s signature is unchanged, so existing overrides compile.
+  Only `implements AdsService` classes must add the two new members, and none exist outside
+  studio_core. `switch` statements over `RewardedResult` must handle `cancelled`; none exist
+  today.
+  **Pickup:** float-rule must call `cancelRewarded()` when leaving the Play screen or level
+  (game-builder, handoff 09). shaping-steps and yarn-runway have no rewarded ads. Their
+  interstitial behaviour is unchanged when no rewarded request is in flight.
 - `studio_core` ads (float-rule QA: fragile rewarded-hint heuristic): `AdsService.showRewarded`
   now returns `Future<RewardedResult>` (`rewarded`, `notRewarded`, `unavailable`; plus
   `wasShown`), driven by the SDK load and full-screen callbacks via the new internal

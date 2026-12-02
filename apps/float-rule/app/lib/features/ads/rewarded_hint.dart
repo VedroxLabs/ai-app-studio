@@ -10,7 +10,10 @@ export 'package:studio_core/studio_core.dart' show RewardedResult;
 /// - [RewardedResult.notRewarded]: ad shown and closed early; no message.
 /// - [RewardedResult.unavailable]: no ad showed (not ready, no fill, load
 ///   error or timeout, show failure). `studio_core` disposes any ad that
-///   loads after its timeout, so a late ad can never appear.
+///   loads after its timeout, so a late ad can never appear. Also returned
+///   at once while another full-screen ad (an interstitial) is in progress.
+/// - [RewardedResult.cancelled]: `AdsService.cancelRewarded` was called
+///   before the ad loaded (e.g. the user left the screen); no message.
 ///
 /// Never throws: an unexpected error is reported as unavailable.
 Future<RewardedResult> requestRewarded(

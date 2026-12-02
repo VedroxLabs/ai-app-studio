@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_unit_ids.dart';
+import 'full_screen_coordinator.dart';
 import 'interstitial_pacer.dart';
 import 'rewarded_attempt.dart';
 
@@ -46,8 +47,23 @@ abstract class AdsService {
   });
 
   /// Show an interstitial at a natural break if the pacer allows it.
-  /// Returns true if an ad was shown.
+  /// Returns true if an ad was shown. Returns false without showing anything
+  /// while a rewarded request is loading or showing, or while another
+  /// interstitial is on screen (see [isFullScreenBusy]).
   Future<bool> maybeShowInterstitial({required bool isFirstSession});
+
+  /// True while a full-screen ad is in progress: a rewarded request is
+  /// loading or its ad is on screen, or an interstitial is on screen. Only
+  /// one full-screen ad runs at a time; requests made meanwhile are refused.
+  bool get isFullScreenBusy;
+
+  /// Cancels the in-flight [showRewarded] request if its ad has not loaded
+  /// yet. That request then completes with [RewardedResult.cancelled], and an
+  /// ad that loads later is disposed, never shown. Once the ad has loaded it
+  /// is on screen and cannot be retracted, so this returns false and the
+  /// request completes normally. Returns true if a request was cancelled.
+  /// Safe to call at any time (e.g. from `dispose()` or before navigating).
+  bool cancelRewarded();
 
   /// Show an opt-in rewarded ad. Calls [onReward] only if the user earned it.
   ///
@@ -57,6 +73,11 @@ abstract class AdsService {
   /// no fill, load error, load timeout, show failure). An ad that loads after
   /// the load timeout is discarded, never shown. Callers that ignore the
   /// result keep working unchanged.
+  ///
+  /// Returns [RewardedResult.unavailable] at once, with no load, while
+  /// [isFullScreenBusy] (an interstitial is showing or another rewarded
+  /// request is in flight). Returns [RewardedResult.cancelled] if
+  /// [cancelRewarded] is called before the ad loads.
   Future<RewardedResult> showRewarded({required void Function() onReward});
 }
 
@@ -80,6 +101,17 @@ class GoogleAdsService implements AdsService {
   InterstitialAd? _interstitial;
 
   bool get _ready => _readiness.value;
+
+  late final FullScreenCoordinator _fullScreen = FullScreenCoordinator(
+    isReady: () => _ready,
+    rewardedLoadTimeout: rewardedLoadTimeout,
+  );
+
+  @override
+  bool get isFullScreenBusy => _fullScreen.isBusy;
+
+  @override
+  bool cancelRewarded() => _fullScreen.cancelRewarded();
 
   @override
   bool get isReady => _ready;
@@ -170,40 +202,49 @@ class GoogleAdsService implements AdsService {
   Future<bool> maybeShowInterstitial({required bool isFirstSession}) async {
     final ad = _interstitial;
     if (!_ready || ad == null) return false;
+    // Never stack on, or right before, a rewarded ad.
+    if (_fullScreen.isBusy) return false;
     if (!pacer.canShow(isFirstSession: isFirstSession)) return false;
+    if (!_fullScreen.tryBeginInterstitial()) return false;
     _interstitial = null;
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (ad) {
+        _fullScreen.endInterstitial();
         ad.dispose();
         _preloadInterstitial();
       },
       onAdFailedToShowFullScreenContent: (ad, error) {
+        _fullScreen.endInterstitial();
         ad.dispose();
         _preloadInterstitial();
       },
     );
-    await ad.show();
+    try {
+      await ad.show();
+    } catch (error) {
+      debugPrint('Interstitial show threw: $error');
+      _fullScreen.endInterstitial();
+      await ad.dispose();
+      _preloadInterstitial();
+      return false;
+    }
     pacer.recordShown();
     return true;
   }
 
   @override
-  Future<RewardedResult> showRewarded({
-    required void Function() onReward,
-  }) async {
-    if (!_ready) return RewardedResult.unavailable;
-    final attempt = RewardedAttempt(
-      onReward: onReward,
-      isReady: () => _ready,
-      loadTimeout: rewardedLoadTimeout,
-    )..start();
-    try {
-      await RewardedAd.load(
+  Future<RewardedResult> showRewarded({required void Function() onReward}) =>
+      _fullScreen.requestRewarded(onReward: onReward, load: _loadRewarded);
+
+  /// Wires the SDK load and full-screen callbacks into [attempt].
+  void _loadRewarded(RewardedAttempt attempt) {
+    unawaited(
+      RewardedAd.load(
         adUnitId: ids.rewarded,
         request: const AdRequest(),
         rewardedAdLoadCallback: RewardedAdLoadCallback(
           onAdLoaded: (ad) {
-            // Timed out, or consent withdrawn while this was loading.
+            // Timed out, cancelled, or consent withdrawn while loading.
             if (!attempt.adLoaded()) {
               ad.dispose();
               return;
@@ -234,11 +275,10 @@ class GoogleAdsService implements AdsService {
             attempt.loadFailed();
           },
         ),
-      );
-    } catch (error) {
-      debugPrint('Rewarded load threw: $error');
-      attempt.loadFailed();
-    }
-    return attempt.result;
+      ).catchError((Object error) {
+        debugPrint('Rewarded load threw: $error');
+        attempt.loadFailed();
+      }),
+    );
   }
 }

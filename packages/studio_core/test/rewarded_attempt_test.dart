@@ -110,6 +110,56 @@ void main() {
       expect(result, RewardedResult.rewarded);
       expect(a.isComplete, isTrue);
     });
+    testWidgets('cancel before load: cancelled, late ad refused', (
+      tester,
+    ) async {
+      final a = start();
+      expect(a.cancel(), isTrue);
+      await tester.pump();
+      expect(result, RewardedResult.cancelled);
+      expect(a.adLoaded(), isFalse, reason: 'caller must dispose it');
+      await tester.pump(const Duration(seconds: 30));
+      expect(result, RewardedResult.cancelled);
+      expect(rewards, 0);
+    });
+
+    testWidgets('cancel after the ad loaded is a no-op', (tester) async {
+      final a = start();
+      expect(a.adLoaded(), isTrue);
+      expect(a.isShowing, isTrue);
+      expect(a.cancel(), isFalse);
+      a.earned();
+      a.dismissed();
+      await tester.pump();
+      expect(result, RewardedResult.rewarded);
+      expect(rewards, 1);
+    });
+
+    testWidgets('cancel after timeout or failure is a no-op', (tester) async {
+      final a = start();
+      await tester.pump(const Duration(seconds: 11));
+      expect(a.cancel(), isFalse);
+      expect(result, RewardedResult.unavailable);
+      final b = start();
+      b.loadFailed();
+      expect(b.cancel(), isFalse);
+      await tester.pump();
+      expect(result, RewardedResult.unavailable);
+    });
+
+    testWidgets('onSettled runs synchronously, once', (tester) async {
+      final settled = <RewardedResult>[];
+      final a = RewardedAttempt(
+        onReward: () {},
+        isReady: () => true,
+        onSettled: settled.add,
+      )..start();
+      a.cancel();
+      expect(settled, [RewardedResult.cancelled]);
+      a.loadFailed();
+      a.dismissed();
+      expect(settled, [RewardedResult.cancelled]);
+    });
   });
 
   group('RewardedResult', () {
@@ -117,6 +167,7 @@ void main() {
       expect(RewardedResult.rewarded.wasShown, isTrue);
       expect(RewardedResult.notRewarded.wasShown, isTrue);
       expect(RewardedResult.unavailable.wasShown, isFalse);
+      expect(RewardedResult.cancelled.wasShown, isFalse);
     });
   });
 
