@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shaping_steps/app/strings.dart';
 import 'package:studio_core/studio_core.dart';
 import 'package:studio_core/testing.dart';
 
@@ -45,5 +47,14 @@ void main() {
     expect(await ads.maybeShowInterstitial(isFirstSession: true), isFalse);
     now = now.add(const Duration(seconds: 91));
     expect(await ads.maybeShowInterstitial(isFirstSession: true), isTrue);
+  });
+
+  test('Material Icons CC BY 4.0 licence is registered and credited', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    registerStudioLicenses();
+    final entries = await LicenseRegistry.licenses.toList();
+    expect(entries.any((e) => e.packages.contains('Material Icons')), isTrue);
+    expect(Strings.creditsBody, contains('Material Icons by Google'));
+    expect(Strings.creditsBody, contains('CC BY 4.0'));
   });
 }

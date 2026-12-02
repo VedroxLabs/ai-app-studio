@@ -119,7 +119,16 @@ class _PlanResultScreenState extends State<PlanResultScreen> {
           subtitle: Text(plan.check, key: const Key('plan-check')),
         ),
       ),
-      const SizedBox(height: 16),
+      // Ad policy (C24): the banner lives in the scrolling content, away
+      // from the pinned buttons, with a divider and >= 24 dp either side.
+      const SizedBox(height: 24),
+      const Divider(height: 1),
+      const SizedBox(height: 24),
+      KeyedSubtree(
+        key: const Key('result-banner-area'),
+        child: BannerSlot(ads: widget.services.ads),
+      ),
+      const SizedBox(height: 24),
       Text(Strings.stepsHeading, style: theme.textTheme.titleMedium),
     ];
 
@@ -160,14 +169,19 @@ class _PlanResultScreenState extends State<PlanResultScreen> {
           );
         },
       ),
-      // Actions stay on screen however long the row list is.
+      // Actions stay on screen however long the row list is. This bar is
+      // kept ad-free.
       bottomNavigationBar: SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            const Divider(height: 1),
+            // 24 dp top padding: wherever the scrolling banner sits, it
+            // stays >= 24 dp from these buttons (C24).
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+              padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
               child: Row(
+                key: const Key('result-actions'),
                 children: [
                   if (saved == null) ...[
                     Expanded(
@@ -193,7 +207,6 @@ class _PlanResultScreenState extends State<PlanResultScreen> {
                 ],
               ),
             ),
-            BannerSlot(ads: widget.services.ads),
           ],
         ),
       ),

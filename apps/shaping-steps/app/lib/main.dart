@@ -6,6 +6,7 @@ import 'app/studio_app.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerStudioLicenses();
   final services = StudioServices.production(
     privacyPolicyUrl: AppConfig.privacyPolicyUrl,
   );

@@ -177,7 +177,8 @@ class _NewPlanScreenState extends State<NewPlanScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text(Strings.newPlanTitle)),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        // Bottom padding keeps Make plan >= 32 dp from the banner (C24).
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -301,7 +302,25 @@ class _NewPlanScreenState extends State<NewPlanScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: BannerSlot(ads: widget.services.ads),
+      bottomNavigationBar: _BannerArea(ads: widget.services.ads),
+    );
+  }
+}
+
+class _BannerArea extends StatelessWidget {
+  const _BannerArea({required this.ads});
+
+  final AdsService ads;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      key: const Key('banner-area'),
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Divider(height: 1),
+        BannerSlot(ads: ads),
+      ],
     );
   }
 }

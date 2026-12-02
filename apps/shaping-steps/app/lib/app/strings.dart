@@ -142,8 +142,9 @@ class Strings {
   static const String credits = 'Credits';
   static const String creditsBody =
       'Shaping Steps. Shaping maths, wording and artwork are original work by '
-      'the Shaping Steps team. Open-source software is listed under '
-      'Open-source licences.';
+      'the Shaping Steps team. Icons: Material Icons by Google, licensed '
+      'under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Open-source '
+      'software is listed under Open-source licences.';
 
   // ---- Pattern wording ----
   static const String unitRow = 'Row';

@@ -110,7 +110,7 @@ class _HomeScreenState extends State<HomeScreen> {
             return _EmptyState(onNew: () => _newPlan(), onExample: _newPlan);
           }
           return ListView.builder(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 88),
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 104),
             itemCount: plans.length,
             itemBuilder: (context, i) => _PlanCard(
               plan: plans[i],
@@ -125,10 +125,15 @@ class _HomeScreenState extends State<HomeScreen> {
         listenable: widget.store,
         builder: (context, _) => widget.store.plans.isEmpty
             ? const SizedBox.shrink()
-            : FloatingActionButton.extended(
-                onPressed: _newPlan,
-                icon: const Icon(Icons.add),
-                label: const Text(Strings.newPlan),
+            // Extra 16 dp on top of the Scaffold's 16 dp margin keeps the
+            // FAB >= 32 dp above the banner (C24).
+            : Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: FloatingActionButton.extended(
+                  onPressed: _newPlan,
+                  icon: const Icon(Icons.add),
+                  label: const Text(Strings.newPlan),
+                ),
               ),
       ),
       // Policy: no ads on the first screen of the first session.
@@ -138,9 +143,16 @@ class _HomeScreenState extends State<HomeScreen> {
       // then, and bootstrap starts the session before ads become ready.
       bottomNavigationBar: ValueListenableBuilder<bool>(
         valueListenable: services.ads.readiness,
-        builder: (context, _, _) => BannerSlot(
-          ads: services.ads,
-          enabled: !services.session.isFirstSession,
+        builder: (context, _, _) => Column(
+          key: const Key('banner-area'),
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Divider(height: 1),
+            BannerSlot(
+              ads: services.ads,
+              enabled: !services.session.isFirstSession,
+            ),
+          ],
         ),
       ),
     );
@@ -158,7 +170,8 @@ class _EmptyState extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(32),
+        // Bottom padding keeps New plan >= 32 dp from the banner (C24).
+        padding: const EdgeInsets.fromLTRB(32, 32, 32, 48),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

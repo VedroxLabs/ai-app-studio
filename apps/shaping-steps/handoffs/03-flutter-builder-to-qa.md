@@ -56,3 +56,20 @@
 - `home_screen.dart`: `enabled: !services.session.isFirstSession` (no `isReady`), wrapped in a `ValueListenableBuilder` on `services.ads.readiness`. Reason: home is built before `StudioBootstrap` runs `session.start()`, and `PrefsSessionTracker` reports "first session" until then. Without the rebuild, returning users would still get `enabled: false` on home. Bootstrap starts the session before ads become ready, so the rebuild on readiness reads the correct value.
 - New test/banner_bootstrap_test.dart uses the real order (pump `StudioApp`, then `StudioBootstrap.run()`) with the real `PrefsSessionTracker` and mocked prefs. It checks: returning user gets 1 home banner; first session gets 0; consent denied gets 0; and 0 before bootstrap in each case. Verified: without the readiness rebuild, the returning-user test fails.
 - Commands (apps/shaping-steps/app): `flutter pub get` OK; `dart format --set-exit-if-changed lib test` 27 files, 0 changed; `flutter analyze` No issues found; `flutter test` 69 passed, 0 failed, 0 skipped. APK build not run locally (no Android SDK); needs the app-ci re-run.
+
+## Rework 3 (ship gates) (2026-12-02): compliance defect 1 + legal defect 2
+- Compliance C24 (banner spacing):
+  - Plan result: the banner is out of the pinned bar. That bar now holds only Save plan / Start working, with a top Divider and 24 dp top padding. The banner (`Key('result-banner-area')`) sits in the scrolling content after the Stitch check card: 24 dp, Divider, 24 dp, banner, 24 dp, then "Row by row".
+  - New plan: scroll bottom padding is 40 dp, and the bottom area is a Divider plus the banner (`Key('banner-area')`).
+  - Home: the FAB has an extra 16 dp of bottom padding (32 dp in total above the banner), and the bottom area is a Divider plus the banner. The empty state has 48 dp of bottom padding. The readiness rebuild and first-session rule from Rework 2 are unchanged.
+- New test/ad_spacing_test.dart runs on a 360x640 dp phone at 1.0x and 1.3x text and checks:
+  - Home: FAB to banner >= 32 dp.
+  - Empty home: New plan button to banner >= 32 dp.
+  - New plan, scrolled to the end: Make plan to banner >= 32 dp.
+  - Plan result: the banner is not inside the action bar and is inside the ListView. Check card to banner >= 24 dp, with a Divider between them. Banner to the next item >= 24 dp. List bottom edge to the pinned buttons >= 24 dp, so a scrolled banner is never closer than that.
+- Legal (Material Icons CC BY 4.0):
+  - `Strings.creditsBody` now says "Icons: Material Icons by Google, licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0)".
+  - `main.dart` calls `registerStudioLicenses()` before `runApp`.
+  - New test in test/studio_policy_test.dart checks that the LicenseRegistry has a "Material Icons" entry and that the credits text includes it.
+- Store screenshots regenerated (`flutter test test_store/store_screenshots_test.dart --update-goldens`). Changed: 01-plans, 02-new-plan, 03-plan-result, 05-across-a-row, 06-buttonholes. Unchanged: 04-work-mode and feature-graphic. Re-run without `--update-goldens` passes.
+- Commands (apps/shaping-steps/app): `flutter pub get` OK; `dart format --set-exit-if-changed lib test` 0 changed; `flutter analyze` No issues found; `flutter test` 78 passed, 0 failed, 0 skipped (includes QA's dark-mode test). APK not built locally; needs the app-ci re-run.
