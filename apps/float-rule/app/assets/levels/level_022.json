@@ -1,0 +1,30 @@
+{
+  "id": 22,
+  "pack": 2,
+  "name": "Twig & Bird",
+  "rows": 8,
+  "stitches": 12,
+  "floatLimit": 2,
+  "round": false,
+  "clues": [4,8,8,6,5,4,6,4],
+  "anchors": [
+    "C------M----",
+    "------C----M",
+    "-M-----M-C--",
+    "-M-M-M-M-M-M",
+    "-C-C-M--C--C",
+    "-M--C--C-C--",
+    "-M-M-M-M-M-M",
+    "C------M----"
+  ],
+  "solution": [
+    "CMMCMMCMMCMM",
+    "CCMCCMCCMCCM",
+    "CMCCMCCMCCMC",
+    "CMCMCMCMCMCM",
+    "MCMCMMCMCMMC",
+    "MMCMCMMCMCMM",
+    "CMCMCMCMCMCM",
+    "CMMCMMCMMCMM"
+  ]
+}

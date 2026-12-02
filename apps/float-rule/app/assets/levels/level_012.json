@@ -1,0 +1,30 @@
+{
+  "id": 12,
+  "pack": 1,
+  "name": "Cross & Diamond",
+  "rows": 8,
+  "stitches": 9,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [7,2,7,3,5,5,5,3],
+  "anchors": [
+    "-M--C----",
+    "----M--C-",
+    "-M---M---",
+    "C--C--C-M",
+    "-MCM-M-MC",
+    "--MMM---M",
+    "-M-M-M-M-",
+    "C--C--C--"
+  ],
+  "solution": [
+    "CMCCCMCCC",
+    "MMMCMMMCM",
+    "CMCCCMCCC",
+    "CMMCMMCMM",
+    "CMCMCMCMC",
+    "CCMMMCCCM",
+    "CMCMCMCMC",
+    "CMMCMMCMM"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": 37,
+  "pack": 2,
+  "name": "Twig & Fern",
+  "rows": 10,
+  "stitches": 12,
+  "floatLimit": 2,
+  "round": false,
+  "clues": [4,8,8,6,6,6,8,4,8,6],
+  "anchors": [
+    "C------M----",
+    "-M--M-----M-",
+    "----C------M",
+    "-M--MM--CC-M",
+    "MM--C-MM-M--",
+    "C-CC--C-CC--",
+    "-----M-----M",
+    "--M----C-M--",
+    "------C----M",
+    "--C-MM--MM-C"
+  ],
+  "solution": [
+    "CMMCMMCMMCMM",
+    "CMCCMCCMCCMC",
+    "CCMCCMCCMCCM",
+    "CMCCMMCMCCMM",
+    "MMCMCCMMCMCC",
+    "CMCCMMCMCCMM",
+    "CCMCCMCCMCCM",
+    "MCMMCMMCMMCM",
+    "CCMCCMCCMCCM",
+    "MMCCMMCCMMCC"
+  ]
+}

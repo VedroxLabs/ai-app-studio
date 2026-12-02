@@ -1,0 +1,28 @@
+{
+  "id": 9,
+  "pack": 1,
+  "name": "Rain & Bird",
+  "rows": 7,
+  "stitches": 8,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [6,6,6,6,3,3,4],
+  "anchors": [
+    "M----C--",
+    "----C--M",
+    "--M---M-",
+    "-M--C--C",
+    "--C-C--C",
+    "C-MCMC--",
+    "--CC--CC"
+  ],
+  "solution": [
+    "MCCCMCCC",
+    "CCCMCCCM",
+    "CCMCCCMC",
+    "CMCCCMCC",
+    "MMCMCMMC",
+    "CMMCMCMM",
+    "MMCCMMCC"
+  ]
+}

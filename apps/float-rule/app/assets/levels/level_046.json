@@ -1,0 +1,32 @@
+{
+  "id": 46,
+  "pack": 3,
+  "name": "Leaf",
+  "rows": 9,
+  "stitches": 12,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [6,6,6,9,6,6,6,9,8],
+  "anchors": [
+    "C--CC--CC--C",
+    "MM--MM--MM--",
+    "M--MM--MM--M",
+    "---M-----C--",
+    "M--MM--MM--M",
+    "MM--MM--MM--",
+    "-MM--MM--MM-",
+    "------M----C",
+    "--M--M--M--M"
+  ],
+  "solution": [
+    "CMMCCMMCCMMC",
+    "MMCCMMCCMMCC",
+    "MCCMMCCMMCCM",
+    "CCCMCCCMCCCM",
+    "MCCMMCCMMCCM",
+    "MMCCMMCCMMCC",
+    "CMMCCMMCCMMC",
+    "CCMCCCMCCCMC",
+    "CCMCCMCCMCCM"
+  ]
+}

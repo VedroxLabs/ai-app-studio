@@ -1,0 +1,30 @@
+{
+  "id": 53,
+  "pack": 3,
+  "name": "Rain III",
+  "rows": 8,
+  "stitches": 16,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [4,4,4,4,12,12,12,12],
+  "anchors": [
+    "----C---C------M",
+    "---M---M-----C--",
+    "----M-C------M--",
+    "-----M------M-M-",
+    "-C-----M--C-----",
+    "------M-----C--C",
+    "C--C-----M------",
+    "--C------C-----C"
+  ],
+  "solution": [
+    "CMMMCMMMCMMMCMMM",
+    "MCMMMCMMMCMMMCMM",
+    "MMCMMMCMMMCMMMCM",
+    "MMMCMMMCMMMCMMMC",
+    "CCCMCCCMCCCMCCCM",
+    "CCMCCCMCCCMCCCMC",
+    "CMCCCMCCCMCCCMCC",
+    "MCCCMCCCMCCCMCCC"
+  ]
+}

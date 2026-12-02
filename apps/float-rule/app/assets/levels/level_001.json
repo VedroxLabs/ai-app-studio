@@ -1,0 +1,23 @@
+{
+  "id": 1,
+  "pack": 1,
+  "name": "Pine",
+  "rows": 4,
+  "stitches": 6,
+  "floatLimit": 6,
+  "round": false,
+  "clues": [4,3,2,4],
+  "anchors": [
+    "M--M-C",
+    "CC---C",
+    "--C-CM",
+    "MC-M--"
+  ],
+  "solution": [
+    "MCCMCC",
+    "CCMMMC",
+    "MMCMCM",
+    "MCCMCC"
+  ],
+  "tutorial": "count"
+}

@@ -1,0 +1,30 @@
+{
+  "id": 52,
+  "pack": 3,
+  "name": "Lattice & Seed II",
+  "rows": 8,
+  "stitches": 16,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [4,8,4,8,4,4,12,12],
+  "anchors": [
+    "----M------CM---",
+    "C-C-C-C-C-C-C-C-",
+    "--M------C-M----",
+    "C-C-C-C-C-C-C-C-",
+    "----M-----C----M",
+    "CM-------M------",
+    "------C-M------C",
+    "C------C-----C--"
+  ],
+  "solution": [
+    "MMMCMMMCMMMCMMMC",
+    "CMCMCMCMCMCMCMCM",
+    "MCMMMCMMMCMMMCMM",
+    "CMCMCMCMCMCMCMCM",
+    "MMCMMMCMMMCMMMCM",
+    "CMMMCMMMCMMMCMMM",
+    "MCCCMCCCMCCCMCCC",
+    "CCMCCCMCCCMCCCMC"
+  ]
+}

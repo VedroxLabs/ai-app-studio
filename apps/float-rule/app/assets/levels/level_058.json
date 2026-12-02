@@ -1,0 +1,32 @@
+{
+  "id": 58,
+  "pack": 3,
+  "name": "Cross II",
+  "rows": 9,
+  "stitches": 16,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [12,4,12,4,12,4,12,4,12],
+  "anchors": [
+    "---C--C-----C---",
+    "------M----C---C",
+    "-M------C------C",
+    "---C--M------M--",
+    "----C---C----M--",
+    "---C----M-----M-",
+    "-----M------C--C",
+    "---C-----M--M---",
+    "C-------C----M--"
+  ],
+  "solution": [
+    "CMCCCMCCCMCCCMCC",
+    "MMMCMMMCMMMCMMMC",
+    "CMCCCMCCCMCCCMCC",
+    "MMMCMMMCMMMCMMMC",
+    "CMCCCMCCCMCCCMCC",
+    "MMMCMMMCMMMCMMMC",
+    "CMCCCMCCCMCCCMCC",
+    "MMMCMMMCMMMCMMMC",
+    "CMCCCMCCCMCCCMCC"
+  ]
+}

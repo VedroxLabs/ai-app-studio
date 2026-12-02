@@ -1,0 +1,34 @@
+{
+  "id": 35,
+  "pack": 2,
+  "name": "Ladder & Moss II",
+  "rows": 10,
+  "stitches": 12,
+  "floatLimit": 2,
+  "round": false,
+  "clues": [4,8,4,4,8,4,8,6,6,4],
+  "anchors": [
+    "------M----C",
+    "-M-----M--M-",
+    "-----C-----C",
+    "C-----C-----",
+    "M----C------",
+    "--M--M----C-",
+    "M------C----",
+    "-C-C-C-C-C-C",
+    "-M-M-M-M-M-M",
+    "C-----C-----"
+  ],
+  "solution": [
+    "MMCMMCMMCMMC",
+    "CMCCMCCMCCMC",
+    "MMCMMCMMCMMC",
+    "CMMCMMCMMCMM",
+    "MCCMCCMCCMCC",
+    "MCMMCMMCMMCM",
+    "MCCMCCMCCMCC",
+    "MCMCMCMCMCMC",
+    "CMCMCMCMCMCM",
+    "CMMCMMCMMCMM"
+  ]
+}

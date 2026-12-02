@@ -1,0 +1,34 @@
+{
+  "id": 20,
+  "pack": 1,
+  "name": "Twig & Ripple",
+  "rows": 10,
+  "stitches": 10,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [3,7,6,5,5,4,6,6,3,2],
+  "anchors": [
+    "--C--C--C-",
+    "-M--M--M--",
+    "M--M--M--M",
+    "--CC-C--CC",
+    "C--CC-C--C",
+    "-C--CC-C--",
+    "M--M-M--M-",
+    "--M-M--M-M",
+    "C----M--C-",
+    "---M----M-"
+  ],
+  "solution": [
+    "MMCMMCMMCM",
+    "CMCCMCCMCC",
+    "MCCMCCMCCM",
+    "MMCCMCMMCC",
+    "CMMCCMCMMC",
+    "MCMMCCMCMM",
+    "MCCMCMCCMC",
+    "CCMCMCCMCM",
+    "CMMMCMMMCM",
+    "MMCMMMCMMM"
+  ]
+}

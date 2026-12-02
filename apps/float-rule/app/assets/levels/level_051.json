@@ -1,0 +1,30 @@
+{
+  "id": 51,
+  "pack": 3,
+  "name": "Fir & Cross",
+  "rows": 8,
+  "stitches": 16,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [4,12,8,4,12,4,4,4],
+  "anchors": [
+    "--M-----C------M",
+    "C------C------M-",
+    "-C-C-C-C-C-C-C-C",
+    "------M--C-----M",
+    "C-C------C------",
+    "-C-----M-----C--",
+    "------M-------MC",
+    "-C------M---M---"
+  ],
+  "solution": [
+    "CMMMCMMMCMMMCMMM",
+    "CCMCCCMCCCMCCCMC",
+    "MCMCMCMCMCMCMCMC",
+    "MCMMMCMMMCMMMCMM",
+    "CCCMCCCMCCCMCCCM",
+    "MCMMMCMMMCMMMCMM",
+    "MMMCMMMCMMMCMMMC",
+    "MCMMMCMMMCMMMCMM"
+  ]
+}

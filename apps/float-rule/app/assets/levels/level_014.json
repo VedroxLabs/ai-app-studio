@@ -1,0 +1,30 @@
+{
+  "id": 14,
+  "pack": 1,
+  "name": "Flower & Seed",
+  "rows": 8,
+  "stitches": 9,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [4,6,3,6,4,2,2,3],
+  "anchors": [
+    "-C-C-C-C-",
+    "---MMM---",
+    "-C--C--CM",
+    "---MMM---",
+    "-C-C-C-CM",
+    "----M--C-",
+    "-C--M----",
+    "--C--C--C"
+  ],
+  "solution": [
+    "MCMCMCMCM",
+    "CCCMMMCCC",
+    "MCMMCMMCM",
+    "CCCMMMCCC",
+    "MCMCMCMCM",
+    "MMMCMMMCM",
+    "MCMMMCMMM",
+    "MMCMMCMMC"
+  ]
+}

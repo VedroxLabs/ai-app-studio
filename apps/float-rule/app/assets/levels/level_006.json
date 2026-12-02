@@ -1,0 +1,26 @@
+{
+  "id": 6,
+  "pack": 1,
+  "name": "Cross & Chain",
+  "rows": 6,
+  "stitches": 8,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [6,2,6,4,2,4],
+  "anchors": [
+    "-M---M--",
+    "--M----C",
+    "-M-C-M--",
+    "-CMC-C-C",
+    "---M--C-",
+    "-CMC-C-C"
+  ],
+  "solution": [
+    "CMCCCMCC",
+    "MMMCMMMC",
+    "CMCCCMCC",
+    "MCMCMCMC",
+    "MMCMMMCM",
+    "MCMCMCMC"
+  ]
+}

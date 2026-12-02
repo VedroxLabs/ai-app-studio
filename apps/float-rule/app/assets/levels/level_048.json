@@ -1,0 +1,32 @@
+{
+  "id": 48,
+  "pack": 3,
+  "name": "Rain & Pine",
+  "rows": 9,
+  "stitches": 12,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [3,3,3,3,6,4,6,8,4],
+  "anchors": [
+    "--M-----C---",
+    "---C------M-",
+    "----M-----C-",
+    "-C----M-----",
+    "-M-M-M-M-M-M",
+    "C--C--C--C--",
+    "CC---CCC---C",
+    "-M---M-M---M",
+    "C-M-MM-M-C--"
+  ],
+  "solution": [
+    "CMMMCMMMCMMM",
+    "MMMCMMMCMMMC",
+    "MMCMMMCMMMCM",
+    "MCMMMCMMMCMM",
+    "CMCMCMCMCMCM",
+    "CMMCMMCMMCMM",
+    "CCMMMCCCMMMC",
+    "CMCCCMCMCCCM",
+    "CMMCMMCMMCMM"
+  ]
+}

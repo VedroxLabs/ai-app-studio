@@ -1,0 +1,28 @@
+{
+  "id": 11,
+  "pack": 1,
+  "name": "Fir & Seed",
+  "rows": 7,
+  "stitches": 9,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [2,7,5,2,2,4,5],
+  "anchors": [
+    "----MM-C-",
+    "-M---M---",
+    "-M-M-M-M-",
+    "-C----M-M",
+    "---C---C-",
+    "MC-C-C-C-",
+    "-M-M-M-M-"
+  ],
+  "solution": [
+    "MMMCMMMCM",
+    "CMCCCMCCC",
+    "CMCMCMCMC",
+    "MCMMMCMMM",
+    "MMMCMMMCM",
+    "MCMCMCMCM",
+    "CMCMCMCMC"
+  ]
+}

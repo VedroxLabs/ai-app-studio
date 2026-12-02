@@ -1,0 +1,34 @@
+{
+  "id": 39,
+  "pack": 2,
+  "name": "Zigzag & Twig",
+  "rows": 10,
+  "stitches": 12,
+  "floatLimit": 2,
+  "round": false,
+  "clues": [6,6,6,6,4,8,8,8,4,4],
+  "anchors": [
+    "C-M-C-M-CC--",
+    "-CC-M-C--CC-",
+    "MM-C--C-MM--",
+    "-M-CC--C-MM-",
+    "-----C-----C",
+    "M-----M-----",
+    "--C-----CC--",
+    "M------C----",
+    "-C-----C-M--",
+    "----M------C"
+  ],
+  "solution": [
+    "CCMMCCMMCCMM",
+    "MCCMMCCMMCCM",
+    "MMCCMMCCMMCC",
+    "CMMCCMMCCMMC",
+    "MMCMMCMMCMMC",
+    "MCCMCCMCCMCC",
+    "CMCCMCCMCCMC",
+    "MCCMCCMCCMCC",
+    "MCMMCMMCMMCM",
+    "MMCMMCMMCMMC"
+  ]
+}

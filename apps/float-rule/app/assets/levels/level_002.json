@@ -1,0 +1,23 @@
+{
+  "id": 2,
+  "pack": 1,
+  "name": "Fir",
+  "rows": 4,
+  "stitches": 6,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [1,4,3,4],
+  "anchors": [
+    "--C---",
+    "MCCC--",
+    "M-MCM-",
+    "--M--M"
+  ],
+  "solution": [
+    "MMCMMM",
+    "MCCCMC",
+    "MCMCMC",
+    "CCMCCM"
+  ],
+  "tutorial": "float"
+}

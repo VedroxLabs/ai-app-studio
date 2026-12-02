@@ -1,0 +1,32 @@
+{
+  "id": 47,
+  "pack": 3,
+  "name": "Rain & Snowflake",
+  "rows": 9,
+  "stitches": 12,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [3,3,3,3,4,6,6,6,4],
+  "anchors": [
+    "---M-----C--",
+    "---M------C-",
+    "---C-----M--",
+    "C------M----",
+    "-C--C--C--C-",
+    "-C-C-C-C-C-C",
+    "CCC---CCC---",
+    "-C-C-C-C-C-C",
+    "-C--C--C--C-"
+  ],
+  "solution": [
+    "MCMMMCMMMCMM",
+    "MMCMMMCMMMCM",
+    "MMMCMMMCMMMC",
+    "CMMMCMMMCMMM",
+    "MCMMCMMCMMCM",
+    "MCMCMCMCMCMC",
+    "CCCMMMCCCMMM",
+    "MCMCMCMCMCMC",
+    "MCMMCMMCMMCM"
+  ]
+}

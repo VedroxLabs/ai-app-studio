@@ -1,0 +1,34 @@
+{
+  "id": 50,
+  "pack": 3,
+  "name": "Cross & Checks",
+  "rows": 10,
+  "stitches": 12,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [9,3,9,3,9,3,6,6,6,6],
+  "anchors": [
+    "--M----C----",
+    "C-----M-----",
+    "------M----C",
+    "----C-----M-",
+    "-C----M-----",
+    "----C-----M-",
+    "--CC--CC--CC",
+    "--MM--MM--MM",
+    "CC---CCC---C",
+    "-M-M-M-M-M-M"
+  ],
+  "solution": [
+    "CCMCCCMCCCMC",
+    "CMMMCMMMCMMM",
+    "CCMCCCMCCCMC",
+    "CMMMCMMMCMMM",
+    "CCMCCCMCCCMC",
+    "CMMMCMMMCMMM",
+    "MMCCMMCCMMCC",
+    "CCMMCCMMCCMM",
+    "CCMMMCCCMMMC",
+    "CMCMCMCMCMCM"
+  ]
+}

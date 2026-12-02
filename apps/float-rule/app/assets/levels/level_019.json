@@ -1,0 +1,34 @@
+{
+  "id": 19,
+  "pack": 1,
+  "name": "Leaf & Checks",
+  "rows": 10,
+  "stitches": 10,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [5,4,5,8,6,4,3,7,6,6],
+  "anchors": [
+    "-MM--MM--M",
+    "--CC--CC--",
+    "-CC--CC--C",
+    "---M--C---",
+    "--MM--MM--",
+    "--CC--CC--",
+    "M-C--C--C-",
+    "-M--M--M--",
+    "M--M--M--M",
+    "M--M--M--M"
+  ],
+  "solution": [
+    "CMMCCMMCCM",
+    "MMCCMMCCMM",
+    "MCCMMCCMMC",
+    "CCCMCCCMCC",
+    "CCMMCCMMCC",
+    "MMCCMMCCMM",
+    "MMCMMCMMCM",
+    "CMCCMCCMCC",
+    "MCCMCCMCCM",
+    "MCCMCCMCCM"
+  ]
+}

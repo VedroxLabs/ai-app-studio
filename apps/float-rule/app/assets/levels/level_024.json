@@ -1,0 +1,30 @@
+{
+  "id": 24,
+  "pack": 2,
+  "name": "Ladder & Zigzag",
+  "rows": 8,
+  "stitches": 12,
+  "floatLimit": 2,
+  "round": false,
+  "clues": [8,4,8,4,6,6,6,6],
+  "anchors": [
+    "M-----M-----",
+    "----M------C",
+    "M-----M-----",
+    "-----C-----C",
+    "CC--C-MM-C--",
+    "C--CC-M-C--C",
+    "MM--M-C-MM--",
+    "-CC--CC-M--M"
+  ],
+  "solution": [
+    "MCCMCCMCCMCC",
+    "MMCMMCMMCMMC",
+    "MCCMCCMCCMCC",
+    "MMCMMCMMCMMC",
+    "CCMMCCMMCCMM",
+    "CMMCCMMCCMMC",
+    "MMCCMMCCMMCC",
+    "MCCMMCCMMCCM"
+  ]
+}

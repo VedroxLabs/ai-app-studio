@@ -1,0 +1,32 @@
+{
+  "id": 34,
+  "pack": 2,
+  "name": "Ladder & Fern",
+  "rows": 9,
+  "stitches": 12,
+  "floatLimit": 2,
+  "round": false,
+  "clues": [4,8,4,8,4,8,6,6,6],
+  "anchors": [
+    "----M------C",
+    "M-----M-----",
+    "------M----C",
+    "-----M-----M",
+    "C----M------",
+    "-----M-----M",
+    "-MM-M--MM-M-",
+    "M--MM--CC-M-",
+    "-MM-M--MM--C"
+  ],
+  "solution": [
+    "MMCMMCMMCMMC",
+    "MCCMCCMCCMCC",
+    "MMCMMCMMCMMC",
+    "CCMCCMCCMCCM",
+    "CMMCMMCMMCMM",
+    "CCMCCMCCMCCM",
+    "CMMCMCCMMCMC",
+    "MCCMMCMCCMMC",
+    "CMMCMCCMMCMC"
+  ]
+}

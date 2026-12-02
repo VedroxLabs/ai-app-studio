@@ -1,0 +1,28 @@
+{
+  "id": 10,
+  "pack": 1,
+  "name": "Ladder & Lattice",
+  "rows": 7,
+  "stitches": 8,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [3,6,3,2,4,2,4],
+  "anchors": [
+    "C-MC--CM",
+    "--M--M--",
+    "C--C--C-",
+    "--C---C-",
+    "-C-C-C-C",
+    "C--M----",
+    "M-M-M-M-"
+  ],
+  "solution": [
+    "CMMCMMCM",
+    "CCMCCMCC",
+    "CMMCMMCM",
+    "MMCMMMCM",
+    "MCMCMCMC",
+    "CMMMCMMM",
+    "MCMCMCMC"
+  ]
+}

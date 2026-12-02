@@ -1,0 +1,32 @@
+{
+  "id": 57,
+  "pack": 3,
+  "name": "Cross & Lattice II",
+  "rows": 9,
+  "stitches": 16,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [12,4,12,4,8,4,8,4,4],
+  "anchors": [
+    "-----C-M------C-",
+    "----M--M-----C--",
+    "---M----C-----C-",
+    "----C------M---M",
+    "-C-C-C-C-C-C-C-C",
+    "-M----C-----M---",
+    "-C-C-C-C-C-C-C-C",
+    "--C--M------M---",
+    "C---C----M------"
+  ],
+  "solution": [
+    "CCCMCCCMCCCMCCCM",
+    "MCMMMCMMMCMMMCMM",
+    "CCCMCCCMCCCMCCCM",
+    "CMMMCMMMCMMMCMMM",
+    "MCMCMCMCMCMCMCMC",
+    "MMCMMMCMMMCMMMCM",
+    "MCMCMCMCMCMCMCMC",
+    "MMCMMMCMMMCMMMCM",
+    "CMMMCMMMCMMMCMMM"
+  ]
+}

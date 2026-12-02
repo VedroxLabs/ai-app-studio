@@ -1,0 +1,34 @@
+{
+  "id": 59,
+  "pack": 3,
+  "name": "Cross & Seed II",
+  "rows": 10,
+  "stitches": 16,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [12,4,12,12,12,12,12,4,4,8],
+  "anchors": [
+    "--C-C------C----",
+    "---C---C----M---",
+    "---C----C----M--",
+    "--C---C----M----",
+    "---C--C-----C---",
+    "M---M-----C-----",
+    "---C-----C--C---",
+    "---M----C--M----",
+    "M-C------M------",
+    "M-M-M-M-M-M-M-M-"
+  ],
+  "solution": [
+    "CMCCCMCCCMCCCMCC",
+    "MMMCMMMCMMMCMMMC",
+    "CMCCCMCCCMCCCMCC",
+    "CCCMCCCMCCCMCCCM",
+    "CMCCCMCCCMCCCMCC",
+    "MCCCMCCCMCCCMCCC",
+    "CCMCCCMCCCMCCCMC",
+    "CMMMCMMMCMMMCMMM",
+    "MMCMMMCMMMCMMMCM",
+    "MCMCMCMCMCMCMCMC"
+  ]
+}

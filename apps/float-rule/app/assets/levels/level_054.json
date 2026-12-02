@@ -1,0 +1,30 @@
+{
+  "id": 54,
+  "pack": 3,
+  "name": "Fir & Chain",
+  "rows": 8,
+  "stitches": 16,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [12,4,8,8,4,8,12,12],
+  "anchors": [
+    "--C---C------M--",
+    "---C---C----M---",
+    "-C-C-C-C-C-C-C-C",
+    "C-C-C-C-C-C-C-C-",
+    "---M-----C--M---",
+    "-M-M-M-M-M-M-M-M",
+    "------C----M---M",
+    "-M-----C---C----"
+  ],
+  "solution": [
+    "CMCCCMCCCMCCCMCC",
+    "MMMCMMMCMMMCMMMC",
+    "MCMCMCMCMCMCMCMC",
+    "CMCMCMCMCMCMCMCM",
+    "MCMMMCMMMCMMMCMM",
+    "CMCMCMCMCMCMCMCM",
+    "CCCMCCCMCCCMCCCM",
+    "CMCCCMCCCMCCCMCC"
+  ]
+}

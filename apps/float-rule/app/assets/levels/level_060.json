@@ -1,0 +1,34 @@
+{
+  "id": 60,
+  "pack": 3,
+  "name": "Fir & Seed II",
+  "rows": 10,
+  "stitches": 16,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [4,12,8,4,4,4,4,12,4,8],
+  "anchors": [
+    "--C----M---M----",
+    "MC-------C------",
+    "-C-C-C-C-C-C-C-C",
+    "--M--M------C---",
+    "----M---M-----C-",
+    "-M----C-----M---",
+    "---M------M-C---",
+    "-----C--C------C",
+    "-----M-M------M-",
+    "-M-M-M-M-M-M-M-M"
+  ],
+  "solution": [
+    "MMCMMMCMMMCMMMCM",
+    "MCCCMCCCMCCCMCCC",
+    "MCMCMCMCMCMCMCMC",
+    "CMMMCMMMCMMMCMMM",
+    "MMCMMMCMMMCMMMCM",
+    "MMCMMMCMMMCMMMCM",
+    "CMMMCMMMCMMMCMMM",
+    "CCMCCCMCCCMCCCMC",
+    "CMMMCMMMCMMMCMMM",
+    "CMCMCMCMCMCMCMCM"
+  ]
+}

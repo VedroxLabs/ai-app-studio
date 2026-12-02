@@ -1,0 +1,30 @@
+{
+  "id": 25,
+  "pack": 2,
+  "name": "Ladder & Ring",
+  "rows": 8,
+  "stitches": 12,
+  "floatLimit": 2,
+  "round": false,
+  "clues": [8,4,8,6,6,6,6,4],
+  "anchors": [
+    "----C------M",
+    "C-----C-----",
+    "------C----M",
+    "-MM--MM-C-M-",
+    "-CC-M--MM--M",
+    "-CC-M--MM-C-",
+    "-MM--M-CC--C",
+    "C-----C-----"
+  ],
+  "solution": [
+    "CCMCCMCCMCCM",
+    "CMMCMMCMMCMM",
+    "CCMCCMCCMCCM",
+    "CMMCCMMCCMMC",
+    "MCCMMCCMMCCM",
+    "MCCMMCCMMCCM",
+    "CMMCCMMCCMMC",
+    "CMMCMMCMMCMM"
+  ]
+}
