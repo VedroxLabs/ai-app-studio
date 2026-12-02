@@ -65,6 +65,8 @@ class _PlayScreenState extends State<PlayScreen> {
   }
 
   void _onSolved() {
+    // The chart is done: no rewarded ad may land on the reveal or on Next.
+    _cancelRewarded();
     _stars = _game.puzzle.stars;
     ctx.store.recordResult(level.id, _stars);
     ctx.adBreaks.levelCompleted();
@@ -78,8 +80,18 @@ class _PlayScreenState extends State<PlayScreen> {
   /// disabled meanwhile, so no second sheet or request can start.
   final ValueNotifier<bool> _adLoading = ValueNotifier<bool>(false);
 
+  final GlobalKey _controlsKey = GlobalKey();
+
+  /// Ends an in-flight rewarded request before its ad loads (a no-op if
+  /// none, or if the ad is already on screen). The request then completes
+  /// with [RewardedResult.cancelled] and any late load is discarded.
+  void _cancelRewarded() {
+    ctx.services.ads.cancelRewarded();
+  }
+
   @override
   void dispose() {
+    _cancelRewarded();
     _adLoading.dispose();
     super.dispose();
   }
@@ -158,18 +170,41 @@ class _PlayScreenState extends State<PlayScreen> {
     }
     if (!mounted) return;
     if (outcome == RewardedResult.unavailable) {
-      // Floats above the Undo/Hint bar so it never covers the buttons.
+      // Floats just above the Undo/Hint bar, measured, so it never covers
+      // the buttons at any text size or nav-bar inset.
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text(Strings.noAdAvailable),
+        SnackBar(
+          content: const Text(Strings.noAdAvailable),
           behavior: SnackBarBehavior.floating,
-          margin: EdgeInsets.fromLTRB(16, 0, 16, 88),
+          margin: EdgeInsets.fromLTRB(16, 0, 16, _snackBarBottom()),
         ),
       );
     }
   }
 
+  /// Space from the bottom of the screen to just above the controls bar.
+  double _snackBarBottom() {
+    final box = _controlsKey.currentContext?.findRenderObject() as RenderBox?;
+    final screen = MediaQuery.sizeOf(context).height;
+    if (box == null || !box.hasSize) {
+      return 88 + MediaQuery.paddingOf(context).bottom;
+    }
+    final top = box.localToGlobal(Offset.zero).dy;
+    return screen - top + 8;
+  }
+
+  void _levels() {
+    _cancelRewarded();
+    Navigator.of(context).pop();
+  }
+
+  void _restart() {
+    _cancelRewarded();
+    _game.restart();
+  }
+
   Future<void> _next() async {
+    _cancelRewarded();
     // Natural break: the only interstitial placement in the game.
     await ctx.adBreaks.beforeNextLevel();
     if (!mounted) return;
@@ -188,6 +223,32 @@ class _PlayScreenState extends State<PlayScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // While a rewarded ad loads the screen is modal: the board and every
+    // action are blocked, and back (system or AppBar) acts as Cancel.
+    return ValueListenableBuilder<bool>(
+      valueListenable: _adLoading,
+      builder: (context, loading, child) => PopScope(
+        canPop: !loading,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop && loading) _cancelLoading();
+        },
+        child: Stack(
+          children: [
+            child!,
+            if (loading) _AdLoadingOverlay(onCancel: _cancelLoading),
+          ],
+        ),
+      ),
+      child: _buildScaffold(context),
+    );
+  }
+
+  void _cancelLoading() {
+    _cancelRewarded();
+    if (mounted) _adLoading.value = false;
+  }
+
+  Widget _buildScaffold(BuildContext context) {
     final overlay = _overlay;
     return Scaffold(
       appBar: AppBar(
@@ -206,7 +267,7 @@ class _PlayScreenState extends State<PlayScreen> {
               key: const Key('restart'),
               tooltip: Strings.restart,
               icon: const Icon(Icons.restart_alt),
-              onPressed: _game.puzzle.solved ? null : _game.restart,
+              onPressed: _game.puzzle.solved ? null : _restart,
             ),
           ),
         ],
@@ -227,11 +288,12 @@ class _PlayScreenState extends State<PlayScreen> {
                     stars: _stars,
                     noHints: _game.puzzle.hintsUsed == 0,
                     noMistakes: _game.puzzle.mistakes == 0,
-                    onLevels: () => Navigator.of(context).pop(),
+                    onLevels: _levels,
                     onNext: _next,
                   )
                 else
                   _Controls(
+                    key: _controlsKey,
                     game: _game,
                     ctx: ctx,
                     adLoading: _adLoading,
@@ -247,6 +309,53 @@ class _PlayScreenState extends State<PlayScreen> {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Full-screen "Loading ad…" state with Cancel. Covers the AppBar too, so
+/// nothing else can be tapped while the rewarded ad loads.
+class _AdLoadingOverlay extends StatelessWidget {
+  const _AdLoadingOverlay({required this.onCancel});
+
+  final VoidCallback onCancel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Positioned.fill(
+      child: Stack(
+        children: [
+          const ModalBarrier(dismissible: false, color: Color(0x99000000)),
+          Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Card(
+                key: const Key('ad-loading'),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const CircularProgressIndicator(),
+                      const SizedBox(height: 16),
+                      Text(
+                        Strings.loadingAd,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 12),
+                      TextButton(
+                        key: const Key('cancel-ad'),
+                        onPressed: onCancel,
+                        child: const Text(Strings.cancel),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -286,6 +395,7 @@ class _Badges extends StatelessWidget {
 
 class _Controls extends StatelessWidget {
   const _Controls({
+    super.key,
     required this.game,
     required this.ctx,
     required this.adLoading,

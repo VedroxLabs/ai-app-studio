@@ -27,6 +27,7 @@ class Strings {
       'Hints are used up. Keep solving with logic: count the gaps.';
   static const String watchAd = 'Watch ad';
   static const String loadingAd = 'Loading ad…';
+  static const String cancel = 'Cancel';
   static const String noAdAvailable =
       'No ad available right now, try again later';
   static const String notNow = 'Not now';
