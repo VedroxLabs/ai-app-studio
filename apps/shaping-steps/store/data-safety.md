@@ -81,7 +81,18 @@ collection). The privacy policy discloses it.
 - `store/privacy-policy.md`: same four SDK data types, no developer collection, local
   storage, deletion route, consent wording (declining personalised ads can still mean limited
   ads), and the US-state sale/share section (HUMAN REVIEW REQUIRED).
-- Manifest permissions: **unverified.** Expected from the ads SDK: `INTERNET`,
-  `ACCESS_NETWORK_STATE`, `com.google.android.gms.permission.AD_ID` (possibly also
-  `ACCESS_ADSERVICES_*` and androidx.work entries). The verified list comes from the CI
-  merged-manifest output (compliance Defect 3), and then this line is updated.
+- Manifest permissions, **verified** from the release APK merged manifest (`apkanalyzer
+  manifest permissions`, CI run 46811267813, job `release-manifest (shaping-steps)`, sha
+  d5d1d6e; recorded in `gates/qa.md` "Release manifest"). There are 9 permissions, all merged
+  from libraries (Google Mobile Ads / Play services and their androidx dependencies), and
+  none declared by the app:
+  `com.google.android.gms.permission.AD_ID`,
+  `com.vedroxlabs.shaping_steps.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (androidx.core
+  signature permission), `android.permission.INTERNET`,
+  `android.permission.FOREGROUND_SERVICE`, `android.permission.ACCESS_NETWORK_STATE`,
+  `android.permission.WAKE_LOCK`, `android.permission.ACCESS_ADSERVICES_AD_ID`,
+  `android.permission.ACCESS_ADSERVICES_ATTRIBUTION`,
+  `android.permission.ACCESS_ADSERVICES_TOPICS`. There are no typed `FOREGROUND_SERVICE_*`
+  permissions, and no `foregroundServiceType` appears anywhere in the merged manifest. None
+  of these change the Data safety answers above (compliance attempt 2, RP-10). Re-verify
+  when the SDK versions change.
