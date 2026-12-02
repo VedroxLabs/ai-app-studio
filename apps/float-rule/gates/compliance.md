@@ -4,15 +4,47 @@ app: float-rule
 verdict: PASS
 reviewer: compliance-gate
 date: 2026-12-02
-attempt: 1
+attempt: 2
 ---
 
 # Compliance gate: Float Rule
 
 ## Verdict
-**PASS (scoped to `ready-to-publish` only)**: all 60 items pass or are n/a with a reason, checked against the app at 39cbbe7 (no shipped code changed after the QA-verified b4e880e) and the store package committed by growth-publisher in cf907b2. The code, the merged release manifest, Data safety, the privacy policy and the listing agree with each other. This is **not** a release approval. Uploading to any Play track needs a new compliance attempt against the signed release AAB, with RP-1 to RP-9 evidenced (same scope as `apps/yarn-runway/gates/compliance.md` and the 2026-12-02 decision-log entry).
+**PASS (scoped to `ready-to-publish` only), attempt 2 at dedd50a (app code as QA-verified at 4fae284)**: the handoff 05/06 changes (new rewarded-offer text, scrollable out-of-hints sheet, corrected `hintsLater` text, colour-blind clue colour, regenerated levels, refreshed listing and screenshots) change no ad placement, no ad gating, no SDK, no permission and no data flow. The opt-in flow is intact, and the listing, Data safety and policy are still consistent. Attempt 1 follows: all 60 items pass or are n/a with a reason, checked against the app at 39cbbe7 (no shipped code changed after the QA-verified b4e880e) and the store package committed by growth-publisher in cf907b2. The code, the merged release manifest, Data safety, the privacy policy and the listing agree with each other. This is **not** a release approval. Uploading to any Play track needs a new compliance attempt against the signed release AAB, with RP-1 to RP-9 evidenced (same scope as `apps/yarn-runway/gates/compliance.md` and the 2026-12-02 decision-log entry).
 
-## Scope and code state
+## Attempt 2 re-check (2026-12-02)
+- **Scope:** head dedd50a (QA attempt 4 PASS at 4fae284; c051486 listing and screenshot refresh; uniqueness attempt 3). The working tree is clean apart from this file.
+  - `git diff --stat cf907b2 HEAD` under `apps/float-rule/app/lib` touches only:
+    - `strings.dart` (offer and out-of-hints text; unused `hintsFull` removed)
+    - `play_screen.dart` (hint sheet layout)
+    - `board_component.dart` and `stitch_palette.dart` (clue colour per palette)
+    - `verifier.dart` (offline level-similarity check)
+  - Assets: 35 level files (`level_*.json` and `index.json`).
+- **No ad or permission change:**
+  - `git diff --stat b4e880e HEAD -- apps/float-rule/app/android apps/float-rule/app/pubspec.yaml apps/float-rule/app/pubspec.lock packages/studio_core` is empty, so the merged manifest inputs are identical to the CI-verified release manifest of attempt 1 (job 143252580561).
+  - app-ci run 46825245118 at 4fae284 skipped `release-manifest` and `release-guard` (dispatch-only, `app-ci.yml:186`). B11 to B13 therefore stand on the unchanged inputs. Build and emulator smoke tests on API 24 and API 34 succeeded.
+  - `git diff b4e880e HEAD -- apps/float-rule/app/lib | grep -E "ads|Ads|Banner|interstitial|Rewarded|google_mobile|session|adsAllowed"` finds nothing. `ad_breaks.dart`, `rewarded_hint.dart`, `pack_screen.dart`, `main.dart` and `progress_store.dart` are untouched. No new imports and no network.
+- **Ad-offer wording (C25, C30):** the new text "Watch an optional ad for another hint, or keep solving with logic. You can hold up to 5 hints." passes.
+  - It says plainly that it is an ad and optional, and states the reward and the cap. The no-ad path is presented as equal.
+  - There is no click incentive, and the button is still "Watch ad" with the video icon.
+- **Opt-in flow (C25):** unchanged in logic.
+  - The offer appears only with 0 hints, after L3, with ads ready, and below the cap (`canOfferRewardedHint`).
+  - "Not now" pops `false`. Dismissing the sheet (scrim tap, drag or back) pops `null`. Only "Watch ad" pops `true` and calls `requestRewarded`.
+  - The sheet now has `isScrollControlled` with a `SingleChildScrollView`, and an `OverflowBar` stacks the buttons. Both choices stay reachable at 1.3x text (QA `qa_hint_sheet_test`, 16 cases).
+  - The reward is still granted through `store.addHint`, and the no-fill SnackBar is unchanged.
+- **Attempt-1 note 1 is resolved:** `hintsLater` now reads "Hints are used up. Keep solving with logic: count the gaps." This is accurate, because hints are never regenerated.
+- **Listing (E47, F51–F60):**
+  - The title, short description (77/80), target audience (16–17, 18+), IARC and release notes are unchanged.
+  - Full description 2,537/4,000 (measured).
+  - The new hint sentence, "you can choose to watch an optional ad for another hint when one is available, holding up to 5", matches the code and the in-app text.
+  - The quoted motif names exist and are unique among the 60 level names: Fir L2, Rain & Moss L7, Pine & Leaf L20, Fir & Snowflake L13.
+  - The screenshot captions match the level files (L12 Lattice & Bird, L25 Twig & Moss, L45 Ripple & Cross II, L8 Ladder & Chain).
+  - The 7 screenshots are 1080x1920 RGB. I viewed `06-colour-blind.png`: a real Play screen, no ad slot, black clue numbers. The feature graphic and icon are unchanged.
+- **Data safety and policy (D31, D32):** `store/data-safety.md` and `store/privacy-policy.md` are unchanged since cf907b2. They are still accurate: no data type, SDK, permission, storage key or ad rule changed. The policy's rewarded description ("you may choose to watch a rewarded video ad to receive one hint ... 'Not now' closes the offer") still matches.
+- **Content (D37, E42, E46):** the regenerated levels have botanical and geometric names only (for example Wave & Pine, Ladder & Snowflake, Chain & Ring). There are 60 files with 60 unique names, and nothing aimed at children. QA re-ran `--verify` (OK).
+- All attempt-1 results below stand, except where they are updated by this section. Release preconditions RP-1 to RP-9 are unchanged.
+
+## Scope and code state (attempt 1)
 - HEAD is cf907b2 (growth-publisher: store files, screenshots, a screenshot harness and board update). `git diff --stat 39cbbe7 HEAD -- apps/float-rule/app/{lib,android,assets,pubspec.yaml,pubspec.lock} packages` is empty. The only app-tree addition is `app/test_store/store_screenshots_test.dart`, which sits outside `lib/` and is not compiled into the release.
 - `git diff b4e880e 39cbbe7` touches only `gates/qa.md`, so app-ci run 46820436214 (head b4e880e) is evidence for the current code.
 - `packages/studio_core` has no changes since c35dd1d, where yarn-runway's compliance verified consent and ads ordering. I re-read `bootstrap.dart` anyway.
@@ -188,7 +220,7 @@ Policy checks (2026-12-02):
 
 ### F. Store listing metadata
 51. [x] "Float Rule: Colourwork Logic" is 28/30 characters (en-US variant 27/30), with no stuffing, emoji or ALL CAPS.
-52. [x] Short description 77/80 (measured). Full description 2,535/4,000 (measured).
+52. [x] Short description 77/80 (measured). Full description 2,535/4,000 (measured; 2,537 at attempt 2).
 53. [x] No other brands or people in the metadata. The SDK vendor is named only in the policy and Data safety.
 54. [x] No ranking or price claims in the title or icon. "Free, with ads" appears only as a disclosure in the body (same as yarn-runway).
 55. [x] No testimonials.
@@ -226,7 +258,7 @@ Policy checks (2026-12-02):
 None.
 
 ## Notes
-1. **In-app copy inaccuracy (non-blocking, owner: game-builder, two-way door):** `Strings.hintsLater` reads "Hints come back as you play further. Try counting the gaps."
+1. **(Resolved in attempt 2, 17ace93.)** **In-app copy inaccuracy (non-blocking, owner: game-builder, two-way door):** `Strings.hintsLater` reads "Hints come back as you play further. Try counting the gaps."
    - The sheet shows this text when a player with 0 hints cannot be offered an ad: before L3, or when ads are not ready.
    - Nothing in the code regenerates hints. The only source is the rewarded ad (`addHint` has one caller), so for a player who never has ads ready (offline, or no consent possible) hints never come back.
    - This is not a Play policy or listing issue, because the listing only claims "You start with 3 hints", so it does not block.
@@ -239,4 +271,5 @@ None.
    - apkanalyzer permissions and target-sdk that match B11/A1 (download the artifact from an environment that can reach GitHub's blob storage, or print it in the log as now)
    - a passing `release_check.py`
    - fresh target-API and Data-safety policy checks
-7. **Commit:** this gate file is uncommitted. The Orchestrator commits it.
+7. **Commit:** the attempt-2 edits to this gate file are uncommitted. The Orchestrator commits them.
+8. **Outside float-rule (attempt 2):** 65100e4 re-encoded the yarn-runway and shaping-steps store PNGs to RGB (growth-publisher calls it lossless). Their compliance F56–F58 results cite PNG headers only, so this does not reopen them. A quick visual check is still prudent at their pre-upload compliance attempt.
