@@ -4,22 +4,22 @@ app: shaping-steps
 verdict: PASS
 reviewer: qa
 date: 2026-12-02
-attempt: 4
+attempt: 5
 ---
 
 # QA gate: Shaping Steps
 
 ## Verdict
-**PASS**: at d5d1d6e the attempt-3 defect is fixed. `BannerSlot` now keeps itself alive in lazy lists, and a QA regression test on the real Plan result screen shows no new banner request after 5 scroll cycles. Local checks are green, the APK and release APK build, the emulator smoke test passes on API 24 and 34, and every acceptance criterion passes.
+**PASS**: re-confirmed at c35dd1d after the studio_core `BannerSlot` inline-mode change (13a2c14). Home and New plan banners use the bottom-bar layout, with the 24 dp inset added below a full 320x50 ad. The Plan result banner is inline: no inset, full 50 dp box. Spacing tests still pass. The attempt-3 defect, fixed at d5d1d6e, stays fixed. `BannerSlot` now keeps itself alive in lazy lists, and a QA regression test on the real Plan result screen shows no new banner request after 5 scroll cycles. Local checks are green, the APK and release APK build, the emulator smoke test passes on API 24 and 34, and every acceptance criterion passes.
 
 ## Checklist results
 
 ### Automated (must be green)
-- [x] `dart format --set-exit-if-changed lib test`: 29 files, 0 changed
+- [x] `dart format --set-exit-if-changed lib test`: 30 files, 0 changed (at c35dd1d)
 - [x] `flutter analyze`: No issues found
-- [x] `flutter test`: 79 passed, 0 failed, 0 skipped (78 + QA's new `test/qa_banner_scroll_test.dart`). `flutter test test_store`: 2 passed
-- [x] `flutter build apk --debug` succeeds. CI link: https://github.com/VedroxLabs/ai-app-studio/actions/runs/46811267813 (workflow_dispatch at d5d1d6e, job `build (shaping-steps)` 143221851861 success)
-- [x] `app-ci` emulator smoke passes on API 24 and API 34: same run, `emulator-smoke (shaping-steps, 24)` 143223230988 and `(shaping-steps, 34)` 143223230970 both success
+- [x] `flutter test`: 80 passed, 0 failed, 0 skipped at c35dd1d (includes QA's `test/qa_banner_scroll_test.dart` and new `test/qa_banner_inset_test.dart`). `packages/studio_core`: 33 passed. `flutter test test_store`: 2 passed
+- [x] `flutter build apk --debug` succeeds. CI link at 13a2c14 (the studio_core change; c35dd1d only touches yarn-runway's gate file and board.md): https://github.com/VedroxLabs/ai-app-studio/actions/runs/46813881593 (PR app-ci, job `build (shaping-steps)` 143230643500 success). The PR app-ci run for c35dd1d (46814511943) was cancelled, superseded by a push of acce6b4. That commit only changes yarn-runway and gate docs; its app-ci run was in progress when this was written: https://github.com/VedroxLabs/ai-app-studio/actions/runs/46814895417. Earlier: https://github.com/VedroxLabs/ai-app-studio/actions/runs/46811267813 (workflow_dispatch at d5d1d6e, job `build (shaping-steps)` 143221851861 success)
+- [x] `app-ci` emulator smoke passes on API 24 and API 34: same run, `emulator-smoke (shaping-steps, 24)` 143223230988 and `(shaping-steps, 34)` 143223230970 both success (d5d1d6e). Not re-run for 13a2c14: the change is Dart layout only in `BannerSlot`, with no native, manifest or dependency change. The Orchestrator may re-dispatch before publish for belt-and-braces.
 
 ### Required tests exist
 - [x] App boots to the home screen: `test/app_test.dart`
@@ -37,7 +37,7 @@ attempt: 4
 - [x] Offline launch: local only; load-error message; corrupt or over-limit plans dropped
 - [x] Settings: privacy policy, privacy options, licences (Material Icons CC BY 4.0 registered and credited; tested)
 - [x] No placeholder text or debug UI. Golden-failure PNGs were removed and `/test_store/failures/` is gitignored (d5d1d6e)
-- [x] Ad placement (QA review): spacing per C24 (`ad_spacing_test.dart`); Work mode ad-free; Plan result banner kept alive in its lazy list (no scroll-driven refresh)
+- [x] Ad placement (QA review): spacing per C24 (`ad_spacing_test.dart`); Work mode ad-free; Plan result banner kept alive in its lazy list (no scroll-driven refresh). Inline mode (13a2c14), checked with a 24 dp bottom inset in `test/qa_banner_inset_test.dart`: Home and New plan `BannerSlot` resolve to the bottom-bar layout and see the 24 dp inset, so the frame is a 50 dp ad plus 24 dp below it (74 dp). Plan result resolves to inline, so the frame is exactly 50 dp with padding removed; the ad box is 320x50 in both modes. The spacing gaps come from fixed boxes outside the slot: the FAB sits above the bottom bar; the result has 24 dp + Divider + 24 dp above and 24 dp below the banner, plus 24 dp top padding on the pinned bar. A taller ad therefore does not shrink any gap, and `ad_spacing_test.dart` still passes
 
 ### Performance (games and heavy apps)
 - n/a Not a game or heavy app (attempt-2 benchmark: largest allowed plans 1–16 ms)
@@ -56,7 +56,7 @@ attempt: 4
 | 9 | App passes `checklists/qa-release.md` | PASS | this report |
 
 ## Evidence
-- Local, Flutter 3.50.1, at d5d1d6e (shaping-steps tree clean apart from the new QA test): format 0 changed; analyze clean; `flutter test` "+79: All tests passed!"; `flutter test test_store` "+2: All tests passed!"
+- Attempt 5 local run at c35dd1d (clean tree for shaping-steps apart from the new QA test): format 30 files / 0 changed; analyze clean; `flutter test` +80 passed; `test_store` +2; studio_core +33. Attempt 4 local run at d5d1d6e (shaping-steps tree clean apart from the new QA test): format 0 changed; analyze clean; `flutter test` "+79: All tests passed!"; `flutter test test_store` "+2: All tests passed!"
 - Diff 46265fe..d5d1d6e for shaping-steps:
   - `.gitignore` adds `/test_store/failures/`
   - 20 failure PNGs deleted
@@ -102,6 +102,6 @@ None.
 ## Notes
 - `lint { checkReleaseBuilds = false }` disables release lintVital for the app. It is an accepted workaround for the upstream `webview_flutter_android` lint crash. Analyzer and tests still gate Dart code. platform-core should remove it once upstream is fixed.
 - For compliance-gate: `AppConfig.privacyPolicyUrl` still defaults to `https://example.com/privacy` unless overridden at build time.
-- QA added `apps/shaping-steps/app/test/qa_banner_scroll_test.dart` (not committed) as the regression test for attempt-3 defect 1. `test/qa_dark_mode_test.dart` is unchanged.
+- `test/qa_banner_scroll_test.dart` (attempt 4) is committed. QA added `apps/shaping-steps/app/test/qa_banner_inset_test.dart` in attempt 5 (not committed). Release-manifest evidence from d5d1d6e still applies: there are no Android or dependency changes since. `test/qa_dark_mode_test.dart` is unchanged.
 - The working tree has uncommitted yarn-runway changes (not reviewed here; separate app).
 - Firebase Test Lab physical-device coverage: n/a until the Founder creates Firebase.
