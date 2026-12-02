@@ -66,6 +66,15 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - name: Cache Gradle downloads (avoids Maven Central 429 rate limits)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-flutter-${{ env.FLUTTER_VERSION }}-${{ hashFiles('**/android/**/*.gradle*', '**/android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-flutter-${{ env.FLUTTER_VERSION }}-
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -86,7 +95,12 @@ jobs:
           flutter pub get
           flutter analyze
           flutter test
-          flutter build apk --debug
+          for attempt in 1 2 3; do
+            flutter build apk --debug && break
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            echo "::warning::APK build attempt $attempt failed; retrying in $((attempt * 30)) s"
+            sleep $((attempt * 30))
+          done
       - name: AdMob test App ID is in the merged manifest
         working-directory: ${{ runner.temp }}/smoke
         run: |

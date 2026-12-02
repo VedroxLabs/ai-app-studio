@@ -36,4 +36,40 @@ void main() {
       expect((services.ads as FakeAdsService).bannersCreated, 0);
     },
   );
+
+  StudioServices prodSession() {
+    final base = fakeStudioServices();
+    return StudioServices(
+      consent: base.consent,
+      ads: base.ads,
+      analytics: base.analytics,
+      session: PrefsSessionTracker(),
+      privacyPolicyUrl: base.privacyPolicyUrl,
+    );
+  }
+
+  testWidgets('production session tracker: returning user gets the banner', (
+    tester,
+  ) async {
+    mockPreviousSessions(3);
+    final services = prodSession();
+    await tester.pumpWidget(StudioApp(services: services));
+    await tester.pumpAndSettle();
+    expect((services.ads as FakeAdsService).bannersCreated, 0);
+    await StudioBootstrap(services).run();
+    await tester.pumpAndSettle();
+    expect((services.ads as FakeAdsService).bannersCreated, 1);
+  });
+
+  testWidgets('production session tracker: fresh install shows no banner', (
+    tester,
+  ) async {
+    mockPreviousSessions(0);
+    final services = prodSession();
+    await tester.pumpWidget(StudioApp(services: services));
+    await tester.pumpAndSettle();
+    await StudioBootstrap(services).run();
+    await tester.pumpAndSettle();
+    expect((services.ads as FakeAdsService).bannersCreated, 0);
+  });
 }

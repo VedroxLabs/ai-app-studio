@@ -5,8 +5,8 @@ Updated by the Orchestrator every session. WIP limit: **3** apps between `spec` 
 
 | Slug | Kind | Stage | Owner agent | Blocked by | Gate attempts | Updated |
 |---|---|---|---|---|---|---|
-| shaping-steps | app (simple) | QA PASS (attempt 2) → ship gates | compliance-gate, uniqueness-auditor, legal-screen | – | 2 | 2026-12-02 |
-| yarn-runway | app (simple) | build done → QA | qa | – | 0 | 2026-12-02 |
+| shaping-steps | app (simple) | ship gates: uniqueness PASS, legal BLOCK, compliance pending | orchestrator | legal defects 1–3 | 2 | 2026-12-02 |
+| yarn-runway | app (simple) | QA PASS (attempt 2) → listing + ship gates | growth-publisher | – | 2 | 2026-12-02 |
 | float-rule | game | spec done → art + build | asset-art, game-builder | – | 0 | 2026-12-02 |
 
 ## Registry status values

@@ -1,0 +1,86 @@
+# Play Data safety answers: Shaping Steps (`shaping-steps`)
+
+Author: growth-publisher · Date: 2026-12-02 · Status: **draft (pre-gates)**. The
+compliance-gate verifies this file against the merged manifest and checklist items 14 and 31.
+
+Basis:
+- **Our code** collects nothing. There are no accounts, no network calls of our own and no
+  analytics backend. `studio_core`'s `DebugAnalyticsService` only prints in debug builds,
+  and no Firebase is included. Plans, progress, settings and the session counter are
+  stored locally in `shared_preferences`.
+- **Third-party SDKs that send data off the device:** Google Mobile Ads SDK
+  `play-services-ads` 25.5.0 (via `google_mobile_ads` 9.2.0) and Google UMP
+  `user-messaging-platform` 4.0.0.
+- The SDK data below follows Google's "Google Play data disclosure" page for the Mobile Ads
+  SDK, version 25.5.0 (developers.google.com/admob/android/privacy/play-data-disclosure,
+  read 2026-12-02). Google states that developers are solely responsible for their answers.
+  **Re-read that page whenever the SDK version changes.** The UMP SDK's own disclosure
+  page was not retrievable on 2026-12-02 (the link redirected to the Mobile Ads page). The
+  compliance-gate should confirm that UMP adds no data type beyond those listed here.
+
+## Section 1: Overview questions
+
+| Question | Answer |
+|---|---|
+| Does your app collect or share any of the required user data types? | **Yes** (through the Google Mobile Ads SDK) |
+| Is all of the user data collected by your app encrypted in transit? | **Yes** (Google: TLS for all Mobile Ads SDK data) |
+| Do you provide a way for users to request that their data is deleted? | **No.** We hold no user data. The ad data is held by Google, and users can reset or delete their advertising ID in Android settings. The privacy policy explains this and offers the support email for help. (The compliance-gate may switch this to "Yes" with the support email once #7 exists. Either way, it must match the policy.) |
+| Does your app allow users to create an account? | **No** |
+| Independent security review | Not done (optional) |
+| Committed to Play Families Policy | **No** (not in Families; target audience 13+) |
+
+## Section 2: Data types
+
+Mark these as both **Collected** and **Shared**. Google's disclosure says the SDK
+"automatically collects and shares" them, and the data goes to Google, a third party, not
+to us.
+
+| Play category → data type | Collected | Shared | Processed ephemerally? | Required or optional | Purposes |
+|---|---|---|---|---|---|
+| **Location** → Approximate location (from IP address) | Yes | Yes | No | Required | Advertising or marketing; Analytics; Fraud prevention, security and compliance |
+| **App activity** → App interactions (app launch, taps, ad/video views) | Yes | Yes | No | Required | Advertising or marketing; Analytics; Fraud prevention, security and compliance |
+| **App info and performance** → Crash logs | Yes | Yes | No | Required | Analytics; Fraud prevention, security and compliance; Advertising or marketing |
+| **App info and performance** → Diagnostics (launch time, hang rate, energy use) | Yes | Yes | No | Required | Analytics; Fraud prevention, security and compliance; Advertising or marketing |
+| **Device or other IDs** → Device or other IDs (Android advertising ID, app set ID) | Yes | Yes | No | Required | Advertising or marketing; Analytics; Fraud prevention, security and compliance |
+
+Notes on these answers:
+- "Required" is used because users cannot opt out of this SDK collection inside the App
+  outside consent regions. In EEA/UK/CH, ads (and so this collection) only start after UMP
+  consent. Declaring "Required" is the conservative choice.
+- Google's disclosure lists all three purposes for the SDK as a whole, not per data type. So
+  every purpose is declared for every type, which is also conservative.
+- Approximate location is declared even though the App requests no location permission.
+  Google says the SDK uses the IP address to estimate general location.
+
+## Data types NOT collected or shared
+
+| Category | Why not |
+|---|---|
+| Personal info (name, email, user IDs, address, phone, etc.) | No accounts and no forms that leave the device. Plan names stay local. *If a signed-in Google account is present on the device, Google's page says the SDK may collect "other identifiers related to signed-in accounts". That is covered by "Device or other IDs" above, not by Personal info. The compliance-gate should confirm this mapping.* |
+| Precise location | No location permission. |
+| Financial info, Health and fitness, Messages, Photos and videos, Audio, Files and docs, Calendar, Contacts | Not accessed. |
+| Web browsing | The App has no web content. The policy link opens the external browser via `url_launcher`. |
+| App activity → In-app search history, Installed apps, Other user-generated content, Other actions | Not collected. Plans are typed in, but they are stored only on the device. |
+
+## Local-only data (not "collected" under Play's definition: never leaves the device)
+
+| Data | Where | Deleted by |
+|---|---|---|
+| Plans (numbers, mode, craft, fabric, optional plan name) and progress | `shared_preferences` key `shaping_steps.plans` | Delete plan in the App, or uninstall |
+| Settings: terminology (US/UK), keep screen on | `shaping_steps.terminology`, `shaping_steps.keep_screen_on` | Uninstall |
+| Session count (no ads in first session) | `studio.session_count` | Uninstall |
+| UMP consent state | Stored on device by the UMP SDK | Settings → Privacy options to change; uninstall |
+
+**Open point for the compliance-gate:** the manifest does not set `android:allowBackup`, so
+Android Auto Backup is on by default. That means the local prefs can go into the user's own
+Google backup. Play's guidance treats user-controlled OS backup differently from collection
+by the developer. The privacy policy mentions it plainly. If the gate wants it excluded, the
+fix is an app-side manifest change by `flutter-builder` (`android:allowBackup="false"` or
+backup rules). This draft does not change app code.
+
+## Must stay consistent with
+- `store/privacy-policy.md`: same four SDK data types, no developer collection, local
+  storage, deletion route.
+- Manifest permissions: `INTERNET`, `ACCESS_NETWORK_STATE` and
+  `com.google.android.gms.permission.AD_ID`, merged from the ads SDK. The compliance-gate
+  confirms these with `apkanalyzer` on the release AAB.
