@@ -34,4 +34,4 @@ Play Console ($25, decision #15), AdMob, public policy hosting, support email an
 - H1-4, H1-6, H1-8: names accepted as-is ("Shaping Steps", "Yarn Runway", "Float Rule").
 - H2-1, H2-2: privacy-policy US-state sections approved as written.
 - H2-3: still open. It is done when AdMob is created, and is tracked as a release precondition.
-- H1-1/2/3/5/7: unclear whether the WIPO/TMview/USPTO searches were run. Confirmation was asked in the pilot thread. Legal stays BLOCK on these until answered.
+- H1-1/2/3/5/7: Founder will run the searches later (decision card, 13:17 UTC). Legal stays BLOCK until they report back.
