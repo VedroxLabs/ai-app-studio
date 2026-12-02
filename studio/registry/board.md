@@ -5,7 +5,7 @@ Updated by the Orchestrator every session. WIP limit: **3** apps between `spec` 
 
 | Slug | Kind | Stage | Owner agent | Blocked by | Gate attempts | Updated |
 |---|---|---|---|---|---|---|
-| shaping-steps | app (simple) | QA FAIL #1 → rework (over-rows perf) | flutter-builder | QA defect 1 | 1 | 2026-12-02 |
+| shaping-steps | app (simple) | QA PASS (attempt 2) → ship gates | compliance-gate, uniqueness-auditor, legal-screen | – | 2 | 2026-12-02 |
 | yarn-runway | app (simple) | build done → QA | qa | – | 0 | 2026-12-02 |
 | float-rule | game | spec done → art + build | asset-art, game-builder | – | 0 | 2026-12-02 |
 
