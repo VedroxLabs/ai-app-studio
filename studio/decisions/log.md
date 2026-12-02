@@ -11,3 +11,4 @@ escalation briefs (`YYYY-MM-DD-<topic>.md` in this folder).
 | 2026-12-02 | Declared Play target audience for the pilot apps is 16+ (not 13–15), to avoid CCPA opt-in for known under-16 users while apps carry AdMob | – | Orchestrator | apps/yarn-runway/store/listing.md |
 | 2026-12-02 | Compliance PASS covers `ready-to-publish` only; a new compliance run on the signed release bundle with release preconditions RP-1…RP-7 evidenced is required before any upload | 16 | Orchestrator | apps/shaping-steps/gates/compliance.md |
 | 2026-12-02 | shaping-steps legal gate waits only on Founder items H1 (WIPO/TMview searches) and H2 (first-release policy sign-off); not §6.4, no escalation | 11 | Orchestrator | studio/decisions/2026-12-02-founder-checklist-first-release.md |
+- 2026-12-02: Studio-wide rule: no interstitial anywhere in a user's first session (float-rule aligned with shaping-steps/yarn-runway). Float Rule phones locked to portrait; chart cells floor 24 dp.
