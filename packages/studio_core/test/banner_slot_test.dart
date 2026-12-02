@@ -109,4 +109,62 @@ void main() {
     await tester.pump();
     expect(ads.bannersCreated, 0);
   });
+
+  group('hideInFirstSession is evaluated lazily', () {
+    Widget slot(AdsService ads, SessionTracker session) => Directionality(
+      textDirection: TextDirection.ltr,
+      child: BannerSlot(ads: ads, session: session, hideInFirstSession: true),
+    );
+
+    Future<FakeAdsService> boot(
+      WidgetTester tester, {
+      required int previousSessions,
+    }) async {
+      mockPreviousSessions(previousSessions);
+      final ads = FakeAdsService();
+      final services = StudioServices(
+        consent: FakeConsentService(),
+        ads: ads,
+        analytics: RecordingAnalyticsService(),
+        session: PrefsSessionTracker(),
+        privacyPolicyUrl: 'https://example.com/privacy',
+      );
+      // Built before bootstrap: the real tracker still says "first session".
+      await tester.pumpWidget(slot(ads, services.session));
+      expect(services.session.isFirstSession, isTrue);
+      await StudioBootstrap(services).run();
+      await tester.pump();
+      return ads;
+    }
+
+    testWidgets('returning user gets a banner once bootstrap finishes', (
+      tester,
+    ) async {
+      final ads = await boot(tester, previousSessions: 2);
+      expect(ads.bannersCreated, 1);
+    });
+
+    testWidgets('first session stays hidden after bootstrap', (tester) async {
+      final ads = await boot(tester, previousSessions: 0);
+      expect(ads.isReady, isTrue);
+      expect(ads.bannersCreated, 0);
+    });
+
+    testWidgets('enabled: false still wins', (tester) async {
+      final ads = FakeAdsService();
+      await ads.initialize();
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: BannerSlot(
+            ads: ads,
+            enabled: false,
+            session: FakeSessionTracker(),
+            hideInFirstSession: true,
+          ),
+        ),
+      );
+      expect(ads.bannersCreated, 0);
+    });
+  });
 }

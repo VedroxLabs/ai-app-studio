@@ -18,8 +18,8 @@
 
 ## Asks of the receiver
 1. Recommended call-site change. Stop passing `isReady` in `enabled`, because `BannerSlot` now handles readiness itself:
-   - `lib/features/home/home_screen.dart`: `enabled: !services.session.isFirstSession,`
+   - `lib/features/home/home_screen.dart`: **update (later the same day):** do not use `enabled: !services.session.isFirstSession`. The session tracker is not started yet when home is built. Use `BannerSlot(ads: services.ads, session: services.session, hideInFirstSession: true)`, which reads the session when ads become ready. The `ValueListenableBuilder` workaround already in shaping-steps is also correct, so migrating is optional.
    - `lib/features/new_plan/new_plan_screen.dart` and `lib/features/result/plan_result_screen.dart`: drop the `enabled:` argument (the default is `true`).
-   - yarn-runway: do the same in `projects_screen.dart` (keep the first-session rule), `buy_screen.dart`, `verdict_screen.dart` and `check_screen.dart`.
-2. Optional regression test, following `starter/flutter_app/test/app_test.dart`: pump the app with `fakeStudioServices()`, then run `StudioBootstrap(services).run()`, then `pumpAndSettle`, then expect `bannersCreated == 1`. Expect `0` when `allowAds: false` and when `firstSession: true`.
+   - yarn-runway: use the `hideInFirstSession` form in `projects_screen.dart`, and drop `enabled:` in `buy_screen.dart`, `verdict_screen.dart` and `check_screen.dart`.
+2. Optional regression test, following `starter/flutter_app/test/banner_bootstrap_test.dart` (it uses the real `PrefsSessionTracker` with `mockPreviousSessions(n)` from `studio_core/testing.dart`): build `StudioServices` with `PrefsSessionTracker()`, call `mockPreviousSessions(3)`, pump the app, then run `StudioBootstrap(services).run()`, then `pumpAndSettle`, then expect `bannersCreated == 1`. Expect `0` when `allowAds: false` and with `mockPreviousSessions(0)`.
 3. Tests that only check `find.byType(BannerSlot)` or `bannersCreated` after a pre-ready `initialize()` keep working.

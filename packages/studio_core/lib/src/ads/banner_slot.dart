@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
+import '../session/session_tracker.dart';
 import 'ads_service.dart';
 
 /// A fixed-height slot that shows a banner when ads are allowed.
@@ -11,16 +12,39 @@ import 'ads_service.dart';
 /// ads are disabled later (consent withdrawn), it disposes its banner.
 /// The slot owns its banner and disposes it exactly once.
 ///
+/// First-session rule: pass [session] and `hideInFirstSession: true` rather
+/// than `enabled: !session.isFirstSession`. The slot then reads
+/// [SessionTracker.isFirstSession] lazily, each time it decides whether to
+/// show (including when [AdsService.readiness] flips). [StudioBootstrap]
+/// starts the session tracker before ads become ready, so the answer is
+/// correct even when the slot was built before bootstrap, when the tracker
+/// still reports "first session".
+///
 /// Renders nothing when [enabled] is false, whatever the ads state. Use that
 /// on the first screen of the first session, on splash screens, and on
 /// settings screens. Callers no longer need to pass `ads.isReady` in
 /// [enabled]; doing so still compiles and is safe, but a slot built before
 /// bootstrap finishes then stays empty until its parent rebuilds.
 class BannerSlot extends StatefulWidget {
-  const BannerSlot({super.key, required this.ads, this.enabled = true});
+  const BannerSlot({
+    super.key,
+    required this.ads,
+    this.enabled = true,
+    this.session,
+    this.hideInFirstSession = false,
+  }) : assert(
+         !hideInFirstSession || session != null,
+         'hideInFirstSession needs a session tracker',
+       );
 
   final AdsService ads;
   final bool enabled;
+
+  /// Read lazily for [hideInFirstSession].
+  final SessionTracker? session;
+
+  /// Hide the banner while [session] reports the first session.
+  final bool hideInFirstSession;
 
   @override
   State<BannerSlot> createState() => _BannerSlotState();
@@ -53,7 +77,13 @@ class _BannerSlotState extends State<BannerSlot> {
     if (mounted) setState(_sync);
   }
 
-  bool get _shouldShow => widget.enabled && widget.ads.isReady;
+  bool get _shouldShow {
+    if (!widget.enabled || !widget.ads.isReady) return false;
+    if (widget.hideInFirstSession && (widget.session?.isFirstSession ?? true)) {
+      return false; // Unknown session state counts as first session.
+    }
+    return true;
+  }
 
   /// Requests a banner when the slot should show one and releases it when it
   /// should not. Idempotent. Callers handle the rebuild.

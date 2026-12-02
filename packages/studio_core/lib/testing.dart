@@ -5,6 +5,7 @@ library;
 
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'studio_core.dart';
 
@@ -120,6 +121,21 @@ class RecordingAnalyticsService implements AnalyticsService {
 
   @override
   void logScreen(String screenName) => events.add('screen:$screenName');
+}
+
+/// Mocks the storage behind the real [PrefsSessionTracker], so tests can use
+/// the production tracker (which reports "first session" until `start()`)
+/// without depending on `shared_preferences` themselves. 0 means a fresh
+/// install.
+@visibleForTesting
+void mockPreviousSessions(int previousSessions) {
+  // This library is test-only support (never imported by app code).
+  // ignore: invalid_use_of_visible_for_testing_member
+  SharedPreferences.resetStatic();
+  // ignore: invalid_use_of_visible_for_testing_member
+  SharedPreferences.setMockInitialValues({
+    if (previousSessions > 0) 'studio.session_count': previousSessions,
+  });
 }
 
 /// Fully faked [StudioServices] for tests.

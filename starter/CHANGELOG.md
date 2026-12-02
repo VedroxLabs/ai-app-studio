@@ -30,6 +30,22 @@ noting whether existing apps must pick it up.
 - `flutter_app` starter: call sites no longer pass `ads.isReady` in `enabled`
   (home: `enabled: !services.session.isFirstSession`; detail: default). Tests cover
   bootstrap-after-runApp, consent denied and first session. `flame_game` has no banner; unchanged.
+- `studio_core`: `BannerSlot` gains optional `session:` + `hideInFirstSession: true`. It reads
+  the first-session rule lazily, including when ads readiness flips, so a home screen built
+  before `StudioBootstrap` (when `PrefsSessionTracker` still reports "first session") shows the
+  banner to returning users once bootstrap finishes. Bootstrap starts the tracker before ads
+  become ready. A slot with no session counts as "first session" (hidden). `enabled:` still
+  forces the slot off. New `mockPreviousSessions(n)` in `studio_core/testing.dart` lets tests
+  use the real tracker without a `shared_preferences` dependency.
+- `flutter_app` starter home now uses
+  `BannerSlot(ads: services.ads, session: services.session, hideInFirstSession: true)`.
+  The new `test/banner_bootstrap_test.dart` covers the real order (runApp, then bootstrap)
+  with the real `PrefsSessionTracker`: returning user, first session, consent denied.
+- **Pickup for apps with a first-session home banner:** replace
+  `enabled: services.ads.isReady && !services.session.isFirstSession` (or the
+  `ValueListenableBuilder` workaround in shaping-steps) with
+  `session: services.session, hideInFirstSession: true`. The workaround stays correct, so
+  migrating is optional. yarn-runway `projects_screen.dart` still has the bug.
 - **Existing apps:** pick up the core fix automatically on next build. To get banners on
   screens built before bootstrap finishes (home), drop `services.ads.isReady &&` from
   `enabled:`. Old call sites compile and stay safe (no ad shown early) but remain hidden on
