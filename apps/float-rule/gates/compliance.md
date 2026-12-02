@@ -1,16 +1,76 @@
 ---
 gate: compliance
 app: float-rule
-verdict: PASS
+verdict: BLOCK
 reviewer: compliance-gate
 date: 2026-12-02
-attempt: 2
+attempt: 3
 ---
 
 # Compliance gate: Float Rule
 
 ## Verdict
-**PASS (scoped to `ready-to-publish` only), attempt 2 at dedd50a (app code as QA-verified at 4fae284)**: the handoff 05/06 changes (new rewarded-offer text, scrollable out-of-hints sheet, corrected `hintsLater` text, colour-blind clue colour, regenerated levels, refreshed listing and screenshots) change no ad placement, no ad gating, no SDK, no permission and no data flow. The opt-in flow is intact, and the listing, Data safety and policy are still consistent. Attempt 1 follows: all 60 items pass or are n/a with a reason, checked against the app at 39cbbe7 (no shipped code changed after the QA-verified b4e880e) and the store package committed by growth-publisher in cf907b2. The code, the merged release manifest, Data safety, the privacy policy and the listing agree with each other. This is **not** a release approval. Uploading to any Play track needs a new compliance attempt against the signed release AAB, with RP-1 to RP-9 evidenced (same scope as `apps/yarn-runway/gates/compliance.md` and the 2026-12-02 decision-log entry).
+**BLOCK (attempt 3, delta check of the rewarded flow at 99e3f6c)**: the on-demand rewarded request can still be loading while the rest of the app carries on. Nothing stops an interstitial, a level change or a screen change during that load. So a rewarded full-screen ad can appear stacked on or right after an interstitial, or pop up on a screen the user has moved to. That is a surprise or back-to-back full-screen ad (checklist C22/C23; AdMob's unexpected-ad rules). The rest of the rewarded change passes: the offer is opt-in, consent is gated, only test IDs are used, late loads are discarded and only one request can run at a time. Fix Defect 1 (platform-core + game-builder), then re-run QA and compliance.
+
+_Attempt 2 verdict (superseded):_ **PASS (scoped to `ready-to-publish` only), attempt 2 at dedd50a (app code as QA-verified at 4fae284)**: the handoff 05/06 changes (new rewarded-offer text, scrollable out-of-hints sheet, corrected `hintsLater` text, colour-blind clue colour, regenerated levels, refreshed listing and screenshots) change no ad placement, no ad gating, no SDK, no permission and no data flow. The opt-in flow is intact, and the listing, Data safety and policy are still consistent. Attempt 1 follows: all 60 items pass or are n/a with a reason, checked against the app at 39cbbe7 (no shipped code changed after the QA-verified b4e880e) and the store package committed by growth-publisher in cf907b2. The code, the merged release manifest, Data safety, the privacy policy and the listing agree with each other. This is **not** a release approval. Uploading to any Play track needs a new compliance attempt against the signed release AAB, with RP-1 to RP-9 evidenced (same scope as `apps/yarn-runway/gates/compliance.md` and the 2026-12-02 decision-log entry).
+
+## Attempt 3 delta check: rewarded flow (2026-12-02)
+- **Scope:** `git diff dedd50a 99e3f6c`. Commits:
+  - a803bc6: studio_core `showRewarded` returns `RewardedResult`, with load/show callbacks and late-ad discard (handoff 07)
+  - 602f0a4: QA attempt 5 BLOCK
+  - 99e3f6c: float-rule single in-flight guard and "Loading ad…" state (handoff 08)
+
+  Other commits in the range touch other apps, decisions and the registry. The working tree is clean apart from this file. QA attempt 6 is running in parallel and was not read.
+- **Unchanged (diff empty):**
+  - `packages/studio_core/lib/src/ads/ad_unit_ids.dart`
+  - `bootstrap.dart`
+  - `consent/`
+  - `packages/studio_core/pubspec.yaml`
+  - float-rule `android/`, `pubspec.yaml` and `pubspec.lock`
+
+  So permissions (B11 to B13), the startup order and test-ID handling are as verified in attempts 1 and 2. No app or starter outside float-rule calls `showRewarded`. shaping-steps and yarn-runway have no rewarded format.
+
+### Passes
+- **Opt-in only (C25):** still passes.
+  - The only call site is `_hint()`, after an explicit "Watch ad" (`pop(true)`) in the out-of-hints sheet. The offer text is the attempt-2 wording.
+  - `requestRewarded` is now a thin wrapper and never throws.
+  - The reward goes through `attempt.earned()` to `store.addHint`, at most once per attempt.
+  - When no ad shows, the floating SnackBar appears. "Not rewarded" shows no message.
+- **No unsolicited retry or repeat:**
+  - `_adLoading` disables Hint (`onPressed: null`) and `_hint()` returns early while it is set, so only one request runs.
+  - There is no automatic retry, and no ad request is made without a tap.
+- **Consent before ads (C19):**
+  - `showRewarded` returns `unavailable` unless `_ready`, which is set only by `initialize()` after `canRequestAds()`.
+  - `RewardedAttempt.adLoaded()` re-checks `isReady()`, so an ad that loads after consent is withdrawn (`disable()`) is disposed, not shown.
+  - Covered by `consent_withdrawal_test` and `rewarded_attempt_test`.
+- **Test IDs only (C29):** `AdUnitIds` is unchanged: test rewarded `ca-app-pub-3940256099942544/5224354917` by default, and real IDs only via `--dart-define` from CI secrets (RP-3). `release_check.py` still rejects an unset `ADMOB_REWARDED_ID`.
+- **Late loads (C23, partly):** an ad that loads after the 10 s `RewardedAttempt.defaultLoadTimeout` is disposed, never shown. Before a803bc6 a late load could show at any time, so this is a real improvement. Once loaded, the ad shows at once and has no watch timeout, which is correct.
+
+### Defect found (code path, verified by reading)
+During the load window of up to 10 s, the following stay live, from `play_screen.dart` (only Hint reads `_adLoading`):
+- the board (`GameWidget`)
+- Restart
+- the AppBar and system back (no `PopScope`)
+- once the chart is solved, the `CompletePanel`'s **Next** and **Levels**
+
+`CompletePanel` *replaces* `_Controls`, so the "Loading ad…" indicator disappears as soon as the chart is solved. `GoogleAdsService.maybeShowInterstitial` checks only `_ready`, a preloaded interstitial and the `InterstitialPacer`. It has no knowledge of an in-flight rewarded request, and the pacer does not count rewarded ads. Leaving the Play screen does not cancel the `RewardedAttempt`, because `showRewarded` has no cancel.
+
+This gives three reachable sequences:
+1. **Interstitial, then a stacked rewarded ad:**
+   - The user taps Watch ad and fills the last stitch(es). The reveal plays and the indicator is gone. The user taps Next.
+   - `AdBreaks.beforeNextLevel` shows an interstitial if one is eligible (not first session, ≥ 90 s, ≥ 2 levels).
+   - The rewarded ad finishes loading and `ad.show()` runs, over the interstitial or right after it, on the next level.
+   - Result: back-to-back full-screen ads. The second appears while the user is no longer waiting for it.
+2. **Rewarded ad on another screen:** the user taps Watch ad, then back or Levels. The rewarded ad appears over the Pack screen, which carries the banner, or over the next level after Next even with no interstitial. The hint is still granted (store-level), but the ad appears with no on-screen cue.
+3. **Rewarded ad during play:** the user keeps placing stitches during the load, and the full-screen ad lands mid-tap. This is mitigated by the visible "Loading ad…" label, so it is acceptable on its own once 1 and 2 are fixed. The modal fix below removes it anyway.
+
+The window is bounded (10 s) and fills are usually fast, but sequences 1 and 2 are reachable. Any doubt means BLOCK. This race already existed at attempts 1 and 2, with no timeout at all. I missed it then because I checked only the gating of each ad format separately, not overlap between formats.
+
+### Checklist changes in attempt 3
+- **C22** [!]: an interstitial can fire while a rewarded request is in flight (sequence 1).
+- **C23** [!]: a rewarded full-screen ad can appear on a screen or level the user moved to (sequences 1 and 2).
+- **C19, C25, C29** [x], re-confirmed above.
+- Every other item is unchanged from attempts 1 and 2. The store package is untouched in this range. The listing's "you can choose to watch an optional ad for another hint when one is available" stays accurate after the fix.
 
 ## Attempt 2 re-check (2026-12-02)
 - **Scope:** head dedd50a (QA attempt 4 PASS at 4fae284; c051486 listing and screenshot refresh; uniqueness attempt 3). The working tree is clean apart from this file.
@@ -255,7 +315,23 @@ Policy checks (2026-12-02):
 - WebFetch 2026-12-02: Play Policy Center index (robots unreachable), Play Console Help 11926878 and 13392821, and the AdMob Play data disclosure page.
 
 ## Defects (required if not PASS)
-None.
+1. **A rewarded ad can overlap or follow an interstitial and can appear on a screen the user has left (attempt 3, C22/C23).**
+   - **What is wrong:** during the rewarded load window, nothing stops the user from finishing the chart and tapping Next (an interstitial can fire, and the rewarded ad then shows over or after it), or from leaving the Play screen (the rewarded ad then shows on Pack or the next level). The "Loading ad…" indicator vanishes when the Complete panel replaces the controls.
+   - **Remediation, all three required:**
+     - **(a) platform-core, `packages/studio_core/lib/src/ads/ads_service.dart` and `rewarded_attempt.dart`:**
+       - Track a single "full-screen busy" state in `GoogleAdsService`. It is set from the start of `showRewarded` until its `RewardedAttempt.result` completes, and while an interstitial is showing (from `show()` until dismissed or failed).
+       - `maybeShowInterstitial` returns `false` while busy.
+       - `showRewarded` returns `RewardedResult.unavailable` while an interstitial is showing.
+       - Add cancellation: give `RewardedAttempt` a `cancel()` that settles the attempt as `unavailable` and makes a later `adLoaded()` return `false`, so the ad is disposed. Expose it from `showRewarded`, for example via an optional `bool Function() stillWanted` checked in `adLoaded()`, or a returned handle.
+       - Unit tests: (i) interstitial refused while a rewarded request is in flight; (ii) rewarded refused while an interstitial is showing; (iii) a load arriving after `cancel()` is disposed and not shown.
+     - **(b) game-builder, `apps/float-rule/app/lib/features/play/play_screen.dart`:** make the loading state modal.
+       - While `_adLoading` is set, block board input, Restart and the overflow and How-to-play actions (for example an `AbsorbPointer` or `ModalBarrier` over the body, showing "Loading ad…" with a **Cancel** button).
+       - Wrap the screen in `PopScope(canPop: !loading)`. Back while loading equals Cancel.
+       - Cancel, and `dispose()`, cancel the in-flight attempt through (a).
+       - Do not let the chart reach Complete/Next while loading; this follows from the input block.
+       - Widget tests with a fake `AdsService` whose load never completes: board taps ignored, back cancels, a load completing after cancel shows nothing, and no `maybeShowInterstitial` call during loading.
+     - **(c) QA:** extend `qa_rewarded_inflight_test.dart` with sequences 1 and 2 from the attempt-3 section, then re-run QA. Then send compliance attempt 4 as a delta check of (a) and (b).
+   - **Owner:** platform-core (a), game-builder (b), qa (c).
 
 ## Notes
 1. **(Resolved in attempt 2, 17ace93.)** **In-app copy inaccuracy (non-blocking, owner: game-builder, two-way door):** `Strings.hintsLater` reads "Hints come back as you play further. Try counting the gaps."
@@ -272,4 +348,5 @@ None.
    - a passing `release_check.py`
    - fresh target-API and Data-safety policy checks
 7. **Commit:** the attempt-2 edits to this gate file are uncommitted. The Orchestrator commits them.
+9. **Attempt 3 portfolio impact:** fix (a) changes shared studio_core interstitial gating. shaping-steps and yarn-runway have no rewarded format, so for them the "busy" state is never set by a rewarded request. Their QA should still re-run the studio_core tests when they pick up the change.
 8. **Outside float-rule (attempt 2):** 65100e4 re-encoded the yarn-runway and shaping-steps store PNGs to RGB (growth-publisher calls it lossless). Their compliance F56–F58 results cite PNG headers only, so this does not reopen them. A quick visual check is still prudent at their pre-upload compliance attempt.
