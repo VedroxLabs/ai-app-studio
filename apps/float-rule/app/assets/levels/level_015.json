@@ -1,32 +1,32 @@
 {
   "id": 15,
   "pack": 1,
-  "name": "Rain & Lattice",
+  "name": "Wave & Rain",
   "rows": 9,
   "stitches": 9,
   "floatLimit": 3,
   "round": false,
-  "clues": [2,2,2,3,2,5,2,5,5],
+  "clues": [4,3,4,3,2,2,2,3,6],
   "anchors": [
-    "-M--M--C-",
-    "--C--M---",
-    "--MM----M",
-    "CM---M--C",
-    "--M----C-",
-    "-M-M-M-M-",
-    "-C----M--",
-    "-M-M-M-M-",
-    "--MMM---M"
+    "CM--CCC--",
+    "---CCC---",
+    "--CCC---C",
+    "---CCC---",
+    "-C---C---",
+    "---M-M---",
+    "---C---C-",
+    "C--M----C",
+    "MC-M--M--"
   ],
   "solution": [
-    "MMMCMMMCM",
+    "CMMMCCCMM",
+    "MMMCCCMMM",
+    "MMCCCMMMC",
+    "MMMCCCMMM",
+    "MCMMMCMMM",
     "MMCMMMCMM",
-    "MCMMMCMMM",
-    "CMMMCMMMC",
     "MMMCMMMCM",
-    "CMCMCMCMC",
-    "MCMMMCMMM",
-    "CMCMCMCMC",
-    "CCMMMCCCM"
+    "CMMMCMMMC",
+    "MCCMCCMCC"
   ]
 }

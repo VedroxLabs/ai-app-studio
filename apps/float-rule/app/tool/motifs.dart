@@ -52,7 +52,9 @@ const List<Tile> tiles = [
   Tile('Ripple', ['##..#.', '.##..#', '#.##..']),
   Tile('Rain', ['#...', '.#..', '..#.', '...#']),
   Tile('Flower', ['#.#.#.', '.###..', '##.##.', '.###..', '#.#.#.']),
-  Tile('Snowflake', ['#..#..', '.#.#.#', '..###.', '.#.#.#', '#..#..']),
+  // An X-shaped flake with side sparks (redrawn: the first version was
+  // Diamond shifted by 3 stitches).
+  Tile('Snowflake', ['#...#.', '.#.#..', '#.#..#', '.#.#..', '#...#.']),
   Tile('Leaf', ['..##', '.##.', '##..', '#...']),
   Tile('Bird', ['#.#..', '.#..#']),
   Tile('Twig', ['.#.', '##.', '.##']),

@@ -17,6 +17,7 @@ class StitchPalette {
     required this.contrastShade,
     required this.marker,
     required this.markContrast,
+    required this.clueText,
   });
 
   static const Color cream = Color(0xFFF4EEDC);
@@ -46,6 +47,7 @@ class StitchPalette {
     contrastShade: Color(0xFF404389),
     marker: cream,
     markContrast: false,
+    clueText: indigo,
   );
 
   static const StitchPalette colourBlind = StitchPalette(
@@ -60,6 +62,7 @@ class StitchPalette {
     contrastShade: Color(0xFF3A3A3A),
     marker: cream,
     markContrast: true,
+    clueText: black,
   );
 
   final Color page;
@@ -75,4 +78,7 @@ class StitchPalette {
   /// Dot drawn on contrast stitches when [markContrast] is on.
   final Color marker;
   final bool markContrast;
+
+  /// Clue numbers on rows that are not finished yet.
+  final Color clueText;
 }

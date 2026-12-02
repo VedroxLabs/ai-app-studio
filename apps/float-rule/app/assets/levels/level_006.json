@@ -1,26 +1,26 @@
 {
   "id": 6,
   "pack": 1,
-  "name": "Cross & Chain",
+  "name": "Ripple & Cross",
   "rows": 6,
   "stitches": 8,
   "floatLimit": 3,
   "round": false,
-  "clues": [6,2,6,4,2,4],
+  "clues": [3,4,5,6,2,6],
   "anchors": [
-    "-M---M--",
-    "--M----C",
-    "-M-C-M--",
-    "-CMC-C-C",
-    "---M--C-",
-    "-CMC-C-C"
+    "--CC-C--",
+    "-CC-C--C",
+    "C-M-MM--",
+    "-M--C--C",
+    "---C---C",
+    "-M-CC---"
   ],
   "solution": [
+    "MMCCMCMM",
+    "MCCMCMMC",
+    "CCMCMMCC",
     "CMCCCMCC",
     "MMMCMMMC",
-    "CMCCCMCC",
-    "MCMCMCMC",
-    "MMCMMMCM",
-    "MCMCMCMC"
+    "CMCCCMCC"
   ]
 }

@@ -1,28 +1,28 @@
 {
   "id": 10,
   "pack": 1,
-  "name": "Ladder & Lattice",
+  "name": "Cross & Pebble",
   "rows": 7,
   "stitches": 8,
   "floatLimit": 3,
   "round": false,
-  "clues": [3,6,3,2,4,2,4],
+  "clues": [6,2,6,4,3,5,3],
   "anchors": [
-    "C-MC--CM",
-    "--M--M--",
-    "C--C--C-",
-    "--C---C-",
-    "-C-C-C-C",
-    "C--M----",
-    "M-M-M-M-"
+    "-M---M--",
+    "M---M--C",
+    "-M---M--",
+    "M--CMMM-",
+    "--C-CC--",
+    "--M-MM--",
+    "--C-CC--"
   ],
   "solution": [
-    "CMMCMMCM",
-    "CCMCCMCC",
-    "CMMCMMCM",
-    "MMCMMMCM",
-    "MCMCMCMC",
-    "CMMMCMMM",
-    "MCMCMCMC"
+    "CMCCCMCC",
+    "MMMCMMMC",
+    "CMCCCMCC",
+    "MCCCMMMC",
+    "MMCMCCMM",
+    "CCMCMMCC",
+    "MMCMCCMM"
   ]
 }

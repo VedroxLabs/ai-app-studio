@@ -1,34 +1,34 @@
 {
   "id": 38,
   "pack": 2,
-  "name": "Ladder",
+  "name": "Fern & Ladder II",
   "rows": 10,
   "stitches": 12,
   "floatLimit": 2,
   "round": false,
-  "clues": [8,4,8,4,8,4,6,6,8,6],
+  "clues": [6,6,6,8,4,8,8,4,8,4],
   "anchors": [
-    "-M--M----C--",
-    "----M------C",
-    "-M--M----C--",
-    "C------M----",
-    "------C----M",
+    "M--CC-M--C-M",
+    "-MM--CC--C-C",
+    "M--CC--C-CC-",
+    "-M----C--C--",
     "C----M------",
-    "-CC-M-C--CC-",
-    "C--C-MM-C--C",
-    "M----C------",
-    "-CC-M--MM--M"
+    "-M------CC--",
+    "-----M-----M",
+    "C----M------",
+    "-----M-----M",
+    "----M------C"
   ],
   "solution": [
-    "CMCCMCCMCCMC",
-    "MMCMMCMMCMMC",
+    "MCMCCMMCMCCM",
+    "CMMCMCCMMCMC",
+    "MCMCCMMCMCCM",
     "CMCCMCCMCCMC",
     "CMMCMMCMMCMM",
+    "CMCCMCCMCCMC",
     "CCMCCMCCMCCM",
     "CMMCMMCMMCMM",
-    "MCCMMCCMMCCM",
-    "CMMCCMMCCMMC",
-    "MCCMCCMCCMCC",
-    "MCCMMCCMMCCM"
+    "CCMCCMCCMCCM",
+    "MMCMMCMMCMMC"
   ]
 }

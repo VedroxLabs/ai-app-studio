@@ -21,10 +21,10 @@ class Strings {
   static const String noMistakes = 'No mistakes';
   static const String outOfHints = 'Out of hints';
   static const String hintAdOffer =
-      'Watch a short ad to get 1 hint. You can hold up to 5.';
-  static const String hintsFull = 'You already hold the most hints (5).';
+      'Watch an optional ad for another hint, or keep solving with logic. '
+      'You can hold up to 5 hints.';
   static const String hintsLater =
-      'Hints come back as you play further. Try counting the gaps.';
+      'Hints are used up. Keep solving with logic: count the gaps.';
   static const String watchAd = 'Watch ad';
   static const String noAdAvailable =
       'No ad available right now, try again later';

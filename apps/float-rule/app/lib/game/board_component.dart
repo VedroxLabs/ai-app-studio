@@ -220,7 +220,7 @@ class BoardComponent extends PositionComponent
         text: TextSpan(
           text: clue,
           style: TextStyle(
-            color: StitchPalette.indigo,
+            color: game.palette.clueText,
             fontSize: cell * 0.46,
             fontWeight: FontWeight.w700,
           ),

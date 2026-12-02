@@ -1,30 +1,30 @@
 {
   "id": 13,
   "pack": 1,
-  "name": "Cross & Pebble",
+  "name": "Fir & Snowflake",
   "rows": 8,
   "stitches": 9,
   "floatLimit": 3,
   "round": false,
-  "clues": [2,7,2,3,4,5,4,3],
+  "clues": [7,2,4,5,7,4,7,5],
   "anchors": [
-    "---C---C-",
-    "-M---M---",
-    "----M--C-",
-    "--C--C--C",
-    "-C-CC--C-",
-    "-M-MM--M-",
-    "-C-CC--C-",
-    "-MMCCC---"
+    "----C--M-",
+    "-C---CM--",
+    "-C-C-C-C-",
+    "M-M---M-M",
+    "---M-M---",
+    "--CC-C--C",
+    "C--M-M---",
+    "M-M---M-M"
   ],
   "solution": [
-    "MMMCMMMCM",
-    "CMCCCMCCC",
-    "MMMCMMMCM",
-    "MMCMMCMMC",
-    "MCMCCMMCM",
-    "CMCMMCCMC",
-    "MCMCCMMCM",
-    "MMMCCCMMM"
+    "CCCMCCCMC",
+    "MCMMMCMMM",
+    "MCMCMCMCM",
+    "MCMCCCMCM",
+    "CCCMCMCCC",
+    "MMCCMCMMC",
+    "CCCMCMCCC",
+    "MCMCCCMCM"
   ]
 }

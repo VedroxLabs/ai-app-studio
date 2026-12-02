@@ -414,6 +414,10 @@ void generate(Directory dir) {
         used,
       );
       if (candidate == null) continue;
+      // Reject charts that repeat more than half of an earlier level.
+      if (levels.any((l) => tooSimilar(candidate.solution, l.solution))) {
+        continue;
+      }
       found++;
       final share =
           candidate.anchorCount / (candidate.rows * candidate.stitches);
@@ -533,7 +537,54 @@ int verify(Directory dir) {
   return 1;
 }
 
+/// Tile pairs that look the same: equal (repeated to a common width) up to
+/// a cyclic sideways shift, a mirror and a colour swap.
+List<String> duplicateTiles() {
+  int gcd(int a, int b) => b == 0 ? a : gcd(b, a % b);
+  List<String> forms(Tile t, int width) {
+    final out = <String>[];
+    for (final swap in const [false, true]) {
+      for (final mirror in const [false, true]) {
+        for (var shift = 0; shift < width; shift++) {
+          out.add(
+            [
+              for (final row in t.rows)
+                List.generate(width, (x) {
+                  var i = (x + shift) % row.length;
+                  if (mirror) i = row.length - 1 - i;
+                  return (row[i] == '#') != swap ? '#' : '.';
+                }).join(),
+            ].join('/'),
+          );
+        }
+      }
+    }
+    return out;
+  }
+
+  final problems = <String>[];
+  for (var i = 0; i < tiles.length; i++) {
+    for (var j = i + 1; j < tiles.length; j++) {
+      final a = tiles[i];
+      final b = tiles[j];
+      if (a.height != b.height) continue;
+      final width = a.width * b.width ~/ gcd(a.width, b.width);
+      final fa = forms(a, width).first;
+      if (forms(b, width).contains(fa)) {
+        problems.add('tile ${b.name} is ${a.name} shifted/mirrored/swapped');
+      }
+    }
+  }
+  return problems;
+}
+
 void main(List<String> args) {
+  final tileProblems = duplicateTiles();
+  if (tileProblems.isNotEmpty) {
+    tileProblems.forEach(stderr.writeln);
+    exitCode = 1;
+    return;
+  }
   final dir = levelsDir();
   if (args.contains('--verify')) {
     exitCode = verify(dir);

@@ -1,26 +1,26 @@
 {
   "id": 8,
   "pack": 1,
-  "name": "Rain",
+  "name": "Ladder & Chain",
   "rows": 6,
   "stitches": 8,
   "floatLimit": 3,
   "round": false,
-  "clues": [6,6,6,6,4,4],
+  "clues": [2,5,2,4,6,4],
   "anchors": [
-    "M--C----",
-    "C-CM---M",
-    "---C--M-",
-    "-M---M--",
-    "C-C-C-C-",
-    "CC--CC--"
+    "--C-MC--",
+    "-M--M--M",
+    "--C--C--",
+    "C-CMC-C-",
+    "M----C--",
+    "-M-M-M-M"
   ],
   "solution": [
-    "MCCCMCCC",
-    "CCCMCCCM",
-    "CCMCCCMC",
-    "CMCCCMCC",
+    "MMCMMCMM",
+    "CMCCMCCM",
+    "MMCMMCMM",
     "CMCMCMCM",
-    "CCMMCCMM"
+    "MCCCMCCC",
+    "CMCMCMCM"
   ]
 }

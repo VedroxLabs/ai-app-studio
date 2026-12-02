@@ -1,34 +1,34 @@
 {
   "id": 35,
   "pack": 2,
-  "name": "Ladder & Moss II",
+  "name": "Fern & Zigzag",
   "rows": 10,
   "stitches": 12,
   "floatLimit": 2,
   "round": false,
-  "clues": [4,8,4,4,8,4,8,6,6,4],
+  "clues": [6,6,6,6,6,6,6,4,8,8],
   "anchors": [
-    "------M----C",
-    "-M-----M--M-",
-    "-----C-----C",
-    "C-----C-----",
+    "--M-MM-C--MM",
+    "M-CC--MM--M-",
+    "CC-C--CC-C--",
+    "--MM-C-M--MM",
+    "C--C-MM--MM-",
+    "M-CC-M--MM--",
+    "-C-M-C-M-CC-",
+    "--M-C----M--",
     "M----C------",
-    "--M--M----C-",
-    "M------C----",
-    "-C-C-C-C-C-C",
-    "-M-M-M-M-M-M",
-    "C-----C-----"
+    "------C----M"
   ],
   "solution": [
-    "MMCMMCMMCMMC",
-    "CMCCMCCMCCMC",
-    "MMCMMCMMCMMC",
-    "CMMCMMCMMCMM",
-    "MCCMCCMCCMCC",
+    "CCMCMMCCMCMM",
+    "MMCCMCMMCCMC",
+    "CCMCMMCCMCMM",
+    "CCMMCCMMCCMM",
+    "CMMCCMMCCMMC",
+    "MMCCMMCCMMCC",
+    "MCCMMCCMMCCM",
     "MCMMCMMCMMCM",
     "MCCMCCMCCMCC",
-    "MCMCMCMCMCMC",
-    "CMCMCMCMCMCM",
-    "CMMCMMCMMCMM"
+    "CCMCCMCCMCCM"
   ]
 }

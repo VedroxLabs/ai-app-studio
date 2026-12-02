@@ -1,32 +1,32 @@
 {
   "id": 34,
   "pack": 2,
-  "name": "Ladder & Fern",
+  "name": "Pebble & Bird",
   "rows": 9,
   "stitches": 12,
   "floatLimit": 2,
   "round": false,
-  "clues": [4,8,4,8,4,8,6,6,6],
+  "clues": [6,6,6,5,4,4,8,8,4],
   "anchors": [
-    "----M------C",
-    "M-----M-----",
-    "------M----C",
+    "MM-C--MM-C--",
+    "CC-M--C-MM--",
+    "MM--M-M-CC--",
+    "C--C--M-C-C-",
+    "--C-C--C--M-",
+    "--M---M---C-",
+    "M------C----",
     "-----M-----M",
-    "C----M------",
-    "-----M-----M",
-    "-MM-M--MM-M-",
-    "M--MM--CC-M-",
-    "-MM-M--MM--C"
+    "----M------C"
   ],
   "solution": [
-    "MMCMMCMMCMMC",
+    "MMCCMCMMCCMC",
+    "CCMMCMCCMMCM",
+    "MMCCMCMMCCMC",
+    "CMMCMCMMCMCM",
+    "MMCMCMMCMCMM",
+    "MCMMCMMCMMCM",
     "MCCMCCMCCMCC",
-    "MMCMMCMMCMMC",
     "CCMCCMCCMCCM",
-    "CMMCMMCMMCMM",
-    "CCMCCMCCMCCM",
-    "CMMCMCCMMCMC",
-    "MCCMMCMCCMMC",
-    "CMMCMCCMMCMC"
+    "MMCMMCMMCMMC"
   ]
 }

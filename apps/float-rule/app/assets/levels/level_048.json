@@ -1,32 +1,32 @@
 {
   "id": 48,
   "pack": 3,
-  "name": "Rain & Pine",
+  "name": "Snowflake & Cross",
   "rows": 9,
   "stitches": 12,
   "floatLimit": 3,
   "round": true,
-  "clues": [3,3,3,3,6,4,6,8,4],
+  "clues": [8,8,6,8,8,3,9,3,8],
   "anchors": [
-    "--M-----C---",
+    "M-M---M-M---",
+    "---M-M---M-M",
+    "MM--M-MM--M-",
+    "---M-M---M-M",
+    "M-M---M-M---",
+    "---M----C---",
     "---C------M-",
-    "----M-----C-",
-    "-C----M-----",
-    "-M-M-M-M-M-M",
-    "C--C--C--C--",
-    "CC---CCC---C",
-    "-M---M-M---M",
-    "C-M-MM-M-C--"
+    "----C------M",
+    "-M--M--M--M-"
   ],
   "solution": [
+    "MCMCCCMCMCCC",
+    "CCCMCMCCCMCM",
+    "MMCCMCMMCCMC",
+    "CCCMCMCCCMCM",
+    "MCMCCCMCMCCC",
     "CMMMCMMMCMMM",
-    "MMMCMMMCMMMC",
-    "MMCMMMCMMMCM",
-    "MCMMMCMMMCMM",
-    "CMCMCMCMCMCM",
-    "CMMCMMCMMCMM",
-    "CCMMMCCCMMMC",
-    "CMCCCMCMCCCM",
-    "CMMCMMCMMCMM"
+    "CCMCCCMCCCMC",
+    "CMMMCMMMCMMM",
+    "CMCCMCCMCCMC"
   ]
 }
