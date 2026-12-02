@@ -415,10 +415,7 @@ class _CheckScreenState extends State<CheckScreen> {
                 ),
               ),
             ),
-            BannerSlot(
-              ads: widget.services.ads,
-              enabled: widget.services.ads.isReady,
-            ),
+            BannerSlot(ads: widget.services.ads),
           ],
         ),
       ),

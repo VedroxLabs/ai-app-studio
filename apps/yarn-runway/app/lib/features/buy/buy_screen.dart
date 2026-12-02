@@ -236,10 +236,8 @@ class _BuyScreenState extends State<BuyScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: BannerSlot(
-        ads: widget.services.ads,
-        enabled: widget.services.ads.isReady,
-      ),
+      // BannerSlot waits for (consent-gated) ads readiness itself.
+      bottomNavigationBar: BannerSlot(ads: widget.services.ads),
     );
   }
 }

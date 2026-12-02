@@ -70,7 +70,17 @@ class AppStore extends ChangeNotifier {
     return null;
   }
 
-  RunwayResult? resultFor(Project p) => p.result(bindOffRows: _bindOffRows);
+  /// Memoised per (immutable) project and bind-off allowance, so rebuilds
+  /// of Projects and Verdict do not rerun the runway simulation.
+  final _results = Expando<(double, RunwayResult?)>();
+
+  RunwayResult? resultFor(Project p) {
+    final cached = _results[p];
+    if (cached != null && cached.$1 == _bindOffRows) return cached.$2;
+    final r = p.result(bindOffRows: _bindOffRows);
+    _results[p] = (_bindOffRows, r);
+    return r;
+  }
 
   /// Adds [project] with a fresh id and returns it.
   Future<Project> add(Project project) async {

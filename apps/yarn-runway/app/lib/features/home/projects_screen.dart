@@ -137,10 +137,13 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
         icon: const Icon(Icons.scale_outlined),
         label: const Text(Strings.newCheck),
       ),
-      // Policy: no ads anywhere on this screen during the first session.
+      // Policy: no ads on this screen during the first session. Projects is
+      // built before StudioBootstrap finishes, so BannerSlot waits for ads
+      // readiness and reads the session lazily (never `ads.isReady` here).
       bottomNavigationBar: BannerSlot(
         ads: services.ads,
-        enabled: services.ads.isReady && !services.session.isFirstSession,
+        session: services.session,
+        hideInFirstSession: true,
       ),
     );
   }

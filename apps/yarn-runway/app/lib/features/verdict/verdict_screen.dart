@@ -31,6 +31,22 @@ class VerdictScreen extends StatefulWidget {
 class _VerdictScreenState extends State<VerdictScreen> {
   double? _dragMargin;
 
+  // While the margin slider is dragged: one copy per slider value, so the
+  // store's memo applies and each step is computed once.
+  Project? _dragBase;
+  final Map<double, Project> _dragCopies = {};
+
+  Project _withMargin(Project saved, double margin) {
+    if (!identical(_dragBase, saved)) {
+      _dragBase = saved;
+      _dragCopies.clear();
+    }
+    return _dragCopies.putIfAbsent(
+      margin,
+      () => saved.copyWith(marginPercent: margin),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -98,10 +114,7 @@ class _VerdictScreenState extends State<VerdictScreen> {
                         ],
                       ),
                     ),
-                  BannerSlot(
-                    ads: widget.services.ads,
-                    enabled: widget.services.ads.isReady,
-                  ),
+                  BannerSlot(ads: widget.services.ads),
                 ],
               ),
             ),
@@ -115,7 +128,7 @@ class _VerdictScreenState extends State<VerdictScreen> {
     final store = widget.store;
     final project = _dragMargin == null
         ? saved
-        : saved.copyWith(marginPercent: _dragMargin);
+        : _withMargin(saved, _dragMargin!);
     final r = store.resultFor(project);
     if (r == null) {
       return const Center(

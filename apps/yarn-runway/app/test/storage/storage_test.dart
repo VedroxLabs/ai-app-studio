@@ -86,6 +86,20 @@ void main() {
     expect(again.resultFor(p)!.rowsLeft, 10);
   });
 
+  test(
+    'runway results are memoised per project and bind-off setting',
+    () async {
+      final store = await AppStore.load();
+      final p = await store.add(example);
+      final r1 = store.resultFor(p);
+      expect(identical(store.resultFor(p), r1), isTrue);
+      await store.setBindOffRows(3);
+      final r2 = store.resultFor(p)!;
+      expect(identical(r2, r1), isFalse);
+      expect(r2.rowsLeft, 16); // (47.6 − 7.2) / 2.4 = 16.8
+    },
+  );
+
   test('corrupt storage starts empty instead of crashing', () async {
     SharedPreferences.setMockInitialValues({'yarn_runway.projects': '{oops'});
     final store = await AppStore.load();

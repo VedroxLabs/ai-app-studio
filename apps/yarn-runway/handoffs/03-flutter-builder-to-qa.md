@@ -54,3 +54,10 @@
 1. Run `checklists/qa-release.md`, including the manual 1.3× font and dark-mode checks (automated small-phone 1.3× and dark-mode smoke tests are in test/app_test.dart).
 2. Confirm `flutter build apk --debug` and the emulator smoke test on the `app-ci` run and record the link in `gates/qa.md`.
 3. Check each spec acceptance criterion against the tests listed above.
+
+## Rework 1 (2026-12-02): QA attempt 1, defect 1
+- Fixed: the Projects banner for returning users never appeared in the production start-up order (`runApp` before `StudioBootstrap`). projects_screen.dart now uses `BannerSlot(ads:, session:, hideInFirstSession: true)` (studio_core 49434c4), which waits for consent-gated ads readiness and reads the first-session flag lazily.
+- check_screen.dart, verdict_screen.dart, buy_screen.dart: dropped `enabled: ads.isReady`. They now use `BannerSlot(ads:)`. Settings still has no banner.
+- QA note (non-blocking): runway results are memoised in `AppStore.resultFor` (Expando per immutable project + bind-off setting). The Verdict margin slider reuses one project copy per slider step, so each value is computed once. New unit test in test/storage/storage_test.dart.
+- QA test files under test/qa/ are kept unchanged. `qa_startup_order_test.dart` is now green.
+- DoD: `flutter pub get` OK; `dart format --set-exit-if-changed lib test` 0 changed; `flutter analyze` no issues; `flutter test` 90 passed, 0 failed; `validate_repo.py` passed. `flutter build apk --debug` is left to `app-ci` (defect 2 is the orchestrator's: dispatch the emulator run and don't push while it runs).
