@@ -14,9 +14,9 @@ Basis:
 - The SDK data below follows Google's "Google Play data disclosure" page for the Mobile Ads
   SDK, version 25.5.0 (developers.google.com/admob/android/privacy/play-data-disclosure,
   read 2026-12-02). Google states that developers are solely responsible for their answers.
-  **Re-read that page whenever the SDK version changes.** The UMP SDK's own disclosure
-  page was not retrievable on 2026-12-02 (the link redirected to the Mobile Ads page). The
-  compliance-gate should confirm that UMP adds no data type beyond those listed here.
+  **Re-read that page whenever the SDK version changes.** Google publishes no separate UMP
+  disclosure. Compliance-gate attempt 1 found that UMP adds no data type beyond those
+  listed here.
 
 ## Section 1: Overview questions
 
@@ -27,7 +27,7 @@ Basis:
 | Do you provide a way for users to request that their data is deleted? | **No.** We hold no user data. The ad data is held by Google, and users can reset or delete their advertising ID in Android settings. The privacy policy explains this and offers the support email for help. (The compliance-gate may switch this to "Yes" with the support email once #7 exists. Either way, it must match the policy.) |
 | Does your app allow users to create an account? | **No** |
 | Independent security review | Not done (optional) |
-| Committed to Play Families Policy | **No** (not in Families; target audience 13+) |
+| Committed to Play Families Policy | **No** (not in Families; declared target audience 16+) |
 
 ## Section 2: Data types
 
@@ -45,8 +45,10 @@ to us.
 
 Notes on these answers:
 - "Required" is used because users cannot opt out of this SDK collection inside the App
-  outside consent regions. In EEA/UK/CH, ads (and so this collection) only start after UMP
-  consent. Declaring "Required" is the conservative choice.
+  outside consent regions. In EEA/UK/CH, ads (and so this collection) only start after the
+  UMP consent flow has completed; declining personalised ads can still result in limited
+  ads, so collection remains 'Required'. (US-state opt-out through Privacy options limits
+  Google's use of the data, restricted data processing, but does not stop collection.)
 - Google's disclosure lists all three purposes for the SDK as a whole, not per data type. So
   every purpose is declared for every type, which is also conservative.
 - Approximate location is declared even though the App requests no location permission.
@@ -69,18 +71,17 @@ Notes on these answers:
 | Plans (numbers, mode, craft, fabric, optional plan name) and progress | `shared_preferences` key `shaping_steps.plans` | Delete plan in the App, or uninstall |
 | Settings: terminology (US/UK), keep screen on | `shaping_steps.terminology`, `shaping_steps.keep_screen_on` | Uninstall |
 | Session count (no ads in first session) | `studio.session_count` | Uninstall |
-| UMP consent state | Stored on device by the UMP SDK | Settings → Privacy options to change; uninstall |
+| UMP consent state (privacy choices) | Stored on device by the UMP SDK | Settings → Privacy options to change; uninstall |
 
-**Open point for the compliance-gate:** the manifest does not set `android:allowBackup`, so
-Android Auto Backup is on by default. That means the local prefs can go into the user's own
-Google backup. Play's guidance treats user-controlled OS backup differently from collection
-by the developer. The privacy policy mentions it plainly. If the gate wants it excluded, the
-fix is an app-side manifest change by `flutter-builder` (`android:allowBackup="false"` or
-backup rules). This draft does not change app code.
+**Android Auto Backup:** `android:allowBackup` is unset, so local prefs can go into the
+user's own Google backup. Compliance-gate attempt 1 accepted this (not developer
+collection). The privacy policy discloses it.
 
 ## Must stay consistent with
 - `store/privacy-policy.md`: same four SDK data types, no developer collection, local
-  storage, deletion route.
-- Manifest permissions: `INTERNET`, `ACCESS_NETWORK_STATE` and
-  `com.google.android.gms.permission.AD_ID`, merged from the ads SDK. The compliance-gate
-  confirms these with `apkanalyzer` on the release AAB.
+  storage, deletion route, consent wording (declining personalised ads can still mean limited
+  ads), and the US-state sale/share section (HUMAN REVIEW REQUIRED).
+- Manifest permissions: **unverified.** Expected from the ads SDK: `INTERNET`,
+  `ACCESS_NETWORK_STATE`, `com.google.android.gms.permission.AD_ID` (possibly also
+  `ACCESS_ADSERVICES_*` and androidx.work entries). The verified list comes from the CI
+  merged-manifest output (compliance Defect 3), and then this line is updated.

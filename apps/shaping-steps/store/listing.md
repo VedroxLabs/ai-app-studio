@@ -1,6 +1,6 @@
 # Store listing: Shaping Steps (`shaping-steps`)
 
-Author: growth-publisher · Date: 2026-12-02 · Gates: QA PASS (2026-12-02); compliance, uniqueness, legal **pending**
+Author: growth-publisher · Date: 2026-12-02 · Gates: QA PASS; compliance, uniqueness, legal attempt 1 returned defects; store-doc rework done 2026-12-02, awaiting re-runs
 
 **Status: `draft (pre-gates)`.** This is not `ready-to-publish`. It becomes that only after
 `python3 scripts/gate_status.py shaping-steps` reports all four gates PASS, the privacy policy
@@ -8,23 +8,23 @@ has a public URL, and the contact email exists.
 
 | Field | Value | Limit |
 |---|---|---|
-| App name (title) | Shaping Steps: Knit Calculator | 30 / 30 chars |
+| App name (title) | Shaping Steps: Knit Row Plans | 29 / 30 chars |
 | Short description | Turn knit and crochet increases or decreases into a plan you follow row by row. | 79 / 80 chars |
 | Category | Lifestyle | |
 | Tags | Knitting; Crochet; Crafts; Calculator; Hobbies. Pick the closest matches from Play Console's fixed tag list at upload | up to 5 |
 | Contact email | `{{SUPPORT_EMAIL}}`: **not created yet** (Founder account item, docs/tools-and-accounts.md #7) | |
 | Privacy policy URL | `{{PRIVACY_URL}}`: **no public URL exists yet.** Hosting is a Founder account item (docs/tools-and-accounts.md #5). Source text: `store/privacy-policy.md`. The app's `AppConfig.privacyPolicyUrl` must be set to the same URL at release build time (`--dart-define=PRIVACY_POLICY_URL=...`) | public |
-| Target audience | 13–15, 16–17, 18+ (no under-13 in pilot; not in the Families programme) | |
+| Target audience | 16–17, 18+ (Orchestrator decision for all pilot apps: declared audience 16+; not in the Families programme) | |
 | Contains ads | Yes (Google AdMob banners and capped interstitials) | |
 | In-app purchases | No | |
 | Website | none | |
 
 ## Full description (≤ 4000 chars)
 
-Character count: 2,074 of 4,000.
+Character count: 2,116 of 4,000.
 
 ```
-Patterns love lines like "decrease 12 stitches evenly over the next 40 rows". Shaping Steps works out where each of those changes goes, writes it as a numbered plan, and then walks you through it one row at a time while you knit or crochet.
+Patterns love lines like "decrease 12 stitches evenly over the next 40 rows". Shaping Steps is a knitting and crochet calculator that works out where each of those changes goes, writes it as a numbered plan, and then walks you through it one row at a time while you knit or crochet.
 
 THREE KINDS OF SHAPING
 • Over rows: spread increases or decreases across many rows, such as sleeve tapers, side seams or necklines. You get a summary like "Dec 1 at each end every 7th row ×4, then every 6th row ×2", plus the full row list.
@@ -75,9 +75,10 @@ Research (2026-12-02, free sources only, no logins):
   is robots-disallowed for the fetch tool. As a free substitute, I used web search over Play and
   App Store listings, plus the competitor set in `research/competitors.csv`.
 - "Knitting Calculator" is the literal title of three tracked competitors (Android and iOS) and
-  the top phrase in web results for shaping-maths queries. That makes it the head term, so it
-  goes in the title as "Knit Calculator" (30-char limit) and as "knit or crochet" in the
-  short description.
+  the top phrase in web results for shaping-maths queries. That makes it the head term. It
+  sits in the first sentence of the full description ("a knitting and crochet calculator")
+  and, as "knit and crochet", in the short description. It is no longer in the title (see
+  "Title change" below).
 - "Increase/decrease evenly" is the dominant phrasing on tutorial and calculator pages (DROPS,
   Lion Brand, KC Guild and several web calculators). It is used naturally in the description.
 - "Row counter" is the 1M+ adjacent category (My Row Counter). It is covered by the Work mode
@@ -89,6 +90,17 @@ Research (2026-12-02, free sources only, no logins):
 - **Recheck before upload:** once a Play Console account exists, type the primary and
   secondary keywords into Play search on a device to confirm the autocomplete suggestions, and
   adjust the description wording (not the title) if a phrasing is clearly preferred.
+
+## Title change (2026-12-02, after uniqueness gate attempt 1)
+- **Was:** "Shaping Steps: Knit Calculator". **Now:** "Shaping Steps: Knit Row Plans" (29 chars).
+- **Why:** the uniqueness gate took 2 points off because "Knit Calculator" is a generic
+  suffix next to the competitor titles "Knitting Calculator". The new subtitle describes what
+  the app makes, a row-by-row plan, which no tracked competitor title says. It keeps "knit"
+  in the title, and "knitting calculator" moves into the description's first sentence.
+- **Effects:** the uniqueness gate notes a re-run if the title changes, so uniqueness needs a
+  delta re-check. The compliance gate's F51/F52 character counts need a delta check, and the
+  legal gate's store-copy check should look at the new subtitle. The feature graphic shows
+  only "Shaping Steps" and is unchanged.
 
 ## Graphics
 - Icon 512×512: `store/icon-512.png` (asset-art, recorded in ASSETS.md)

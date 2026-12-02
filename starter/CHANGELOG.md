@@ -4,6 +4,19 @@ Owner: platform-core. Every change to `starter/**` or `packages/studio_core` add
 noting whether existing apps must pick it up.
 
 ## Unreleased (2026-12-02)
+- CI/scripts (compliance, shaping-steps defects 3 and 4): new `scripts/release_check.py <slug>
+  [--units banner,interstitial]`, the release guard. It fails if `PRIVACY_POLICY_URL` is unset,
+  not https, or a placeholder (example.com, `{{...}}`); if `ADMOB_APP_ID` or a required unit ID
+  is unset, malformed or Google's test publisher; if the release build type is debug-signed or
+  has no signingConfig; or if a keystore is inside the app tree. It never prints values. Tests:
+  `scripts/tests/test_release_check.py`. `app-ci.yml` has a new dispatch-only `release_inspect`
+  input that runs two independent jobs: `release-guard` (secrets `ADMOB_*` plus the
+  `privacy_policy_url` input; expected to FAIL until RP-1/RP-3/RP-4) and `release-manifest`
+  (`flutter build apk --release` with test IDs, no secrets, with the Gradle cache and retry
+  loop, then `apkanalyzer manifest print/permissions` into the artifact
+  `<slug>-release-manifest`, with permissions and services printed to the log and job summary).
+  No app change needed to run these. To pass the guard later, apps need an upload-key
+  `signingConfig` read from CI secrets (RP-4).
 - `studio_core` legal fix (legal-screen, shaping-steps defect 2): the bundled Material Icons
   font (`MaterialIcons-Regular.otf`, shipped because of `uses-material-design: true`) is now
   credited on the "Open-source licences" page. New exported `registerStudioLicenses()` adds a

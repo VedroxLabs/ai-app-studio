@@ -9,6 +9,12 @@ _Last updated: 2026-12-02_
 >   URL with `--dart-define=PRIVACY_POLICY_URL=...`.
 > - `{{Developer name}}` and `{{SUPPORT_EMAIL}}` are placeholders. The developer name follows
 >   the Play Console account (#1). The support email follows #7.
+> - **HUMAN REVIEW REQUIRED (Founder or counsel): the section "US state privacy rights
+>   (including California)".** It was drafted by an AI agent and is not legal advice. Its
+>   opt-out description is accurate only if the AdMob account publishes a **US states
+>   regulations message** in AdMob → Privacy & messaging, so that Google's consent tool shows
+>   a "Privacy options" entry to US users. If that message is not set up, that paragraph
+>   must be rewritten before release.
 > - Per the template, the Founder or counsel reviews this text once before the first release.
 >   The compliance-gate checks that it matches `store/data-safety.md`.
 
@@ -53,17 +59,53 @@ device settings (Settings → Privacy → Ads, or Settings → Google → Ads, d
 device). The App asks Google for ads suitable for a general audience (max content rating PG).
 
 ## Consent (EEA, UK, Switzerland and other regions where required)
-Where the law requires it, the App asks for your consent before any ad is requested. It
-does this with Google's User Messaging Platform (UMP), which stores your choice on your
-device. You can change your choice at any time in **Settings → Privacy options**. If you do
-not consent, or you withdraw consent, the App turns ads off for that session.
+Where the law requires it, the App asks for your privacy choices, using Google's User
+Messaging Platform, before any ad is requested. If you decline personalised advertising,
+Google may still show non-personalised or limited ads, which use less data, as described at
+https://policies.google.com/technologies/partner-sites. You can change your choices at any
+time in Settings → Privacy options. Changes apply immediately.
+
+## US state privacy rights (including California)
+_[HUMAN REVIEW REQUIRED: see the box at the top.]_
+
+Several US state laws, including the California Consumer Privacy Act as amended by the
+California Privacy Rights Act (CCPA/CPRA), give residents rights over personal information
+and define "selling", "sharing" and "targeted advertising" broadly.
+
+- **We do not claim that no "sale" or "sharing" happens.** We do not collect your
+  information ourselves and we do not sell it for money. However, the App lets Google's ad
+  SDK collect the device identifiers, approximate location, app interactions and diagnostic
+  information listed under "Advertising" so that Google can show ads, which may be
+  personalised. Under these laws, making that information available to Google for
+  personalised (cross-context behavioural) advertising may count as "sharing", "selling" or
+  processing for "targeted advertising". In the 12 months before the date above, the
+  categories involved are: identifiers; internet or other electronic network activity (app
+  interactions); approximate geolocation; and diagnostic information. The recipient is
+  Google, as our advertising partner.
+- **How to opt out.** If you are in a US state with these laws, the App shows a
+  **Settings → Privacy options** entry, provided by Google's consent tool. Use it to opt out
+  of the sale or sharing of your personal information and of targeted advertising. Google
+  then limits how it uses data from the App (Google calls this restricted data processing),
+  and you may still see ads that are not personalised. You can also reset or delete your
+  advertising ID in your device settings, as described above.
+- **Sensitive personal information.** The App does not collect or use sensitive personal
+  information.
+- **Your other rights.** You may have the right to know what personal information is
+  collected, to access, correct or delete it, and not to be treated differently for using
+  your rights. We hold no personal information about you, so there is nothing on our side to
+  provide or delete. Data held by Google can be managed with Google's tools (see "Your rights
+  and deletion requests"). You, or an agent you authorise, can contact us at the address
+  below and we will help.
+- **Retention.** We keep nothing. Google keeps advertising data according to its own
+  policies linked above.
 
 ## Children
-The App is meant for teens and adults. It is not directed to children under 13, and we do
-not knowingly collect information from children.
+The App is intended for people aged 16 and over. It is not directed to children under 13,
+and we do not knowingly collect information from children. The App does not ask for your
+age.
 
 ## Your rights and deletion requests
-Depending on where you live (for example under the GDPR, UK GDPR or CCPA/CPRA), you may have
+Depending on where you live (for example under the GDPR, UK GDPR or US state laws), you may have
 rights to access, correct or delete personal data, or to object to its use. We hold no
 personal data about you, so there is nothing for us to export or delete on our side.
 - **Data on your device:** delete individual plans in the App, or uninstall the App to
