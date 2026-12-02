@@ -19,6 +19,8 @@ StudioServices _services({required bool allowAds, FakeAdsService? ads}) =>
     );
 
 void main() {
+  _lazyListTests();
+
   testWidgets('banner is requested once ads become ready after build', (
     tester,
   ) async {
@@ -166,5 +168,58 @@ void main() {
       );
       expect(ads.bannersCreated, 0);
     });
+  });
+}
+
+Future<void> _readyAds(FakeAdsService ads) =>
+    StudioBootstrap(_services(allowAds: true, ads: ads)).run();
+
+/// A lazily built list with a banner at index 1 and enough rows to scroll it
+/// far out of the viewport (and out of the cache extent).
+Widget _lazyList(AdsService ads, {bool keepAlive = true}) => Directionality(
+  textDirection: TextDirection.ltr,
+  child: MediaQuery(
+    data: const MediaQueryData(size: Size(400, 600)),
+    child: ListView.builder(
+      itemCount: 200,
+      itemBuilder: (context, i) => i == 1
+          ? BannerSlot(ads: ads, keepAlive: keepAlive)
+          : SizedBox(height: 100, child: Text('row $i')),
+    ),
+  ),
+);
+
+void _lazyListTests() {
+  testWidgets('lazy list: scrolling away and back creates no new banner', (
+    tester,
+  ) async {
+    final ads = FakeAdsService();
+    await _readyAds(ads);
+    await tester.pumpWidget(_lazyList(ads));
+    expect(ads.bannersCreated, 1);
+
+    for (var i = 0; i < 5; i++) {
+      await tester.fling(find.byType(ListView), const Offset(0, -6000), 3000);
+      await tester.pumpAndSettle();
+      expect(find.text('row 0', skipOffstage: true), findsNothing);
+      await tester.fling(find.byType(ListView), const Offset(0, 6000), 3000);
+      await tester.pumpAndSettle();
+      expect(find.text('row 0'), findsOneWidget);
+    }
+    expect(ads.bannersCreated, 1);
+  });
+
+  testWidgets('lazy list: keepAlive false restores the old dispose behaviour', (
+    tester,
+  ) async {
+    final ads = FakeAdsService();
+    await _readyAds(ads);
+    await tester.pumpWidget(_lazyList(ads, keepAlive: false));
+    expect(ads.bannersCreated, 1);
+    await tester.drag(find.byType(ListView), const Offset(0, -8000));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, 8000));
+    await tester.pumpAndSettle();
+    expect(ads.bannersCreated, 2, reason: 'proves the list really disposes');
   });
 }

@@ -25,6 +25,12 @@ import 'ads_service.dart';
 /// settings screens. Callers no longer need to pass `ads.isReady` in
 /// [enabled]; doing so still compiles and is safe, but a slot built before
 /// bootstrap finishes then stays empty until its parent rebuilds.
+///
+/// Lazy lists: inside a `ListView.builder`, `SliverList` or similar, the slot
+/// keeps itself alive ([keepAlive], default true) so scrolling it off screen
+/// and back does not dispose the banner and request a new one. Otherwise user
+/// scrolling would refresh ads faster than AdMob's 30 s minimum. Outside lazy
+/// lists keep-alive has no effect.
 class BannerSlot extends StatefulWidget {
   const BannerSlot({
     super.key,
@@ -32,6 +38,7 @@ class BannerSlot extends StatefulWidget {
     this.enabled = true,
     this.session,
     this.hideInFirstSession = false,
+    this.keepAlive = true,
   }) : assert(
          !hideInFirstSession || session != null,
          'hideInFirstSession needs a session tracker',
@@ -46,14 +53,23 @@ class BannerSlot extends StatefulWidget {
   /// Hide the banner while [session] reports the first session.
   final bool hideInFirstSession;
 
+  /// Keep the slot (and its banner) alive when a lazy list scrolls it out of
+  /// view. Set false only if the slot is never inside a lazy list and you
+  /// want it disposed eagerly; default true.
+  final bool keepAlive;
+
   @override
   State<BannerSlot> createState() => _BannerSlotState();
 }
 
-class _BannerSlotState extends State<BannerSlot> {
+class _BannerSlotState extends State<BannerSlot>
+    with AutomaticKeepAliveClientMixin<BannerSlot> {
   BannerAd? _banner;
   bool _requested = false; // Reset only when the slot should hide.
   bool _loaded = false;
+
+  @override
+  bool get wantKeepAlive => widget.keepAlive;
 
   @override
   void initState() {
@@ -70,6 +86,7 @@ class _BannerSlotState extends State<BannerSlot> {
       widget.ads.readiness.addListener(_onReadinessChanged);
       _release();
     }
+    if (oldWidget.keepAlive != widget.keepAlive) updateKeepAlive();
     _sync(); // A rebuild follows didUpdateWidget, so no setState needed.
   }
 
@@ -134,6 +151,7 @@ class _BannerSlotState extends State<BannerSlot> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context); // AutomaticKeepAliveClientMixin.
     final banner = _banner;
     if (!_shouldShow || banner == null || !_loaded) {
       return const SizedBox.shrink();

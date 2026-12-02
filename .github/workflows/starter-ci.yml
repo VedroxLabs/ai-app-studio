@@ -95,12 +95,7 @@ jobs:
           flutter pub get
           flutter analyze
           flutter test
-          for attempt in 1 2 3; do
-            flutter build apk --debug && break
-            if [ "$attempt" = 3 ]; then exit 1; fi
-            echo "::warning::APK build attempt $attempt failed; retrying in $((attempt * 30)) s"
-            sleep $((attempt * 30))
-          done
+          "$GITHUB_WORKSPACE/scripts/retry_on_network.sh" flutter build apk --debug
       - name: AdMob test App ID is in the merged manifest
         working-directory: ${{ runner.temp }}/smoke
         run: |

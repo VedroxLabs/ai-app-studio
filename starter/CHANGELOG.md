@@ -4,6 +4,29 @@ Owner: platform-core. Every change to `starter/**` or `packages/studio_core` add
 noting whether existing apps must pick it up.
 
 ## Unreleased (2026-12-02)
+- `studio_core` ads fix (QA attempt 3, shaping-steps): `BannerSlot` now keeps itself alive in
+  lazy lists (`AutomaticKeepAliveClientMixin`). Before, a slot inside `ListView.builder` was
+  disposed when scrolled off and requested a new banner when scrolled back, so user scrolling
+  refreshed ads faster than AdMob's 30 s minimum (5 flings: 3 → 8 requests). New optional
+  `keepAlive` parameter (default `true`; `false` restores the old behaviour). Backward
+  compatible, no effect outside lazy lists, and **no app change needed**: apps get it on their
+  next build. yarn-runway's own keep-alive `ContentBanner` wrapper still works and is now
+  redundant, so it can be removed later. Tests: lazy-list cases in
+  `packages/studio_core/test/banner_slot_test.dart`.
+- Android release builds (all apps): `flutter build apk/appbundle --release` failed
+  deterministically in `:webview_flutter_android:lintVitalAnalyzeRelease` (a lint crash on
+  `AndroidWebkitLibrary.g.kt`; the plugin comes in via `google_mobile_ads`; 4.14.1 is the latest
+  version, so there is nothing to pin). `scripts/new_app.py` now adds
+  `lint { checkReleaseBuilds = false }` to `android/app/build.gradle(.kts)` (marker comment
+  `studio: release lintVital workaround`). The same edit was applied to the `android/` folders
+  of shaping-steps and yarn-runway, so apps need no change. Trade-off: release builds skip
+  lintVital's fatal checks for our thin Android module too; Dart is still covered by
+  `flutter analyze`. Remove the workaround once lint or the plugin is fixed. A script test
+  checks that every app has it.
+- CI: build retries now go through `scripts/retry_on_network.sh`, which retries only on
+  network or download failures (Maven 429/5xx, resets, timeouts, DNS) and fails at once on
+  anything else. Used in `app-ci` (debug and release-manifest builds) and in the `starter-ci`
+  scaffold build.
 - CI/scripts (compliance, shaping-steps defects 3 and 4): new `scripts/release_check.py <slug>
   [--units banner,interstitial]`, the release guard. It fails if `PRIVACY_POLICY_URL` is unset,
   not https, or a placeholder (example.com, `{{...}}`); if `ADMOB_APP_ID` or a required unit ID

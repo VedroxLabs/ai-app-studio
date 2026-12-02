@@ -5,6 +5,10 @@ plugins {
 }
 
 android {
+    // studio: release lintVital workaround (see scripts/new_app.py LINT_MARKER).
+    lint {
+        checkReleaseBuilds = false
+    }
     namespace = "com.vedroxlabs.shaping_steps"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion

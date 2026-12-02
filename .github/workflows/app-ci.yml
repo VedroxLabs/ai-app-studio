@@ -119,14 +119,8 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
       - run: flutter test
-      - name: Build debug APK (retries transient dependency-download failures)
-        run: |
-          for attempt in 1 2 3; do
-            flutter build apk --debug && exit 0
-            echo "::warning::APK build attempt $attempt failed; retrying in $((attempt * 30)) s"
-            sleep $((attempt * 30))
-          done
-          exit 1
+      - name: Build debug APK (retries only transient dependency-download failures)
+        run: '"$GITHUB_WORKSPACE/scripts/retry_on_network.sh" flutter build apk --debug'
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.slug }}-debug-apk
@@ -220,14 +214,8 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - name: Build release APK for inspection (test IDs, no secrets; retries transient download failures)
-        run: |
-          for attempt in 1 2 3; do
-            flutter build apk --release && exit 0
-            echo "::warning::Release APK build attempt $attempt failed; retrying in $((attempt * 30)) s"
-            sleep $((attempt * 30))
-          done
-          exit 1
+      - name: Build release APK for inspection (test IDs, no secrets; retries only transient download failures)
+        run: '"$GITHUB_WORKSPACE/scripts/retry_on_network.sh" flutter build apk --release'
       - name: Inspect merged manifest with apkanalyzer
         env:
           SLUG: ${{ matrix.slug }}
