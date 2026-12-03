@@ -15,3 +15,5 @@ escalation briefs (`YYYY-MM-DD-<topic>.md` in this folder).
 - 2026-12-02: float-rule: mirror-aware level similarity (4 pairs over threshold incl. mirror) deferred to next level regeneration; uniqueness PASS 87/100 without it.
 - 2026-12-02: float-rule difficulty ordering within packs (L15 gap-rule bump, soft pack ends) deferred to v1.1; not a ship defect per QA attempt 4.
 - 2026-12-02: Founder 'good to go' recorded as name acceptance + H2 sign-off; trademark-search completion being confirmed before legal attempt 3.
+- 2026-12-03: Founder directed 'go ahead for next thing' (coordinator: build hook-across and round-repeat now). WIP limit raised to 5 for building only; publishing pace stays 2-3/week and still waits on Founder legal items.
+- 2026-12-03: yarn-runway's ContentBanner moves to studio_core (platform-core) instead of being copied into new apps.
