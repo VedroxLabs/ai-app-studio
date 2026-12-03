@@ -1,17 +1,21 @@
-# round_repeat
+# Round Repeat (`round_repeat`)
 
-A new Flutter project.
+Stack colourwork motif bands with different repeat widths, find a stitch
+count every band divides into (or a one-stitch fix), and check the unrolled
+round at true gauge in the Seam view. Spec: `../spec.md`.
 
-## Getting Started
+- `lib/engine/`: pure-Dart solver, gauge maths, band and design models, seam layout
+- `lib/data/motifs.dart`: the original starter motif library (generated in code)
+- `lib/features/`: screens (designs, band stack, editor, fit, seam, library, settings)
+- `lib/strings.dart`: every user-facing string
 
-This project is a starting point for a Flutter application.
+Shared consent, ads, analytics and settings tiles come from
+`packages/studio_core` (by path). Ads use Google's test IDs only.
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+flutter pub get
+dart format --set-exit-if-changed lib test
+flutter analyze
+flutter test
+flutter build apk --debug
+```
