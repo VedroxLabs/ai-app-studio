@@ -1,141 +1,185 @@
 ---
 gate: qa
 app: hook-across
-verdict: BLOCK
+verdict: PASS
 reviewer: qa
 date: 2026-12-03
-attempt: 2
+attempt: 3
 ---
 
 # QA gate: Hook Across
 
 ## Verdict
-**BLOCK** at e071aee (rework for attempt 1, handoff 04).
+**PASS** at 2c905a0 (rework for attempt 2, handoff 05).
 
-**Attempt-1 defects:** all six (D1–D6) are fixed, and their acceptance tests pass locally and on CI. The full suite of 214 passes on CI, and the APK builds and runs on API 24 and API 34. Adding `path_provider` changed no permissions: the release manifest still has the same 9 SDK-merged permissions.
+Both attempt-2 defects are fixed:
+- **D7 (second MainActivity):** MainActivity is now `singleTask`, so a share reaches the running instance through `onNewIntent`. The store also re-reads and merges the stored index before every write, and orphan cleanup is safe.
+- **D8 (mm hook context):** sentence ends and an adjacent non-hook noun now stop hook context.
 
-**New defects:**
-- **D7 (data loss, high):** a share from another app most likely opens a second MainActivity, with its own engine and its own in-memory index (`singleTop` with `taskAffinity=""`). Each instance writes its whole index on save, rename and delete, so a second instance drops patterns saved by the first. On the next cold start, the dropped pattern's body file is deleted as an orphan. The two-engine test reproduces this.
-- **D8 (D3 residual, medium):** hook context leaks across a sentence and past a non-hook noun, so the same wrong text D3 was blocked for still appears:
-  - "Hooks: 4 mm, 5 mm and 6 mm. Eyes: 9 mm." gives "Eyes: 9 mm (M/N-13)".
-  - "…hook to attach 9 mm safety eyes" gives "9 mm (M/N-13) safety eyes".
+**Earlier defects:** D1–D6 from attempt 1 stay fixed.
 
-**Test results:** with the QA tests, the suite is **215 passed, 3 failed**. The 3 failures are the acceptance tests for D7 and D8.
+**Test results:**
+- **Local:** the suite is green, 227 tests, including all 7 QA files (44 QA cases).
+- **CI:** the suite passes, the APK builds, and the app survives the emulator smoke test on API 24 and API 34. The merged release manifest has the same 9 SDK-merged permissions as attempts 1 and 2.
+
+**Device checks:** these remain pending and are listed in the Notes. They do not block, because the store-merge fix keeps data safe even if a device still creates a second instance.
 
 ## Checklist results
 
 ### Automated (must be green)
-- [x] `dart format --set-exit-if-changed lib test`: 46 files, 0 changed (QA tests included)
-- [x] `flutter analyze`: No issues found (QA tests included)
-- [ ] `flutter test` (clean worktree at e071aee, Flutter at /home/user/sdk/flutter):
-  - Builder's suite, including QA's attempt-1 files: 214 of 214 passed, 0 skipped.
-  - With the 2 new QA files: **215 passed, 3 failed** (D7 ×1, D8 ×2).
-- [x] `flutter build apk --debug`: success. app-ci run 47170304996 at e071aee, job "build (hook-across)": format 0 changed, analyze clean, "214 tests passed", `app-debug.apk` built. https://github.com/VedroxLabs/ai-app-studio/actions/runs/47170304996/job/144481603224
+- [x] `dart format --set-exit-if-changed lib test`: 47 files, 0 changed
+- [x] `flutter analyze`: No issues found
+- [x] `flutter test` (clean worktree at 2c905a0, Flutter at /home/user/sdk/flutter): **227 passed, 0 failed, 0 skipped**, all 44 QA cases under `test/qa/` included.
+- [x] `flutter build apk --debug`: success. app-ci run 47200290668 at 2c905a0, job "build (hook-across)": format 0 changed, analyze clean, "227 tests passed", `app-debug.apk` built. https://github.com/VedroxLabs/ai-app-studio/actions/runs/47200290668/job/144589897495
 - [x] `app-ci` emulator smoke test (same run): launched, and still running after 20 s.
-  - API 24 success (pid 4023): https://github.com/VedroxLabs/ai-app-studio/actions/runs/47170304996/job/144484410338
-  - API 34 success (pid 3089): https://github.com/VedroxLabs/ai-app-studio/actions/runs/47170304996/job/144484410265
-- [x] release-manifest (job 144481603219): `AD_ID`, `INTERNET`, `FOREGROUND_SERVICE`, `<pkg>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `ACCESS_ADSERVICES_TOPICS`.
-  - These are identical to attempt 1 and to yarn-runway. `path_provider_android` adds no permission.
-- n/a release-guard fails by design (no accounts yet).
+  - API 24 success (pid 4046): https://github.com/VedroxLabs/ai-app-studio/actions/runs/47200290668/job/144592813011
+  - API 34 success (pid 3983): https://github.com/VedroxLabs/ai-app-studio/actions/runs/47200290668/job/144592813531
+- [x] release-manifest (job 144589897689) lists 9 permissions:
+  - `AD_ID`, `INTERNET`, `FOREGROUND_SERVICE`
+  - `<pkg>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`
+  - `ACCESS_NETWORK_STATE`, `WAKE_LOCK`
+  - `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `ACCESS_ADSERVICES_TOPICS`
+
+  This is identical to attempts 1 and 2 and to yarn-runway. The launch-mode change adds no permission.
+- n/a release-guard fails by design: privacy policy URL, AdMob IDs and upload key are unset until accounts exist (job 144589897675).
 
 ### Required tests exist
-- [x] Boot, every screen reachable, consent before ads, no ad on the first screen of the first session, and the interstitial cap. All are present and pass (unchanged from attempt 1).
+- [x] All present and passing: boot, every screen reachable, consent before ads, no ad on the first screen of the first session, and the interstitial cap.
 
-### Attempt-1 defects re-checked
-| # | Fix | Result | Evidence |
+### Defects re-checked
+| # | Defect | Result | Evidence |
 |---|---|---|---|
-| D1 | Plural "s" on the stitch forms in the scanner, converter and detector | PASS | QA D1 tests (3). Probe: "TRS" → "DCS", "FPtrs" → "FPdcs", "trs2tog" → "dcs2tog"; "sts", "trims", "dcss", "chs" untouched; US "sc's" → "dc's" |
-| D2 | US alias "yarn over hook" | PASS | QA D2 test. "yarn over  hook" (double space) also works |
-| D3 | mm sizes only in hook context | PASS for the attempt-1 cases | QA D3 tests. Residuals are D8 |
-| D4 | Bodies in files (path_provider); prefs keep the index and filter | PASS | QA footprint test (prefs ≤ 1 M chars at 100 × 50k; the builder measured 10,708). Legacy migration and orphan clean-up are tested by the builder. Cross-instance behaviour is D7 |
-| D5 | `AdBreaks.withoutBreak` around the share pop | PASS | QA D5 test. The builder's leave-Result interstitial test is still green |
-| D6 | Display chunks ≤ 1,200 characters, cut after whitespace and never inside a span | PASS | QA D6 test (one 50k line builds ≤ 5,000 characters; the builder measured 1,198) |
+| D1 | Plural stitch abbreviations | PASS | qa_conversion_realworld_test (3 D1 cases), qa_fixes_test |
+| D2 | "yarn over hook" | PASS | qa_conversion_realworld_test |
+| D3 | mm sizes of non-hook items | PASS | qa_conversion_realworld_test (2 D3 cases) |
+| D4 | Bodies out of shared_preferences | PASS | qa_storage_footprint_test (≤ 1 M chars at 100 × 50k) |
+| D5 | No interstitial on a share-driven pop | PASS | qa_share_intake_test |
+| D6 | Long single line chunked | PASS | qa_large_input_test |
+| D7 | Second instance loses patterns | PASS | Details below |
+| D8 | mm context leaks | PASS | qa_mm_context_test (3/3), qa_fixes_test. Probes below |
 
-### Second-MainActivity risk (`taskAffinity=""` with `singleTop`)
-- **When a second instance appears:**
-  - An app that shares (Chrome, a PDF reader) starts the target activity in its own task, unless it adds `FLAG_ACTIVITY_NEW_TASK`.
-  - `singleTop` reuses an instance only when that instance is at the top of the target task.
-  - So with Hook Across already open in its own task, a share normally creates a second MainActivity in the sender's task. That instance has a new FlutterEngine, a new shared_preferences Dart cache and a new `AppStore`, all in the same process.
-  - `onNewIntent` (the "warm" path) only runs when the share lands in a task where Hook Across is already on top.
-- **What goes wrong:** every `AppStore` mutation writes its own in-memory `_index` as the whole stored index.
-  - `qa_second_instance_test` models two engines: a fresh shared_preferences cache over the same stored values, and the same body folder.
-  - The scenario: A saves X; B (the share) saves Y; A saves Z; B renames Y. The next cold start lists only X and Y. **Z is lost**, and `_removeOrphanFiles` then deletes Z's body file.
-- **Ruling:** a defect (D7). It is permanent loss of user data on a path the app advertises (Share → Hook Across). Device confirmation of the second instance is still pending, but under "any doubt → don't ship" the fix is required.
+**D7 detail:**
+- `qa_second_instance_test` passes through the manifest branch (`singleTask`).
+- Fix (b) is exercised directly by the builder's `second_instance_test` (7 tests):
+  - QA's two-engine scenario X/Y/Z/rename: all 3 listed and all open;
+  - a delete is not undone and a deleted pattern is not resurrected by a rename;
+  - the limit counts the merged list;
+  - `refresh()` picks up the other instance's save;
+  - cold-start cleanup never removes a referenced body.
+- Code review of `app_store.dart`:
+  - each write reloads, applies one change and writes;
+  - a corrupt stored index never replaces memory;
+  - orphan cleanup re-reads the index and keeps files younger than 10 minutes.
+- Patterns refreshes on resume.
 
-### Deviation rulings (handoff 04)
-| # | Deviation | Ruling |
-|---|---|---|
-| 12 | A line holding only sizes counts as hook context; the 3-word window is lexical | Accepted, which keeps AC4 ("5 mm" → "5 mm (H-8)"). The window must not override an adjacent non-hook noun or cross a sentence end (D8). |
-| 13 | Synchronous body file I/O on the UI isolate | Accepted. It runs once per open or save, and the encode/decode of a 260 k body measured 10–20 ms on the host. An fsync on slow storage may add a short pause. Not a defect; revisit if jank shows up on a device. |
-| 1–11 | From attempt 1 | Unchanged, still accepted. |
+**D8 probes, to US:**
+- "Hook: 3.5 mm. Gauge: 20 sts." gets the letter.
+- "Hook size 5 mm. Safety eyes 12 mm, nose 9 mm." converts only the hook.
+- "with 4 mm hook. 6 mm needles" converts only the hook.
+- "Hook: 5 mm! Eyes 9 mm" converts only the hook.
+- Abbreviations with a full stop do not break context: "e.g. 5 mm hook" and "approx. 5 mm hook" convert.
+- "Hook: 5 mm (H-8) or 5.5 mm" gives "… or 5.5 mm (I-9)".
+- The materials list with a size-only line converts as before.
 
-### Ad policy, share, layout, persistence
-- [x] **Ad policy:** no ads in the first session. No banner on Detect, Result or Settings. The interstitial only fires on a user leaving Result after the 2nd or later conversion, ≥ 90 s apart, and never on a share-driven pop. The Roboto banner sweeps pass (`qa_layout_roboto_test`, 13 cases).
-- [x] **Share:** the cold path and the in-task warm path pass (`qa_share_intake_test`, 6 cases). The cross-task path is D7.
-- [x] **Layout:** at 1.3× with Roboto on 320 × 568 and 320 × 640, with nav bar 0 and 48 dp and the keyboard open, there is no overflow and tap targets pass.
-- [ ] **Persistence:** footprint fixed; concurrent instances fail (D7).
+### Deviation 14: launch mode `singleTask` (the app always runs in its own task)
+**Ruling: accepted.**
+
+**Why:**
+- One activity means one engine and one store per process. That removes the root cause of D7, and the warm share path (`onNewIntent`) was already built and tested.
+- `singleTask` with Flutter's `taskAffinity=""` still finds the existing instance: Android matches an existing task by its root activity as well as by affinity.
+- Keeping `taskAffinity=""` keeps Flutter's protection against task hijacking.
+- Fix (b) keeps data safe even if some OEM build still creates a second instance.
+
+**User-visible effect:**
+- A share from Chrome switches to Hook Across's own task instead of opening a copy inside Chrome.
+- Back from Detect returns to Patterns, and back from Patterns leaves the app.
+- This is normal behaviour for a share-target tool and is not covered by any spec rule.
+
+**Recents:** the new `FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY` check stops a relaunch from Recents (after process death) from reopening Detect with stale shared text. This closes attempt-1 note 4 in code.
+
+### Deviation rulings (all)
+| # | Ruling |
+|---|---|
+| 1–11 (handoff 03) | Accepted (attempt 1) |
+| 12 size-only line counts as hook context | Accepted (attempt 2); now bounded by D8's sentence and noun rules |
+| 13 synchronous body file I/O | Accepted (attempt 2) |
+| 14 `singleTask` | Accepted (above) |
+
+### Ad policy, share, layout, persistence, performance
+- [x] **Ads:**
+  - no ads in the first session;
+  - no banner on Detect, Result or Settings;
+  - the interstitial fires only on a user leaving Result after the 2nd or later conversion, ≥ 90 s apart, and never on a share-driven pop;
+  - the Roboto banner sweeps pass on Patterns and on Glossary with every filter.
+- [x] **Share:** the cold path and the warm path pass (app_test, qa_share_intake_test). A second instance is now prevented, with the store merge as a safety net.
+- [x] **Layout:** at 1.3× with Roboto on 320 × 568 and 320 × 640, with nav bar 0 and 48 dp and the keyboard open, there is no overflow and tap targets pass (`qa_layout_roboto_test`, 13 cases).
+- [x] **Persistence:**
+  - limits are enforced;
+  - shared_preferences holds only the index and the filter;
+  - bodies are in files;
+  - writes from two instances merge;
+  - legacy bodies are migrated.
+- [x] **Performance:** perf_test budgets are met; a single 50k line builds about 1,200 characters in the first frame.
 
 ### Manual / judgement
-- [x] Back button, 1.3× text, dark mode, offline launch, Settings tiles, and no placeholder or debug UI: unchanged from attempt 1, all pass.
+- [x] Every acceptance criterion checked (table below).
+- [x] Back button: default pop everywhere. Leaving Result is the interstitial break, except for share-driven pops.
+- [x] Text fits at 1.3× (Roboto).
+- [x] Dark mode: Detect and Result render.
+- [x] Offline launch: the emulator launched with no network.
+- [x] Settings has the privacy policy, privacy options, licences and Credits.
+- [x] No placeholder or debug UI.
 
 ## Acceptance criteria
 | # | Criterion | Result | Evidence |
 |---|---|---|---|
-| 1 | Detection verdicts and evidence | PASS | detector_test, app_test, QA tests (plurals now count) |
-| 2 | No double conversion; round trips | PASS | stitch_test, round_trip_test, qa_fixes_test (plural round trip) |
+| 1 | Detection verdicts and evidence | PASS | detector_test, app_test, QA tests (deviation 2 accepted) |
+| 2 | No double conversion; round trips | PASS | stitch_test, round_trip_test, qa_fixes_test |
 | 3 | Structure and case kept | PASS | stitch_test, QA mixed-line test |
-| 4 | Hooks, tension/gauge, DK, ambiguous 4-ply/worsted, lone "G" | PASS as written | hook_test, qa_fixes_test, QA D3 tests. Residual real-world gap: D8 |
+| 4 | Hooks, tension/gauge, DK, ambiguous 4-ply/worsted, lone "G" | PASS | hook_test, qa_fixes_test, QA D3/D8 tests |
 | 5 | Diff view | PASS | app_test, QA layout, chunk-integrity tests |
-| 6 | Share intake; SDK-only permissions | PASS | QA share tests; CI permissions unchanged. Device check pending |
-| 7 | Persistence, delete, limits | **FAIL** | Footprint fixed, but a second instance loses patterns (D7) |
-| 8 | Ads | PASS | ad_policy_test, QA D5 and banner sweeps |
-| 9 | Layout | PASS | QA Roboto layout (13 cases) |
-| 10 | Performance budgets | PASS | perf_test; QA D6 |
-| 11 | Unit test counts and random round trips | PASS | Unchanged, plus qa_fixes_test |
-| 12 | Passes checklists/qa-release.md | **FAIL** | This report |
+| 6 | Share intake; SDK-only permissions | PASS | app_test, qa_share_intake_test, CI release-manifest (9, unchanged) |
+| 7 | Persistence, delete, limits | PASS | storage_test, second_instance_test, QA footprint and second-instance tests |
+| 8 | Ads | PASS | ad_policy_test, qa_share_intake_test (D5), QA Roboto sweeps |
+| 9 | Layout | PASS | app_test, ad_policy_test, qa_layout_roboto_test |
+| 10 | Performance budgets | PASS | perf_test, qa_large_input_test |
+| 11 | Unit test counts and random round trips | PASS | detector 18, stitches 19, hooks 21, yarn 18, plus 500 + 500 random strings |
+| 12 | Passes checklists/qa-release.md | PASS | This report |
 
 ## Evidence
-- **Local:** clean worktree at e071aee; format and analyze clean; 215 passed and 3 failed with the new QA files.
-- **CI:** run 47170304996 at e071aee: https://github.com/VedroxLabs/ai-app-studio/actions/runs/47170304996
-  - build succeeded with 214 tests passed;
-  - emulator succeeded on API 24 and API 34;
-  - release-manifest succeeded;
+- **Local:** clean worktree at 2c905a0; format and analyze clean; +227 tests.
+- **CI:** run 47200290668 at 2c905a0: https://github.com/VedroxLabs/ai-app-studio/actions/runs/47200290668
+  - build succeeded with 227 tests passed;
+  - emulator API 24 and API 34 succeeded;
+  - release-manifest succeeded with 9 permissions;
   - release-guard failed (expected).
-- **QA test files:**
-  - New in attempt 2, not committed:
-    - `test/qa/qa_second_instance_test.dart` (1 case, fails: D7)
-    - `test/qa/qa_mm_context_test.dart` (3 cases: 2 fail for D8, 1 passes as a guard)
-  - Committed in e071aee and unchanged: `qa_conversion_realworld_test` (18), `qa_storage_footprint_test` (2), `qa_share_intake_test` (6), `qa_large_input_test` (1) and `qa_layout_roboto_test` (13). All pass.
+- **QA test files**, all committed in 2c905a0 and unchanged; none added in this attempt:
+  - `qa_conversion_realworld_test` (18)
+  - `qa_storage_footprint_test` (2)
+  - `qa_share_intake_test` (6)
+  - `qa_large_input_test` (1)
+  - `qa_layout_roboto_test` (13)
+  - `qa_second_instance_test` (1)
+  - `qa_mm_context_test` (3)
 
 ## Defects (required if not PASS)
-Addressed to **flutter-builder**.
-
-7. **A second MainActivity instance loses saved patterns (D7).**
-   - **Problem:** MainActivity is `singleTop` with `taskAffinity=""`, so a share from another app normally starts a second instance in the sender's task, with its own engine and its own `AppStore`. Each store writes its in-memory index over the stored one on save, rename and delete, which drops entries added by the other instance. `_removeOrphanFiles` then deletes their bodies at the next cold start.
-   - **Fix:** either of these works.
-     - **(a) Single instance (preferred):** make MainActivity single-instance (`android:launchMode="singleTask"`), so a share reaches the running instance through `onNewIntent`, which the app already handles. Check on a device that a share from Chrome reaches `onNewIntent` (the Recents and back-stack behaviour changes).
-     - **(b) Merge before writing:** have `AppStore` re-read the stored index before every write (`SharedPreferences.reload()`, then merge by id, keeping deletions explicit) and refresh the Patterns list on resume.
-   - **Acceptance:** `test/qa/qa_second_instance_test.dart` passes. The test accepts (a) by reading the manifest. Otherwise it runs a two-engine scenario: A saves X, B saves Y, A saves Z, B renames Y. After a cold start, X, "Y renamed" and Z are all listed and all open.
-
-8. **mm hook context leaks past sentence ends and non-hook nouns (D8, D3 residual).**
-   - **Problem:** `_mmInHookContext` lets a list of sizes run across ". " and lets the 3-word "hook" window override a non-hook noun right next to the size:
-     - "Hooks: 4 mm, 5 mm and 6 mm. Eyes: 9 mm." gives "Eyes: 9 mm (M/N-13)."
-     - "Use a 4 mm hook to attach 9 mm safety eyes." gives "9 mm (M/N-13) safety eyes".
-     - "Hook 5mm; eyes 6mm" gives "eyes 6mm (J-10)".
-   - **Fix:**
-     - End a size run at a sentence end (". ", "! ", "? ", or a newline).
-     - Veto hook context when a non-hook noun is directly adjacent: the size is followed by safety eye(s)/eye(s)/button(s)/bead(s)/(knitting) needle(s), or the size is preceded directly by such a word or by "Eyes:"-style labels.
-   - **Acceptance:** both D8 cases in `test/qa/qa_mm_context_test.dart` pass. The guard case in the same file and all D3 / qa_fixes_test cases stay green.
+None.
 
 ## Notes
-1. **Device check still pending:**
-   - a real share from Chrome and from a PDF reader, on a cold start, with the app open in its own task, and after the D7 fix;
+1. **Device checks still pending** (no device; Firebase Test Lab once the Founder creates Firebase):
+   - a share from Chrome and from a PDF reader on a cold start, and with Hook Across already open in its own task. Expect `onNewIntent`, no second instance, and back from Detect returning to Patterns;
    - the Share button opens the system sheet;
-   - SEND re-delivery when relaunched from Recents after process death.
-2. **Observations carried over (not defects):**
+   - a relaunch from Recents after process death does not reopen Detect;
+   - cold start under 3 s.
+2. **For compliance-gate:**
+   - the manifest change is launch mode only;
+   - the share intake is still an intent filter with no permission;
+   - pattern bodies are now in the app's private documents folder (`path_provider`, no permission) and never leave the device except through the user's own Share.
+3. **Observations carried over (not defects):**
    - the keyboard covers the pinned Convert bar;
    - "Miss" in a title converts to "Skip";
-   - Title Case keeps only the first capital ("Yarn Over Hook" → "Yarn round hook");
+   - Title Case keeps only the first capital;
    - "tension" in yarn handling converts to "gauge".
-3. **Cold start < 3 s** has not been measured on a device. With D4 fixed, start-up reads only the index.
-4. **Not committed:** QA committed nothing. The 2 new files under `app/test/qa/` should go in with the D7/D8 fix.
+
+   Each is visible in the diff.
+4. **Not committed:** QA committed nothing. Only this report changed.
