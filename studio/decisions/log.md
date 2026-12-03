@@ -18,3 +18,4 @@ escalation briefs (`YYYY-MM-DD-<topic>.md` in this folder).
 - 2026-12-03: Founder directed 'go ahead for next thing' (coordinator: build hook-across and round-repeat now). WIP limit raised to 5 for building only; publishing pace stays 2-3/week and still waits on Founder legal items.
 - 2026-12-03: yarn-runway's ContentBanner moves to studio_core (platform-core) instead of being copied into new apps.
 - 2026-12-03: hook-across D3: mm→US hook letter only in hook context (word 'hook' nearby, or a hook-size list); other mm sizes are left unchanged.
+- 2026-12-03: hook-across D3 reconciliation accepted (a size-only line counts as hook context); synchronous body-file IO accepted.

@@ -17,7 +17,22 @@ class AdBreaks {
 
   void recordConversion() => _conversions++;
 
+  bool _suppressed = false;
+
+  /// Runs [pop] (a programmatic pop, e.g. clearing the stack for text shared
+  /// in from another app) without counting it as the user leaving Result.
+  /// An interstitial there would greet the user as they arrive (QA D5).
+  void withoutBreak(void Function() pop) {
+    _suppressed = true;
+    try {
+      pop();
+    } finally {
+      _suppressed = false;
+    }
+  }
+
   Future<bool> leftResult() async {
+    if (_suppressed) return false;
     if (_conversions < 2) return false;
     if (services.session.isFirstSession) return false;
     return services.ads.maybeShowInterstitial(isFirstSession: false);

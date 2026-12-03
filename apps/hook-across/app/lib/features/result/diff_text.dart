@@ -4,11 +4,16 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/theme.dart';
 import '../engine/engine.dart';
 
-/// A text split into lines, with the changed spans to highlight. Lines are
-/// built lazily by [DiffLine], so a 50,000-character pattern renders only
-/// what is on screen.
+/// A text split into display lines, with the changed spans to highlight.
+/// Lines are built lazily by [DiffLine], so a 50,000-character pattern
+/// renders only what is on screen.
+///
+/// A display line is a text line, or a chunk of at most [maxChunk]
+/// characters of a longer one (text shared from a web page often has no
+/// line breaks at all). Chunks end after whitespace when possible and never
+/// split a change span.
 class DiffDocument {
-  DiffDocument._(this.text, this._spans) : _lineStarts = _starts(text);
+  DiffDocument._(this.text, this._spans) : _ranges = _split(text, _spans);
 
   /// The converted text, with spans in output positions.
   factory DiffDocument.converted(Conversion c) => DiffDocument._(c.output, [
@@ -20,29 +25,75 @@ class DiffDocument {
     for (final ch in c.changes) (ch.srcStart, ch.srcEnd, ch),
   ]);
 
+  /// Longest display line, in characters.
+  static const int maxChunk = 1200;
+
+  /// A chunk is not cut shorter than this to reach whitespace.
+  static const int _minChunk = 600;
+
   final String text;
 
   /// (start, end, change), sorted by start, never overlapping.
   final List<(int, int, Change)> _spans;
-  final List<int> _lineStarts;
 
-  static List<int> _starts(String text) {
-    final starts = <int>[0];
-    for (var i = 0; i < text.length; i++) {
-      if (text.codeUnitAt(i) == 0x0A) starts.add(i + 1);
+  /// Display lines as (start, end), end exclusive, without the newline.
+  final List<(int, int)> _ranges;
+
+  static bool _isSpace(int c) => c == 0x20 || c == 0x09 || c == 0x0D;
+
+  /// The span containing position [p] strictly inside it, if any.
+  static (int, int, Change)? _spanAround(
+    List<(int, int, Change)> spans,
+    int p,
+  ) {
+    var lo = 0;
+    var hi = spans.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      if (spans[mid].$2 <= p) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
     }
-    return starts;
+    if (lo < spans.length && spans[lo].$1 < p && p < spans[lo].$2) {
+      return spans[lo];
+    }
+    return null;
   }
 
-  int get lineCount => _lineStarts.length;
-
-  (int, int) lineRange(int line) {
-    final start = _lineStarts[line];
-    final end = line + 1 < _lineStarts.length
-        ? _lineStarts[line + 1] - 1
-        : text.length;
-    return (start, end);
+  static List<(int, int)> _split(String text, List<(int, int, Change)> spans) {
+    final ranges = <(int, int)>[];
+    var lineStart = 0;
+    while (true) {
+      var lineEnd = text.indexOf('\n', lineStart);
+      final last = lineEnd < 0;
+      if (last) lineEnd = text.length;
+      var a = lineStart;
+      while (lineEnd - a > maxChunk) {
+        // Cut after the last whitespace in (a + min, a + max].
+        var cut = a + maxChunk;
+        var p = cut;
+        while (p > a + _minChunk && !_isSpace(text.codeUnitAt(p - 1))) {
+          p--;
+        }
+        if (p > a + _minChunk) cut = p;
+        final span = _spanAround(spans, cut);
+        if (span != null) cut = span.$1 > a ? span.$1 : span.$2;
+        if (cut > lineEnd) cut = lineEnd;
+        ranges.add((a, cut));
+        a = cut;
+      }
+      ranges.add((a, lineEnd));
+      if (last) break;
+      lineStart = lineEnd + 1;
+    }
+    return ranges;
   }
+
+  int get lineCount => _ranges.length;
+
+  (int, int) lineRange(int line) => _ranges[line];
 
   /// Spans overlapping [line], clipped to it.
   List<(int, int, Change)> spansIn(int line) {

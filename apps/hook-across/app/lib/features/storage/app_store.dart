@@ -1,6 +1,8 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../engine/engine.dart';
@@ -11,20 +13,37 @@ class SaveLimitReached implements Exception {
   const SaveLimitReached();
 }
 
-/// Local-only storage (shared_preferences) for saved patterns and the
-/// glossary filter. Nothing leaves the device.
+/// Local-only storage. Nothing leaves the device.
 ///
-/// The list of cards is one small index entry. Each pattern's text, diff and
-/// evidence sit in their own entry, decoded only when it is opened.
+/// - shared_preferences holds only small data: the index of cards (title,
+///   direction, date, counts) and the glossary filter.
+/// - Each pattern body (source, converted text, diff, evidence) is one JSON
+///   file in the app's private documents folder ([patternsDirectory]), read
+///   only when the pattern is opened. No permission is needed.
+///
+/// Android's shared_preferences is one XML file read whole at start-up and
+/// rewritten whole on every write, so 100 bodies of up to 50,000 characters
+/// must not live there (QA D4). Bodies saved by earlier builds under
+/// `hook_across.pattern.<id>` are moved to files on load.
 class AppStore extends ChangeNotifier {
-  AppStore._(this._prefs, this._index, this._glossaryFilter);
+  AppStore._(this._prefs, this._dir, this._index, this._glossaryFilter);
 
   static const _indexKey = 'hook_across.index';
-  static const _patternPrefix = 'hook_across.pattern.';
+  static const _legacyPatternPrefix = 'hook_across.pattern.';
   static const _filterKey = 'hook_across.glossary_filter';
+
+  /// Where pattern bodies live. Tests replace it with a temporary folder.
+  static Future<Directory> Function() patternsDirectory = _defaultDirectory;
+
+  static Future<Directory> _defaultDirectory() async {
+    final docs = await getApplicationDocumentsDirectory();
+    return Directory('${docs.path}${Platform.pathSeparator}patterns');
+  }
 
   static Future<AppStore> load() async {
     final prefs = await SharedPreferences.getInstance();
+    final dir = await patternsDirectory();
+    if (!dir.existsSync()) dir.createSync(recursive: true);
     final index = <PatternSummary>[];
     final raw = prefs.getString(_indexKey);
     if (raw != null) {
@@ -38,14 +57,19 @@ class AppStore extends ChangeNotifier {
       }
     }
     final filter = prefs.getString(_filterKey);
-    return AppStore._(
+    final store = AppStore._(
       prefs,
+      dir,
       index,
       TermCategory.values.where((c) => c.name == filter).firstOrNull,
     );
+    await store._migrateLegacyBodies();
+    store._removeOrphanFiles();
+    return store;
   }
 
   final SharedPreferences _prefs;
+  final Directory _dir;
   final List<PatternSummary> _index;
   TermCategory? _glossaryFilter;
 
@@ -54,12 +78,48 @@ class AppStore extends ChangeNotifier {
   bool get isFull => _index.length >= maxSavedPatterns;
   TermCategory? get glossaryFilter => _glossaryFilter;
 
+  File _fileOf(String id) =>
+      File('${_dir.path}${Platform.pathSeparator}$id.json');
+
+  /// Moves bodies stored in shared_preferences by earlier builds into files.
+  Future<void> _migrateLegacyBodies() async {
+    final legacy = _prefs
+        .getKeys()
+        .where((k) => k.startsWith(_legacyPatternPrefix))
+        .toList();
+    for (final key in legacy) {
+      final id = key.substring(_legacyPatternPrefix.length);
+      final body = _prefs.getString(key);
+      if (body != null && _index.any((s) => s.id == id)) {
+        try {
+          _fileOf(id).writeAsStringSync(body, flush: true);
+        } catch (_) {
+          continue; // Keep the old copy; try again next start.
+        }
+      }
+      await _prefs.remove(key);
+    }
+  }
+
+  /// Deletes body files whose pattern is no longer in the index (a crash
+  /// between writing the file and the index).
+  void _removeOrphanFiles() {
+    final ids = {for (final s in _index) '${s.id}.json'};
+    try {
+      for (final f in _dir.listSync().whereType<File>()) {
+        final name = f.uri.pathSegments.last;
+        if (name.endsWith('.json') && !ids.contains(name)) f.deleteSync();
+      }
+    } catch (_) {
+      // Best effort.
+    }
+  }
+
   SavedPattern? open(String id) {
     final summary = _index.where((s) => s.id == id).firstOrNull;
     if (summary == null) return null;
-    final raw = _prefs.getString('$_patternPrefix$id');
-    if (raw == null) return null;
     try {
+      final raw = _fileOf(id).readAsStringSync();
       return SavedPattern.tryFromJson(summary, jsonDecode(raw));
     } catch (_) {
       return null;
@@ -90,7 +150,7 @@ class AppStore extends ChangeNotifier {
       conversion: conversion,
       detection: detection,
     );
-    await _prefs.setString('$_patternPrefix$id', jsonEncode(pattern.toJson()));
+    _fileOf(id).writeAsStringSync(jsonEncode(pattern.toJson()), flush: true);
     _index.insert(0, pattern.summary);
     await _saveIndex();
     return pattern;
@@ -105,8 +165,13 @@ class AppStore extends ChangeNotifier {
 
   Future<void> delete(String id) async {
     _index.removeWhere((s) => s.id == id);
-    await _prefs.remove('$_patternPrefix$id');
     await _saveIndex();
+    try {
+      final f = _fileOf(id);
+      if (f.existsSync()) f.deleteSync();
+    } catch (_) {
+      // Removed from the index; the orphan is cleaned up on next start.
+    }
   }
 
   Future<void> setGlossaryFilter(TermCategory? filter) async {

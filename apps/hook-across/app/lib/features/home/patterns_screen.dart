@@ -48,7 +48,8 @@ class _PatternsScreenState extends State<PatternsScreen> {
     final text = await scope.share.takePendingText();
     if (text == null || !mounted) return;
     final nav = Navigator.of(context);
-    nav.popUntil((r) => r.isFirst);
+    // Not a natural break: no interstitial for the Result popped here.
+    scope.adBreaks.withoutBreak(() => nav.popUntil((r) => r.isFirst));
     _openDetect(text);
   }
 

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hook_across/features/engine/engine.dart';
@@ -58,6 +60,9 @@ void main() {
     expect(again.open(b.id), isNull);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getKeys().where((k) => k.contains(b.id)), isEmpty);
+    final dir = await AppStore.patternsDirectory();
+    expect(File('${dir.path}/${b.id}.json').existsSync(), isFalse);
+    expect(File('${dir.path}/${a.id}.json').existsSync(), isTrue);
   });
 
   test('the 101st save is refused', () async {
@@ -106,17 +111,54 @@ void main() {
     expect(defaultTitle('   \n ', fallback: 'Untitled'), 'Untitled');
   });
 
-  test('shared_preferences only: nothing else is written', () async {
-    // The store's keys all share the app prefix.
+  test('pattern bodies live in files; prefs hold only the index and '
+      'filter', () async {
+    final dir = useTempPatternsDirectory();
     final store = await AppStore.load();
-    await store.save(
+    final text = examplePattern();
+    final saved = await store.save(
       title: 't',
-      conversion: engine.convert('tr', Dialect.uk),
-      detection: engine.detect('tr'),
+      conversion: engine.convert(text, Dialect.uk),
+      detection: engine.detect(text),
     );
     await store.setGlossaryFilter(TermCategory.hooks);
     final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getKeys().every((k) => k.startsWith('hook_across.')), isTrue);
+    expect(prefs.getKeys(), {
+      'hook_across.index',
+      'hook_across.glossary_filter',
+    });
+    expect(prefs.getString('hook_across.index')!.contains('Lilac'), isFalse);
+    final files = dir.listSync().whereType<File>().toList();
+    expect(files, hasLength(1));
+    expect(files.single.path, endsWith('${saved.id}.json'));
+    expect(files.single.readAsStringSync(), contains('Lilac Ripple Coaster'));
+  });
+
+  test(
+    'bodies saved in prefs by an earlier build are migrated to files',
+    () async {
+      resetPrefs(savedPrefs(3));
+      final dir = useTempPatternsDirectory();
+      final store = await AppStore.load();
+      final prefs = await SharedPreferences.getInstance();
+      expect(
+        prefs.getKeys().where((k) => k.startsWith('hook_across.pattern.')),
+        isEmpty,
+      );
+      expect(dir.listSync().whereType<File>(), hasLength(3));
+      expect(store.patterns, hasLength(3));
+      expect(store.open('p1')!.conversion.output, '2 dc, skip 1');
+      // A second start finds nothing left to migrate and keeps the files.
+      final again = await reload();
+      expect(again.open('p2')!.conversion.output, '2 dc, skip 1');
+    },
+  );
+
+  test('orphan body files (no index entry) are removed on load', () async {
+    final dir = useTempPatternsDirectory();
+    File('${dir.path}/stray.json').writeAsStringSync('{}');
+    await AppStore.load();
+    expect(File('${dir.path}/stray.json').existsSync(), isFalse);
   });
 
   test('assets load through the bundle', () async {

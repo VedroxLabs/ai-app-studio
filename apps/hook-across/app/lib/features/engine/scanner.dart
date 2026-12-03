@@ -22,15 +22,19 @@ int _lower(int c) => (c >= 0x41 && c <= 0x5A) ? c + 32 : c;
 class _Node<T> {
   final Map<int, _Node<T>> next = {};
   T? value;
+  bool plural = false;
 }
 
 /// A match: [end] is exclusive.
 class PhraseMatch<T> {
-  const PhraseMatch(this.start, this.end, this.value);
+  const PhraseMatch(this.start, this.end, this.value, {this.plural = false});
 
   final int start;
   final int end;
   final T value;
+
+  /// Matched with a trailing plural "s" ([end] includes it).
+  final bool plural;
 }
 
 class PhraseTrie<T> {
@@ -39,7 +43,8 @@ class PhraseTrie<T> {
   bool get isEmpty => _root.next.isEmpty;
 
   /// Adds [phrase]. Returns false if it was already present (first wins).
-  bool add(String phrase, T value) {
+  /// With [plural], the phrase also matches followed by "s" ("trs").
+  bool add(String phrase, T value, {bool plural = false}) {
     var node = _root;
     final p = phrase.toLowerCase().trim();
     for (var i = 0; i < p.length; i++) {
@@ -50,6 +55,7 @@ class PhraseTrie<T> {
     }
     if (node.value != null) return false;
     node.value = value;
+    node.plural = plural;
     return true;
   }
 
@@ -89,8 +95,14 @@ class PhraseTrie<T> {
       node = child;
       i++;
       final v = node.value;
-      if (v != null && (i == n || !isLetter(text.codeUnitAt(i)))) {
-        best = PhraseMatch(start, i, v);
+      if (v != null) {
+        if (i == n || !isLetter(text.codeUnitAt(i))) {
+          best = PhraseMatch(start, i, v);
+        } else if (node.plural &&
+            (text.codeUnitAt(i) | 0x20) == 0x73 &&
+            (i + 1 == n || !isLetter(text.codeUnitAt(i + 1)))) {
+          best = PhraseMatch(start, i + 1, v, plural: true);
+        }
       }
     }
     return best;

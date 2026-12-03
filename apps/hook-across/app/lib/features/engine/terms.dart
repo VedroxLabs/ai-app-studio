@@ -161,6 +161,7 @@ class TermTable {
     required this.detectUk,
     required this.detectShared,
     required this.hookNumberNote,
+    this.pluralForms = const {},
   });
 
   factory TermTable.fromJson(Map<String, dynamic> json) {
@@ -178,6 +179,7 @@ class TermTable {
       detectUs: strings(detect['us']),
       detectUk: strings(detect['uk']),
       detectShared: strings(detect['shared']),
+      pluralForms: strings(detect['plural'] ?? const <String>[]).toSet(),
       hookNumberNote:
           (json['notes'] as Map<String, dynamic>)['hookNumber'] as String,
     );
@@ -189,6 +191,9 @@ class TermTable {
   final List<String> detectUk;
   final List<String> detectShared;
   final String hookNumberNote;
+
+  /// Stitch abbreviations that also match with a plural "s" ("trs").
+  final Set<String> pluralForms;
 
   /// The hook size for a millimetre value, if the table has it.
   HookSize? hookForMm(double mm) {

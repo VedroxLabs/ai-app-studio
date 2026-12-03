@@ -1,10 +1,11 @@
 {
   "version": 1,
-  "about": "Hook Across term table and glossary. Original studio wording based on public facts about US and UK crochet terms. Forms in uk[] and us[] pair up by position. An alias converts like the form it names. Only rows with convert=true are used by the converter.",
+  "about": "Hook Across term table and glossary. Original studio wording based on public facts about US and UK crochet terms. Forms in uk[] and us[] pair up by position. An alias converts like the form it names. Stitch abbreviations in detect.plural also match with a plural s (trs, dcs), which is kept. Only rows with convert=true are used by the converter.",
   "detect": {
     "us": ["sc", "single crochet", "hdc", "half double crochet", "skip", "yo", "yarn over", "gauge", "bind off", "stockinette"],
     "uk": ["htr", "half treble", "miss", "yrh", "yarn round hook", "tension", "cast off", "stocking stitch"],
-    "shared": ["dc", "tr", "dtr", "ch", "ss", "sl st", "treble", "double crochet"]
+    "shared": ["dc", "tr", "dtr", "ch", "ss", "sl st", "treble", "double crochet"],
+    "plural": ["sc", "hdc", "htr", "dc", "tr", "dtr", "trtr", "qtr"]
   },
   "notes": {
     "hookNumber": "A bare hook number could be a US size or an old UK size, and they differ. Left as written: check the millimetre size."
@@ -55,7 +56,7 @@
 
     {"id": "tension", "category": "other", "convert": true, "uk": ["tension square", "tension"], "us": ["gauge swatch", "gauge"], "note": "How many stitches and rows fit in a set size."},
     {"id": "miss", "category": "other", "convert": true, "uk": ["miss", "missed"], "us": ["skip", "skipped"], "alias": {"us": {"sk": "skip"}}, "note": "Leave a stitch unworked and go on to the next one."},
-    {"id": "yrh", "category": "other", "convert": true, "uk": ["yrh", "yarn round hook"], "us": ["yo", "yarn over"], "note": "Wrap the yarn over the hook from back to front."},
+    {"id": "yrh", "category": "other", "convert": true, "uk": ["yrh", "yarn round hook"], "us": ["yo", "yarn over"], "alias": {"us": {"yarn over hook": "yarn over"}}, "note": "Wrap the yarn over the hook from back to front."},
     {"id": "cast_off", "category": "other", "convert": true, "uk": ["cast off"], "us": ["bind off"], "note": "Finish the last row so it cannot unravel. Mostly a knitting term."},
     {"id": "stocking", "category": "other", "convert": true, "uk": ["stocking stitch"], "us": ["stockinette stitch"], "alias": {"us": {"stockinette": "stockinette stitch"}}, "note": "Knitting term: knit one row, purl the next. A Christmas stocking is left alone."},
     {"id": "work_straight", "category": "other", "convert": true, "uk": ["work straight"], "us": ["work even"], "note": "Keep working without increasing or decreasing."},

@@ -57,7 +57,7 @@ void main() {
     });
 
     test('words containing a term are untouched', () {
-      const s = 'track the trim, dcx, scale, hdcs';
+      const s = 'track the trim, dcx, scale, hdcx, trsx';
       expect(toUs(s), s);
       expect(toUk(s), s);
     });

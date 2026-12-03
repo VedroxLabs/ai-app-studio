@@ -151,8 +151,11 @@ class Converter {
           target = targets[index < targets.length ? index : targets.length - 1];
         }
         final t = _TermTarget(e, form, target, ambiguous);
-        if (!_trie.add(form, t)) duplicates.add(form);
-        if (e.category == TermCategory.stitches) _stitches.add(form, t);
+        final plural = table.pluralForms.contains(form);
+        if (!_trie.add(form, t, plural: plural)) duplicates.add(form);
+        if (e.category == TermCategory.stitches) {
+          _stitches.add(form, t, plural: plural);
+        }
       }
 
       for (var i = 0; i < forms.length; i++) {
@@ -232,6 +235,9 @@ class Converter {
     final out = StringBuffer();
     final changes = <Change>[];
     final hooks = _hookRe.allMatches(text).toList();
+    final mmInContext = to == Dialect.us
+        ? _mmInHookContext(text, hooks)
+        : const <int>{};
     var h = 0;
     var copied = 0; // Source index up to which text was written to [out].
 
@@ -271,10 +277,21 @@ class Converter {
     void emitTerm(PhraseMatch<_TermTarget> m) {
       final t = m.value;
       final source = text.substring(m.start, m.end);
+      final String replacement;
+      if (t.ambiguous) {
+        replacement = source;
+      } else if (m.plural) {
+        // "trs" → "dcs": convert the stem, keep the "s" as written.
+        final stem = source.substring(0, source.length - 1);
+        replacement =
+            applyCase(stem, t.form, t.target) + source[source.length - 1];
+      } else {
+        replacement = applyCase(source, t.form, t.target);
+      }
       emit(
         m.start,
         m.end,
-        t.ambiguous ? source : applyCase(source, t.form, t.target),
+        replacement,
         category: t.entry.category,
         fromForm: t.form,
         toForm: t.target,
@@ -292,7 +309,7 @@ class Converter {
       final nextHook = h < hooks.length ? hooks[h].start : n + 1;
       if (i == nextHook) {
         final m = hooks[h];
-        _emitHook(m, emit);
+        _emitHook(m, emit, mmInContext: mmInContext.contains(m.start));
         i = m.end > i ? m.end : i + 1;
         h++;
         continue;
@@ -330,6 +347,83 @@ class Converter {
     );
   }
 
+  static final RegExp _word = RegExp(r'[A-Za-z]+');
+  static final RegExp _mmSize = RegExp(r'\d+(?:[.,]\d+)?\s?[Mm][Mm]');
+  static final RegExp _sizeOnlyRest = RegExp(r'^[\s\d.,;:/()\-–&+*]*$');
+  static final RegExp _andOr = RegExp(
+    r'\b(?:and|or|to)\b',
+    caseSensitive: false,
+  );
+  static final RegExp _listGap = RegExp(
+    r'^[ \t]*[,;/]?[ \t]*(?:(?:and|or|to)[ \t]+)?$',
+    caseSensitive: false,
+  );
+
+  /// Starts of the bare mm sizes (to US) that are hook sizes: "hook" or
+  /// "hooks" within 3 words on the same line, a line that holds only sizes
+  /// ("5 mm", "4 mm, 5 mm"), or a size listed next to one of those
+  /// ("Hooks: 4 mm, 5 mm and 6 mm"). Other mm sizes (safety eyes, buttons,
+  /// beads, needles) never get a US hook letter.
+  Set<int> _mmInHookContext(String text, List<RegExpMatch> hooks) {
+    final mms = [
+      for (final m in hooks)
+        if (m.groupNames.contains('mm') && m.namedGroup('mm') != null) m,
+    ];
+    if (mms.isEmpty) return const {};
+    bool isHookWord(String w) {
+      final l = w.toLowerCase();
+      return l == 'hook' || l == 'hooks';
+    }
+
+    final inContext = List<bool>.filled(mms.length, false);
+    for (var k = 0; k < mms.length; k++) {
+      final m = mms[k];
+      final lineStart = m.start == 0
+          ? 0
+          : text.lastIndexOf('\n', m.start - 1) + 1;
+      var lineEnd = text.indexOf('\n', m.end);
+      if (lineEnd < 0) lineEnd = text.length;
+      final from = m.start - 80 > lineStart ? m.start - 80 : lineStart;
+      final to = m.end + 80 < lineEnd ? m.end + 80 : lineEnd;
+      final before = [
+        for (final w in _word.allMatches(text.substring(from, m.start)))
+          if (w.group(0)!.toLowerCase() != 'mm') w.group(0)!,
+      ];
+      final after = [
+        for (final w in _word.allMatches(text.substring(m.end, to)))
+          if (w.group(0)!.toLowerCase() != 'mm') w.group(0)!,
+      ];
+      if (before.reversed.take(3).any(isHookWord) ||
+          after.take(3).any(isHookWord)) {
+        inContext[k] = true;
+        continue;
+      }
+      if (lineEnd - lineStart <= 200) {
+        final rest = text
+            .substring(lineStart, lineEnd)
+            .replaceAll(_mmSize, '')
+            .replaceAll(_andOr, '');
+        if (_sizeOnlyRest.hasMatch(rest)) inContext[k] = true;
+      }
+    }
+    bool linked(int a, int b) =>
+        _listGap.hasMatch(text.substring(mms[a].end, mms[b].start));
+    for (var k = 1; k < mms.length; k++) {
+      if (inContext[k - 1] && !inContext[k] && linked(k - 1, k)) {
+        inContext[k] = true;
+      }
+    }
+    for (var k = mms.length - 2; k >= 0; k--) {
+      if (inContext[k + 1] && !inContext[k] && linked(k, k + 1)) {
+        inContext[k] = true;
+      }
+    }
+    return {
+      for (var k = 0; k < mms.length; k++)
+        if (inContext[k]) mms[k].start,
+    };
+  }
+
   void _emitHook(
     RegExpMatch m,
     void Function(
@@ -342,8 +436,9 @@ class Converter {
       bool ambiguous,
       String? note,
     })
-    emit,
-  ) {
+    emit, {
+    required bool mmInContext,
+  }) {
     final whole = m.group(0)!;
     const cat = TermCategory.hooks;
     final names = m.groupNames.toSet();
@@ -384,6 +479,8 @@ class Converter {
       return;
     }
     if (g('mm') != null) {
+      // Safety eyes, buttons, beads, needles: only hook sizes get a letter.
+      if (!mmInContext) return;
       final hook = table.hookForMm(_mmOf(whole));
       final label = hook?.usLabel;
       if (label == null) return; // No US letter: stays as it is.

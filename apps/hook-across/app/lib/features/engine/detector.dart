@@ -101,7 +101,11 @@ class Detector {
   Detector(TermTable table) {
     void addAll(List<String> terms, _Side side) {
       for (var i = 0; i < terms.length; i++) {
-        _trie.add(terms[i], (side, terms[i], i));
+        _trie.add(terms[i], (
+          side,
+          terms[i],
+          i,
+        ), plural: table.pluralForms.contains(terms[i]));
       }
     }
 

@@ -41,4 +41,5 @@ file under `app/assets/` is missing from this table.
 |---|---|---|---|
 | studio_core | path | Original (studio) | shared core |
 | material_ui | ^1.12.0 | BSD-3-Clause | UI widgets |
-| shared_preferences | ^2.5.6 | BSD-3-Clause | Local-only storage of saved patterns (original, converted text, diff, evidence) and the glossary filter (already a transitive dependency via studio_core) |
+| shared_preferences | ^2.5.6 | BSD-3-Clause | Local-only storage of the saved-pattern index and the glossary filter (pattern bodies are files, see path_provider) (already a transitive dependency via studio_core) |
+| path_provider | ^2.1.6 | BSD-3-Clause | App documents folder for saved pattern bodies (one private file each; no permission). Keeps large text out of shared_preferences (QA D4) |

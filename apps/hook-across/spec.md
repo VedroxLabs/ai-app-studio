@@ -33,8 +33,8 @@ Share or paste the pattern → see the dialect verdict and evidence (or answer "
 - **Conversion** is a single longest-match-first scan, so each source span converts at most once.
   - Numbers, punctuation, `* … *`, `[ … ] x3` and `( )` are left exactly as they are.
   - Case style is kept (tr→dc, Tr→Dc, TR→DC).
-  - Decrease forms convert too (UK tr2tog → US dc2tog), as do post stitches (UK FPtr → US FPdc).
-  - **Hook sizes:** to UK, "H-8"/"H/8" becomes "5 mm", and the paired forms "5 mm (H-8)" and "H-8 (5 mm)" both collapse to "5 mm". To US, "5 mm" becomes "5 mm (H-8)" unless a letter is already attached. Bare letters only convert after "size " or before " hook". Old UK numbers ("size 8 hook", "no. 8 hook") become mm. A mm size with no US letter stays as it is.
+  - Decrease forms convert too (UK tr2tog → US dc2tog), as do post stitches (UK FPtr → US FPdc) and plural abbreviations (UK "3 trs" → US "3 dcs"; plurals also count as detection evidence, QA D1).
+  - **Hook sizes:** to UK, "H-8"/"H/8" becomes "5 mm", and the paired forms "5 mm (H-8)" and "H-8 (5 mm)" both collapse to "5 mm". To US, a hook size "5 mm" becomes "5 mm (H-8)" unless a letter is already attached. A mm size counts as a hook size only in hook context: the word "hook"/"hooks" within 3 words on the same line ("5 mm hook", "Hook: 5 mm"), a line that holds only sizes ("5 mm" on its own), or a size listed next to one of those ("Hooks: 4 mm, 5 mm and 6 mm"). Other mm sizes (safety eyes, buttons, beads, needles) stay unchanged (QA D3, coordinator ruling 2026-12-03). Bare letters only convert after "size " or before " hook". Old UK numbers ("size 8 hook", "no. 8 hook") become mm. A mm size with no US letter stays as it is.
   - **Yarn weights:** DK ↔ light worsted. Chunky ↔ bulky. Super chunky ↔ super bulky. US fingering → UK 4-ply. UK 4-ply → US is ambiguous. UK aran → "aran (worsted)". US worsted → UK is ambiguous.
   - **Other terms:** tension ↔ gauge, miss ↔ skip, yrh ↔ yo, cast off ↔ bind off, stocking ↔ stockinette (stitch). "Moss stitch" is deliberately left out: in crochet it names the same stitch in both dialects, so swapping it to the knitting term "seed stitch" would be wrong.
 - The term table and glossary share one data file, `assets/terms.json` (id, uk[], us[], category, ambiguous flags, note). Content is original wording based on public facts.
@@ -51,7 +51,7 @@ Type: tool + glossary · Count: ≥ 60 glossary rows, ≥ 15 hook sizes, plus 1 
 All ads go through `studio_core` with test IDs. Banners keep a ≥ 32 dp gap plus a divider to the nearest tappable element at every scroll position, and the slot reserves the full 320 × 50 area. Use the yarn-runway `ContentBanner` pattern (`MediaQuery.removePadding` + `BannerSlot(inline: true)`).
 
 ## Data
-Collected by our code: **none**. No new permissions. Share intake is an `ACTION_SEND` `text/plain` intent filter. Export goes through the share sheet as text, and Copy writes to the clipboard. Stored locally: saved patterns (original, converted, direction, evidence) and the glossary filter. Pattern text never leaves the device except through the user's own Share action.
+Collected by our code: **none**. No new permissions. Share intake is an `ACTION_SEND` `text/plain` intent filter. Export goes through the share sheet as text, and Copy writes to the clipboard. Stored locally: saved patterns (original, converted, direction, evidence) and the glossary filter. Pattern bodies are files in the app's private storage; shared_preferences holds only the small index and the filter (QA D4). Pattern text never leaves the device except through the user's own Share action.
 
 ## Limits & performance
 - **Input:** 1–50,000 characters. Longer input shows an inline error ("Max 50,000 characters, split the pattern") and is not truncated. Empty or whitespace-only input disables Convert.

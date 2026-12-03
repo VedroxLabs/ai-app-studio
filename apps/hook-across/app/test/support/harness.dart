@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hook_across/app/studio_app.dart';
 import 'package:hook_across/features/share/share_channel.dart';
+import 'package:hook_across/features/storage/app_store.dart';
 import 'package:material_ui/material_ui.dart'
     show ButtonStyleButton, Divider, FloatingActionButton;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -63,9 +65,18 @@ Future<StudioServices> readyServices({
 
 FakeAdsService adsOf(StudioServices s) => s.ads as FakeAdsService;
 
+/// Fresh mock shared_preferences and a fresh folder for pattern bodies.
 void resetPrefs([Map<String, Object> values = const {}]) {
   SharedPreferences.resetStatic();
   SharedPreferences.setMockInitialValues(values);
+  useTempPatternsDirectory();
+}
+
+/// Points [AppStore] at a new, empty temporary folder for pattern bodies.
+Directory useTempPatternsDirectory() {
+  final dir = Directory.systemTemp.createTempSync('hook_across_test_');
+  AppStore.patternsDirectory = () async => dir;
+  return dir;
 }
 
 /// Clipboard double on the platform channel: [text] is what Paste reads,
