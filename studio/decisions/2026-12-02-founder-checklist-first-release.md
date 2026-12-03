@@ -1,4 +1,4 @@
-# Founder checklist before the first release (shaping-steps, then yarn-runway, then float-rule)
+# Founder checklist before the first release (shaping-steps, then yarn-runway, then float-rule, then round-repeat)
 
 Status 2026-12-02: shaping-steps has QA, Compliance and Uniqueness PASS. Legal is blocked only on the human items below. None of them is urgent: nothing can be published until the Play Console account exists.
 
@@ -17,6 +17,8 @@ WIPO Brand DB and EUIPO TMview block automated clients. USPTO was searched by th
 
 7. **Float Rule** (legal gate attempt 1, 2026-12-02). Search "float rule", "floatrule" and "colourwork logic" / "colorwork logic" in all three databases: https://tmsearch.uspto.gov (the agent could not run this one this time), https://branddb.wipo.int and https://www.tmdn.org/tmview. Then scan live `float` marks in classes 9, 28 and 41 for any that cover game or puzzle software. In particular, open USPTO reg. 7077531 (FLOAT, Alpha Co., Ltd., class 9; the agent could not see its goods) and check whether it covers software or games. Save screenshots to `apps/float-rule/research/` (or just reply "nothing found").
 8. **Float Rule: accept the name or order a rename.** Web and store searches found no app or mark called "Float Rule". "Float" is a common word in game titles (for example "Float: Puzzle", an iOS tile-filling puzzle by Chengdu Yimiao, and "Float Sort", an Android sorting puzzle by Onetap Global), but none of these is a registered mark the agent could find. In our name "float" is the knitting term the game teaches. The agent's view is that the risk is low, but it is not a lawyer. If step 7 finds nothing that covers games, write "accept Float Rule". Otherwise, order a rename; the uniqueness and legal gates then re-run on the new name.
+9. **Round Repeat** (legal gate attempt 1, 2026-12-03). Search "round repeat", "roundrepeat" and "hat & yoke bands" / "hat and yoke" in all three databases: https://tmsearch.uspto.gov, https://branddb.wipo.int and https://www.tmdn.org/tmview. Then scan live `repeat` marks in classes 9, 28 and 41 for any that cover design, craft, knitting or pattern software. The agent found, through public mirrors of USPTO data, REPEAT (Sony Interactive Entertainment, reg. 7757557, class 41, video game tournaments; live) and REPEAT CRAFTER ME (sn 86326270, a crochet pattern blog brand; the agent could not see its status or classes). Please open both. Save screenshots to `apps/round-repeat/research/` (or just reply "nothing found").
+10. **Round Repeat: accept the name or order a rename.** Web and store searches found no app or mark called "Round Repeat". "Repeat" and "round" are everyday words that knitters use for exactly what the app does (a pattern repeat, knitting in the round). The agent's view is that the risk is low, but it is not a lawyer. If step 9 finds nothing that covers design or craft software, write "accept Round Repeat". Otherwise, order a rename; the uniqueness and legal gates then re-run on the new name.
 
 ## H2. First-release legal sign-off (you or counsel)
 1. Read `templates/privacy-policy.md` and `checklists/legal-screen.md` once.
@@ -25,6 +27,7 @@ WIPO Brand DB and EUIPO TMview block automated clients. USPTO was searched by th
    - How are Global Privacy Control signals handled?
    - Does the policy work as a notice at collection?
 3. When you create AdMob, publish a "US states regulations" message under Privacy & messaging. The policy's opt-out paragraph depends on it.
+4. **Round Repeat** (added 2026-12-03, after the approval of item 2). Confirm the "US state privacy rights (including California)" section in `apps/round-repeat/store/privacy-policy.md`. It is word-for-word identical to the float-rule section you approved in item 2 (the agent checked this with a diff). A one-line "approved" is enough.
 
 ## Release preconditions (when you are ready to publish; see gates/compliance.md RP-1 to RP-10)
 Play Console ($25, decision #15), AdMob, public policy hosting, support email and developer name, an upload signing key. After that, compliance runs again on the signed bundle.
