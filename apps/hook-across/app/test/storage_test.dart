@@ -154,11 +154,17 @@ void main() {
     },
   );
 
-  test('orphan body files (no index entry) are removed on load', () async {
+  test('old orphan body files (no index entry) are removed on load', () async {
     final dir = useTempPatternsDirectory();
-    File('${dir.path}/stray.json').writeAsStringSync('{}');
+    final stray = File('${dir.path}/stray.json')..writeAsStringSync('{}');
+    stray.setLastModifiedSync(
+      DateTime.now().subtract(const Duration(hours: 1)),
+    );
+    final fresh = File('${dir.path}/fresh.json')..writeAsStringSync('{}');
     await AppStore.load();
-    expect(File('${dir.path}/stray.json').existsSync(), isFalse);
+    expect(stray.existsSync(), isFalse);
+    // A file another instance may still be indexing is kept.
+    expect(fresh.existsSync(), isTrue);
   });
 
   test('assets load through the bundle', () async {

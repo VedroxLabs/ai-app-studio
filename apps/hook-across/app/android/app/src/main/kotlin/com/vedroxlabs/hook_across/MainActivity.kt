@@ -57,6 +57,9 @@ class MainActivity : FlutterActivity() {
 
     private fun sharedText(intent: Intent?): String? {
         if (intent?.action != Intent.ACTION_SEND) return null
+        // Relaunched from Recents (e.g. after process death): the old share
+        // is re-delivered; do not reopen Detect with stale text.
+        if ((intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return null
         if (intent.type?.startsWith("text/plain") != true) return null
         return intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()
     }

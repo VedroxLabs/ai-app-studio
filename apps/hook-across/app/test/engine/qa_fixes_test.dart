@@ -56,11 +56,11 @@ void main() {
       expect(toUs('Hooks: 4 mm'), 'Hooks: 4 mm (G-6)');
     });
 
-    test('3-word window: a nearby verb "hook" counts (known limit); '
-        'further away it does not', () {
+    test('a non-hook noun next to the size beats a nearby "hook"; "hook" '
+        'more than 3 words away does not count', () {
       expect(
         toUs('hook the 6 mm safety eyes in'),
-        'hook the 6 mm (J-10) safety eyes in',
+        'hook the 6 mm safety eyes in',
       );
       expect(
         toUs('6 mm safety eyes, then pick up the hook'),
@@ -91,6 +91,20 @@ void main() {
       );
       expect(toUs('Eyes: 9 mm'), 'Eyes: 9 mm');
       expect(toUs('Needles: 4 mm'), 'Needles: 4 mm');
+    });
+
+    test('D8: a run of sizes ends at a sentence end', () {
+      expect(
+        toUs('Hooks: 4 mm and 5 mm. 9 mm is fine too.'),
+        'Hooks: 4 mm (G-6) and 5 mm (H-8). 9 mm is fine too.',
+      );
+      expect(toUs('Use a hook! 6 mm buttons'), 'Use a hook! 6 mm buttons');
+    });
+
+    test('D8: adjacency means only spaces (or a label colon) in between', () {
+      expect(toUs('Hook 5mm; eyes 6mm'), 'Hook 5mm (H-8); eyes 6mm');
+      expect(toUs('Buttons: 15 mm'), 'Buttons: 15 mm');
+      expect(toUs('5 mm hook, 9 mm eyes'), '5 mm (H-8) hook, 9 mm eyes');
     });
 
     test('to UK is unaffected: mm sizes stay, letters convert', () {

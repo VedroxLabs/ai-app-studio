@@ -26,6 +26,7 @@ class PatternsScreen extends StatefulWidget {
 class _PatternsScreenState extends State<PatternsScreen> {
   final _bannerKey = GlobalKey(debugLabel: 'patterns-banner');
   StreamSubscription<void>? _shareSub;
+  late final AppLifecycleListener _lifecycle;
 
   AppScope get scope => widget.scope;
 
@@ -34,12 +35,15 @@ class _PatternsScreenState extends State<PatternsScreen> {
     super.initState();
     scope.services.analytics.logScreen('patterns');
     _shareSub = scope.share.pendingTextReady.listen((_) => _takeShared());
+    // Pick up patterns saved or deleted by another instance meanwhile.
+    _lifecycle = AppLifecycleListener(onResume: scope.store.refresh);
     _takeShared();
   }
 
   @override
   void dispose() {
     _shareSub?.cancel();
+    _lifecycle.dispose();
     super.dispose();
   }
 

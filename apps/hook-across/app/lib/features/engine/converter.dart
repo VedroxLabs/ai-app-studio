@@ -348,6 +348,37 @@ class Converter {
   }
 
   static final RegExp _word = RegExp(r'[A-Za-z]+');
+
+  /// A sentence end: ". ", "! ", "? " (not a decimal point).
+  static final RegExp _sentenceEnd = RegExp(r'[.!?](?=\s|$)');
+
+  /// The word right after a size (only spaces between) and right before it
+  /// (only spaces or a label colon between).
+  static final RegExp _adjacentAfter = RegExp(r'^[ \t]*([A-Za-z]+)');
+  static final RegExp _adjacentBefore = RegExp(r'([A-Za-z]+)[ \t]*:?[ \t]*$');
+
+  /// Nouns that mark an mm size as not a hook when right next to it.
+  static const Set<String> _notHook = {
+    'safety',
+    'eye',
+    'eyes',
+    'button',
+    'buttons',
+    'bead',
+    'beads',
+    'needle',
+    'needles',
+    'knitting',
+    'nose',
+    'noses',
+    'snap',
+    'snaps',
+    'ribbon',
+    'elastic',
+    'wire',
+    'dowel',
+    'dowels',
+  };
   static final RegExp _mmSize = RegExp(r'\d+(?:[.,]\d+)?\s?[Mm][Mm]');
   static final RegExp _sizeOnlyRest = RegExp(r'^[\s\d.,;:/()\-–&+*]*$');
   static final RegExp _andOr = RegExp(
@@ -360,10 +391,11 @@ class Converter {
   );
 
   /// Starts of the bare mm sizes (to US) that are hook sizes: "hook" or
-  /// "hooks" within 3 words on the same line, a line that holds only sizes
-  /// ("5 mm", "4 mm, 5 mm"), or a size listed next to one of those
-  /// ("Hooks: 4 mm, 5 mm and 6 mm"). Other mm sizes (safety eyes, buttons,
-  /// beads, needles) never get a US hook letter.
+  /// "hooks" within 3 words in the same sentence, a line that holds only
+  /// sizes ("5 mm", "4 mm, 5 mm"), or a size listed next to one of those
+  /// ("Hooks: 4 mm, 5 mm and 6 mm"; a run ends at a sentence end). A
+  /// non-hook noun right next to the size (safety eyes, buttons, beads,
+  /// needles, …) always wins. Those sizes never get a US hook letter.
   Set<int> _mmInHookContext(String text, List<RegExpMatch> hooks) {
     final mms = [
       for (final m in hooks)
@@ -376,6 +408,7 @@ class Converter {
     }
 
     final inContext = List<bool>.filled(mms.length, false);
+    final vetoed = List<bool>.filled(mms.length, false);
     for (var k = 0; k < mms.length; k++) {
       final m = mms[k];
       final lineStart = m.start == 0
@@ -385,14 +418,30 @@ class Converter {
       if (lineEnd < 0) lineEnd = text.length;
       final from = m.start - 80 > lineStart ? m.start - 80 : lineStart;
       final to = m.end + 80 < lineEnd ? m.end + 80 : lineEnd;
+      // The window stays inside the sentence (QA D8).
+      var beforeText = text.substring(from, m.start);
+      final ends = _sentenceEnd.allMatches(beforeText).toList();
+      if (ends.isNotEmpty) beforeText = beforeText.substring(ends.last.end);
+      var afterText = text.substring(m.end, to);
+      final end = _sentenceEnd.firstMatch(afterText);
+      if (end != null) afterText = afterText.substring(0, end.start);
       final before = [
-        for (final w in _word.allMatches(text.substring(from, m.start)))
+        for (final w in _word.allMatches(beforeText))
           if (w.group(0)!.toLowerCase() != 'mm') w.group(0)!,
       ];
       final after = [
-        for (final w in _word.allMatches(text.substring(m.end, to)))
+        for (final w in _word.allMatches(afterText))
           if (w.group(0)!.toLowerCase() != 'mm') w.group(0)!,
       ];
+      // A non-hook noun right next to the size wins ("9 mm safety eyes",
+      // "Eyes: 9 mm", "eyes 6mm").
+      final next = _adjacentAfter.firstMatch(afterText)?.group(1);
+      final prev = _adjacentBefore.firstMatch(beforeText)?.group(1);
+      if ((next != null && _notHook.contains(next.toLowerCase())) ||
+          (prev != null && _notHook.contains(prev.toLowerCase()))) {
+        vetoed[k] = true;
+        continue;
+      }
       if (before.reversed.take(3).any(isHookWord) ||
           after.take(3).any(isHookWord)) {
         inContext[k] = true;
@@ -409,11 +458,13 @@ class Converter {
     bool linked(int a, int b) =>
         _listGap.hasMatch(text.substring(mms[a].end, mms[b].start));
     for (var k = 1; k < mms.length; k++) {
+      if (vetoed[k]) continue;
       if (inContext[k - 1] && !inContext[k] && linked(k - 1, k)) {
         inContext[k] = true;
       }
     }
     for (var k = mms.length - 2; k >= 0; k--) {
+      if (vetoed[k]) continue;
       if (inContext[k + 1] && !inContext[k] && linked(k, k + 1)) {
         inContext[k] = true;
       }

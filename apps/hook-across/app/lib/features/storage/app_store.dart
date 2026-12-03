@@ -44,18 +44,7 @@ class AppStore extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     final dir = await patternsDirectory();
     if (!dir.existsSync()) dir.createSync(recursive: true);
-    final index = <PatternSummary>[];
-    final raw = prefs.getString(_indexKey);
-    if (raw != null) {
-      try {
-        for (final entry in jsonDecode(raw) as List) {
-          final s = PatternSummary.tryFromJson(entry);
-          if (s != null) index.add(s);
-        }
-      } catch (_) {
-        // Corrupt data: start empty rather than crash.
-      }
-    }
+    final index = _decodeIndex(prefs.getString(_indexKey)) ?? [];
     final filter = prefs.getString(_filterKey);
     final store = AppStore._(
       prefs,
@@ -64,9 +53,49 @@ class AppStore extends ChangeNotifier {
       TermCategory.values.where((c) => c.name == filter).firstOrNull,
     );
     await store._migrateLegacyBodies();
-    store._removeOrphanFiles();
+    await store._removeOrphanFiles();
     return store;
   }
+
+  /// The stored index, or null if it cannot be read (corrupt data).
+  static List<PatternSummary>? _decodeIndex(String? raw) {
+    if (raw == null) return [];
+    try {
+      return [
+        for (final entry in jsonDecode(raw) as List)
+          ?PatternSummary.tryFromJson(entry),
+      ];
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Re-reads the stored index before a write, so a second app instance
+  /// (another MainActivity with its own engine, QA D7) never loses what this
+  /// one saved, and vice versa. The stored index is the truth: each write
+  /// applies one explicit change (add, rename, delete) to it.
+  Future<void> _reloadIndex() async {
+    try {
+      await _prefs.reload();
+    } catch (_) {
+      return; // Keep what we have.
+    }
+    final stored = _decodeIndex(_prefs.getString(_indexKey));
+    if (stored == null) return; // Corrupt: keep the in-memory list.
+    _index
+      ..clear()
+      ..addAll(stored);
+  }
+
+  /// Picks up changes made by another app instance (called on resume).
+  Future<void> refresh() async {
+    await _reloadIndex();
+    notifyListeners();
+  }
+
+  /// Body files younger than this are never removed as orphans: another
+  /// instance may have written the file and not yet its index entry.
+  static const Duration orphanGrace = Duration(minutes: 10);
 
   final SharedPreferences _prefs;
   final Directory _dir;
@@ -101,14 +130,20 @@ class AppStore extends ChangeNotifier {
     }
   }
 
-  /// Deletes body files whose pattern is no longer in the index (a crash
-  /// between writing the file and the index).
-  void _removeOrphanFiles() {
+  /// Deletes body files whose pattern is in no stored index (a crash
+  /// between writing the file and the index). The index is read fresh from
+  /// storage, and files younger than [orphanGrace] are kept, so a file a
+  /// second instance is still saving is never removed.
+  Future<void> _removeOrphanFiles() async {
+    await _reloadIndex();
     final ids = {for (final s in _index) '${s.id}.json'};
+    final cutoff = DateTime.now().subtract(orphanGrace);
     try {
       for (final f in _dir.listSync().whereType<File>()) {
         final name = f.uri.pathSegments.last;
-        if (name.endsWith('.json') && !ids.contains(name)) f.deleteSync();
+        if (!name.endsWith('.json') || ids.contains(name)) continue;
+        if (f.lastModifiedSync().isAfter(cutoff)) continue;
+        f.deleteSync();
       }
     } catch (_) {
       // Best effort.
@@ -132,7 +167,11 @@ class AppStore extends ChangeNotifier {
     required Conversion conversion,
     required Detection detection,
   }) async {
-    if (isFull) throw const SaveLimitReached();
+    await _reloadIndex();
+    if (isFull) {
+      notifyListeners();
+      throw const SaveLimitReached();
+    }
     final now = DateTime.now();
     var id = now.microsecondsSinceEpoch.toString();
     while (_index.any((s) => s.id == id)) {
@@ -157,13 +196,18 @@ class AppStore extends ChangeNotifier {
   }
 
   Future<void> rename(String id, String title) async {
+    await _reloadIndex();
     final i = _index.indexWhere((s) => s.id == id);
-    if (i < 0) return;
+    if (i < 0) {
+      notifyListeners(); // Deleted elsewhere: show the merged list.
+      return;
+    }
     _index[i] = _index[i].copyWith(title: title);
     await _saveIndex();
   }
 
   Future<void> delete(String id) async {
+    await _reloadIndex();
     _index.removeWhere((s) => s.id == id);
     await _saveIndex();
     try {
