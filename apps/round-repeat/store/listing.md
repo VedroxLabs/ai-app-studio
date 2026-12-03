@@ -124,10 +124,11 @@ Copy notes (for the uniqueness and compliance gates):
   | our colourwork puzzle game (listing) | 0.254 |
   | shaping-steps listing | 0.232 |
   | yarn-runway listing | 0.115 |
-  | hook-across (no listing yet; vs `concept.md`) | 0.112 |
+  | hook-across listing (re-measured 2026-12-03; was 0.112 vs its concept.md) | 0.174 |
   | Highest store/web competitor (knitcalcs) | 0.249 (store line 0.40) |
 
-  Re-measure hook-across once its listing exists. The concept-level screen
+  hook-across was re-measured against its store listing once that existed (0.174, below
+  0.30). The concept-level screen
   (`similarity_check.py apps/round-repeat/concept.md …`) still passes with the two new
   competitor rows (highest store 0.262, knitcalcs).
 
