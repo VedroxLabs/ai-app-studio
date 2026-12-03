@@ -9,7 +9,6 @@ import 'package:studio_core/studio_core.dart';
 import 'package:studio_core/testing.dart';
 import 'package:yarn_runway/app/strings.dart';
 import 'package:yarn_runway/app/studio_app.dart';
-import 'package:yarn_runway/features/ads/content_banner.dart';
 import 'package:yarn_runway/features/home/projects_screen.dart';
 
 Future<StudioServices> readyServices({
@@ -113,13 +112,13 @@ final _buttons = find.byWidgetPredicate(
 );
 
 /// Checks the visible part of the reserved 320 x 50 banner area against every
-/// visible button: at least [bannerGap] apart, with a divider in between.
+/// visible button: at least [ContentBanner.gap] apart, with a divider in between.
 /// Returns false when no part of the banner is on screen.
 bool checkBannerClear(WidgetTester tester, Finder list, Rect viewport) {
   final area = find.byKey(const Key('banner-area'));
   if (area.evaluate().isEmpty) return false;
   final full = tester.getRect(area);
-  expect(full.size, bannerSize);
+  expect(full.size, ContentBanner.size);
   final banner = full.intersect(viewport);
   if (banner.width <= 0 || banner.height <= 0) return false;
 
@@ -140,7 +139,7 @@ bool checkBannerClear(WidgetTester tester, Finder list, Rect viewport) {
     if (r.width <= 0 || r.height <= 0) continue; // scrolled out of view
     final below = r.top >= banner.bottom;
     final gap = below ? r.top - banner.bottom : banner.top - r.bottom;
-    expect(gap, greaterThanOrEqualTo(bannerGap), reason: '${e.widget}');
+    expect(gap, greaterThanOrEqualTo(ContentBanner.gap), reason: '${e.widget}');
     final lo = below ? banner.bottom : r.bottom;
     final hi = below ? r.top : banner.top;
     expect(
@@ -622,7 +621,10 @@ void main() {
       await tester.pumpAndSettle();
       await scrollToEnd(tester);
       final area = tester.getRect(find.byKey(const Key('banner-area')));
-      expect(area.bottom + bannerGap, lessThanOrEqualTo(screenBottom - inset));
+      expect(
+        area.bottom + ContentBanner.gap,
+        lessThanOrEqualTo(screenBottom - inset),
+      );
     });
 
     testWidgets('Settings', (tester) async {
@@ -652,7 +654,7 @@ void main() {
       );
       final area = tester.getRect(find.byKey(const Key('banner-area')));
       final bar = tester.getRect(find.byKey(const Key('see-verdict')));
-      expect(area.bottom + bannerGap, lessThanOrEqualTo(bar.top));
+      expect(area.bottom + ContentBanner.gap, lessThanOrEqualTo(bar.top));
     });
   });
 }

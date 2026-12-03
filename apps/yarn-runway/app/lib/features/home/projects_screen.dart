@@ -4,7 +4,6 @@ import 'package:studio_core/studio_core.dart';
 import '../../app/app_config.dart';
 import '../../app/strings.dart';
 import '../../app/theme.dart';
-import '../ads/content_banner.dart';
 import '../buy/buy_screen.dart';
 import '../check/check_screen.dart';
 import '../projects/project.dart';
@@ -97,7 +96,8 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
     // project and the switch between the walkthrough and the list.
     final banner = ContentBanner(
       key: _bannerKey,
-      services: services,
+      ads: services.ads,
+      session: services.session,
       hideInFirstSession: true,
     );
     return Scaffold(
@@ -165,7 +165,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 16,
-                actionBarTopPadding,
+                ContentBanner.actionBarTopPadding,
                 16,
                 8,
               ),

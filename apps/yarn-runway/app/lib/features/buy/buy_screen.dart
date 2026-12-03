@@ -3,7 +3,6 @@ import 'package:studio_core/studio_core.dart';
 
 import '../../app/strings.dart';
 import '../../app/theme.dart';
-import '../ads/content_banner.dart';
 import '../storage/app_store.dart';
 import '../units/units.dart';
 import '../verdict/verdict_widgets.dart';
@@ -245,7 +244,7 @@ class _BuyScreenState extends State<BuyScreen> {
                   label: '${_extra.round()} %',
                   onChanged: (v) => setState(() => _extra = v),
                 ),
-                ContentBanner(services: widget.services),
+                ContentBanner(ads: widget.services.ads),
               ],
             ),
           ),

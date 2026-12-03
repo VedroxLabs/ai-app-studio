@@ -4,7 +4,6 @@ import 'package:studio_core/studio_core.dart';
 import '../../app/strings.dart';
 import '../../app/theme.dart';
 import '../ads/ad_breaks.dart';
-import '../ads/content_banner.dart';
 import '../projects/project.dart';
 import '../runway/runway.dart';
 import '../storage/app_store.dart';
@@ -95,7 +94,7 @@ class _VerdictScreenState extends State<VerdictScreen> {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(
                         16,
-                        actionBarTopPadding,
+                        ContentBanner.actionBarTopPadding,
                         16,
                         8,
                       ),
@@ -293,7 +292,7 @@ class _VerdictScreenState extends State<VerdictScreen> {
           style: theme.textTheme.bodySmall,
         ),
         // Away from the pinned Re-weigh buttons (accidental-click policy).
-        ContentBanner(services: widget.services),
+        ContentBanner(ads: widget.services.ads),
       ],
     );
   }

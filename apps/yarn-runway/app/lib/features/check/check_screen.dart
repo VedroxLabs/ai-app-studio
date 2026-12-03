@@ -3,7 +3,6 @@ import 'package:studio_core/studio_core.dart';
 
 import '../../app/strings.dart';
 import '../../app/theme.dart';
-import '../ads/content_banner.dart';
 import '../projects/project.dart';
 import '../runway/runway.dart';
 import '../storage/app_store.dart';
@@ -402,7 +401,7 @@ class _CheckScreenState extends State<CheckScreen> {
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             ),
-          ContentBanner(services: widget.services),
+          ContentBanner(ads: widget.services.ads),
         ],
       ),
       // The action stays on screen however long the form gets.
@@ -414,7 +413,7 @@ class _CheckScreenState extends State<CheckScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 16,
-                actionBarTopPadding,
+                ContentBanner.actionBarTopPadding,
                 16,
                 8,
               ),

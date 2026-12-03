@@ -7,6 +7,7 @@ library;
 export 'src/ads/ad_unit_ids.dart';
 export 'src/ads/ads_service.dart';
 export 'src/ads/banner_slot.dart';
+export 'src/ads/content_banner.dart';
 export 'src/ads/interstitial_pacer.dart';
 export 'src/analytics/analytics_service.dart';
 export 'src/bootstrap.dart';

@@ -3,6 +3,29 @@
 Owner: platform-core. Every change to `starter/**` or `packages/studio_core` adds a line here,
 noting whether existing apps must pick it up.
 
+## Unreleased (2026-12-03)
+- `studio_core` ads: new public `ContentBanner` widget (`package:studio_core/studio_core.dart`),
+  moved from yarn-runway's `features/ads/content_banner.dart` for hook-across and round-repeat.
+  - It is an in-content banner: 32 dp gap, divider, a reserved 320x50 area (0 dp while ads are
+    off), divider, 32 dp gap.
+  - System insets are removed around a forced `BannerSlot(inline: true)`, and it stays alive in
+    lazy lists.
+  - API: `ContentBanner({Key? key, required AdsService ads, SessionTracker? session,
+    bool hideInFirstSession = false})`, plus the statics `ContentBanner.gap` (32),
+    `ContentBanner.actionBarTopPadding` (32), `ContentBanner.size` (320x50) and
+    `ContentBanner.areaKey` (`Key('banner-area')`).
+  - The app version took `StudioServices`. The core version takes `ads` + `session`, like
+    `BannerSlot`.
+  - Tests: `content_banner_test.dart` (6). Backward compatible, additive only.
+
+  **Pickup:**
+  - yarn-runway: switched, with no behaviour change. It drops its local file, the call sites
+    pass `ads:` (and `session:` on Projects), and `bannerGap`/`bannerSize`/`actionBarTopPadding`
+    become the `ContentBanner.*` statics. All 108 tests pass unchanged.
+  - shaping-steps: not switched. Its Plan result banner has 24 dp gaps, one divider and no
+    reserved height, so switching would change its layout.
+  - Starters: README pointer only. They keep the bottom-bar `BannerSlot`.
+
 ## Unreleased (2026-12-02)
 - `studio_core` ads (float-rule compliance attempt 3 BLOCK, Defect 1 fix (a)): one full-screen ad
   at a time, plus rewarded cancel. Both `GoogleAdsService` and `FakeAdsService` use the new
