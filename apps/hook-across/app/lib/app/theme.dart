@@ -17,6 +17,29 @@ class AppTheme {
   static const Color mintLight = Color(0xFF8FD6B8);
   static const Color amberLight = Color(0xFFF0C070);
 
+  /// Darker shades for underlines and text on tints (contrast on lilac).
+  static const Color mintDeep = Color(0xFF2E7D5B);
+  static const Color amberDeep = Color(0xFF8A5A00);
+
+  /// Diff styles on the Result screen: tint *and* underline, so the change
+  /// never relies on colour alone.
+  static TextStyle changedStyle(Brightness b) => TextStyle(
+    backgroundColor: (b == Brightness.dark ? mintLight : mint).withAlpha(0x59),
+    decoration: TextDecoration.underline,
+    decorationColor: b == Brightness.dark ? mintLight : mintDeep,
+    decorationThickness: 2,
+  );
+
+  static TextStyle ambiguousStyle(Brightness b) => TextStyle(
+    backgroundColor: (b == Brightness.dark ? amberLight : amber).withAlpha(
+      0x59,
+    ),
+    decoration: TextDecoration.underline,
+    decorationStyle: TextDecorationStyle.dotted,
+    decorationColor: b == Brightness.dark ? amberLight : amberDeep,
+    decorationThickness: 2,
+  );
+
   static ThemeData light() {
     final scheme = ColorScheme.fromSeed(
       seedColor: plum,

@@ -11,6 +11,7 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.12.0
+  shared_preferences: ^2.5.6
   studio_core:
     path: ../../../packages/studio_core
 
@@ -22,4 +23,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/content/
+    - assets/terms.json
+    - assets/example_pattern.txt

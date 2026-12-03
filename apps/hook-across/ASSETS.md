@@ -12,7 +12,9 @@ file under `app/assets/` is missing from this table.
 ## Assets
 | File (under app/) | Type | Source | Licence | URL / tool | Author | Credit needed? |
 |---|---|---|---|---|---|---|
-| assets/content/items.json | content | original | Original (studio) | – | asset-art | no |
+| assets/terms.json | content: term table (detection lists, US/UK term pairs, aliases, ambiguity notes), 60 glossary rows and 21 hook sizes | original | Original (studio); facts about US/UK crochet terms, hook sizes and yarn weights are public and not copyrightable; every note is our own wording | hand-written JSON | flutter-builder | no |
+| assets/example_pattern.txt | content: "Lilac Ripple Coaster", the bundled UK-terms example pattern ("Try an example") | original | Original (studio); no third-party pattern text | hand-written | flutter-builder | no |
+| (Flutter SDK) fonts/MaterialIcons-Regular.otf, bundled into the APK via `uses-material-design: true` | icon font | Flutter SDK (Google Material Icons) | CC BY 4.0 | https://github.com/google/material-design-icons ; SDK `bin/cache/artifacts/material_fonts/MaterialIcons_LICENSE.txt` | Google | yes: credited in-app through studio_core `registerStudioLicenses()` (LicenseRegistry) and the Credits text |
 | assets/icon/icon.svg | icon source (SVG) | original | Original (studio) | hand-written SVG; rendered with cairosvg 2.9.1 + Pillow 13.0.0 | asset-art | no |
 | assets/icon/icon-foreground.svg | icon source (SVG) | original | Original (studio) | hand-written SVG; rendered with cairosvg 2.9.1 + Pillow 13.0.0 | asset-art | no |
 | assets/icon/icon-background.svg | icon source (SVG) | original | Original (studio) | hand-written SVG; rendered with cairosvg 2.9.1 + Pillow 13.0.0 | asset-art | no |
@@ -39,3 +41,4 @@ file under `app/assets/` is missing from this table.
 |---|---|---|---|
 | studio_core | path | Original (studio) | shared core |
 | material_ui | ^1.12.0 | BSD-3-Clause | UI widgets |
+| shared_preferences | ^2.5.6 | BSD-3-Clause | Local-only storage of saved patterns (original, converted text, diff, evidence) and the glossary filter (already a transitive dependency via studio_core) |
