@@ -10,6 +10,7 @@ Updated by the Orchestrator every session. WIP limit: **3** apps between `spec` 
 | float-rule | game | QA, compliance, uniqueness PASS; legal blocked on Founder items H1-7, H1-8, H2 | Founder | studio/decisions/2026-12-02-founder-checklist-first-release.md | 1 | 2026-12-02 |
 | hook-across | app (simple) | QA, compliance, uniqueness PASS; legal blocked on Founder items H1-11, H1-12, H2-5 | Founder | studio/decisions/2026-12-02-founder-checklist-first-release.md | 3 | 2026-12-04 |
 | round-repeat | app (mid) | QA, compliance, uniqueness PASS; legal blocked on Founder items H1-9, H1-10, H2-4 | Founder | studio/decisions/2026-12-02-founder-checklist-first-release.md | 1 | 2026-12-04 |
+
 ## Registry status values
 `proposed` → `approved` (pre-check PASS) → `in-build` → `shipped-ready` (all gates PASS) →
 `ready-to-publish` (listing done) → `live` → `killed` · or `rejected` at any stage.
