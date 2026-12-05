@@ -12,10 +12,13 @@ Founder items live in `studio/FOUNDER-INPUTS.md`. WIP limit: **3** apps between 
 | float-rule | game | QA, compliance, uniqueness PASS; warehouse; legal waits on Founder items H1-7, H1-8, H2 | Founder | studio/decisions/2026-12-02-founder-checklist-first-release.md | 1 | 2026-12-02 |
 | hook-across | app (simple) | QA, compliance, uniqueness PASS; warehouse; legal waits on Founder items H1-11, H1-12, H2-5 | Founder | studio/decisions/2026-12-02-founder-checklist-first-release.md | 3 | 2026-12-04 |
 | round-repeat | app (mid) | QA, compliance, uniqueness PASS; warehouse; legal waits on Founder items H1-9, H1-10, H2-4 | Founder | studio/decisions/2026-12-02-founder-checklist-first-release.md | 1 | 2026-12-04 |
+| mix-ledger | app (simple) | build | flutter-builder | – | 0 | 2026-12-05 |
+| pinhole-bench (Needle Hour) | app (simple) | build | flutter-builder | – | 0 | 2026-12-05 |
+| meterless | game | build | game-builder | – | 0 | 2026-12-05 |
 
 ## Registry status values
 `proposed` → `approved` (pre-check PASS) → `in-build` → `shipped-ready` (all gates PASS) →
 `ready-to-publish` (listing done) → `live` → `killed` · or `rejected` at any stage.
 
 ### Approved backlog
-Empty. Next batch (week of 2026-12-07): 2–3 concepts in a new, non-craft niche (market-analyst, started 2026-12-05). A sixth craft concept needs a portfolio uniqueness check first.
+Empty. Film-photography batch (mix-ledger, pinhole-bench, meterless) moved to build on 2026-12-05. A sixth craft concept needs a portfolio uniqueness check first.
