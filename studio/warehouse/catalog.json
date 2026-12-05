@@ -1,0 +1,30 @@
+{
+  "updated": "2026-12-05",
+  "note": "One entry per app. status: warehouse | testing | building | shipped-ready | live. founder: open F- ids from studio/FOUNDER-INPUTS.md. Rebuild with scripts/build_warehouse.py.",
+  "apps": [
+    {"slug": "shaping-steps", "name": "Shaping Steps", "tagline": "Knit Row Plans", "kind": "App", "niche": "Knitting & crochet",
+     "pitch": "Turn knit and crochet increases or decreases into a plan you follow row by row.",
+     "status": "warehouse", "detail": "QA, compliance and uniqueness PASS. Legal waits on a trademark search.", "founder": ["F-1"]},
+    {"slug": "yarn-runway", "name": "Yarn Runway", "tagline": "Enough Yarn?", "kind": "App", "niche": "Knitting & crochet",
+     "pitch": "Weigh a ball before and after a row to see if your yarn will reach the finish.",
+     "status": "warehouse", "detail": "QA, compliance and uniqueness PASS. Legal waits on a trademark search.", "founder": ["F-2"]},
+    {"slug": "float-rule", "name": "Float Rule", "tagline": "Colourwork Logic", "kind": "Game", "niche": "Knitting & crochet",
+     "pitch": "Fill stitch charts by logic: count the dark stitches, keep every float short.",
+     "status": "warehouse", "detail": "QA, compliance and uniqueness PASS. Legal waits on a trademark search.", "founder": ["F-3"]},
+    {"slug": "hook-across", "name": "Hook Across", "tagline": "US or UK Crochet?", "kind": "App", "niche": "Knitting & crochet",
+     "pitch": "See which terms make a crochet pattern read US or UK, then check every swap.",
+     "status": "warehouse", "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name and a privacy section.", "founder": ["F-5", "F-7", "F-9", "F-15"]},
+    {"slug": "round-repeat", "name": "Round Repeat", "tagline": "Hat & Yoke Bands", "kind": "App", "niche": "Knitting & crochet",
+     "pitch": "Stack colourwork bands and find a stitch count that every repeat fits evenly.",
+     "status": "warehouse", "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name and a privacy section.", "founder": ["F-4", "F-6", "F-8"]},
+    {"slug": "mix-ledger", "name": "Soup Count", "tagline": "Film Bath Life", "kind": "App", "niche": "Film photography",
+     "pitch": "Log each darkroom bath: rolls through it, next time by your rule, when to dump.",
+     "status": "warehouse", "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name and a privacy section.", "founder": ["F-23", "F-24", "F-25"]},
+    {"slug": "pinhole-bench", "name": "Needle Hour", "tagline": "Pinhole Exposure", "kind": "App", "niche": "Film photography",
+     "pitch": "Design a pinhole camera from its hole, then turn any meter reading into a corrected exposure with a countdown.",
+     "status": "testing", "detail": "Built. QA found two defects, now fixed; QA runs again next.", "founder": []},
+    {"slug": "meterless", "name": "Meterless", "tagline": "Expose by Eye", "kind": "Game", "niche": "Film photography",
+     "pitch": "Judge a scene's light by eye, set aperture and shutter with no meter, and see your roll develop.",
+     "status": "testing", "detail": "Built. Waiting for QA.", "founder": []}
+  ]
+}

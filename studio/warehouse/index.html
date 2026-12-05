@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Warehouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a stock room you walk through; plain, sure, a little industrial.
+   IDEA: warehouse shelving with labelled stock boxes; pick one and it runs on the bench.
+   PICTURE: the live app in a phone on the test bench, beside the shelf.
+   COLOUR and TYPE: white and black with floor-marking safety yellow; Archivo, condensed for labels.
+   LAYOUT: shelf of boxes left, bench right (sticky); under 900px the bench opens over the shelf. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111315);--ink:light-dark(#121417,#eceef0);--soft:light-dark(#5b6168,#a3a9b0);
+--shelf:light-dark(#eef0f2,#1b1e22);--line:light-dark(#d5d9de,#2c3137);--box:light-dark(#ffffff,#16191c);
+--y:#ffd21f;--yink:#121417;--bench:light-dark(#121417,#0a0b0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+header{padding:28px max(4vw,16px) 18px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;border-bottom:6px solid var(--y)}
+h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;font-stretch:75%;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--soft);max-width:60ch}
+.stock{display:flex;gap:22px;flex-wrap:wrap}
+.stock div{font-stretch:75%;font-size:13px;color:var(--soft)}
+.stock b{display:block;font-size:32px;line-height:1;color:var(--ink);font-weight:800}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:16px max(4vw,16px) 0}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--box);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.box:focus-visible,.btn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,440px);gap:28px;padding:18px max(4vw,16px) 48px;align-items:start}
+.shelf{background:var(--shelf);border-radius:6px;padding:14px;display:grid;gap:14px}
+.row h2{margin:4px 4px 10px;font-size:13px;font-weight:600;font-stretch:75%;color:var(--soft);display:flex;gap:8px;align-items:center}
+.row h2::after{content:"";flex:1;height:2px;background:var(--line)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.box{all:unset;box-sizing:border-box;cursor:pointer;background:var(--box);border:1.5px solid var(--line);border-radius:6px;padding:14px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px;align-content:start;box-shadow:0 2px 0 var(--line);transition:transform .15s}
+.box:hover{transform:translateY(-2px)}
+.box[aria-current=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--y)}
+.box img,.ph{width:56px;height:56px;border-radius:12px;grid-row:span 2;background:var(--shelf)}
+.box .n{font-weight:800;font-size:18px;line-height:1.15;font-stretch:87%}
+.box .t{font-size:13px;color:var(--soft)}
+.box p{grid-column:1/-1;margin:8px 0 6px;font-size:15px;line-height:1.45}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 8px;border-radius:3px;border:1.5px solid var(--line);white-space:nowrap;font-stretch:87%}
+.tag.w{background:var(--y);color:var(--yink);border-color:var(--y);font-weight:600}
+.tag.k{border-style:dashed}
+.bench{position:sticky;top:16px;background:var(--bench);color:#eceef0;border-radius:8px;padding:18px;display:grid;gap:14px}
+.bench .top{display:flex;gap:12px;align-items:center}
+.bench .top img{width:44px;height:44px;border-radius:10px}
+.bench h3{margin:0;font-size:22px;line-height:1.1;font-weight:800;font-stretch:87%}
+.bench .top div span{font-size:13px;color:#a3a9b0}
+.close{display:none;margin-left:auto;min-width:44px;min-height:44px;border-radius:22px;border:1.5px solid #3a4047;background:none;cursor:pointer}
+.phone{position:relative;margin:0 auto;width:100%;max-width:360px;aspect-ratio:9/18;max-height:calc(100vh - 260px);min-height:440px;border-radius:30px;border:10px solid #2a2f35;background:#000;overflow:hidden}
+.phone:fullscreen{max-width:none;max-height:none;border:0;border-radius:0}
+.phone iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.wait{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;color:#a3a9b0;font-size:14px;padding:20px}
+.wait i{display:block;margin:0 auto;width:28px;height:28px;border-radius:50%;border:3px solid #3a4047;border-top-color:var(--y);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.wait i{animation:none}.box{transition:none}}
+.facts{font-size:15px;color:#d5d9de;margin:0}
+.fi{border-top:1.5px solid #2c3137;padding-top:12px}
+.fi h4{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--y)}
+.fi ul{margin:0;padding-left:18px;font-size:14px;color:#d5d9de}
+.fi li{margin:4px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--y);color:var(--yink);font-weight:600;text-decoration:none;border:0;cursor:pointer}
+.btn.o{background:none;color:#eceef0;border:1.5px solid #3a4047}
+.empty{padding:40px 10px;text-align:center;color:#a3a9b0}
+.note{font-size:13px;color:var(--soft);padding:0 max(4vw,16px) 28px}
+@media(max-width:900px){
+ main{grid-template-columns:minmax(0,1fr)}
+ .bench{display:none;position:fixed;inset:0;border-radius:0;z-index:5;overflow:auto;align-content:start}
+ body.open .bench{display:grid}body.open{overflow:hidden}
+ .close{display:block}
+ .phone{max-height:none;max-width:min(380px,100%)}
+}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1>App Warehouse</h1>
+  <p class="sub">Every app the studio has built. Pick a box to run it on the bench. Ads are switched off in these previews.</p>
+ </div>
+ <div class="stock" id="stock"></div>
+</header>
+<div class="filters" id="filters" role="group" aria-label="Filter"></div>
+<main>
+ <div class="shelf" id="shelf"><div class="empty" style="color:var(--soft)">Loading stock…</div></div>
+ <aside class="bench" id="bench" aria-live="polite"><div class="empty">Pick an app from the shelf to try it here.</div></aside>
+</main>
+<p class="note" id="note"></p>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LABEL={warehouse:'In warehouse',testing:'In testing',building:'Being built','shipped-ready':'Ready to ship',live:'Live'};
+const ORDER=['warehouse','shipped-ready','live','testing','building'];
+let apps=[],filter='all',cur=null;
+
+function boxHtml(a){
+  const img=a.icon?`<img src="${esc(a.icon)}" alt="">`:'<span class="ph"></span>';
+  const f=a.founder.length?`<span class="tag w">${a.founder.length} for you</span>`:'';
+  return `<button class="box" data-slug="${esc(a.slug)}" aria-current="${a.slug===cur}">${img}
+   <span class="n">${esc(a.name)}</span><span class="t">${esc(a.tagline)}</span>
+   <p>${esc(a.pitch)}</p>
+   <span class="tags"><span class="tag${a.status==='testing'||a.status==='building'?' k':''}">${esc(LABEL[a.status]||a.status)}</span>${f}<span class="tag">${esc(a.kind)}</span><span class="tag">${esc(a.niche)}</span></span></button>`;
+}
+function renderShelf(){
+  const list=apps.filter(a=>filter==='all'||a.status===filter||a.niche===filter);
+  const groups=ORDER.map(s=>[s,list.filter(a=>a.status===s)]).filter(g=>g[1].length);
+  const extra=list.filter(a=>!ORDER.includes(a.status));
+  if(extra.length)groups.push(['other',extra]);
+  $('#shelf').innerHTML=groups.map(([s,g])=>`<section class="row"><h2>${esc(LABEL[s]||'Other')} · ${g.length}</h2><div class="boxes">${g.map(boxHtml).join('')}</div></section>`).join('')||'<div class="empty" style="color:var(--soft)">Nothing on this shelf.</div>';
+}
+function renderFilters(){
+  const opts=[['all','All']].concat(ORDER.filter(s=>apps.some(a=>a.status===s)).map(s=>[s,LABEL[s]]),[...new Set(apps.map(a=>a.niche))].map(n=>[n,n]));
+  $('#filters').innerHTML=opts.map(([v,l])=>`<button class="chip" data-f="${esc(v)}" aria-pressed="${v===filter}">${esc(l)}</button>`).join('');
+}
+function renderStock(){
+  const w=apps.filter(a=>a.status==='warehouse').length,t=apps.filter(a=>a.status==='testing'||a.status==='building').length;
+  const f=new Set(apps.flatMap(a=>a.founder.map(x=>x.id))).size;
+  $('#stock').innerHTML=`<div><b>${w}</b>in warehouse</div><div><b>${t}</b>in testing</div><div><b>${f}</b>items for you</div>`;
+}
+function show(slug){
+  const a=apps.find(x=>x.slug===slug);
+  if(!a){cur=null;$('#bench').innerHTML='<div class="empty">Pick an app from the shelf to try it here.</div>';document.body.classList.remove('open');renderShelf();return}
+  cur=slug;renderShelf();
+  const src=`apps/${encodeURIComponent(a.slug)}/index.html`;
+  const fi=a.founder.length?`<div class="fi"><h4>Waiting on you before it can ship</h4><ul>${a.founder.map(x=>`<li><b>${esc(x.id)}</b> ${esc(x.text)}</li>`).join('')}</ul></div>`:'';
+  $('#bench').innerHTML=`<div class="top">${a.icon?`<img src="${esc(a.icon)}" alt="">`:''}<div><h3>${esc(a.name)}</h3><span>${esc(a.tagline)} · ${esc(LABEL[a.status]||a.status)}</span></div><button class="close" id="close" aria-label="Back to the shelf">✕</button></div>
+   <div class="phone">${a.playable?`<div class="wait"><i></i>Starting ${esc(a.name)}…</div><iframe title="${esc(a.name)}" src="${src}"></iframe>`:'<div class="wait">No web build yet.</div>'}</div>
+   <p class="facts">${esc(a.detail)}</p>${fi}
+   <div class="btns">${a.playable?`<button class="btn" id="full">Full screen</button><button class="btn o" id="restart">Restart app</button>`:''}</div>`;
+  document.body.classList.add('open');
+  if(location.hash!=='#'+slug)history.replaceState(null,'','#'+slug);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.box');if(b){show(b.dataset.slug);return}
+  const c=e.target.closest('.chip');if(c){filter=c.dataset.f;renderFilters();renderShelf();return}
+  if(e.target.closest('#close')){document.body.classList.remove('open');return}
+  if(e.target.closest('#restart')){const f=$('#bench iframe');if(f)f.src=f.src}
+  if(e.target.closest('#full')){const ph=$('#bench .phone');try{const r=ph&&ph.requestFullscreen&&ph.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(_){}}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('open')});
+addEventListener('hashchange',()=>{const s=location.hash.slice(1);if(s&&s!==cur)show(s)});
+fetch('catalog.json').then(r=>r.json()).then(d=>{
+  apps=(d.apps||[]).map(a=>({...a,founder:a.founder||[]}));
+  $('#note').textContent=`Stock list updated ${d.updated||''}. Previews are web builds of the Android apps, so a few phone-only features (notifications, sharing in from other apps) do nothing here.`;
+  renderStock();renderFilters();renderShelf();
+  const s=location.hash.slice(1);
+  if(s&&apps.some(a=>a.slug===s))show(s);else if(matchMedia("(min-width:901px)").matches&&apps[0])show(apps[0].slug);
+}).catch(()=>{$('#shelf').innerHTML='<div class="empty">Could not load the stock list.</div>'});
+}
+</script>
+</body>
+</html>

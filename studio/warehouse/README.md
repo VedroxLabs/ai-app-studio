@@ -1,0 +1,39 @@
+# App Warehouse (Founder's showcase)
+
+One Claude artifact where the Founder browses every built app and tries it in the browser:
+**App Warehouse**, https://claude.ai/artifact/CdGtVWC7zEyTsGQ6TczbpD
+(artifact slug `5e251798-bbb0-4f75-b0df-f8029915c392`, owner-only).
+
+Each app is its real Flutter code built for the web. The build never changes the repo: it
+works on a scratch copy where
+
+- ads and consent are off (studio_core gets a consent service that never allows ads, so
+  AdMob/UMP never start),
+- files the apps save with `dart:io` go to the browser's localStorage
+  (`web_shims/web_io_shim.dart`), so saving works in the preview,
+- CanvasKit and symbol fonts are served from the artifact itself (no CDN).
+
+Phone-only features (notifications, sharing in from other apps) do nothing in the preview.
+
+## Files
+- `catalog.json`: one entry per app: slug, name, tagline, kind, niche, pitch, status
+  (`warehouse` | `testing` | `building` | `shipped-ready` | `live`), detail (one line), founder
+  (open `F-` ids from `studio/FOUNDER-INPUTS.md`; closed ones drop off automatically).
+- `index.html`: the catalog page (reads `catalog.json`).
+- `../../scripts/build_warehouse.py`: builds everything into an output folder.
+
+## Add or update an app
+1. Add or edit its entry in `catalog.json` (keep status and founder ids in step with
+   `studio/registry/board.md` and `studio/FOUNDER-INPUTS.md`; bump `updated`).
+2. Build only what changed, into the folder that holds the last full build (or a fresh one
+   for a full rebuild, about 1.5 min per app):
+   `python3 scripts/build_warehouse.py --out /home/user/warehouse-out <slug> [<slug> ...]`
+   Only catalog or Founder items changed? Use the slug `none` (no Flutter build).
+3. Republish with `publish_files` to the slug above (patch mode). Only the changed files are
+   needed: `index.html`, `catalog.json`, `icons/<slug>.png` and everything under
+   `apps/<slug>/`. A fresh full build lists every file in `<out>-files.json`.
+   Artifacts serve only known file types; the script already drops `.bin`/`.frag` and renames
+   `NOTICES` to `NOTICES.txt`. Limit: 256 files and 64 MiB per call.
+4. Open the app in a local server (`python3 -m http.server` in the output folder) and check it
+   starts with no console errors before publishing. If a screen shows boxes instead of a
+   symbol, add the font URL it requests to `FALLBACK_FONTS` in the script.
