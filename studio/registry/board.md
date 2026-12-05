@@ -21,4 +21,8 @@ Founder items live in `studio/FOUNDER-INPUTS.md`. WIP limit: **3** apps between 
 `ready-to-publish` (listing done) → `live` → `killed` · or `rejected` at any stage.
 
 ### Approved backlog
-Empty. Film-photography batch (mix-ledger, pinhole-bench, meterless) moved to build on 2026-12-05. A sixth craft concept needs a portfolio uniqueness check first.
+Film-photography batch (mix-ledger, pinhole-bench, meterless) moved to build on 2026-12-05. A sixth craft concept needs a portfolio uniqueness check first.
+
+- Week of 2026-12-14: ghar-register, story-chair (rename pending), boiler-shift (first retro game; hero renamed from "Ida", see precheck conditions).
+- Week of 2026-12-21: host-folio (ads-free).
+- Retro backlog (precheck PASS with conditions): flyaway-ticket, cable-harp. One retro game per weekly batch.
