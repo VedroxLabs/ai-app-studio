@@ -75,3 +75,20 @@ I have not changed the registry. The orchestrator must confirm all four gates PA
 - Palette proximity: the three film apps share pale grounds. When ghar-register reaches art, it must move its turmeric accent (its own precheck condition; ΔE 8.9 to our amber today).
 - Release spacing: never on the same day as pinhole-bench or meterless.
 - Re-run this gate if the title, icon, description or core screens change before upload (including a rename from the legal "Ledger" check).
+
+## Rename (2026-12-05)
+- **New name:** Soup Count. **Store title:** "Soup Count: Film Bath Life" (26 chars). Slug stays `mix-ledger`. Reason: legal gate found live class 9 LEDGER marks with an enforcing owner; the Orchestrator chose a rename without "Ledger".
+- **Meaning:** "soup" is common darkroom slang for developing chemistry ("souping" film); "count" matches the core loop (rolls counted per batch) and the graduate-with-tally icon.
+- **Candidates considered:**
+  - Soup Count (picked).
+  - Spent Bath: name_ratio fine, but "bath" alone reads as bathroom; web results were bath-product marks.
+  - Bath Tally: max 0.435 vs our names; "Tally" is a crowded counter-app word (Tally, Baby Tally, Tally Counter) and the TALLY software mark; rejected.
+  - Fixer Life: many live FIXER marks (several in software); rejected.
+  - Batch Life, Second Pour, Pour Count, Bathwise, Rolls Per Bath: name_ratio >= 0.50 against at least one registry name or competitor; rejected.
+- **name_ratio (`scripts/similarity_check.name_ratio`) for "Soup Count":** highest 0.381 against our registry names (Story Chair; also checked Needle Hour, Baithak Voice, Aangan Voice). Against all competitors.csv names in the repo, the highest is 0.417 (CrochetConvert). Against mix-ledger competitors it is below that.
+- **Title "Soup Count: Film Bath Life":** highest 0.359 against our names (Baithak Voice) and 0.436 against any competitor (Latent: Film Developing Timer). All below 0.50.
+- **Avoid list:** no Ledger, Log, Chem Log, Dev, Darkroom-first, brand names, or words from our other app names (Steps, Runway, Rule, Hook, Repeat, Needle, Hour, Meterless, Ghar, Register, Story, Chair, Host, Folio).
+- **Web and store search (2026-12-05, no logins):** `"Soup Count" app` returned only soup recipe and nutrition apps. `"Soup Count" trademark OR play.google.com OR film developing` returned no app or mark with this name (nearest was SOUPFACE, which is unrelated). No darkroom or photography app uses "Soup" in its title. A food-app reader might misread the name. The title subtitle "Film Bath Life" removes that ambiguity, and it is a different category (Photography vs Food & Drink), so there is no confusing similarity.
+- **Legal:** clearing the word mark for SOUP COUNT belongs to legal-screen, which must re-run its name check. I found no conflicting mark.
+- **Effect on score:** the "Name & store copy" row stays 9/10. "Darkroom" is no longer in the title, but the name is slangy; net unchanged. Total stays **84/100**.
+- **Verdict:** **PASS stands** for the name. This holds only if store/listing.md, the app label and any in-app/feature-graphic text are updated to "Soup Count" / "Soup Count: Film Bath Life" with no other copy changes. The growth-publisher must re-run the copy similarity, and this gate must re-check the title row before upload. Icon, palette, screens and core loop are unchanged.
