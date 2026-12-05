@@ -19,15 +19,15 @@ About 5 minutes per name in a browser. "Nothing found" is enough of an answer. D
 - [ ] **F-3** Float Rule: USPTO + WIPO + TMview, and check reg. 7077531 FLOAT (H1-7)
 - [ ] **F-4** Round Repeat: USPTO + WIPO + TMview, and open REPEAT / REPEAT CRAFTER ME (H1-9)
 - [ ] **F-5** Hook Across: USPTO + WIPO + TMview, and open HAPPILY HOOKED / HOOK (H1-11)
-- [ ] **F-21** Mix Ledger: USPTO + WIPO + TMview, and open the LEDGER marks of the crypto-wallet company Ledger SAS (reg. 7666835, LEDGER OS), MIXLOG and DARKROOM (H1-13)
+- [ ] **F-24** Soup Count (renamed from Mix Ledger): USPTO + WIPO + TMview for "soup count", and open the SOUP marks listed in H1-15 (H1-15)
 
 ### Name and privacy approvals (one word each)
 - [ ] **F-6** Accept "Round Repeat" or order a rename (H1-10). Agent view: low risk.
 - [ ] **F-7** Accept "Hook Across" or order a rename (H1-12). Agent view: low risk.
 - [ ] **F-8** Approve the US-state privacy section of Round Repeat (H2-4). Identical to the one you approved.
 - [ ] **F-9** Approve the US-state privacy section of Hook Across (H2-5). Identical to the one you approved.
-- [ ] **F-22** Accept "Mix Ledger" or order a rename (H1-14). Agent view: low to moderate risk, because "Ledger" is also a well-known crypto-wallet brand with live class 9 rights.
-- [ ] **F-23** Approve the US-state privacy section of Mix Ledger (H2-6). Identical to the one you approved.
+- [ ] **F-25** Accept "Soup Count" or order a rename (H1-16). Agent view: low risk.
+- [ ] **F-23** Approve the US-state privacy section of Soup Count (formerly Mix Ledger) (H2-6). Identical to the one you approved.
 
 ### Needed before the first upload (not needed to keep building)
 - [ ] **F-10** Create the Google Play Console developer account ($25 one-time; this is spend, so it is yours to decide).
@@ -45,4 +45,5 @@ About 5 minutes per name in a browser. "Nothing found" is enough of an answer. D
 - [ ] **F-20** Host Folio: decide who receives the 300 numbered codes and how (handing codes to real people is contact outside the studio, so it is your call).
 
 ## Done
+- 2026-12-05: **F-21** and **F-22** (Mix Ledger searches and name accept, H1-13/H1-14) superseded: the app was renamed to Soup Count. No action needed; see F-24/F-25.
 - 2026-12-02: names Shaping Steps, Yarn Runway, Float Rule accepted (H1-4/6/8); privacy sections approved (H2-1/2).
