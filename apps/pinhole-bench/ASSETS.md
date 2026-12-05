@@ -12,6 +12,11 @@ file under `app/assets/` is missing from this table.
 > `pubspec.yaml`, and may then delete `art/`. new_app.py keeps this ASSETS.md (it only writes
 > the template when the file is missing); the builder appends its own rows and dependencies.
 > `../store/icon-512.png` is already in its final place.
+>
+> **Build note (flutter-builder, 2026-12-05):** `art/*` has been copied into `app/` (launcher mipmaps
+> overwritten, `assets/images/`, `assets/formats.json` and `assets/drill_sizes.json` registered in pubspec;
+> `assets/icon/*.svg` are kept as sources and not bundled; palette at
+> `app/lib/theme/nh_palette.dart`). `art/` is left in place as the asset-art source of record.
 
 ## Visual identity
 - Palette (hex): #E3EEF7 (pale sky, background / icon ground), #2E3440 (graphite, primary / plate / image plane), #F4C430 (sun yellow, accent / light cone); UI-only: #F6FAFD (card surface), #FFFFFF (text on graphite). Text on sun yellow is graphite (7.6:1).
@@ -51,6 +56,8 @@ file under `app/assets/` is missing from this table.
 | assets/images/2.0x/empty_cameras.png | illustration 240x240 (2.0x), transparent | original | Original (studio) | hand-written SVG (geometry written in Python by asset-art); rendered with cairosvg 2.9.1 + Pillow 13.0.0 | asset-art | no |
 | assets/images/3.0x/empty_cameras.png | illustration 360x360 (3.0x), transparent | original | Original (studio) | hand-written SVG (geometry written in Python by asset-art); rendered with cairosvg 2.9.1 + Pillow 13.0.0 | asset-art | no |
 | lib/theme/nh_palette.dart | theme tokens (Dart constants): palette | original | Original (studio) | hand-written Dart | asset-art | no |
+| assets/drill_sizes.json | content data: 19 generic metric drill/needle-hole sizes, 0.10–1.00 mm in 0.05 steps | original | Original (studio) | compiled by flutter-builder from standard metric steps; no brand or catalogue data | flutter-builder | no |
+| assets/formats.json | content data: 5 image formats (135 36×24, 6×6 56×56, 6×9 56×84, 4×5 96×120, custom) | original | Original (studio) | compiled by flutter-builder from the spec's standard image areas | flutter-builder | no |
 | ../store/icon-512.png (apps/pinhole-bench/store/) | Play store icon 512x512 (RGB) | original | Original (studio) | hand-written SVG (geometry written in Python by asset-art); rendered with cairosvg 2.9.1 + Pillow 13.0.0 | asset-art | no |
 | (Flutter SDK) fonts/MaterialIcons-Regular.otf, bundled via `uses-material-design: true` | icon font | Flutter SDK (Google Material Icons) | CC BY 4.0 | https://github.com/google/material-design-icons ; SDK `bin/cache/artifacts/material_fonts/MaterialIcons_LICENSE.txt` | Google | yes: credited in-app through studio_core `registerStudioLicenses()` and the Credits text |
 
@@ -59,3 +66,7 @@ file under `app/assets/` is missing from this table.
 |---|---|---|---|
 | studio_core | path | Original (studio) | shared core |
 | material_ui | ^1.12.0 | BSD-3-Clause | UI widgets |
+| flutter_local_notifications | ^22.0.0 (22.3.3) | BSD-3-Clause | Solargraphy reminders: one inexact local notification at 09:00 on the end date; boot receiver reschedules. Merges POST_NOTIFICATIONS and VIBRATE (approved 2026-12-05, matrix row 13). Pulls in flutter_local_notifications_platform_interface/linux/windows/web (BSD-3-Clause), dbus (MPL-2.0, Linux only, not in the Android build), xml, petitparser (MIT), http, http_parser, typed_data (BSD-3-Clause) |
+| timezone | ^0.11.2 | BSD-2-Clause | TZDateTime required by the scheduling API (UTC only; no zone database lookup) |
+| path_provider | ^2.1.6 | BSD-3-Clause | App-private documents folder for the one JSON data file (cameras, films, frames, solargraphy cards); no permission |
+| shared_preferences | ^2.5.6 (dev only) | BSD-3-Clause | Tests reset the mock store used by studio_core's session tracker; the app itself stores nothing in it (already a transitive dependency of studio_core) |
