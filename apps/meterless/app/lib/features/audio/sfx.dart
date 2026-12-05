@@ -39,12 +39,13 @@ class AudioSfx implements Sfx {
               .build(),
         );
       }
-      final p = _players.putIfAbsent(file, () {
-        final player = AudioPlayer();
-        player.setPlayerMode(PlayerMode.lowLatency);
-        player.setReleaseMode(ReleaseMode.stop);
-        return player;
-      });
+      var p = _players[file];
+      if (p == null) {
+        p = AudioPlayer();
+        _players[file] = p;
+        await p.setPlayerMode(PlayerMode.lowLatency);
+        await p.setReleaseMode(ReleaseMode.stop);
+      }
       await p.stop();
       await p.play(AssetSource('audio/$file'), volume: _volume);
     } catch (e) {

@@ -43,7 +43,12 @@ R16 = R6 + [i for i in ids if i.startswith(("snow-", "sand-"))] + ["golden-hour"
 R36 = R16 + ["dusk", "lit-window", "night-street"]
 assert sorted(R36) == sorted(ids)
 
-CHAPTERS = {1: "First light", 2: "Hard light", 3: "Thin latitude", 4: "Odd cameras", 5: "After dark"}
+# Chapter titles follow the bands they hold: R1-10 first light and hard
+# light; R11-20 side/back light into slide; R21-30 thin margins, then the
+# odd cameras (R26); R31-40 cameras, then dusk and fast film (R36);
+# R41-50 night and the mixed full rolls (R46).
+CHAPTERS = {1: "First light", 2: "Hard light", 3: "Thin margins",
+            4: "Odd cameras, low light", 5: "Night and full rolls"}
 TITLES = [
     "Test strip", "Soft haze", "Grey sky", "Street corner", "Park bench",
     "Turn to the side", "Into the sun", "In the shade", "Lead skies", "Monochrome",
@@ -52,7 +57,7 @@ TITLES = [
     "Narrow road", "Sand and sky", "Last sun", "Fine margins", "Chapter close",
     "The box", "Folding bellows", "Wide open", "Quiet thirds", "Fixed speed",
     "Top speed", "Bright glass", "Box in the park", "Folder and slide", "Glass and shade",
-    "Blue hour", "Window seat", "Lamp light", "Fast film", "Street at dusk",
+    "Fast film", "Window seat", "Blue hour", "Lamp light", "Street at dusk",
     "Box after dark", "Night grain", "Glass at night", "Late roll", "Long night",
     "Full roll", "Box roll", "Folder roll", "Glass roll", "Final roll",
 ]
@@ -61,8 +66,8 @@ assert len(TITLES) == 50
 NOTES = {1: "latitude", 2: "hazy", 3: "overcast", 5: "equivalent", 6: "side-light",
          7: "back-light", 8: "open-shade", 10: "bw-latitude", 12: "film-speed",
          16: "slide", 17: "snow-sand", 19: "golden-hour", 20: "third-stops",
-         26: "cameras", 28: "reading-light", 36: "dusk", 37: "lit-window",
-         38: "night-street", 39: "fast-film"}
+         26: "cameras", 28: "reading-light", 36: "fast-film", 37: "lit-window",
+         38: "dusk", 39: "night-street"}
 
 CAMS_26 = {26: "box", 27: "folder", 28: "glass", 29: "field", 30: "box", 31: "folder",
            32: "glass", 33: "box", 34: "folder", 35: "glass", 39: "folder", 41: "box",

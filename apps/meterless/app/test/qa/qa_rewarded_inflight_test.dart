@@ -40,7 +40,11 @@ void main() {
     expect(find.text('1 left this roll'), findsOneWidget);
   });
 
-  testWidgets('Re-shoot: leaving the sheet while loading discards the ad', (
+  // Adjusted for the attempt-1 fix: while the ad loads, the "Loading ad…"
+  // overlay covers Home / Next roll, so the player leaves through Cancel
+  // (or system back, which acts as Cancel). The original assertions (late
+  // ad discarded, use not spent, no re-shoot screen) are unchanged.
+  testWidgets('Re-shoot: Cancel then Home while loading discards the ad', (
     tester,
   ) async {
     final ads = await heldAds();
@@ -50,6 +54,11 @@ void main() {
     await tapAndWait(tester, find.byKey(const Key('reshoot')));
     await tapAndWait(tester, find.byKey(const Key('frame-0')));
     expect(ads.isRewardedLoadPending, isTrue);
+    // Home is covered by the overlay.
+    await tester.tap(find.byKey(const Key('sheet-home')), warnIfMissed: false);
+    await pumpFor(tester, const Duration(milliseconds: 500));
+    expect(find.text('Contact sheet'), findsOneWidget);
+    await tapAndWait(tester, find.byKey(const Key('cancel-ad')));
     await tapAndWait(
       tester,
       find.byKey(const Key('sheet-home')),
@@ -61,9 +70,10 @@ void main() {
     expect(ads.lateRewardedDiscarded, 1);
     expect(s.reshootUsed, 0);
     expect(find.byType(ShootScreen), findsNothing);
+    expect(find.text('Contact sheet'), findsNothing);
   });
 
-  testWidgets('Re-shoot: system back while loading discards the ad', (
+  testWidgets('Re-shoot: system back while loading cancels the ad', (
     tester,
   ) async {
     final ads = await heldAds();
@@ -78,7 +88,9 @@ void main() {
     await pumpFor(tester, const Duration(milliseconds: 300));
     expect(ads.rewardedShown, 0);
     expect(s.reshootUsed, 0);
-    expect(find.text('Contact sheet'), findsNothing);
+    expect(find.byKey(const Key('ad-loading')), findsNothing);
+    expect(find.text('Contact sheet'), findsOneWidget);
+    expect(find.byKey(const Key('reshoot')), findsOneWidget);
   });
 
   testWidgets('Re-shoot: other frames cannot start a second request', (
@@ -90,8 +102,9 @@ void main() {
     await pumpSheet(tester, ctx, s);
     await tapAndWait(tester, find.byKey(const Key('reshoot')));
     await tapAndWait(tester, find.byKey(const Key('frame-0')));
-    // The sheet is back in "tap for reason" mode; a tap opens the reason.
-    await tapAndWait(tester, find.byKey(const Key('frame-2')));
+    // The overlay covers the other frames.
+    await tester.tap(find.byKey(const Key('frame-2')), warnIfMissed: false);
+    await pumpFor(tester, const Duration(milliseconds: 500));
     expect(ads.rewardedRequests, 1);
     expect(
       tester.widget<OutlinedButton>(find.byKey(const Key('reshoot'))).onPressed,

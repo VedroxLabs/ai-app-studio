@@ -3,6 +3,7 @@
 /// the render loop.
 library;
 
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/painting.dart' show HSLColor;
@@ -85,22 +86,70 @@ double layerStops(Archetype a, Layer layer) {
 
 enum ToneState { normal, clipped, blocked }
 
+/// Stops of clip/block threshold lost per stop past the latitude edge.
+const double kClipGrowthPerStop = 2;
+
 /// How a layer renders at error [e] stops on a film with latitude
 /// [under]/[over] (positive numbers).
+///
+/// Inside the latitude nothing clips or blocks (a Keeper is always
+/// readable). Past the over edge, layers brighter than
+/// `kClipStops − 2 × (stops past the edge)` clip to white, so the clipped
+/// area grows with every further stop, brightest layers first; the under
+/// edge mirrors this with [kBlockStops].
 ToneState toneState(double stops, double e, double under, double over) {
-  final shifted = stops + e;
-  if (shifted > kClipStops + over) return ToneState.clipped;
-  if (shifted < kBlockStops - under) return ToneState.blocked;
+  const eps = 1e-9;
+  final pastOver = e - over;
+  if (pastOver > eps && stops > kClipStops - kClipGrowthPerStop * pastOver) {
+    return ToneState.clipped;
+  }
+  final pastUnder = -e - under;
+  if (pastUnder > eps && stops < kBlockStops + kClipGrowthPerStop * pastUnder) {
+    return ToneState.blocked;
+  }
   return ToneState.normal;
 }
 
+/// Lightness limits for layers that are inside the film's latitude. Only
+/// layers past the latitude edge ([ToneState.clipped] / [ToneState.blocked])
+/// become pure white or black, so a Keeper always develops readable.
+const double kInLatitudeMaxLightness = 0.90;
+const double kInLatitudeMinLightness = 0.06;
+
+/// Soft limit: identity for small moves away from [from], approaching
+/// [limit] asymptotically and never reaching it.
+double _soft(double from, double raw, double limit) {
+  final room = limit - from;
+  if (room.abs() < 1e-6 || (raw - from) * room <= 0) {
+    return raw.clamp(math.min(from, limit), math.max(from, limit));
+  }
+  return from + room * (1 - math.exp(-(raw - from) / room));
+}
+
+/// A layer's colour at error [e] stops, through the shared tone curve.
+/// The tone-curve ratio sets how far the layer moves; the move is soft-
+/// limited to [kInLatitudeMinLightness]..[kInLatitudeMaxLightness], and
+/// colour fades as the layer nears white or black, like a print.
 Color shiftedColor(Color base, double stops, double e) {
   if (e == 0) return base;
   final d0 = toneAt(stops);
   final d1 = toneAt(stops + e);
   final hsl = HSLColor.fromColor(base);
-  final ratio = d1 / (d0 < 0.01 ? 0.01 : d0);
-  return hsl.withLightness((hsl.lightness * ratio).clamp(0.0, 1.0)).toColor();
+  final l0 = hsl.lightness;
+  final raw = l0 * d1 / (d0 < 0.01 ? 0.01 : d0);
+  final double l;
+  final double fade;
+  if (raw >= l0) {
+    final hi = math.max(l0, kInLatitudeMaxLightness);
+    l = _soft(l0, raw, hi);
+    fade = hi > l0 ? (l - l0) / (1 - l0) : 0;
+  } else {
+    final lo = math.min(l0, kInLatitudeMinLightness);
+    l = _soft(l0, raw, lo);
+    fade = l0 > lo ? (l0 - l) / l0 : 0;
+  }
+  final sat = hsl.saturation * (1 - 0.6 * fade.clamp(0.0, 1.0));
+  return hsl.withLightness(l.clamp(0.0, 1.0)).withSaturation(sat).toColor();
 }
 
 /// Colours for every [Layer] (null = layer absent).

@@ -12,6 +12,7 @@ import '../../game/render/scene_colors.dart';
 import '../../game/render/scene_painter.dart';
 import '../../theme/mt_palette.dart';
 import '../ads/ad_breaks.dart';
+import '../ads/ad_loading_overlay.dart';
 import '../common/widgets.dart';
 import '../shoot/shoot_screen.dart';
 
@@ -116,6 +117,11 @@ class _ContactSheetScreenState extends State<ContactSheetScreen>
     }
   }
 
+  void _cancelLoading() {
+    ctx.services.ads.cancelRewarded();
+    if (mounted) setState(() => _busy = false);
+  }
+
   void _startPick() => setState(() => _picking = true);
 
   Future<void> _reshoot(int i) async {
@@ -129,8 +135,10 @@ class _ContactSheetScreenState extends State<ContactSheetScreen>
       ctx.services.ads,
       onReward: () => granted = session.grantReshoot(i),
     );
+    // _busy shows the modal "Loading ad…" overlay until here.
     if (!mounted) return;
     setState(() => _busy = false);
+    if (result == RewardedResult.cancelled) return;
     if (result == RewardedResult.unavailable) {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
@@ -233,159 +241,173 @@ class _ContactSheetScreenState extends State<ContactSheetScreen>
         ? Strings.rollLine(roll.id, roll.title)
         : roll.title;
     final bottom = MediaQuery.paddingOf(context).bottom;
+    // While the Re-shoot ad loads the sheet is modal: Home, Next roll and
+    // the frames are covered, and system back acts as Cancel.
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _leave(next: false);
+        if (didPop) return;
+        _busy ? _cancelLoading() : _leave(next: false);
       },
-      child: Scaffold(
-        appBar: AppBar(title: const Text(Strings.contactSheet)),
-        body: CustomScrollView(
-          slivers: [
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              sliver: SliverToBoxAdapter(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: t.titleMedium),
-                    const SizedBox(height: 4),
-                    Wrap(
-                      spacing: 12,
-                      crossAxisAlignment: WrapCrossAlignment.center,
+      child: Stack(
+        children: [
+          Scaffold(
+            appBar: AppBar(title: const Text(Strings.contactSheet)),
+            body: CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  sliver: SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          Strings.keepers(session.keepers, n),
-                          key: const Key('keepers'),
-                          style: t.titleLarge,
+                        Text(title, style: t.titleMedium),
+                        const SizedBox(height: 4),
+                        Wrap(
+                          spacing: 12,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              Strings.keepers(session.keepers, n),
+                              key: const Key('keepers'),
+                              style: t.titleLarge,
+                            ),
+                            StarsText(
+                              stars,
+                              key: const Key('stars'),
+                              style: t.headlineSmall,
+                            ),
+                          ],
                         ),
-                        StarsText(
-                          stars,
-                          key: const Key('stars'),
-                          style: t.headlineSmall,
+                        if (roll.isCampaign) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            _nextOpen
+                                ? Strings.unlockedRoll(roll.id + 1)
+                                : (stars == 0 ? Strings.needStar : ''),
+                            style: t.bodyMedium,
+                          ),
+                        ],
+                        if (roll.kind == RollKind.daily)
+                          Text(Strings.dailyResult, style: t.bodyMedium),
+                        if (_newNote != null) ...[
+                          const SizedBox(height: 8),
+                          Card(
+                            key: const Key('new-note'),
+                            color: MtPalette.warmGrey,
+                            shape: RoundedRectangleBorder(
+                              side: const BorderSide(color: MtPalette.ink),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: ListTile(
+                              leading: const Icon(Icons.menu_book_outlined),
+                              title: Text(
+                                Strings.newNote,
+                                style: t.labelMedium,
+                              ),
+                              subtitle: Text(
+                                _newNote!.title,
+                                style: t.titleSmall,
+                              ),
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 8),
+                        Text(
+                          _picking ? Strings.reshootPick : Strings.tapForReason,
+                          style: t.bodySmall,
                         ),
                       ],
                     ),
-                    if (roll.isCampaign) ...[
-                      const SizedBox(height: 4),
-                      Text(
-                        _nextOpen
-                            ? Strings.unlockedRoll(roll.id + 1)
-                            : (stars == 0 ? Strings.needStar : ''),
-                        style: t.bodyMedium,
-                      ),
-                    ],
-                    if (roll.kind == RollKind.daily)
-                      Text(Strings.dailyResult, style: t.bodyMedium),
-                    if (_newNote != null) ...[
-                      const SizedBox(height: 8),
-                      Card(
-                        key: const Key('new-note'),
-                        color: MtPalette.warmGrey,
-                        shape: RoundedRectangleBorder(
-                          side: const BorderSide(color: MtPalette.ink),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: ListTile(
-                          leading: const Icon(Icons.menu_book_outlined),
-                          title: Text(Strings.newNote, style: t.labelMedium),
-                          subtitle: Text(_newNote!.title, style: t.titleSmall),
-                        ),
-                      ),
-                    ],
-                    const SizedBox(height: 8),
-                    Text(
-                      _picking ? Strings.reshootPick : Strings.tapForReason,
-                      style: t.bodySmall,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: ColoredBox(
-                color: MtPalette.contactSheetBase,
-                child: Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: LayoutBuilder(
-                    builder: (context, c) {
-                      final cols = c.maxWidth >= 600 ? 4 : 3;
-                      final w = (c.maxWidth - (cols - 1) * 6) / cols;
-                      return Wrap(
-                        spacing: 6,
-                        runSpacing: 8,
-                        children: [
-                          for (var i = 0; i < n; i++)
-                            SizedBox(
-                              width: w,
-                              child: _FrameTile(
-                                key: Key('frame-$i'),
-                                index: i,
-                                result: results[i],
-                                film: roll.film,
-                                fade: _fadeFor(i, n),
-                                picking: _picking,
-                                onTap: () =>
-                                    _picking ? _reshoot(i) : _showReason(i),
-                              ),
-                            ),
-                        ],
-                      );
-                    },
                   ),
                 ),
-              ),
-            ),
-            SliverPadding(
-              padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottom),
-              sliver: SliverToBoxAdapter(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (session.canReshoot && !_picking)
-                      OutlinedButton.icon(
-                        key: const Key('reshoot'),
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: const Size.fromHeight(48),
-                        ),
-                        icon: const Icon(Icons.ondemand_video_outlined),
-                        label: const Text(Strings.reshoot),
-                        onPressed: _busy ? null : _startPick,
+                SliverToBoxAdapter(
+                  child: ColoredBox(
+                    color: MtPalette.contactSheetBase,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: LayoutBuilder(
+                        builder: (context, c) {
+                          final cols = c.maxWidth >= 600 ? 4 : 3;
+                          final w = (c.maxWidth - (cols - 1) * 6) / cols;
+                          return Wrap(
+                            spacing: 6,
+                            runSpacing: 8,
+                            children: [
+                              for (var i = 0; i < n; i++)
+                                SizedBox(
+                                  width: w,
+                                  child: _FrameTile(
+                                    key: Key('frame-$i'),
+                                    index: i,
+                                    result: results[i],
+                                    film: roll.film,
+                                    fade: _fadeFor(i, n),
+                                    picking: _picking,
+                                    onTap: () =>
+                                        _picking ? _reshoot(i) : _showReason(i),
+                                  ),
+                                ),
+                            ],
+                          );
+                        },
                       ),
-                    if (_picking)
-                      OutlinedButton(
-                        key: const Key('reshoot-cancel'),
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: const Size.fromHeight(48),
-                        ),
-                        onPressed: () => setState(() => _picking = false),
-                        child: const Text(Strings.cancel),
-                      ),
-                    const SizedBox(height: 12),
-                    if (_nextOpen)
-                      FilledButton(
-                        key: const Key('next-roll'),
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size.fromHeight(52),
-                        ),
-                        onPressed: () => _leave(next: true),
-                        child: const Text(Strings.nextRoll),
-                      ),
-                    const SizedBox(height: 12),
-                    OutlinedButton(
-                      key: const Key('sheet-home'),
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size.fromHeight(48),
-                      ),
-                      onPressed: () => _leave(next: false),
-                      child: const Text(Strings.home),
                     ),
-                  ],
+                  ),
                 ),
-              ),
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottom),
+                  sliver: SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (session.canReshoot && !_picking)
+                          OutlinedButton.icon(
+                            key: const Key('reshoot'),
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size.fromHeight(48),
+                            ),
+                            icon: const Icon(Icons.ondemand_video_outlined),
+                            label: const Text(Strings.reshoot),
+                            onPressed: _busy ? null : _startPick,
+                          ),
+                        if (_picking)
+                          OutlinedButton(
+                            key: const Key('reshoot-cancel'),
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size.fromHeight(48),
+                            ),
+                            onPressed: () => setState(() => _picking = false),
+                            child: const Text(Strings.cancel),
+                          ),
+                        const SizedBox(height: 12),
+                        if (_nextOpen)
+                          FilledButton(
+                            key: const Key('next-roll'),
+                            style: FilledButton.styleFrom(
+                              minimumSize: const Size.fromHeight(52),
+                            ),
+                            onPressed: () => _leave(next: true),
+                            child: const Text(Strings.nextRoll),
+                          ),
+                        const SizedBox(height: 12),
+                        OutlinedButton(
+                          key: const Key('sheet-home'),
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size.fromHeight(48),
+                          ),
+                          onPressed: () => _leave(next: false),
+                          child: const Text(Strings.home),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+          if (_busy) AdLoadingOverlay(onCancel: _cancelLoading),
+        ],
       ),
     );
   }

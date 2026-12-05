@@ -33,6 +33,7 @@ abstract final class Strings {
   static String spotReading(int ev) =>
       'Spot meter: EV $ev at ISO 100, before light direction';
   static const noAd = 'No ad right now. Nothing was used.';
+  static const loadingAd = 'Loading ad…';
   static const wider = 'Wider aperture';
   static const smaller = 'Smaller aperture';
   static const slower = 'Slower shutter';
