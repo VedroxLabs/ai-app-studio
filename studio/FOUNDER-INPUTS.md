@@ -38,6 +38,8 @@ About 5 minutes per name in a browser. "Nothing found" is enough of an answer. D
 - [ ] **F-16** Paid and invite-only apps: set up a Google Play payments (merchant) profile with bank and tax details. Needed before the first paid app can be listed; we can build them before that.
 - [ ] **F-17** Invite-only apps need a small server to issue and check invites. Free tiers exist, but a server adds personal data (who invited whom) to our privacy promise. Say "ok to use a free server tier" when the first premium app is ready, or we ship it with offline invite codes instead.
 - [ ] **F-18** Kids' apps (under 13) are on hold until there is a legal entity: Google's Families policy and COPPA need a company, a reviewed privacy policy and kid-safe ad settings. Tell us when the entity exists.
+- [ ] **F-19** Host Folio (premium, paid): create the free code-signing key for its numbered "Founding Table" codes and keep it off the repo, like the upload key. Agents will give you the one-line command when the app is built.
+- [ ] **F-20** Host Folio: decide who receives the 300 numbered codes and how (handing codes to real people is contact outside the studio, so it is your call).
 
 ## Done
 - 2026-12-02: names Shaping Steps, Yarn Runway, Float Rule accepted (H1-4/6/8); privacy sections approved (H2-1/2).
