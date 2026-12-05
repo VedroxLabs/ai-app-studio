@@ -31,3 +31,4 @@ escalation briefs (`YYYY-MM-DD-<topic>.md` in this folder).
 - 2026-12-05: mix-ledger v1 ships with dump reminders off (no notification permissions); AC9 accepted as partial. Turn on in v1.1 after compliance approves the permissions.
 - 2026-12-05: meterless spec gaps accepted as built (daily roll Field camera 1/3-stop, free-play modifier ±1/3, dials carry over, re-shoot pick-then-ad, Box camera fixes shutter only).
 - 2026-12-05: Orchestrator decision: rename mix-ledger before launch to drop 'Ledger' (live class 9 marks held by an enforcing owner; any doubt -> don't ship). Cheap now; uniqueness and legal re-run on the new name. Founder items F-21/F-22 become moot once renamed.
+- 2026-12-05: Founder: pause the factory until the warehouse is ready. Read as: no new concepts/specs/builds; finish in-flight apps (Needle Hour, Meterless) into the warehouse, then resume. Daily run disabled meanwhile; next batch (ghar-register, story-chair, host-folio) waits at approved.
