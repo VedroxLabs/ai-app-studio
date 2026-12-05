@@ -18,7 +18,11 @@ Phone-only features (notifications, sharing in from other apps) do nothing in th
 ## Files
 - `catalog.json`: one entry per app: slug, name, tagline, kind, niche, pitch, status
   (`warehouse` | `testing` | `building` | `shipped-ready` | `live`), detail (one line), founder
-  (open `F-` ids from `studio/FOUNDER-INPUTS.md`; closed ones drop off automatically).
+  (open `F-` ids from `studio/FOUNDER-INPUTS.md`; closed ones drop off automatically), and the
+  brief details shown beside the running app: `about` (2 sentences), `features` (4-6 bullets),
+  `audience`, `ads` (where ads appear in the real app). Write them from the store listing and
+  spec; every claim must match shipped behaviour. Store screenshots in
+  `apps/<slug>/store/screenshots/*.png` are added automatically (as `shots/<slug>/*.webp`).
 - `index.html`: the catalog page (reads `catalog.json`).
 - `../../scripts/build_warehouse.py`: builds everything into an output folder.
 
@@ -30,8 +34,8 @@ Phone-only features (notifications, sharing in from other apps) do nothing in th
    `python3 scripts/build_warehouse.py --out /home/user/warehouse-out <slug> [<slug> ...]`
    Only catalog or Founder items changed? Use the slug `none` (no Flutter build).
 3. Republish with `publish_files` to the slug above (patch mode). Only the changed files are
-   needed: `index.html`, `catalog.json`, `icons/<slug>.png` and everything under
-   `apps/<slug>/`. A fresh full build lists every file in `<out>-files.json`.
+   needed: `index.html`, `catalog.json`, `icons/<slug>.png`, `shots/<slug>/*` and everything
+   under `apps/<slug>/`. A fresh full build lists every file in `<out>-files.json`.
    Artifacts serve only known file types; the script already drops `.bin`/`.frag` and renames
    `NOTICES` to `NOTICES.txt`. Limit: 256 files and 64 MiB per call.
 4. Open the app in a local server (`python3 -m http.server` in the output folder) and check it

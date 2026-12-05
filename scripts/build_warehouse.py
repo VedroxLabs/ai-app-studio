@@ -193,6 +193,18 @@ def write_catalog(catalog: dict, out: Path) -> None:
             except ImportError:
                 shutil.copy(icon, icons / f"{e['slug']}.png")
             e["icon"] = f"icons/{e['slug']}.png"
+        # Store screenshots, small WebP copies, captioned from their file names.
+        e["shots"] = []
+        shot_dir = ROOT / "apps" / e["slug"] / "store" / "screenshots"
+        for png in sorted(shot_dir.glob("*.png")) if shot_dir.exists() else []:
+            rel = f"shots/{e['slug']}/{png.stem}.webp"
+            (out / rel).parent.mkdir(parents=True, exist_ok=True)
+            from PIL import Image
+            im = Image.open(png).convert("RGB")
+            im.thumbnail((360, 720), Image.LANCZOS)
+            im.save(out / rel, "WEBP", quality=80)
+            caption = re.sub(r"^\d+[-_]", "", png.stem).replace("-", " ").replace("_", " ")
+            e["shots"].append({"src": rel, "caption": caption[:1].upper() + caption[1:]})
         # Only items still open in FOUNDER-INPUTS.md are shown.
         e["founder"] = [{"id": i, "text": founder[i]} for i in e.get("founder", []) if i in founder]
         e["playable"] = (out / "apps" / e["slug"] / "index.html").exists()

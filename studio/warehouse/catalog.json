@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "note": "One entry per app. status: warehouse | testing | building | shipped-ready | live. founder: open F- ids from studio/FOUNDER-INPUTS.md. Rebuild with scripts/build_warehouse.py.",
   "apps": [
     {
@@ -13,7 +13,17 @@
       "detail": "QA, compliance and uniqueness PASS. Legal waits on a trademark search.",
       "founder": [
         "F-1"
-      ]
+      ],
+      "about": "A knitting and crochet calculator for pattern lines like \"decrease 12 stitches evenly over 40 rows\". It works out where every change goes, writes a numbered plan, then walks you through it row by row while you work.",
+      "features": [
+        "Three kinds of shaping: over rows (sleeves, necklines), evenly across one row, and buttonhole spacing",
+        "Knit or crochet, flat or in the round; crochet wording follows US or UK terms",
+        "Every plan checks that start and end stitch counts add up, and explains when the numbers can't work",
+        "Work mode: a big row card you tap to advance, with undo, rows-to-next-change and stitch count",
+        "Saves your plans and your place in each one, offline, with no account"
+      ],
+      "audience": "Knitters and crocheters following patterns with increases or decreases.",
+      "ads": "Banners on planning screens only; none in Work mode."
     },
     {
       "slug": "yarn-runway",
@@ -26,7 +36,18 @@
       "detail": "QA, compliance and uniqueness PASS. Legal waits on a trademark search.",
       "founder": [
         "F-2"
-      ]
+      ],
+      "about": "Answers one question with a kitchen scale: is there enough yarn left to finish this piece? Weigh the ball, work a row, weigh again, and it tells you whether you make it.",
+      "features": [
+        "A clear verdict: Makes it, Tight or Short, with a runway bar and the figures behind it",
+        "When you're short it says what to do, such as start the bind-off by a given row or find a few grams more",
+        "Re-weigh later and the verdict updates from the cost already measured",
+        "Handles shaping and stripes (up to six colours, shows which runs out first)",
+        "Buy estimate: turns a weighed swatch into a ball count before you shop",
+        "Grams or ounces, cm or inches; works offline"
+      ],
+      "audience": "Knitters and crocheters near the end of a ball, or planning how much yarn to buy.",
+      "ads": "No full-screen ads or home banner in the first session; Settings never shows ads."
     },
     {
       "slug": "float-rule",
@@ -39,7 +60,17 @@
       "detail": "QA, compliance and uniqueness PASS. Legal waits on a trademark search.",
       "founder": [
         "F-3"
-      ]
+      ],
+      "about": "A calm logic puzzle based on a real rule from two-colour knitting: the yarn carried behind the work (the float) must stay short. Fill each stitch chart using its row counts and that rule; a solved chart turns into knitted colourwork.",
+      "features": [
+        "60 hand-made charts in three packs: Flat max 3, Flat max 2, and In the round (rows wrap)",
+        "Every chart has exactly one answer, reachable by deduction without guessing",
+        "Stars for finishing, no hints and no mistakes; stars open the next pack",
+        "Hints place one correct stitch; undo, restart and a How to play card",
+        "Colour-blind palette and large tap targets; plays offline"
+      ],
+      "audience": "Adults who like logic puzzles; knitters will recognise the rule, but no knitting is needed.",
+      "ads": "No ads until level 3 is done; never during a chart except an optional hint video."
     },
     {
       "slug": "hook-across",
@@ -55,7 +86,17 @@
         "F-7",
         "F-9",
         "F-15"
-      ]
+      ],
+      "about": "UK and US crochet patterns use the same letters for different stitches. Hook Across works out which terms a pattern uses, shows the words that decided it, converts it, and highlights every change so you can check it.",
+      "features": [
+        "Paste a pattern or share text in; the verdict shows its evidence (for example \"Looks UK: htr ×6\")",
+        "Says \"Can't tell\" or \"Mixed\" instead of guessing, and lets you choose",
+        "Every changed term is highlighted; tap one to see the original and the rule used",
+        "Converts stitches, hook sizes, yarn weights and common terms; leaves ambiguous ones marked",
+        "Glossary of 60 terms and 21 hook sizes; saves up to 100 converted patterns"
+      ],
+      "audience": "Crocheters using patterns written in the other country's terms.",
+      "ads": "Banners on the pattern list and glossary only; never on Detect or Result."
     },
     {
       "slug": "round-repeat",
@@ -70,7 +111,18 @@
         "F-4",
         "F-6",
         "F-8"
-      ]
+      ],
+      "about": "Colourwork hats, cowls and yokes are stacked bands of small motifs, and each band only lines up all the way round if the stitch count fits its repeat. Round Repeat designs the bands, finds a count that fits them all, and shows the seam before you cast on.",
+      "features": [
+        "Stack up to 8 bands; draw each chart with pencil, fill, mirror, flip and shift, with 50-step undo",
+        "A library of 37 original geometric motifs to start from",
+        "Fit finder: from a stitch count or your circumference and gauge, lists counts every band divides into",
+        "When nothing fits, suggests one-stitch fixes and shows what's left over",
+        "Seam view unrolls the whole round at true gauge and flags bands that break",
+        "Export a PNG of the round or one repeat per band"
+      ],
+      "audience": "Knitters designing or adapting circular colourwork.",
+      "ads": "Banners on lists, Fit and Library; never in the band editor or Seam view."
     },
     {
       "slug": "mix-ledger",
@@ -85,7 +137,17 @@
         "F-23",
         "F-24",
         "F-25"
-      ]
+      ],
+      "about": "For people who develop film at home and reuse their chemistry. Soup Count keeps a card for every bath you mix, counts the rolls through it, works out the next development time by your own rule, and tells you when to dump it.",
+      "features": [
+        "A card per bath with rolls so far, age and status: Fresh, In use, Near limit or Dump",
+        "Your own reuse rule (percent or seconds per roll, fixed time, or replenish); no presets",
+        "Log sessions by format (35 mm, 120, sheets); mixed formats add up correctly",
+        "Fixer clip tests with a stopwatch; marks the bath exhausted when clearing time doubles",
+        "Mix calculator for dilutions; up to 200 batches, all on the phone"
+      ],
+      "audience": "Adult film photographers who develop at home.",
+      "ads": "Banners at the end of the batch list and in the mix calculator; never while logging."
     },
     {
       "slug": "pinhole-bench",
@@ -96,7 +158,18 @@
       "pitch": "Design a pinhole camera from its hole, then turn any meter reading into a corrected exposure with a countdown.",
       "status": "testing",
       "detail": "Built. QA PASS after rework; compliance, uniqueness and legal gates come next.",
-      "founder": []
+      "founder": [],
+      "about": "A pinhole-camera workbench. Design a camera from its hole (or measure one you made), save it, then turn a reading from any ordinary light meter into a corrected exposure and run the countdown frame by frame.",
+      "features": [
+        "Designer: optimal hole size, f-number, angle of view, corner falloff and nearest drill size",
+        "Measured-hole mode shows how far your hole is from optimal",
+        "Exposure: transfers a meter reading to the pinhole f-number, with your film's reciprocity correction",
+        "Countdown with a frame queue and notes per frame",
+        "Your own films (power law or table), and a solargraphy log for months-long exposures",
+        "No camera permission; works offline"
+      ],
+      "audience": "Adult film photographers making or using pinhole cameras.",
+      "ads": "None on the Exposure, Countdown or Solargraphy screens."
     },
     {
       "slug": "meterless",
@@ -107,7 +180,17 @@
       "pitch": "Judge a scene's light by eye, set aperture and shutter with no meter, and see your roll develop.",
       "status": "testing",
       "detail": "Built. Waiting for QA.",
-      "founder": []
+      "founder": [],
+      "about": "A casual game for photo hobbyists: judge a drawn scene's light by eye, set aperture and shutter with no meter, and watch the roll develop into a contact sheet that grades every frame.",
+      "features": [
+        "50 rolls in 5 chapters, from full stops on a sunny day to tricky backlight and dusk",
+        "The contact sheet shows each frame at your exposure, how many stops off, and why",
+        "Fictional films with different latitude, and cameras with limits (box camera, old folder, fast lens)",
+        "Stars unlock rolls and 19 field notes explaining the rules (Sunny 16, shade, snow and more)",
+        "A daily roll from roll 5 and free play from roll 10; plays offline"
+      ],
+      "audience": "Adults learning or practising exposure, especially film shooters.",
+      "ads": "None while shooting or on the contact sheet; optional rewarded ads for a spot meter or a re-shoot."
     }
   ]
 }
