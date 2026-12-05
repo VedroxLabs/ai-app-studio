@@ -21,3 +21,4 @@ escalation briefs (`YYYY-MM-DD-<topic>.md` in this folder).
 - 2026-12-03: hook-across D3 reconciliation accepted (a size-only line counts as hook context); synchronous body-file IO accepted.
 - 2026-12-03: Release plan rule: one craft app per release day, ≤3 releases/week, round-repeat and float-rule in different weeks; portfolio uniqueness check before any 6th craft concept.
 - 2026-12-04: Next craft app's feature graphic must not reuse round-repeat/hook-across layout (dark bg, text left, icon right); uniqueness flagged visual convergence.
+- 2026-12-05: Founder directive: never hold production for Founder items. Gated apps wait in the warehouse; one running list studio/FOUNDER-INPUTS.md, cleared weekly. Build pace stays 2-3 new apps/week (Play spam-risk rule applies to publishing cadence too). Next batch moves to a non-craft niche to avoid audience concentration (5 craft apps).
