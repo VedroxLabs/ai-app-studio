@@ -46,6 +46,7 @@ file under `app/assets/` is missing from this table.
 | android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png | adaptive icon foreground (also monochrome layer) | original | Original (studio) | hand-written SVG (geometry written in Python by asset-art); rendered with cairosvg 2.9.1 + Pillow 13.0.0 | asset-art | no |
 | android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png | adaptive icon background | original | Original (studio) | hand-written SVG (geometry written in Python by asset-art); rendered with cairosvg 2.9.1 + Pillow 13.0.0 | asset-art | no |
 | android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml | adaptive icon XML | original | Original (studio) | hand-written SVG (geometry written in Python by asset-art); rendered with cairosvg 2.9.1 + Pillow 13.0.0 | asset-art | no |
+| assets/formats.json | content (default format-equivalence table: 5 formats, no times, no brands) | original | Original (studio) | hand-written JSON from spec.md "Rules" | flutter-builder | no |
 | lib/theme/ml_palette.dart | theme tokens (Dart constants): palette + Fresh / In use / Near limit / Dump chip colours | original | Original (studio) | hand-written Dart | asset-art | no |
 | ../store/icon-512.png (apps/mix-ledger/store/) | Play store icon 512x512 (RGB) | original | Original (studio) | hand-written SVG (geometry written in Python by asset-art); rendered with cairosvg 2.9.1 + Pillow 13.0.0 | asset-art | no |
 | (Flutter SDK) fonts/MaterialIcons-Regular.otf, bundled via `uses-material-design: true` | icon font | Flutter SDK (Google Material Icons) | CC BY 4.0 | https://github.com/google/material-design-icons ; SDK `bin/cache/artifacts/material_fonts/MaterialIcons_LICENSE.txt` | Google | yes: credited in-app through studio_core `registerStudioLicenses()` and the Credits text |
@@ -55,3 +56,5 @@ file under `app/assets/` is missing from this table.
 |---|---|---|---|
 | studio_core | path | Original (studio) | shared core |
 | material_ui | ^1.12.0 | BSD-3-Clause | UI widgets |
+| path_provider | ^2.1.6 | BSD-3-Clause | App-private support folder for the ledger JSON file (batches, runs, clip tests); no permission |
+| shared_preferences | ^2.5.6 | BSD-3-Clause | Settings only: format table, default clip multiplier, notification-asked flag (already a transitive dependency via studio_core) |
