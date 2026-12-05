@@ -19,12 +19,15 @@ About 5 minutes per name in a browser. "Nothing found" is enough of an answer. D
 - [ ] **F-3** Float Rule: USPTO + WIPO + TMview, and check reg. 7077531 FLOAT (H1-7)
 - [ ] **F-4** Round Repeat: USPTO + WIPO + TMview, and open REPEAT / REPEAT CRAFTER ME (H1-9)
 - [ ] **F-5** Hook Across: USPTO + WIPO + TMview, and open HAPPILY HOOKED / HOOK (H1-11)
+- [ ] **F-21** Mix Ledger: USPTO + WIPO + TMview, and open the LEDGER marks of the crypto-wallet company Ledger SAS (reg. 7666835, LEDGER OS), MIXLOG and DARKROOM (H1-13)
 
 ### Name and privacy approvals (one word each)
 - [ ] **F-6** Accept "Round Repeat" or order a rename (H1-10). Agent view: low risk.
 - [ ] **F-7** Accept "Hook Across" or order a rename (H1-12). Agent view: low risk.
 - [ ] **F-8** Approve the US-state privacy section of Round Repeat (H2-4). Identical to the one you approved.
 - [ ] **F-9** Approve the US-state privacy section of Hook Across (H2-5). Identical to the one you approved.
+- [ ] **F-22** Accept "Mix Ledger" or order a rename (H1-14). Agent view: low to moderate risk, because "Ledger" is also a well-known crypto-wallet brand with live class 9 rights.
+- [ ] **F-23** Approve the US-state privacy section of Mix Ledger (H2-6). Identical to the one you approved.
 
 ### Needed before the first upload (not needed to keep building)
 - [ ] **F-10** Create the Google Play Console developer account ($25 one-time; this is spend, so it is yours to decide).

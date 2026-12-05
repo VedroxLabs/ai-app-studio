@@ -30,3 +30,4 @@ escalation briefs (`YYYY-MM-DD-<topic>.md` in this folder).
 - 2026-12-05: Premium "invite-only paid" model = a normal paid Play app anyone can buy + free cosmetic numbered codes; codes are never sold (Payments policy). host-folio needs an ads-free studio_core path (HF-1, platform-core).
 - 2026-12-05: mix-ledger v1 ships with dump reminders off (no notification permissions); AC9 accepted as partial. Turn on in v1.1 after compliance approves the permissions.
 - 2026-12-05: meterless spec gaps accepted as built (daily roll Field camera 1/3-stop, free-play modifier ±1/3, dials carry over, re-shoot pick-then-ad, Box camera fixes shutter only).
+- 2026-12-05: Orchestrator decision: rename mix-ledger before launch to drop 'Ledger' (live class 9 marks held by an enforcing owner; any doubt -> don't ship). Cheap now; uniqueness and legal re-run on the new name. Founder items F-21/F-22 become moot once renamed.
