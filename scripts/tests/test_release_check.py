@@ -155,6 +155,24 @@ class ReleaseCheckTests(unittest.TestCase):
         self.assertNotIn(REAL_APP_ID, out.getvalue())
         self.assertNotIn(REAL_INTERSTITIAL, out.getvalue())
 
+    def test_ads_free_app_passes_without_admob(self):
+        (self.app / "pubspec.lock").write_text("packages:\n  studio_base:\n    dependency: direct main\n")
+        env = {"PRIVACY_POLICY_URL": good_env()["PRIVACY_POLICY_URL"]}
+        self.assertEqual(self.run_all(env, units=("none",)), [])
+
+    def test_ads_free_app_with_ads_sdk_or_ids_fails(self):
+        (self.app / "pubspec.lock").write_text(
+            "packages:\n  google_mobile_ads:\n    dependency: transitive\n")
+        env = {"PRIVACY_POLICY_URL": good_env()["PRIVACY_POLICY_URL"], "ADMOB_APP_ID": REAL_APP_ID}
+        errors = self.run_all(env, units=("none",))
+        self.assertTrue(any("google_mobile_ads" in e for e in errors))
+        self.assertTrue(any("ADMOB_APP_ID is set" in e for e in errors))
+        self.assertFalse(any(REAL_APP_ID in e for e in errors))
+
+    def test_ads_free_app_without_lock_fails(self):
+        env = {"PRIVACY_POLICY_URL": good_env()["PRIVACY_POLICY_URL"]}
+        self.assertTrue(any("pubspec.lock" in e for e in self.run_all(env, units=("none",))))
+
     def test_current_pilot_app_is_blocked_today(self):
         """The guard is expected to fail on shaping-steps until RP-1/3/4 are done."""
         app = rc.ROOT / "apps" / "shaping-steps" / "app"

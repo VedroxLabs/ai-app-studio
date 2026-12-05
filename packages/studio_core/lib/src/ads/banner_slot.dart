@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:studio_base/studio_base.dart';
 
-import '../session/session_tracker.dart';
 import 'ads_service.dart';
 
 /// A fixed-height slot that shows a banner when ads are allowed.

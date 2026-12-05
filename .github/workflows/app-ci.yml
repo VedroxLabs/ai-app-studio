@@ -38,7 +38,7 @@ on:
         description: "Release guard only: public privacy policy URL for this app (blank = guard fails)"
         required: false
       ad_units:
-        description: "Release guard only: ad units the app uses"
+        description: "Release guard only: ad units the app uses ('none' for an ads-free app on studio_base)"
         required: false
         default: "banner,interstitial"
 

@@ -14,11 +14,15 @@ environment the build gets (values come from CI secrets / dispatch inputs):
 Usage:
     python3 scripts/release_check.py <slug> [--units banner,interstitial]
     python3 scripts/release_check.py --app-dir path/to/flutter/app
+    python3 scripts/release_check.py <slug> --units none   # ads-free app
 
 Checks (all must pass, exit 1 otherwise):
   1. PRIVACY_POLICY_URL is set, https, and not a placeholder host.
   2. ADMOB_APP_ID is set, well-formed, and not Google's test publisher.
   3. Every required ad unit ID is set, well-formed, and not a test ID.
+  With --units none (ads-free app on studio_base) checks 2 and 3 are
+  replaced by: pubspec.lock contains no ads/consent SDK (HF-1), and no
+  ADMOB_* value is set for the build.
   4. android/app/build.gradle(.kts) signs the release build type with a
      signingConfig other than "debug", and no keystore is inside the app.
 
@@ -44,6 +48,8 @@ UNIT_ENV = {
     "interstitial": "ADMOB_INTERSTITIAL_ID",
     "rewarded": "ADMOB_REWARDED_ID",
 }
+# Must not be in an ads-free app's pubspec.lock (host-folio compliance-prebuild HF-1).
+ADS_PACKAGES = ("studio_core", "google_mobile_ads", "user_messaging_platform", "webview_flutter_android")
 PLACEHOLDER_HOSTS = ("example.com", "example.org", "example.net", "localhost", "127.0.0.1")
 
 
@@ -88,6 +94,22 @@ def check_unit_ids(env: dict[str, str], units: list[str]) -> list[str]:
     for unit, name in UNIT_ENV.items():
         if unit not in units and env.get(name, "").strip():
             errors += _check_admob(name, env.get(name), UNIT_ID_RE, "ad unit ID")
+    return errors
+
+
+def check_no_ads(app_dir: Path, env: dict[str, str]) -> list[str]:
+    errors: list[str] = []
+    lock = app_dir / "pubspec.lock"
+    if not lock.exists():
+        errors.append("pubspec.lock not found; run flutter pub get before the release guard")
+    else:
+        text = lock.read_text()
+        for pkg in ADS_PACKAGES:
+            if re.search(rf"^  {re.escape(pkg)}:", text, re.M):
+                errors.append(f"ads-free app has {pkg} in pubspec.lock (depend on studio_base only)")
+    for name in ("ADMOB_APP_ID", *UNIT_ENV.values()):
+        if env.get(name, "").strip():
+            errors.append(f"{name} is set for an ads-free app")
     return errors
 
 
@@ -140,6 +162,12 @@ def check_signing(app_dir: Path) -> list[str]:
 
 
 def run_checks(app_dir: Path, env: dict[str, str], units: list[str]) -> list[str]:
+    if units == ["none"]:
+        return (
+            check_privacy_url(env.get("PRIVACY_POLICY_URL"))
+            + check_no_ads(app_dir, env)
+            + check_signing(app_dir)
+        )
     return (
         check_privacy_url(env.get("PRIVACY_POLICY_URL"))
         + check_app_id(env.get("ADMOB_APP_ID"))
@@ -154,7 +182,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--app-dir", type=Path, help="Flutter app directory (overrides slug)")
     ap.add_argument(
         "--units", default="banner,interstitial",
-        help="comma-separated ad units the app uses (default: banner,interstitial)",
+        help="comma-separated ad units the app uses (default: banner,interstitial); "
+             "'none' for an ads-free app",
     )
     args = ap.parse_args(argv)
     if args.app_dir is None and not args.slug:

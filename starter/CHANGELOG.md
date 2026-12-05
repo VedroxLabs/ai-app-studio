@@ -3,6 +3,33 @@
 Owner: platform-core. Every change to `starter/**` or `packages/studio_core` adds a line here,
 noting whether existing apps must pick it up.
 
+## Unreleased (2026-12-05)
+- New package `packages/studio_base` (host-folio compliance-prebuild HF-1): the ads-free half
+  of the core. It holds `AnalyticsService`, `SessionTracker`, `registerStudioLicenses()` and
+  the licence text, plus new `StudioBaseServices`, `StudioBaseBootstrap`,
+  `StudioBaseSettingsTiles` and `testing.dart` (`FakeSessionTracker`,
+  `RecordingAnalyticsService`, `mockPreviousSessions`, `fakeStudioBaseServices`). It has no
+  `google_mobile_ads` or UMP dependency, and a test guards its `pubspec.lock`.
+  - `studio_core` now depends on `studio_base` and re-exports all of it from `studio_core.dart`
+    and `testing.dart`. `StudioServices` extends `StudioBaseServices` with the same
+    constructor. `StudioSettingsTiles` wraps `StudioBaseSettingsTiles` with the same API and
+    behaviour.
+  - Backward compatible: no app source changes. Existing apps only need `flutter pub get`
+    (their `pubspec.lock` gains `studio_base`). Imports of `package:studio_core/src/...` for
+    analytics, session or licences would break, but no app has any.
+  - New starter `starter/flutter_app_noads` and `new_app.py --no-ads` (kind app only). It uses
+    `studio_base` only, has no AdMob App ID and no lint workaround, and its main manifest gets
+    `tools:node="remove"` for INTERNET, ACCESS_NETWORK_STATE and AD_ID.
+    `release_check.py --units none` checks ads-free apps. starter-ci tests `studio_base` and
+    the new starter.
+
+  **Pickup:**
+  - Existing and in-progress ad-supported apps: run `flutter pub get` and commit the updated
+    `pubspec.lock`. Nothing else.
+  - host-folio (and any other paid / ads-free app): scaffold with `--no-ads`.
+- `validate_repo.py` accepts the gate file `compliance-prebuild`. `gate_status.py` never
+  counts it as the `compliance` ship gate (tested).
+
 ## Unreleased (2026-12-03)
 - `studio_core` ads: new public `ContentBanner` widget (`package:studio_core/studio_core.dart`),
   moved from yarn-runway's `features/ads/content_banner.dart` for hook-across and round-repeat.

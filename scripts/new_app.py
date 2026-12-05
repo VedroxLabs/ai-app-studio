@@ -3,11 +3,13 @@
 
     python3 scripts/new_app.py my-app --name "My App" --kind app
     python3 scripts/new_app.py my-game --name "My Game" --kind game
+    python3 scripts/new_app.py my-paid --name "My Paid" --kind app --no-ads
 
 What it does:
   1. Creates apps/<slug>/ with gates/, handoffs/, research/, store/ and ASSETS.md.
   2. Copies the starter into apps/<slug>/app, renames the Dart package and
-     fixes the relative path to packages/studio_core.
+     fixes the relative path to packages/studio_core (or packages/studio_base
+     for --no-ads).
   3. Runs `flutter create --platforms=android` to generate the Android project
      (skip with --skip-flutter).
   4. Injects the AdMob App ID placeholder into AndroidManifest.xml. It defaults
@@ -17,6 +19,13 @@ What it does:
      builds otherwise fail in `:webview_flutter_android:lintVitalAnalyzeRelease`
      (a lint crash on AndroidWebkitLibrary.g.kt; webview_flutter_android comes
      in via google_mobile_ads). See LINT_MARKER below.
+     With --no-ads (paid / ads-free apps, starter/flutter_app_noads) step 4
+     is replaced: no AdMob App ID and no lint workaround (no webview plugin),
+     and the main manifest gets `tools:node="remove"` for INTERNET,
+     ACCESS_NETWORK_STATE and AD_ID so no library can merge them into the
+     release build (host-folio compliance-prebuild HF-1/HF-2). Debug builds
+     keep Flutter's own INTERNET from src/debug (hot reload); the higher-
+     priority debug manifest is not affected by the main manifest's markers.
   5. Adds a `proposed` row to studio/registry/concepts.csv if one is missing.
 
 Use --out <dir> to scaffold only the Flutter project somewhere else (CI does
@@ -38,7 +47,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STARTERS = {"app": ROOT / "starter" / "flutter_app", "game": ROOT / "starter" / "flame_game"}
 STARTER_PACKAGES = {"app": "studio_app", "game": "studio_game"}
+NOADS_STARTER = ROOT / "starter" / "flutter_app_noads"
+NOADS_PACKAGE = "studio_app_noads"
 CORE = ROOT / "packages" / "studio_core"
+BASE = ROOT / "packages" / "studio_base"
+# Permissions an ads-free, network-free app must never merge (HF-2).
+NOADS_REMOVED_PERMISSIONS = (
+    "android.permission.INTERNET",
+    "android.permission.ACCESS_NETWORK_STATE",
+    "com.google.android.gms.permission.AD_ID",
+)
+NOADS_MARKER = "studio: ads-free, network-free build"
 REGISTRY = ROOT / "studio" / "registry" / "concepts.csv"
 ORG = "com.vedroxlabs"
 TEST_ADMOB_APP_ID = "ca-app-pub-3940256099942544~3347511713"
@@ -74,19 +93,30 @@ def dart_package(slug: str) -> str:
     return slug.replace("-", "_")
 
 
-def copy_starter(kind: str, dest: Path, slug: str, name: str) -> None:
+def starter_for(kind: str, no_ads: bool) -> tuple[Path, str]:
+    if no_ads:
+        if kind != "app":
+            die("--no-ads is only available for --kind app")
+        return NOADS_STARTER, NOADS_PACKAGE
+    return STARTERS[kind], STARTER_PACKAGES[kind]
+
+
+def copy_starter(kind: str, dest: Path, slug: str, name: str, no_ads: bool = False) -> None:
     if dest.exists() and any(dest.iterdir()):
         die(f"{dest} already exists and is not empty")
-    shutil.copytree(STARTERS[kind], dest, ignore=COPY_IGNORE, dirs_exist_ok=True)
+    starter, old_pkg = starter_for(kind, no_ads)
+    shutil.copytree(starter, dest, ignore=COPY_IGNORE, dirs_exist_ok=True)
 
-    old_pkg, new_pkg = STARTER_PACKAGES[kind], dart_package(slug)
+    new_pkg = dart_package(slug)
     core_rel = os.path.relpath(CORE, dest).replace(os.sep, "/")
+    base_rel = os.path.relpath(BASE, dest).replace(os.sep, "/")
 
     pubspec = dest / "pubspec.yaml"
     text = pubspec.read_text()
     text = re.sub(rf"^name: {old_pkg}$", f"name: {new_pkg}", text, flags=re.M)
     text = re.sub(r"^description: .*$", f"description: {name}", text, count=1, flags=re.M)
     text = re.sub(r"(studio_core:\s*\n\s*path:\s*).*", rf"\g<1>{core_rel}", text)
+    text = re.sub(r"(studio_base:\s*\n\s*path:\s*).*", rf"\g<1>{base_rel}", text)
     pubspec.write_text(text)
 
     for dart in dest.rglob("*.dart"):
@@ -128,12 +158,40 @@ def add_lint_workaround(gradle_text: str, kts: bool) -> str:
     return out
 
 
-def patch_android(dest: Path, name: str) -> None:
+def remove_network_permissions(manifest_text: str) -> str:
+    """Ads-free apps: forbid INTERNET / ACCESS_NETWORK_STATE / AD_ID from any
+    library in the merged (release) manifest. Idempotent."""
+    if NOADS_MARKER in manifest_text:
+        return manifest_text
+    text = manifest_text
+    if "xmlns:tools=" not in text:
+        text, n = re.subn(r"<manifest\b", '<manifest xmlns:tools="http://schemas.android.com/tools"',
+                          text, count=1)
+        if n != 1:
+            die("could not find <manifest> in AndroidManifest.xml")
+    lines = "".join(
+        f'\n    <uses-permission android:name="{perm}" tools:node="remove"/>'
+        for perm in NOADS_REMOVED_PERMISSIONS
+    )
+    block = (
+        f"\n    <!-- {NOADS_MARKER} (see scripts/new_app.py NOADS_MARKER): no library may"
+        " merge these. Compliance: host-folio compliance-prebuild HF-2. -->" + lines
+    )
+    text, n = re.subn(r"(<manifest\b[^>]*>)", lambda m: m.group(1) + block, text, count=1)
+    if n != 1:
+        die("could not find <manifest> in AndroidManifest.xml")
+    return text
+
+
+def patch_android(dest: Path, name: str, no_ads: bool = False) -> None:
     manifest = dest / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
     if not manifest.exists():
         die(f"{manifest} not found; did flutter create run?")
     text = manifest.read_text()
     text = re.sub(r'android:label="[^"]*"', f'android:label="{name}"', text, count=1)
+    if no_ads:
+        manifest.write_text(remove_network_permissions(text))
+        return
     if "com.google.android.gms.ads.APPLICATION_ID" not in text:
         meta = (
             "\n        <!-- AdMob App ID: test ID by default; real one injected from the"
@@ -210,10 +268,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--kind", choices=sorted(STARTERS), required=True)
     p.add_argument("--out", type=Path, help="scaffold only the Flutter project into this dir")
     p.add_argument("--skip-flutter", action="store_true", help="don't run flutter create")
+    p.add_argument("--no-ads", action="store_true",
+                   help="paid / ads-free, network-free app: starter/flutter_app_noads on "
+                        "packages/studio_base (no google_mobile_ads, no UMP); --kind app only")
     args = p.parse_args(argv)
 
     if not SLUG_RE.match(args.slug):
         die("slug must match " + SLUG_RE.pattern)
+    starter_for(args.kind, args.no_ads)  # validate before touching the repo
 
     if args.out:
         dest = args.out.resolve()
@@ -222,12 +284,13 @@ def main(argv: list[str] | None = None) -> int:
         ensure_registry_row(args.slug, args.name, args.kind)
 
     dest.mkdir(parents=True, exist_ok=True)
-    copy_starter(args.kind, dest, args.slug, args.name)
+    copy_starter(args.kind, dest, args.slug, args.name, no_ads=args.no_ads)
     if not args.skip_flutter:
         flutter_create(dest, args.slug)
-        patch_android(dest, args.name)
+        patch_android(dest, args.name, no_ads=args.no_ads)
 
-    print(f"Scaffolded {args.kind} '{args.name}' at {dest}")
+    label = f"{args.kind} (ads-free)" if args.no_ads else args.kind
+    print(f"Scaffolded {label} '{args.name}' at {dest}")
     print(f"Package id: {ORG}.{dart_package(args.slug)}")
     return 0
 

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:studio_base/studio_base.dart';
 
-import '../session/session_tracker.dart';
 import 'ads_service.dart';
 import 'banner_slot.dart';
 

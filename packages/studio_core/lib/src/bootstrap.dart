@@ -1,19 +1,19 @@
 import 'package:flutter/foundation.dart';
+import 'package:studio_base/studio_base.dart';
 
 import 'ads/ads_service.dart';
-import 'analytics/analytics_service.dart';
 import 'consent/consent_service.dart';
-import 'licenses/studio_licenses.dart';
-import 'session/session_tracker.dart';
 
-/// Everything an app needs from the shared core, created once at startup.
-class StudioServices {
+/// Everything an ad-supported app needs from the shared core, created once
+/// at startup. Extends [StudioBaseServices] (analytics, session, policy URL)
+/// with UMP consent and ads.
+class StudioServices extends StudioBaseServices {
   StudioServices({
     required this.consent,
     required this.ads,
-    required this.analytics,
-    required this.session,
-    required this.privacyPolicyUrl,
+    required super.analytics,
+    required super.session,
+    required super.privacyPolicyUrl,
   });
 
   /// Production services. [privacyPolicyUrl] must be the app's public policy.
@@ -28,9 +28,6 @@ class StudioServices {
 
   final ConsentService consent;
   final AdsService ads;
-  final AnalyticsService analytics;
-  final SessionTracker session;
-  final String privacyPolicyUrl;
 }
 
 /// Startup sequence. The order is a compliance requirement:
