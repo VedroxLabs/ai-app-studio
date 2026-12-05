@@ -1,209 +1,154 @@
 ---
 gate: qa
 app: meterless
-verdict: FAIL
+verdict: PASS
 reviewer: qa
 date: 2026-12-05
-attempt: 1
+attempt: 2
 ---
 
 # QA gate: Meterless
 
 ## Verdict
-**FAIL** at e03eea2 because of two Major defects:
-- **Rewarded honesty:** the player can sit through a Spot meter ad and get nothing.
-- **Contact-sheet render:** Keeper frames develop as blown-out white or blocked black, which contradicts the grade, the spec's render rule [B2] and the game's own "Film latitude" field note.
+**PASS** at 266f5f2. All six attempt-1 defects are fixed and verified:
+- The rewarded flow is honest. A modal "Loading ad…" overlay with Cancel blocks the shutter, the dials, Home, Next roll and the frames while an ad loads.
+- Keeper frames develop readable. Clipping and blocking start only past the latitude edge and grow from there.
+- The content renames are consistent.
+- Audio setup is fully inside the try.
 
-Everything else is green:
-- The automated suite passes locally and on CI: 121 builder tests plus 25 new QA tests, all passing.
-- The debug APK builds on CI.
-- The app launches and survives 20 s on API 24 and API 34.
-- Ad placement and frequency are correct.
-- The content follows the difficulty table.
+The suite is green: 170 tests, which is the builder's 156 plus 14 new QA tests. CI builds the APK, and the app survives 20 s on API 24 and API 34. I found no regressions. One cleanup item is not blocking (Note 1).
+
+## Review of the builder's changes to QA tests
+| Test | Change | Decision | Reason |
+|---|---|---|---|
+| `qa_defects_test` "Spot meter honesty…" (was QA's `defect_spot_honesty_test`) | No longer expects the shutter tap to advance to "2 / 12". Now expects the overlay to be up, the shutter and dial taps to be swallowed (still "1 / 12", "f/8"), and the reading to land on frame 1 after the ad. | **Accept** | My attempt-1 report named "or the shutter is blocked" as an accepted fix. My original test, run unchanged against 266f5f2, fails only at that precondition (`"2 / 12"` not found, line 36), not at the honesty assertion. The core assertion `rewardedForNothing == false` is kept word for word. The new version also asserts the positive outcome (`rewardedShown` 1, reading shown, "1 left"), so it is stricter. |
+| `qa_rewarded_inflight_test` "Re-shoot: … Home while loading discards the ad" | Now taps Home under the overlay (asserted to stay on the sheet), then Cancel, then Home. | **Accept** | Home is meant to be covered while the ad loads. The test now proves that, and leaves through the designed path. All original assertions are kept: `rewardedShown` 0, `lateRewardedDiscarded` 1, `reshootUsed` 0, no Re-shoot screen. It also adds that the sheet was actually left. |
+| `qa_rewarded_inflight_test` "Re-shoot: system back while loading…" | Back now cancels and stays on the sheet with Re-shoot still offered. Before, back left the sheet. | **Accept** | Back-as-Cancel matches the float-rule precedent and the overlay design: the player stays where they were and loses nothing. The invariants I care about are kept: no ad shown, use not spent. It also checks the overlay is gone and Re-shoot is still available. |
+| `qa_rewarded_inflight_test` "Re-shoot: other frames cannot start a second request" | The frame-2 tap is now absorbed by the overlay (`warnIfMissed: false`) instead of opening the reason sheet. | **Accept** | The assertion is unchanged: exactly 1 request and Re-shoot disabled. The overlay simply makes the case stronger. |
+| `qa_defect_keeper_render_test` | Adopted verbatim. | Accept | It is byte-identical to my attempt-1 defect test, and it passes. |
+| Other QA tests (`qa_back_and_flow`, `qa_session_ads_sweep`, `qa_difficulty_content`, `qa_contact_readability`) | Unchanged | n/a | All pass. |
+
+- No builder test was weakened: `git diff e03eea2 266f5f2 -- apps/meterless/app/test` removes no lines.
 
 ## Checklist results
 
 ### Automated (must be green)
-- [x] `dart format --set-exit-if-changed lib test`: 48 files, 0 changed. Still 0 changed with the QA tests added (53 files).
-- [x] `flutter analyze`: No issues found, QA tests included.
-- [x] `flutter test`: 146 passed, 0 failed, 0 skipped. That is the builder's 121 plus 25 QA tests in `test/qa/`.
-  - The 3 defect tests below fail and are kept out of the suite (report only, see Evidence).
-- [x] `flutter build apk --debug`: success on CI run 47559204028, job "build (meterless)": format 0 changed, analyze clean, "121 tests passed", `app-debug.apk` built. https://github.com/VedroxLabs/ai-app-studio/actions/runs/47559204028
-  - It could not be built locally because this sandbox has no Android SDK.
+- [x] `dart format --set-exit-if-changed lib test`: 58 files, 0 changed (new QA tests included).
+- [x] `flutter analyze`: No issues found.
+- [x] `flutter test`: 170 passed, 0 failed, 0 skipped. That is 156 at 266f5f2 plus 14 new QA tests (`qa_render_rule_test` 6, `qa_ad_overlay_test` 8).
+- [x] `flutter build apk --debug`: app-ci run 47575395654 at 266f5f2 (slug meterless; emulator, release_inspect and ad_units banner,interstitial,rewarded).
+  - Job "build (meterless)": format 0 changed, analyze clean, "156 tests passed", `app-debug.apk` built.
+  - https://github.com/VedroxLabs/ai-app-studio/actions/runs/47575395654
 - [x] `app-ci` emulator smoke test (same run): launched and still running after 20 s.
-  - API 24: success (job 145797784294)
-  - API 34: success (job 145797784323)
-- The run is on branch head 2ed5391. `git diff e03eea2 2ed5391 -- apps/meterless packages .github/workflows` is empty, so the result is equivalent to e03eea2.
-- The first two meterless dispatches were cancelled because `cancel-in-progress` shares a concurrency group with other apps' dispatches on the branch (runs 47557067653 and 47557966282). See Notes.
+  - API 24: success (job 145848892904)
+  - API 34: success (job 145848892908)
+  - The per-slug concurrency fix held: this run was not cancelled.
+- release-manifest: success. Release permissions are unchanged from attempt 1, all from the ads SDK: AD_ID, INTERNET, ACCESS_NETWORK_STATE, WAKE_LOCK, FOREGROUND_SERVICE, ADSERVICES AD_ID / ATTRIBUTION / TOPICS, and the dynamic-receiver permission. No CAMERA.
+- release-guard: fails by design. It lists the privacy URL, the AdMob app, banner, interstitial and rewarded IDs, and debug signing.
+- `python3 scripts/validate_repo.py`: passed.
 
 ### Required tests exist
-- [x] **Boots to Home:** `screens_test` "boots to Home with real assets (cold start)".
-- [x] **Every screen in spec.md reachable:** Home, Roll select, Shoot, Contact sheet, Field notes and Settings.
-  - Covered by `screens_test` and by the QA test `qa_session_ads_sweep_test`, which drives the real `MeterlessApp` shell through the UI only.
-- [x] **Consent before ads:** `ads_policy_test` asserts the order `gatherConsent → canRequestAds → ads.initialize`, and that ads never initialise without consent.
-- [x] **No ad widget on the first screen of the first session:** `ads_policy_test`, plus the QA first-session journey (bannersCreated 0, interstitialsShown 0).
-- [x] **Interstitial frequency cap:** `ads_policy_test` covers the ≥ 90 s spacing, no interstitial in the first session and none mid-roll.
-- [x] **Game boots and ticks, and levels load from JSON:** `game_test`.
+- [x] All present and passing, unchanged from attempt 1: boot, every screen reachable, consent before ads, no ad on the first screen of the first session, interstitial cap, and game tick plus JSON load.
+
+### Defect verification (attempt-1 list)
+1. **Spot meter could grant nothing: fixed.**
+   - `ShootScreen` holds an `_adLoading` notifier. `_shoot()` and `_step()` return early while it is set, and `AdLoadingOverlay` (ModalBarrier plus card) covers the AppBar too.
+   - `PopScope` treats back as Cancel while loading. `onReward: session.grantSpot` is now safe because the frame cannot change.
+   - Tests:
+     - `qa_defects_test`: honesty, Cancel, back
+     - QA `qa_ad_overlay_test`: Cancel then retry grants; no-fill clears the overlay with the "No ad right now" message and shooting resumes; a load that never completes times out (2 s fake), the overlay clears, and the late ad is discarded with nothing spent
+2. **Keepers developed clipped: fixed.** Details under "Render rule" below.
+3. **R39 "Fast film" mismatch: fixed.**
+   - R36 (Fast B&W 1600) is now titled "Fast film" and unlocks the fast-film note.
+   - R38 "Blue hour" (Fast B&W 1600, dusk note) and R39 "Lamp light" (B&W 400, night-street note) were reshuffled to match.
+   - Frames are unchanged: the pinned-frames test passes, and the seeds are untouched.
+   - The builder's `content_test` now checks that intro notes land on the first roll with that film or camera.
+4. **Chapter titles: fixed.** They are now "First light / Hard light / Thin margins / Odd cameras, low light / Night and full rolls". The generator comment documents the bands.
+5. **No loading feedback: fixed.** The same overlay is used on Shoot and on the Contact sheet.
+6. **Audio setup outside the try: fixed.**
+   - `setPlayerMode` and `setReleaseMode` are awaited inside the try.
+   - The builder's test runs `AudioSfx` with no plugin and asserts no escaped async error.
+
+### Render rule [B2]: visual and model check
+- **Goldens viewed:**
+  - Colour Neg 400 +2 Keeper: lighter and lower in contrast, but every building, window, tree and the road are readable. There is no pure white.
+  - Colour Neg 400 −1 Keeper: darker, with all shapes readable.
+  - Slide 100 +2 Miss: sky and road clip to white, and the buildings survive as pale grey.
+  - Slide 100 −2 Miss: shadows block to black, and the lit façade and sky survive.
+  - Slide 100 at 0: unchanged from attempt 1.
+  - The Keeper and Miss frames are now clearly different by eye, as B2 intends.
+- **QA `qa_render_rule_test`**, over all 4 films × 26 scenes:
+  - No layer clips or blocks at any Perfect or Keeper error.
+  - One stop past either edge, every scene shows clipping (over) or blocking (under).
+  - The clipped and blocked counts never shrink as the error grows.
+  - Every layer's lightness is monotone in the error, so there is no reversal from the saturation fade or soft limit.
+  - Pure #FFFFFF and #000000 appear only on clipped and blocked layers.
+  - The Shoot eye view (hidden ±⅓) never clips.
+- **Observation, not a defect:** one third past the edge, some flat scenes do not clip or block yet. Examples are overcast on Slide over, and front-lit sun under. Clipping grows from the brightest layers (`kClipGrowthPerStop` 2), and every scene shows it within one stop. The text tag and grade ("Miss") carry the verdict from the first third, so the sheet stays readable. This is consistent with "the clipped area grows with each further stop".
 
 ### Manual / judgement
 - [x] Every acceptance criterion checked (table below).
-- [x] **Back button.** QA test `qa_back_and_flow_test` covers each case:
-  - Rolls, Field notes and Settings pop to Home.
-  - Shoot on frame 1 leaves at once.
-  - Shoot mid-roll asks first: "Keep shooting" keeps the frame, and "Leave" records nothing.
-  - On the Contact sheet, back goes Home once, through the interstitial check.
-  - On the Re-shoot screen, back returns to the sheet and spends the use. This is accepted behaviour; the frame keeps its first result.
-- [x] **1.3× text:** builder `layout_test` checks 320 × 640 at 1.0× and 1.3×.
-  - It covers every screen, the film card, the spot reading on all four cameras, the 36-frame sheet and the reason sheet.
-  - It runs with the Ahem test font, which is wider than Roboto.
-- n/a **Dark mode:** light only (`ThemeMode.light`).
-- [x] **Offline:** all content is bundled.
-  - The daily roll is seeded only by the date (QA: 731 consecutive dates generate).
-  - A rewarded request with no network shows "No ad right now. Nothing was used."
-  - If content fails to load, the app shows a message instead of crashing.
-- [x] **Settings:** `StudioSettingsTiles` (privacy policy, privacy options, licences), Credits, Sound, Haptics and Reset with confirmation. The privacy URL is the placeholder; the release guard flags it.
-- [x] **No placeholder text or debug UI:** `debugShowCheckedModeBanner: false`. The only `debugPrint` is in `sfx.dart` on audio failure.
+- [x] **Back button:** as in attempt 1, plus back-as-Cancel while an ad loads on Shoot and on the Contact sheet. It does not open the "Leave this roll?" dialog and does not leave the sheet.
+- [x] **Overlay at 1.3× text:** QA `qa_ad_overlay_test` checks 320×568 and 360×640 at 1.0× and 1.3× with a 48 dp nav bar, on Shoot and on the Contact sheet.
+  - No overflow, "Loading ad…" visible, and Cancel ≥ 48 dp tall and fully above the nav bar.
+  - Screen layout at 1.3× is still covered by the builder's `layout_test` (green).
+- n/a **Dark mode:** light only.
+- [x] **Offline:** unchanged. A rewarded request with no network or no fill ends with the message, and the overlay never sticks (timeout tested).
+- [x] Settings, and no placeholder or debug UI: unchanged.
 
 ### Ad placement and frequency
-- [x] **First session, no ad anywhere.** QA `qa_session_ads_sweep_test` plays the whole journey through the UI with ads ready: Home, Rolls, Field notes, Settings, then all of R1 shot at f/16 1/500, the sheet, Next roll and R2.
-  - Result: `bannersCreated` 0, `interstitialsShown` 0, `rewardedRequests` 0.
-- [x] **Later session: banners in the right places only.** Banners appear on Home, Roll select and Field notes. There is none on Settings, Shoot or Contact sheet (QA and builder tests).
-- [x] **Banner spacing:** the builder sweep checks 32 dp plus the divider at 320/411 dp and 1.0×/1.3× text.
-- [x] **Interstitials only on leaving the Contact sheet.** Exactly one shows when leaving the sheet after a full roll, and none during the roll (QA).
-  - It is awaited before Next roll pushes the new Shoot screen, so it never lands mid-roll.
-  - Pacing is ≥ 90 s (builder).
-- [!] **Rewarded honesty:** opt-in only, the caps hold, and `unavailable` changes nothing. But the Spot meter can be watched for nothing (Defect 1).
-- [x] **Rewarded loads still in flight.** These pass:
-  - A second Spot tap while loading makes no new request.
-  - Re-shoot: leaving with Home or system back while loading discards the late ad (`rewardedShown` 0, use not spent).
-  - Other frames cannot start a second Re-shoot request.
+- [x] **First session:** no ad anywhere. **Later sessions:** banners only on Home, Rolls and Field notes, and one interstitial only when leaving the sheet (QA sweep, green).
+- [x] **Interstitial cannot start while a rewarded ad is in flight:** `_leave` cancels the rewarded request first, and Home and Next roll are covered during the load.
+- [x] **Rewarded honesty:** opt-in only. Caps of 2 and 1, no Re-shoot on daily rolls, no carry-over. A cancelled, timed-out or unfilled request spends nothing, and a shown ad always grants.
 
 ### Difficulty curve and content
-- [x] **Band table re-derived independently** (QA `qa_difficulty_content_test`):
-  - Frames per roll: 4 / 8 / 12 / 24 / 36.
-  - Full-stop dials on R1–15 and ⅓-stop from R16.
-  - Hidden ±⅓ only from R26, and Field camera only before R26.
-  - Box, Folder and Glass all appear in R26–35.
-  - No Slide 100 before R16, B&W 400 first at R10, and Fast B&W 1600 only from R36.
-  - Side/back light, shade and heavy overcast only from R6. Snow, sand and golden hour only from R16. Dusk, window and night only from R36.
-- [x] **Every frame can be shot Perfect on its camera's grid:**
-  - all 50 campaign rolls
-  - 731 daily rolls (2 years; all four films occur; Field camera with ⅓-stop dials and no modifier, as accepted)
-  - 3000 free-play seeds, covering all 16 film × camera pairings
-  - edge seeds from the clock
-  - No frame repeats within a roll. A daily roll at 23:59 matches the same date at 00:00, and the next date differs.
-- [x] **The R1 coach line is honest:** every R1 frame's target is f/16 1/500.
-- [x] **Content counts:** 50 rolls, 26 archetypes, 19 field notes.
-  - The notes' stop offsets match the public EV table.
-  - No "calculator", "exposure tool" or stray "meter" wording. The app name is exempt, as accepted.
-- [!] **Content consistency:** R39 is titled "Fast film" and unlocks the "Fast film" note, but it is a B&W 400 roll, while Fast B&W 1600 already arrived at R36. Chapter titles also lag the bands. Defects 3 and 4, both Minor.
-- **Difficulty note (not a defect):** R16 adds Slide 100, ⅓-stop dials, snow/sand and golden hour all at once, as the spec's band requires. That is the steepest step. Product-spec should watch the R16 star rate once live.
+- [x] **Independent band re-check** (`qa_difficulty_content_test`, unchanged): passes after the renames. Every frame can be shot Perfect in all 50 rolls, 731 daily dates and 3000 free-play seeds.
 
-### Contact sheet: the "+2 on Slide 100 is nearly all white" question
-- **Judgement: Slide 100 at +2 is correct.** It is a Miss, 1.5 stops past the film's +½ edge, and a slide two stops over really is close to blank film.
-  - The frame stays readable through text. The tile shows "+2" and "Miss", and so does its semantics label ("Frame 1, +2, Miss").
-  - The reason sheet says "2 stops over … Slide 100 holds ½ under / ½ over".
-  - Every scene keeps at least one unclipped layer. QA `qa_contact_readability_test` passes.
-- **The real defect sits underneath it (Defect 2).** The same rendering pushes frames that are still inside latitude to white or black. Measured near-white pixel share for clear-front-street (150 × 100 px):
-
-  | Film | e | Grade | Near-white |
-  |---|---|---|---|
-  | Colour Neg 400 | +1⅔ | Keeper | 0.66 |
-  | Colour Neg 400 | +2 | Keeper | 0.67 |
-  | Slide 100 | +2 | Miss | 0.96 |
-
-  - On bright-overcast-street, a Colour Neg +2 Keeper gains 97 % extra near-white pixels.
-  - On the low side, a Colour Neg / B&W / Fast B&W −1 Keeper on night-street gains 66 % extra near-black.
-  - The canonical AC 2 frame (f/16 1/125, "+2, Keeper") therefore looks blown: only the sky keeps any tone.
-  - The player cannot tell a Keeper from a Miss by eye, and the sheet contradicts the "Film latitude" note ("holds … two stops over").
-
-### Crash / ANR risks (code review)
-- Low overall.
-  - Corrupt prefs fall back to fresh data.
-  - A content-load failure shows a message.
-  - The generator has a guard, and every daily date and free-play seed tested generates without hitting it.
-  - Pictures are disposed when the frame changes.
-  - Rewarded calls are wrapped (`requestRewarded` never throws).
-  - The interstitial is wrapped.
-- **Minor:** in `AudioSfx`, `setPlayerMode` / `setReleaseMode` are not awaited and run outside the try. A platform failure there would be an unhandled async error. It would be logged, not fatal (Defect 6).
+### Crash / ANR risks
+- Low.
+  - The overlay flag clears in `finally` and on Cancel. Cancel followed by retry works.
+  - `dispose` still calls `cancelRewarded()`, and the notifier is disposed.
+  - No new allocations in the render loop: colours are still cached per (archetype, e, film).
 
 ### Performance
-- [x] **Builder `performance_test` passes** on the host: scene render ≤ 8 ms per archetype, first tile of a 36-frame sheet ≤ 500 ms, and a single record per frame with no per-tick allocation.
-  - The Flame loop draws a cached Picture.
-- n/a **Not measurable here:** AC 12's 60 fps on a low-end profile, cold start < 3 s and a jank-free profile run.
-  - There is no device or profiling on the free tier, and the CI emulator only checks survival.
-  - Open item for Firebase Test Lab. It does not drive this verdict.
+- [x] Builder `performance_test` passes, including the new tone function (render ≤ 8 ms and first tile of 36 ≤ 500 ms on the host).
+- n/a AC 12's 60 fps on a low-end device, cold start < 3 s and audio playback are still device-only. This is an open item for Firebase Test Lab and does not drive the verdict, as in attempt 1.
 
 ## Acceptance criteria
 | # | Criterion | Result | Evidence |
 |---|---|---|---|
-| 1 | Stays a game: no EV, meter or setting on Shoot (coach only on R1 F1); no CAMERA; wording | PASS | `stays_a_game_test`. CI release manifest permissions: AD_ID, INTERNET, ACCESS_NETWORK_STATE, WAKE_LOCK, FOREGROUND_SERVICE, ADSERVICES ×2 and the dynamic-receiver permission, all from the ads SDK. No CAMERA. |
-| 2 | Scoring examples and inclusive latitude edges | PASS | `exposure_test` |
-| 3 | Contact sheet: every frame, signed text tag, reason; goldens at −2/0/+2 | **FAIL** | Tags, reasons and goldens pass. The render rule fails: Keepers render clipped (Defect 2). |
-| 4 | Content: 50 rolls per table, reachability, no repeats, ≥ 500 pairs, 26 archetypes, ≥ 12 notes | PASS | `content_test`, `qa_difficulty_content_test` (R39 naming is Minor Defect 3) |
-| 5 | Progression: 50 % unlock, exact stars, daily after R5, free after R10, persistence | PASS | `progress_store_test`, `contact_sheet_test`. QA: a re-shoot that lifts a roll to 50 % unlocks the next roll and the note. |
-| 6 | Daily roll: same date same frames, next date different, offline | PASS | `generator_test`, QA (731 dates, 23:59/00:00) |
-| 7 | Rewarded: two buttons only, caps, no Re-shoot on daily, no carry-over, `unavailable` harmless, no currency | **FAIL** | Caps and messages pass. The Spot meter can be watched with nothing granted (Defect 1). |
-| 8 | First 60 s scripted from cold start; no ad in the first session | PASS | `first_60_seconds_test`, `qa_session_ads_sweep_test` |
-| 9 | Ads: interstitial only leaving the sheet, ≥ 90 s; no banner on Shoot or Sheet; 32 dp sweep | PASS | `ads_policy_test`, QA sweep |
-| 10 | Art and IP: drawn in code, exact names, no brands | PASS | `stays_a_game_test` |
-| 11 | Separation: no pinhole, reciprocity or grid; palette; feature graphic | PASS | `stays_a_game_test`. Feature-graphic composition is left to the uniqueness and legal gates. |
-| 12 | Performance | PARTIAL | Host tests pass; 60 fps on a low-end device is not measurable on the free tier (open) |
-| 13 | Layout: portrait, 1.3× at 320 × 640, ≥ 48 dp, boot-and-tick | PASS | `layout_test`, `game_test`, manifest `screenOrientation="portrait"` |
-| 14 | `checklists/qa-release.md` | **FAIL** | Defects 1 and 2 |
+| 1 | Stays a game; no CAMERA; wording | PASS | `stays_a_game_test`, CI release permissions |
+| 2 | Scoring examples and latitude edges | PASS | `exposure_test` |
+| 3 | Contact sheet: every frame, text tags, reasons, goldens; render rule | PASS | Goldens at −2/0/+2 (Slide) and CN400 Keepers at +2/−1; `qa_render_rule_test`; `qa_defect_keeper_render_test` |
+| 4 | Content: table, reachability, repeats, counts | PASS | `content_test`, `qa_difficulty_content_test` |
+| 5 | Progression and persistence | PASS | `progress_store_test`, `contact_sheet_test`, `qa_back_and_flow_test` |
+| 6 | Daily roll | PASS | `generator_test`, QA (731 dates) |
+| 7 | Rewarded: caps, unavailable harmless, never for nothing | PASS | `rewarded_test`, `qa_defects_test`, `qa_rewarded_inflight_test`, `qa_ad_overlay_test` |
+| 8 | First 60 s; no ad in the first session | PASS | `first_60_seconds_test`, `qa_session_ads_sweep_test` |
+| 9 | Ads placement, spacing and pacing | PASS | `ads_policy_test`, QA sweep |
+| 10 | Art and IP | PASS | `stays_a_game_test` |
+| 11 | Separation | PASS | `stays_a_game_test` |
+| 12 | Performance | PARTIAL (open, device-only) | Host performance tests pass |
+| 13 | Layout | PASS | `layout_test`, `qa_ad_overlay_test`, `game_test` |
+| 14 | `checklists/qa-release.md` | PASS | This report |
 
 ## Evidence
-- **Local runs** (Flutter /home/user/sdk/flutter, clean worktree at e03eea2): format 0 changed, analyze clean, `flutter test` +146 all passed (121 builder + 25 QA).
-- **CI run 47559204028** (dispatch with slug meterless, emulator and release_inspect; ad_units banner, interstitial, rewarded):
-  - build: success
-  - emulator-smoke API 24 and API 34: success
-  - release-manifest: success
-  - release-guard: failure, by design. It lists PRIVACY_POLICY_URL, ADMOB_APP_ID, the BANNER, INTERSTITIAL and REWARDED IDs, and debug signing.
-- **QA tests added** (passing; copied to `apps/meterless/app/test/qa/`, not committed):
-  - `qa_rewarded_inflight_test.dart` (5)
-  - `qa_session_ads_sweep_test.dart` (3)
-  - `qa_back_and_flow_test.dart` (7)
-  - `qa_difficulty_content_test.dart` (8)
-  - `qa_contact_readability_test.dart` (2)
-- **Defect tests** (failing, report only, not copied):
-  - Defect 1, `defect_spot_honesty_test.dart`: shoot while the Spot ad loads, complete the load, then expect not (ad shown AND no reading AND "2 left this roll"). It fails because the ad is shown and nothing is granted.
-  - Defect 2, `defect_keeper_render_test.dart`, test "Keeper frames: no unclipped layer renders as white or black". For every film × archetype × Keeper e ≠ 0, it fails when a layer in `normal` state renders at lightness ≥ 0.97 (base < 0.85) or ≤ 0.03 (base > 0.15). It fails with **506 cases**, for example `cn400 clear-front-street buildingLit e=3/3 → white` and `cn400 clear-front-street ground e=5/3 → white`.
-  - Defect 2, test "AC 2 frame … +2 Keeper is not mostly white": near-white share < 0.25. Actual **0.670**.
+- **Local runs** (clean worktree at 266f5f2, Flutter /home/user/sdk/flutter): format 0 changed, analyze clean, +170 all passed, `validate_repo.py` passed.
+- **My attempt-1 defect tests, re-run unchanged at 266f5f2:**
+  - Both keeper-render tests pass.
+  - `defect_spot_honesty_test` fails only at its now-obsolete precondition `"2 / 12"` (shutter blocked by design). See the review table.
+- **CI run 47575395654:** build, emulator API 24 and API 34, and release-manifest all succeed. Release-guard fails as expected.
+- **New QA tests** (passing; copied to `apps/meterless/app/test/qa/`, not committed):
+  - `qa_render_rule_test.dart` (6)
+  - `qa_ad_overlay_test.dart` (8)
 
 ## Defects (required if not PASS)
-1. **Major: Spot meter rewarded ad can grant nothing.**
-   - **What happens:** in `lib/features/shoot/shoot_screen.dart`, `_spot()` captures `frame = session.index` and grants only `if (session.index == frame)`. While the ad loads, the shutter and dials stay live, and `_shoot()` does not cancel the request. If the player presses the shutter during the load, the ad then shows in full and the reward is silently dropped. Nothing tells the player the ad is loading; only the Spot button greys out.
-   - **Fix:**
-     - Call `ctx.services.ads.cancelRewarded()` at the top of `_shoot()`, and also on dial-independent navigation.
-     - Better: block Shoot while `_rewardBusy` with a modal "Loading ad… / Cancel" overlay, as float-rule does (studio_core `cancelRewarded`; system back acts as Cancel).
-     - Give Re-shoot the same loading feedback.
-     - Make the defect test pass: after the shutter, either `rewardedShown == 0` with `lateRewardedDiscarded == 1`, or the shutter is blocked.
-   - **Owner:** game-builder.
-2. **Major: Keeper frames develop clipped (contact-sheet render rule [B2]).**
-   - **What happens:** in `lib/game/render/scene_colors.dart`, `shiftedColor` multiplies HSL lightness by `toneAt(stops+e)/toneAt(stops)`. That ratio saturates to 1.0 for mid and bright layers at +1⅔ to +2, and toward 0 for dark layers at −1. So layers the model marks `normal` (inside latitude) render as pure white or black. A Colour Neg +2 Keeper looks like a Slide +2 Miss, and night-street −1 Keepers go black.
-   - **Fix:**
-     - Map the layer's display value directly through the S-curve and compress the in-latitude range, so that the film's over and under edges land near, not at, white and black (for example ≤ 0.92 and ≥ 0.06 lightness). Keep pure #FFFFFF and #000000 for `clipped` and `blocked` only.
-     - Add goldens for Colour Neg 400 at +2 (Keeper) and −1 (Keeper), next to the Slide ±2 Misses.
-     - Make both defect tests pass.
-     - Keep the current Slide +2 look for Misses. It is correct.
-   - **Owner:** game-builder, with asset-art if the tone constants in `theme/scene_style.dart` change.
-3. **Minor: R39 "Fast film" mismatch.**
-   - **What happens:** in `assets/levels/rolls.json`, R39 is titled "Fast film" and unlocks the `fast-film` note but uses B&W 400. Fast B&W 1600 first appears at R36 with no note.
-   - **Fix:** give the `fast-film` note to the first Fast B&W 1600 roll, or make R39 a Fast B&W 1600 roll. Regenerate with `tool/gen_content.py` and keep the pinned-frames test updated.
-   - **Owner:** game-builder.
-4. **Minor: chapter titles lag their bands.**
-   - **What happens:** "Odd cameras" is chapter 4 (R31–40), but the cameras start at R26. "After dark" is chapter 5 (R41–50), but dusk and night start at R36.
-   - **Fix:** retitle the chapters to match their content.
-   - **Owner:** game-builder.
-5. **Minor: no loading feedback for rewarded ads.** Covered by the fix for Defect 1.
-6. **Minor: unhandled async audio setup.**
-   - **What happens:** in `lib/features/audio/sfx.dart`, `setPlayerMode` / `setReleaseMode` are not awaited and run outside the try.
-   - **Fix:** create the player and `await` both calls inside the existing try.
-   - **Owner:** game-builder.
+None blocking.
 
 ## Notes
-1. **For the next QA attempt:** re-run the 3 defect tests (saved by QA outside the repo; the assertions are described under Evidence) and the 25 QA tests. Commit `test/qa/*` with the fix.
-2. **Release guard:** run it with `ad_units=banner,interstitial,rewarded`. The default omits ADMOB_REWARDED_ID, and this app uses rewarded ads.
-3. **CI concurrency:** all `workflow_dispatch` runs on the branch share one concurrency group with `cancel-in-progress`. Two meterless dispatches were cancelled by other apps' dispatches. Platform-core could add the slug to the group.
-4. **Open, device-only:** AC 12 (60 fps on a low-end profile), cold start < 3 s and audio playback. Use Firebase Test Lab once the Founder creates Firebase.
-5. **For product-spec:** R16 is the steepest difficulty step. Watch its star rate once live.
+1. **Cleanup for game-builder (Minor, not blocking):** 266f5f2 committed 12 golden-failure artifacts under `apps/meterless/app/test/render/failures/`. These are `*_isolatedDiff`, `*_maskedDiff`, `*_masterImage` and `*_testImage` PNGs left by `flutter test` from the pre-fix goldens. They are not test inputs and are not in ASSETS.md.
+   - Fix: delete the folder and add `test/**/failures/` to the app's `.gitignore`.
+   - Legal-screen may ask about untracked images until then.
+2. **Device check still pending** (Firebase Test Lab): low-end frame rate while dialling, cold start, audio, and the overlay on a real rewarded load (test unit), including airplane mode.
+3. **For product-spec:** R16 is still the steepest step. Watch its star rate once live.
+4. **Not committed:** QA committed nothing. Commit the two new QA test files with the next meterless commit.

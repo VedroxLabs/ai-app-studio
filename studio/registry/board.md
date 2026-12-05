@@ -14,7 +14,7 @@ Founder items live in `studio/FOUNDER-INPUTS.md`. WIP limit: **3** apps between 
 | round-repeat | app (mid) | QA, compliance, uniqueness PASS; warehouse; legal waits on Founder items H1-9, H1-10, H2-4 | Founder | studio/decisions/2026-12-02-founder-checklist-first-release.md | 1 | 2026-12-04 |
 | mix-ledger (Soup Count) | app (simple) | warehouse; QA, compliance, uniqueness PASS; legal waits on Founder items F-23, F-24, F-25 | Founder | studio/FOUNDER-INPUTS.md | 4 | 2026-12-05 |
 | pinhole-bench (Needle Hour) | app (simple) | warehouse; QA, compliance, uniqueness PASS; legal waits on Founder items F-26, F-27, F-28 | Founder | studio/FOUNDER-INPUTS.md | 5 | 2026-12-05 |
-| meterless | game | qa (attempt 1 FAIL, fixing) | game-builder | – | 1 | 2026-12-05 |
+| meterless | game | QA PASS (attempt 2); store package and gates next | growth-publisher | – | 2 | 2026-12-05 |
 
 ## Registry status values
 `proposed` → `approved` (pre-check PASS) → `in-build` → `shipped-ready` (all gates PASS) →
