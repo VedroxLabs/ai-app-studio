@@ -9,7 +9,7 @@ import 'app_config.dart';
 class Strings {
   // General
   static const String loadError =
-      'Could not open your ledger. Please restart the app.';
+      'Could not open your batches. Please restart the app.';
   static const String cancel = 'Cancel';
   static const String close = 'Close';
   static const String save = 'Save';
@@ -52,6 +52,10 @@ class Strings {
   static String rollsOf(int usedCenti, int capacityCenti) =>
       '${formatRolls(usedCenti)} / ${formatScaled(capacityCenti, 2)} rolls';
   static String rolls(int usedCenti) => '${formatRolls(usedCenti)} rolls';
+
+  /// Format-equivalent value in Settings: "1 roll", "0.5 rolls", "2 rolls".
+  static String formatEquivalent(int eqCenti) =>
+      eqCenti == 100 ? '1 roll' : '${formatScaled(eqCenti, 2)} rolls';
   static String nextShort(int sec) => 'Next ${formatSeconds(sec)}';
   static String replenishedTotal(int centiMl) =>
       'Replenished ${ml(centiMl)} ml';

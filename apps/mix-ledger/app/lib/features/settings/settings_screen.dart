@@ -77,7 +77,7 @@ class SettingsScreen extends StatelessWidget {
                     key: Key('format-${f.id}'),
                     title: Text(f.label),
                     trailing: Text(
-                      '${formatScaled(f.eqCenti, 2)} ${Strings.unitRolls}',
+                      Strings.formatEquivalent(f.eqCenti),
                       style: text.bodyLarge,
                     ),
                     onTap: () => _editFormat(context, f),

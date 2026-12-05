@@ -197,4 +197,10 @@ void main() {
     expect(s.session.isFirstSession, isTrue);
     expect(s.ads, isA<AdsService>());
   });
+
+  test('format equivalents: "1 roll" is singular, other values plural', () {
+    expect(Strings.formatEquivalent(100), '1 roll');
+    expect(Strings.formatEquivalent(50), '0.5 rolls');
+    expect(Strings.formatEquivalent(200), '2 rolls');
+  });
 }

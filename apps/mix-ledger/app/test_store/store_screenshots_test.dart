@@ -11,7 +11,7 @@
 //
 // Same harness as apps/hook-across/app/test_store: `flutter run` on the
 // headless flutter-tester device instead of `flutter test`, because
-// `flutter test` forces box-glyph test fonts. Mix Ledger shows no glyph that
+// `flutter test` forces box-glyph test fonts. Soup Count shows no glyph that
 // the SDK's Roboto lacks (×, –, · are all in Roboto), so no font patching is
 // needed; Roboto and Material Icons are loaded straight from the SDK.
 // No reminder scheduler is passed, exactly like the production main.dart in
@@ -441,7 +441,7 @@ void main() {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
-                          'Mix Ledger',
+                          'Soup Count',
                           textAlign: TextAlign.right,
                           style: TextStyle(
                             fontFamily: 'Roboto',

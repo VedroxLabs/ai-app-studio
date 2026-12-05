@@ -1,4 +1,4 @@
-# Privacy Policy for Mix Ledger
+# Privacy Policy for Soup Count
 
 _Last updated: 2026-12-05_
 
@@ -17,9 +17,9 @@ _Last updated: 2026-12-05_
 >   switched on in a later version, this policy must be updated first.
 > - The compliance-gate checks this text against `store/data-safety.md`.
 
-This policy describes how Mix Ledger (the "App"), published by {{Developer name}} ("we",
+This policy describes how Soup Count (the "App"), published by {{Developer name}} ("we",
 "us"), handles information. The App is a free record-keeping tool for people who develop film
-at home, and it shows ads. It keeps a ledger of the chemistry baths you mix, counts the rolls
+at home, and it shows ads. It keeps a record of the chemistry baths you mix, counts the rolls
 and sheets that go through each one, works out the next development time from a rule you
 enter, and logs fixer clip tests.
 
@@ -33,7 +33,7 @@ enter, and logs fixer clip tests.
 
 ## What the App keeps on your phone
 The App saves, in its private storage on your device:
-- **your ledger:** for each batch, the type, label, mixed date, volume, one-shot or reusable
+- **your batch records:** for each batch, the type, label, mixed date, volume, one-shot or reusable
   setting, capacity, shelf life, base time, reuse rule numbers, temperature note and dumped
   date; for each logged run, the date, the formats and counts, the roll equivalents, the time
   used, any replenishment amount and your note; for each clip test, the date, the clearing
@@ -71,7 +71,7 @@ shown in your first session. After that:
 
 The batch editor, Log a run, Clip test, batch detail and Settings screens show no banner. The
 App has no rewarded ads and no in-app purchases. The App does not pass anything from your
-ledger to the ads SDK.
+batch records to the ads SDK.
 
 To serve and measure ads and to prevent fraud, Google's SDK collects the following from your
 device and sends it to Google, as Google describes in its own disclosure for the SDK:

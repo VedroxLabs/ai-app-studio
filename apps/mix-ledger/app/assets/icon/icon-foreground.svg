@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
-  <!-- Mix Ledger adaptive foreground. Original work, studio (asset-art). 108dp canvas, safe zone r=33 around (54,54). -->
+  <!-- Soup Count adaptive foreground. Original work, studio (asset-art). 108dp canvas, safe zone r=33 around (54,54). -->
   <path d="M40.58 57 L67.42 57 L69 76 L39 76 Z" fill="#F2A93B"/>
   <path d="M43 28 L65 28 L69 76 L39 76 Z" fill="none" stroke="#1D4E5F" stroke-width="3.2" stroke-linejoin="round"/>
   <path d="M43 28.4 L39.6 25.6" stroke="#1D4E5F" stroke-width="3.2" stroke-linecap="round"/>

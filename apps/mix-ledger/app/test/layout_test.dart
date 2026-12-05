@@ -195,7 +195,7 @@ void main() {
     final appBar = tester.getRect(find.byType(AppBar));
     expect(appBar.top, 0);
     expect(
-      tester.getRect(find.text('Mix Ledger')).top,
+      tester.getRect(find.text('Soup Count')).top,
       greaterThanOrEqualTo(24),
     );
   });

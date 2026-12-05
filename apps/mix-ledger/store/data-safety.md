@@ -1,4 +1,4 @@
-# Play Data safety answers: Mix Ledger (`mix-ledger`)
+# Play Data safety answers: Soup Count (`mix-ledger`)
 
 Author: growth-publisher · Date: 2026-12-05 · Status: **draft (pre-gates)**. The
 compliance-gate verifies this file against the merged manifest of the release AAB and the
@@ -6,15 +6,15 @@ privacy policy.
 
 Basis:
 - **Our code** collects nothing: no accounts, no network calls of our own, no analytics
-  backend (studio_core's debug analytics only prints in debug builds; no Firebase). The ledger
-  (batches, runs, clip tests) is one JSON file, `ledger.json`, in the app-private support
+  backend (studio_core's debug analytics only prints in debug builds; no Firebase). The batch
+  records (batches, runs, clip tests) is one JSON file, `ledger.json`, in the app-private support
   folder (`path_provider` 2.1.6 `getApplicationSupportDirectory`, no permission). Settings and
   the session counter are stored with `shared_preferences` 2.5.6 (`pubspec.lock`).
 - **SDKs that send data off the device:** Google Mobile Ads SDK `play-services-ads` 25.5.0
   (via `google_mobile_ads` 9.2.0, from `studio_core`) and Google UMP
   `user-messaging-platform` 4.0.0 (both pinned in `google_mobile_ads` 9.2.0's
   `android/build.gradle` in the pub cache; `google_mobile_ads` 9.2.0 is in `pubspec.lock`).
-  Mix Ledger uses two ad formats from that SDK: banner (end of Batches, Mix calculator) and
+  Soup Count uses two ad formats from that SDK: banner (end of Batches, Mix calculator) and
   interstitial (leaving Batch detail after a run or clip test was saved in that visit, ≥ 90 s
   apart). **No rewarded ads.** Nothing in the first session.
 - **No reminders in v1.** `AppConfig.dumpRemindersEnabled = false`; production `main.dart`
@@ -83,7 +83,7 @@ Notes:
 
 | Data | Where | Removed by |
 |---|---|---|
-| Ledger: batches (type, label, mixed date, volume, one-shot, capacity, shelf life, base time, reuse rule, temperature note, dumped date), runs (date, format lines, roll equivalents, time, replenish amount, note), clip tests (date, clearing time, multiplier) | `ledger.json` in the app-private support folder (`path_provider`); a `ledger.json.bad` copy only if the file was ever unreadable | Delete batch / delete run in the App; clear storage; uninstall |
+| Batch records: batches (type, label, mixed date, volume, one-shot, capacity, shelf life, base time, reuse rule, temperature note, dumped date), runs (date, format lines, roll equivalents, time, replenish amount, note), clip tests (date, clearing time, multiplier) | `ledger.json` in the app-private support folder (`path_provider`); a `ledger.json.bad` copy only if the file was ever unreadable | Delete batch / delete run in the App; clear storage; uninstall |
 | Setting: format equivalents table (incl. custom formats) | `shared_preferences` key `mix_ledger.formats` | Reset to defaults; clear storage; uninstall |
 | Setting: default clip multiplier | `mix_ledger.clip_multiplier` | Clear storage; uninstall |
 | Notification-asked flag (unused in v1) | `mix_ledger.notifications_asked` (never written in v1) | Clear storage; uninstall |
@@ -98,7 +98,7 @@ device. This is user-controlled OS backup, not collection by us; it is disclosed
 privacy policy ("Android backup").
 
 ## Must stay consistent with
-- `store/privacy-policy.md`: same four SDK data groups, no developer collection, ledger stored
+- `store/privacy-policy.md`: same four SDK data groups, no developer collection, batch records stored
   on the device in app-private storage, no notification permission in v1, Android backup,
   deletion routes, US-state sale/share wording, the two ad formats (no rewarded) and "nothing
   in the first session".

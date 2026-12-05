@@ -2,7 +2,7 @@
 class AppConfig {
   /// The app name lives only here (and in the Android label), so a rename
   /// after the legal screen is cheap.
-  static const String appName = 'Mix Ledger';
+  static const String appName = 'Soup Count';
 
   /// Public URL of this app's privacy policy (see docs/tools-and-accounts.md #5).
   /// Until hosting exists this is a placeholder. compliance-gate blocks shipping

@@ -1,4 +1,4 @@
-// Mix Ledger theme tokens. Original work, studio (asset-art), 2026-12-05.
+// Soup Count theme tokens. Original work, studio (asset-art), 2026-12-05.
 // Copy to apps/mix-ledger/app/lib/theme/ after scripts/new_app.py.
 // Contrast ratios (WCAG 2.x) are for chip text on chip background; all >= 4.5:1.
 // No safelight red anywhere: Dump uses a muted red-brown, never a saturated red.

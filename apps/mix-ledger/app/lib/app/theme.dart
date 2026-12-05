@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../features/engine/status.dart';
 import '../theme/ml_palette.dart';
 
-/// Mix Ledger's identity (ASSETS.md, spec [B5]): pale steel ground, deep
+/// Soup Count's identity (ASSETS.md, spec [B5]): pale steel ground, deep
 /// teal primary, amber accent for Near limit, a muted red-brown only for
 /// Dump. No safelight red anywhere; the error colour is the red-brown too.
 class AppTheme {

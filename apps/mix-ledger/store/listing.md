@@ -1,4 +1,4 @@
-# Store listing: Mix Ledger (`mix-ledger`)
+# Store listing: Soup Count (`mix-ledger`)
 
 Author: growth-publisher · Date: 2026-12-05 · Gates: QA PASS (2026-12-05, attempt 1, at d6bfafc); compliance, uniqueness, legal **pending**
 
@@ -9,7 +9,7 @@ privacy-policy URL, a support email, and human review of the US-state privacy se
 
 | Field | Value | Limit |
 |---|---|---|
-| App name (title) | Mix Ledger: Darkroom Bath Log | 29 / 30 chars |
+| App name (title) | Soup Count: Film Bath Life | 26 / 30 chars |
 | Short description | Log each darkroom bath: rolls through it, next time by your rule, when to dump. | 79 / 80 chars |
 | Category | App → Photography | |
 | Tags | Photography; Tools; Productivity; Hobbies; Reference. Pick the closest matches from Play Console's fixed tag list at upload | up to 5 |
@@ -20,23 +20,24 @@ privacy-policy URL, a support email, and human review of the US-state privacy se
 | In-app purchases | No | |
 | Website | none | |
 
-Title choice: the brand plus what it is, in the words a home developer uses ("darkroom",
-"bath", "log"). It avoids the "Timer" / "Dev Chart" / "Developer" / "Toolkit" / "Lab" wording of
-the Android apps in `research/competitors.csv`, and it does **not** use "Chem Log", which is the
-name of a web/iOS competitor. No superlatives, no "free", no "app" filler. Name ratio
-(`similarity_check.name_ratio`) vs our titles: highest 0.39 (Float Rule listing title); vs
-competitors: highest 0.50 (Dev it – darkroom timer, from the shared "darkroom"); all below
-0.85 (table below).
+Title choice (renamed 2026-12-05, see the Rename section of `gates/uniqueness.md`): the
+legal gate found live class 9 LEDGER marks with an enforcing owner, so the name and title drop
+"Ledger" and "Log". "Soup" is darkroom slang for developing chemistry; "Count" is the core loop
+(rolls counted per bath). The subtitle "Film Bath Life" says what it is and removes any food-app
+reading. It avoids the "Timer" / "Dev Chart" / "Developer" / "Toolkit" / "Lab" wording of the
+Android apps in `research/competitors.csv` and does not use "Chem Log" (a web/iOS competitor).
+No superlatives, no "free", no "app" filler. Name ratio (`similarity_check.name_ratio`) is in
+the table below: all below the 0.50 rename line and the 0.85 store line.
 
 Spelling: the description has no British/US variant words (units are "ml"; "colour" appears
 only in a screenshot label typed as user data), so one text serves en-GB and en-US.
 
 ## Full description (≤ 4000 chars)
 
-Character count: 2,717 of 4,000.
+Character count: 2,718 of 4,000.
 
 ```
-Many home developers reuse their developer and fixer, and then lose count of what has already gone through each bath. Mix Ledger keeps a card for every bath you mix and does that bookkeeping for you, offline and with no account.
+Many home developers reuse their developer and fixer, and then lose count of what has already gone through each bath. Soup Count keeps a card for every bath you mix and does that bookkeeping for you, offline and with no account.
 
 A card for every bath
 Add a developer, stop, fixer, blix or any other bath with a label, the date you mixed it and its volume. Mark it one-shot or reusable, with an optional capacity in rolls and an optional shelf life in days. Each card shows the rolls so far ("8.5 / 16 rolls"), the age in days and a status: Fresh, In use, Near limit (80 % of capacity or shelf life) or Dump.
@@ -47,22 +48,22 @@ Pick the shape of your reuse rule and type the numbers from your own chemistry's
 • +y seconds per roll after roll n
 • fixed time until capacity
 • replenish z ml per roll
-Mix Ledger ships no presets and no rule numbers. A developer card then shows the time for the next run, and the batch screen spells out how it got there, for example "Next run: 6:38" over "+2 % per roll after roll 8, linear".
+Soup Count ships no presets and no rule numbers. A developer card then shows the time for the next run, and the batch screen spells out how it got there, for example "Next run: 6:38" over "+2 % per roll after roll 8, linear".
 
 Count rolls and sheets together
 Log a session by format: 135-36, 135-24, 120, 4×5 and 8×10 sheets, plus formats you add yourself. With the default table, two 120 rolls and four 4×5 sheets count as 3.0 rolls, and you can change how much each format counts. Each logged run keeps the count it was saved with, so editing the table changes future runs only. If a run would take a batch past its capacity, you see a warning before you save.
 
 Clip tests for fixer and blix
-Measure how long a film clip takes to clear with the built-in stopwatch, or type the seconds. Mix Ledger shows the fixing time at 2×, 2.5× or 3× the clearing time and compares the result with the first, fresh test, such as "1.7× fresh". When the clearing time reaches twice the fresh value, the batch is marked Exhausted and its status turns to Dump.
+Measure how long a film clip takes to clear with the built-in stopwatch, or type the seconds. Soup Count shows the fixing time at 2×, 2.5× or 3× the clearing time and compares the result with the first, fresh test, such as "1.7× fresh". When the clearing time reaches twice the fresh value, the batch is marked Exhausted and its status turns to Dump.
 
 Also included
 • A mix calculator: enter a dilution of 1 + n and your tank volume to get the stock and water in ml.
 • Active and Dumped sections, so finished batches stay out of the way but remain readable.
 • Up to 200 batches and 500 runs per batch, stored on your phone.
 
-Mix Ledger keeps records. It does not give chemistry, safety or disposal advice: follow your chemistry's own instructions and local disposal rules.
+Soup Count keeps records. It does not give chemistry, safety or disposal advice: follow your chemistry's own instructions and local disposal rules.
 
-No account and no sign-in. The ledger works offline; ads need a connection.
+No account and no sign-in. Your records work offline; ads need a connection.
 
 Free, with ads. No ads in your first session. After that, a banner can appear at the end of the batch list and in the mix calculator, never while you log a run or measure a clip test. A full-screen ad can appear when you leave a batch after saving a run or clip test there, at most once every 90 seconds. No in-app purchases.
 ```
@@ -114,10 +115,13 @@ Copy notes (for the uniqueness, compliance and legal gates):
 - **No third-party trademarks** in the title, short or full description, release notes,
   screenshots or feature graphic. The ads SDK vendor is named only in the privacy policy,
   Data safety and this internal table, where disclosure is required.
-- **Legal-screen note:** the uniqueness pre-check flags that "Ledger" is a registered mark of
-  a crypto-wallet company in another class. The name was not changed here; legal-screen
-  owns the trademark check. If the name changes, only `AppConfig.appName`, the Android label,
-  the title, the feature graphic text and the brand mentions in this file change.
+- **Rename (2026-12-05):** "Mix Ledger" became "Soup Count" after the legal gate's LEDGER
+  finding. Changed: `AppConfig.appName`, the Android label, the title, the brand mentions in
+  the description, the feature graphic text and the app bar in screenshots 01 and 05. The
+  word "ledger" no longer appears in any user-facing text (the description's "The ledger works
+  offline" now reads "Your records work offline"; the in-app load-error line says "your
+  batches"). Internal identifiers (`mix_ledger` package, `ledger.json`, preference keys) are
+  not shown to users and stay. Legal-screen must re-run its name check for SOUP COUNT.
 
 Screening with `scripts/similarity_check.py`'s `features()` + `cosine()` and `name_ratio()`
 (short + full description of each listing.md; concept.md for our two apps without a listing),
@@ -125,18 +129,19 @@ all below the 0.30 own-portfolio line and the 0.40 store line:
 
 | Compared with | Text cosine | Name ratio (listing title vs title / registry name) |
 |---|---|---|
-| hook-across listing | 0.166 | 0.31 |
-| float-rule listing | 0.164 | 0.39 |
-| round-repeat listing | 0.150 | 0.34 |
-| shaping-steps listing | 0.142 | 0.34 |
-| yarn-runway listing | 0.115 | 0.22 |
-| meterless concept.md (no listing yet) | 0.154 | 0.16 |
-| pinhole-bench concept.md (no listing yet; "Needle Hour") | 0.087 | 0.15 |
-| Registry rows (name + pitch + keywords + differentiator), other apps incl. ghar-register, story-chair, host-folio | ≤ 0.073 | ≤ 0.24 |
-| Highest competitor text: Chem Log (Analog.Cafe), web/iOS | 0.201 (store line 0.40) | 0.20 |
-| Highest competitor name: Dev it – darkroom timer | 0.054 | 0.50 (line 0.85) |
+| float-rule listing | 0.172 | 0.33 |
+| round-repeat listing | 0.169 | 0.32 |
+| hook-across listing | 0.167 | 0.25 |
+| shaping-steps listing | 0.152 | 0.33 |
+| yarn-runway listing | 0.118 | 0.16 |
+| meterless concept.md (no listing yet) | 0.153 | 0.06 |
+| pinhole-bench concept.md (no listing yet; "Needle Hour") | 0.086 | 0.11 |
+| Registry rows (name + pitch + keywords + differentiator), other apps incl. ghar-register, story-chair, host-folio | ≤ 0.078 | ≤ 0.33 (Host Folio, Float Rule) |
+| Highest competitor text: Chem Log (Analog.Cafe), web/iOS | 0.181 (store line 0.40) | 0.29 |
+| Highest competitor name: Latent: Film Developing Timer | 0.072 | 0.44 (line 0.85) |
 
-The listing vs our own `mix-ledger` registry row is 0.361 (same app, expected).
+Re-measured 2026-12-05 after the rename (title 26, short 79, full 2,718 chars).
+The listing vs our own `mix-ledger` registry row is 0.336 (same app, expected).
 `python3 scripts/similarity_check.py apps/mix-ledger/store/listing.md --registry … --competitors …`
 exits 0 (PASS) but scores 0.000 everywhere, because it parses concept-brief fields that a
 listing does not have; the table above uses the same `features()` / `cosine()` /
@@ -167,7 +172,7 @@ Research (2026-12-05, free sources only, no logins):
 - Feature graphic 1024×500: `store/feature-graphic.png` (24-bit RGB). Pale steel #E6ECEF
   ground. Left half: a fanned stack of three batch cards rendered with the app's own
   `BatchCard` widget: "Stop bath" Fresh (−6°), "Dev A" In use with "Next 6:38" (0°),
-  "Fixer 1" Near limit with the amber bar (+6°). Right half: "Mix Ledger" in deep teal
+  "Fixer 1" Near limit with the amber bar (+6°). Right half: "Soup Count" in deep teal
   #1D4E5F, Roboto bold, right-aligned, and the tagline "Rolls counted, next time worked out,
   and a clear sign when a bath is done." in #1B2328, right-aligned. No icon tile, no dark
   ground, no safelight red. This follows the ASSETS.md brief and differs from the
@@ -210,9 +215,9 @@ Research (2026-12-05, free sources only, no logins):
   The harness sits outside `test/`, so the QA suite is unchanged; `flutter analyze` is clean.
 - Shots come from the Flutter renderer, not a device (no status bar). Optional before upload:
   recapture on an emulator. Not required by Play.
-- Cosmetic notes for `flutter-builder` (not gate items): Settings shows "1 rolls" for
-  equivalents of exactly 1 (screenshot 08; "1 roll" reads better); the calculator screen is
-  mostly empty below the result (07).
+- Cosmetic notes for `flutter-builder` (not gate items): the calculator screen is mostly
+  empty below the result (07). (Settings' "1 rolls" was fixed to "1 roll" on 2026-12-05;
+  screenshot 08 regenerated.)
 
 ## Content rating (IARC questionnaire answers)
 Category: Utility, Productivity, Communication or Other (record-keeping tool for a hobby).
@@ -247,7 +252,8 @@ film-photography apps of this batch), per the release spacing rule (portfolio sp
 
 ## Open items before `ready-to-publish`
 1. Compliance, uniqueness and legal gates: all PASS (`gates/*.md`). Legal-screen: trademark
-   check of "Mix Ledger" (pre-check note on "Ledger").
+   name check of "Soup Count" / "Soup Count: Film Bath Life" (renamed from Mix Ledger), and the
+   uniqueness gate's re-check of the title row.
 2. Public privacy-policy URL: in this table, in the release build's `PRIVACY_POLICY_URL`, and
    in Play Console.
 3. Support email: in this table and in `privacy-policy.md`.

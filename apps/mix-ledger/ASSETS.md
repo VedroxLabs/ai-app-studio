@@ -1,17 +1,12 @@
-# Assets & dependencies: Mix Ledger (`mix-ledger`)
+# Assets & dependencies: Soup Count (`mix-ledger`)
 
 Owner: asset-art (assets), builders (dependencies). The legal-screen gate rejects the app if any
 file under `app/assets/` is missing from this table.
 
-> **Staging note.** `apps/mix-ledger/app/` does not exist yet (scaffold not run). Every file in the
-> table below is staged under `apps/mix-ledger/art/` with the same relative path it must have under
-> `app/` (for example `art/assets/icon/icon.svg` → `app/assets/icon/icon.svg`,
-> `art/android/app/src/main/res/...` → `app/android/app/src/main/res/...`, `art/lib/theme/*.dart`
-> → `app/lib/theme/`). After `python3 scripts/new_app.py mix-ledger ...` the builder copies `art/*`
-> into `app/` (overwriting the starter's launcher mipmaps), registers the asset folders in
-> `pubspec.yaml`, and may then delete `art/`. new_app.py keeps this ASSETS.md (it only writes
-> the template when the file is missing); the builder appends its own rows and dependencies.
-> `../store/icon-512.png` is already in its final place.
+> **Name.** The app was renamed from "Mix Ledger" to **Soup Count** on 2026-12-05 (store title
+> "Soup Count: Film Bath Life"; see the Rename section of `gates/uniqueness.md`). Slug
+> `mix-ledger` and Dart package `mix_ledger` are unchanged. No asset changed; the icon has no
+> lettering.
 
 ## Visual identity
 - Palette (hex): #E6ECEF (pale steel, background / icon ground), #1D4E5F (deep teal, primary / graduate / tallies), #F2A93B (amber, accent / Near limit / liquid in icon); UI-only: #8C4A3E (muted red-brown, Dump chip only), #D4EAE3 (Fresh chip), #D3E1E8 (In use chip), #3B2A08 (text on amber), #F7F9FA (card surface), #1B2328 (body text). **No safelight red** anywhere; the only red-family colour is the muted red-brown #8C4A3E.
@@ -22,7 +17,7 @@ file under `app/assets/` is missing from this table.
 
 
 ## Feature graphic brief (for growth-publisher)
-1024x500, pale steel #E6ECEF ground. Left half: a fanned stack of three batch cards rendered from the app's own batch-card widget (Fresh, In use, Near limit; user-style labels such as "Dev A, mixed 3 Nov", no kit or brand names), rotated about -6°, 0°, +6°. Right half: "Mix Ledger" in deep teal #1D4E5F, Roboto bold, right-aligned, with a one-line tagline under it in #1B2328. No icon tile, no dark ground, no safelight red. Render in a flutter-tester harness like hook-across (`app/test_store/`) and flatten to RGB.
+1024x500, pale steel #E6ECEF ground. Left half: a fanned stack of three batch cards rendered from the app's own batch-card widget (Fresh, In use, Near limit; user-style labels such as "Dev A, mixed 3 Nov", no kit or brand names), rotated about -6°, 0°, +6°. Right half: "Soup Count" in deep teal #1D4E5F, Roboto bold, right-aligned, with a one-line tagline under it in #1B2328. No icon tile, no dark ground, no safelight red. Render in a flutter-tester harness like hook-across (`app/test_store/`) and flatten to RGB.
 
 ## Assets
 | File (under app/) | Type | Source | Licence | URL / tool | Author | Credit needed? |
@@ -56,5 +51,9 @@ file under `app/assets/` is missing from this table.
 |---|---|---|---|
 | studio_core | path | Original (studio) | shared core |
 | material_ui | ^1.12.0 | BSD-3-Clause | UI widgets |
-| path_provider | ^2.1.6 | BSD-3-Clause | App-private support folder for the ledger JSON file (batches, runs, clip tests); no permission |
+| path_provider | ^2.1.6 | BSD-3-Clause | App-private support folder for the batch-record JSON file (`ledger.json`) (batches, runs, clip tests); no permission |
 | shared_preferences | ^2.5.6 | BSD-3-Clause | Settings only: format table, default clip multiplier, notification-asked flag (already a transitive dependency via studio_core) |
+| studio_base | path (0.1.0, transitive) | Original (studio) | shared base re-exported by studio_core (licence registration, settings tiles) |
+| path_provider_android | 2.3.1 (transitive) | BSD-3-Clause | Android implementation of path_provider |
+| path_provider_foundation | 2.6.0 (transitive) | BSD-3-Clause | iOS/macOS implementation of path_provider (not used on Android) |
+| jni_flutter | 1.1.0 (transitive) | BSD-3-Clause | JNI bridge used by path_provider_android |
