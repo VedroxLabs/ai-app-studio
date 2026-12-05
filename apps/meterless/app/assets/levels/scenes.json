@@ -1,0 +1,213 @@
+{
+ "version": 1,
+ "scenes": [
+  {
+   "id": "clear-front-street",
+   "name": "Clear sun, front light, street",
+   "light": "clear",
+   "surface": "street",
+   "direction": "front",
+   "ev100": 15
+  },
+  {
+   "id": "clear-front-grass",
+   "name": "Clear sun, front light, park",
+   "light": "clear",
+   "surface": "grass",
+   "direction": "front",
+   "ev100": 15
+  },
+  {
+   "id": "clear-side-street",
+   "name": "Clear sun, side light, street",
+   "light": "clear",
+   "surface": "street",
+   "direction": "side",
+   "ev100": 15
+  },
+  {
+   "id": "clear-side-grass",
+   "name": "Clear sun, side light, park",
+   "light": "clear",
+   "surface": "grass",
+   "direction": "side",
+   "ev100": 15
+  },
+  {
+   "id": "clear-back-street",
+   "name": "Clear sun, back light, street",
+   "light": "clear",
+   "surface": "street",
+   "direction": "back",
+   "ev100": 15
+  },
+  {
+   "id": "clear-back-grass",
+   "name": "Clear sun, back light, park",
+   "light": "clear",
+   "surface": "grass",
+   "direction": "back",
+   "ev100": 15
+  },
+  {
+   "id": "hazy-front-street",
+   "name": "Hazy sun, front light, street",
+   "light": "hazy",
+   "surface": "street",
+   "direction": "front",
+   "ev100": 14
+  },
+  {
+   "id": "hazy-front-grass",
+   "name": "Hazy sun, front light, park",
+   "light": "hazy",
+   "surface": "grass",
+   "direction": "front",
+   "ev100": 14
+  },
+  {
+   "id": "hazy-side-street",
+   "name": "Hazy sun, side light, street",
+   "light": "hazy",
+   "surface": "street",
+   "direction": "side",
+   "ev100": 14
+  },
+  {
+   "id": "hazy-side-grass",
+   "name": "Hazy sun, side light, park",
+   "light": "hazy",
+   "surface": "grass",
+   "direction": "side",
+   "ev100": 14
+  },
+  {
+   "id": "hazy-back-street",
+   "name": "Hazy sun, back light, street",
+   "light": "hazy",
+   "surface": "street",
+   "direction": "back",
+   "ev100": 14
+  },
+  {
+   "id": "hazy-back-grass",
+   "name": "Hazy sun, back light, park",
+   "light": "hazy",
+   "surface": "grass",
+   "direction": "back",
+   "ev100": 14
+  },
+  {
+   "id": "snow-front",
+   "name": "Snow in sun, front light",
+   "light": "clear",
+   "surface": "snow",
+   "direction": "front",
+   "ev100": 16
+  },
+  {
+   "id": "snow-side",
+   "name": "Snow in sun, side light",
+   "light": "clear",
+   "surface": "snow",
+   "direction": "side",
+   "ev100": 16
+  },
+  {
+   "id": "snow-back",
+   "name": "Snow in sun, back light",
+   "light": "clear",
+   "surface": "snow",
+   "direction": "back",
+   "ev100": 16
+  },
+  {
+   "id": "sand-front",
+   "name": "Sand in sun, front light",
+   "light": "clear",
+   "surface": "sand",
+   "direction": "front",
+   "ev100": 16
+  },
+  {
+   "id": "sand-side",
+   "name": "Sand in sun, side light",
+   "light": "clear",
+   "surface": "sand",
+   "direction": "side",
+   "ev100": 16
+  },
+  {
+   "id": "bright-overcast-street",
+   "name": "Bright overcast, street",
+   "light": "brightOvercast",
+   "surface": "street",
+   "direction": "flat",
+   "ev100": 13
+  },
+  {
+   "id": "bright-overcast-grass",
+   "name": "Bright overcast, park",
+   "light": "brightOvercast",
+   "surface": "grass",
+   "direction": "flat",
+   "ev100": 13
+  },
+  {
+   "id": "heavy-overcast-street",
+   "name": "Heavy overcast, street",
+   "light": "heavyOvercast",
+   "surface": "street",
+   "direction": "flat",
+   "ev100": 12
+  },
+  {
+   "id": "heavy-overcast-grass",
+   "name": "Heavy overcast, park",
+   "light": "heavyOvercast",
+   "surface": "grass",
+   "direction": "flat",
+   "ev100": 12
+  },
+  {
+   "id": "open-shade-street",
+   "name": "Open shade, street",
+   "light": "openShade",
+   "surface": "street",
+   "direction": "flat",
+   "ev100": 12
+  },
+  {
+   "id": "golden-hour",
+   "name": "Golden hour, street",
+   "light": "goldenHour",
+   "surface": "street",
+   "direction": "flat",
+   "ev100": 12
+  },
+  {
+   "id": "dusk",
+   "name": "Dusk, street",
+   "light": "dusk",
+   "surface": "streetNight",
+   "direction": "flat",
+   "ev100": 9
+  },
+  {
+   "id": "lit-window",
+   "name": "Room by a lit window",
+   "light": "litWindow",
+   "surface": "none",
+   "direction": "flat",
+   "ev100": 7
+  },
+  {
+   "id": "night-street",
+   "name": "Night street",
+   "light": "nightStreet",
+   "surface": "streetNight",
+   "direction": "flat",
+   "ev100": 6
+  }
+ ]
+}

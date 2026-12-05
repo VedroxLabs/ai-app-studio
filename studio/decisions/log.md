@@ -29,3 +29,4 @@ escalation briefs (`YYYY-MM-DD-<topic>.md` in this folder).
 - 2026-12-05 (matrix row 13): ghar-register may add POST_NOTIFICATIONS and RECEIVE_BOOT_COMPLETED (inexact daily reminder) under GR-1..GR-10. Same allowance recorded for mix-ledger and pinhole-bench reminders (plus VIBRATE for pinhole-bench); compliance confirms at the full gate.
 - 2026-12-05: Premium "invite-only paid" model = a normal paid Play app anyone can buy + free cosmetic numbered codes; codes are never sold (Payments policy). host-folio needs an ads-free studio_core path (HF-1, platform-core).
 - 2026-12-05: mix-ledger v1 ships with dump reminders off (no notification permissions); AC9 accepted as partial. Turn on in v1.1 after compliance approves the permissions.
+- 2026-12-05: meterless spec gaps accepted as built (daily roll Field camera 1/3-stop, free-play modifier ±1/3, dials carry over, re-shoot pick-then-ad, Box camera fixes shutter only).
