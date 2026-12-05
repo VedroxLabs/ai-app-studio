@@ -34,5 +34,10 @@ About 5 minutes per name in a browser. "Nothing found" is enough of an answer. D
 - [ ] **F-14** Create an upload signing key and keep it off the repo (the agents can give you the one-line command).
 - [ ] **F-15** Hook Across: on a real Android phone, share some text from Chrome and from a PDF reader into the app. Reply "works" or what happened. If Chrome fails, the listing sentence changes.
 
+### Portfolio direction (added 2026-12-05)
+- [ ] **F-16** Paid and invite-only apps: set up a Google Play payments (merchant) profile with bank and tax details. Needed before the first paid app can be listed; we can build them before that.
+- [ ] **F-17** Invite-only apps need a small server to issue and check invites. Free tiers exist, but a server adds personal data (who invited whom) to our privacy promise. Say "ok to use a free server tier" when the first premium app is ready, or we ship it with offline invite codes instead.
+- [ ] **F-18** Kids' apps (under 13) are on hold until there is a legal entity: Google's Families policy and COPPA need a company, a reviewed privacy policy and kid-safe ad settings. Tell us when the entity exists.
+
 ## Done
 - 2026-12-02: names Shaping Steps, Yarn Runway, Float Rule accepted (H1-4/6/8); privacy sections approved (H2-1/2).
