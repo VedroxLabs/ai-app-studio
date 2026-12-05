@@ -8,6 +8,10 @@ const double maxPowerExponent = 2.0;
 const int minTablePoints = 3;
 const int maxTablePoints = 5;
 
+/// Table values must lie in 1/4000 s … 10⁶ s (about 11.6 days).
+const double minTableSeconds = 1 / 4000;
+const double maxTableSeconds = 1e6;
+
 enum ReciprocityKind { none, power, table }
 
 /// One datasheet point: metered seconds → corrected seconds.
@@ -21,7 +25,7 @@ class TablePoint {
       TablePoint((j['m'] as num).toDouble(), (j['c'] as num).toDouble());
 }
 
-enum TableError { count, notPositive, notRising }
+enum TableError { count, notPositive, outOfRange, notRising }
 
 /// Why [points] cannot be saved, or null if they can: 3–5 points, all
 /// positive, rising in both columns.
@@ -31,6 +35,13 @@ TableError? validateTable(List<TablePoint> points) {
   }
   for (final p in points) {
     if (!(p.metered > 0) || !(p.corrected > 0)) return TableError.notPositive;
+  }
+  for (final p in points) {
+    for (final v in [p.metered, p.corrected]) {
+      if (v < minTableSeconds * 0.999 || v > maxTableSeconds) {
+        return TableError.outOfRange;
+      }
+    }
   }
   for (var i = 1; i < points.length; i++) {
     if (points[i].metered <= points[i - 1].metered ||
@@ -43,8 +54,13 @@ TableError? validateTable(List<TablePoint> points) {
 
 class Corrected {
   const Corrected(this.seconds, {this.extrapolated = false});
+
+  /// Corrected time. May be [double.infinity] when the model overflows
+  /// (QA D1); check [isFinite] before formatting or timing it.
   final double seconds;
   final bool extrapolated;
+
+  bool get isFinite => seconds.isFinite && seconds > 0;
 }
 
 /// A film's reciprocity model.
@@ -64,7 +80,16 @@ class Reciprocity {
   final double exponent;
   final List<TablePoint> points;
 
+  /// Never NaN: a result that overflows becomes [double.infinity].
   Corrected correct(double t) {
+    final c = _correct(t);
+    if (c.seconds.isNaN) {
+      return Corrected(double.infinity, extrapolated: c.extrapolated);
+    }
+    return c;
+  }
+
+  Corrected _correct(double t) {
     switch (kind) {
       case ReciprocityKind.none:
         return Corrected(t);

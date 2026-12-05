@@ -144,6 +144,8 @@ class _ExposureScreenState extends State<ExposureScreen> {
     final corrected = tp == null
         ? null
         : (film?.reciprocity ?? const Reciprocity.none()).correct(tp);
+    // Over 30 days (or an overflowing table) cannot be timed (QA D1, D2).
+    final timeable = corrected != null && isTimeable(corrected.seconds);
     final t = Theme.of(context).textTheme;
     const gap = SizedBox(height: 16);
     return Scaffold(
@@ -257,9 +259,7 @@ class _ExposureScreenState extends State<ExposureScreen> {
                 ),
               FilledButton.icon(
                 key: const Key('add-to-countdown'),
-                onPressed: corrected == null
-                    ? null
-                    : () => _add(corrected.seconds),
+                onPressed: timeable ? () => _add(corrected.seconds) : null,
                 icon: const Icon(Icons.playlist_add),
                 label: const Text(Strings.addToCountdown),
               ),
@@ -332,6 +332,12 @@ class _LightList extends StatelessWidget {
 class _ResultCard extends StatelessWidget {
   const _ResultCard({required this.tp, required this.corrected});
 
+  static String _show(double? s) => s == null
+      ? '–'
+      : isTimeable(s)
+      ? formatExposure(s)
+      : Strings.tooLongShort;
+
   final double? tp;
   final Corrected? corrected;
 
@@ -350,16 +356,25 @@ class _ResultCard extends StatelessWidget {
             const SizedBox(height: 8),
             ValueRow(
               label: Strings.pinholeTime,
-              value: tp == null ? '–' : formatExposure(tp!),
+              value: _show(tp),
               valueKey: const Key('pinhole-time'),
             ),
             ValueRow(
               label: Strings.correctedTime,
-              value: c == null ? '–' : formatExposure(c.seconds),
+              value: _show(c?.seconds),
               valueKey: const Key('corrected-time'),
               emphasis: true,
             ),
-            if (c != null && c.extrapolated) ...[
+            if (c != null && !isTimeable(c.seconds)) ...[
+              const SizedBox(height: 8),
+              Text(
+                Strings.tooLong,
+                key: const Key('too-long'),
+                style: t.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.error,
+                ),
+              ),
+            ] else if (c != null && c.extrapolated) ...[
               const SizedBox(height: 8),
               const Align(
                 alignment: Alignment.centerLeft,

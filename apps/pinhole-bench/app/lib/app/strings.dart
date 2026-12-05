@@ -122,6 +122,9 @@ class Strings {
   static const String pinholeTime = 'Pinhole time';
   static const String correctedTime = 'Corrected time';
   static const String extrapolated = 'extrapolated';
+  static const String tooLong =
+      'Too long to time: over 30 days. Check the film table or meter reading.';
+  static const String tooLongShort = 'too long';
   static const String extrapolatedNote =
       'Beyond the last point of your table: extended from its last segment.';
   static String cameraSummary(String name, double n) =>
@@ -187,6 +190,7 @@ class Strings {
   static String tableError(TableError e) => switch (e) {
     TableError.count => 'Use 3 to 5 points',
     TableError.notPositive => 'Every value must be above 0',
+    TableError.outOfRange => 'Use values from 1/4000 s to 1000000 s',
     TableError.notRising => 'Values must rise in both columns',
   };
   static const String curveLabel = 'Curve (log-log)';

@@ -149,9 +149,11 @@ class _BigDigits extends StatelessWidget {
         digits = '0.0';
         sub = Strings.endedAgo(ctl.endedAgo(frame));
       case FrameState.queued:
-        digits = formatRemaining(
-          Duration(milliseconds: (frame.seconds * 1000).round()),
-        );
+        digits = isTimeable(frame.seconds)
+            ? formatRemaining(
+                Duration(milliseconds: (frame.seconds * 1000).round()),
+              )
+            : Strings.tooLongShort;
         sub = Strings.ready;
     }
     return Card(
@@ -254,7 +256,9 @@ class _FrameTile extends StatelessWidget {
                 else
                   FilledButton(
                     key: Key('start-$id'),
-                    onPressed: anyRunning ? null : () => ctl.start(id),
+                    onPressed: anyRunning || !isTimeable(frame.seconds)
+                        ? null
+                        : () => ctl.start(id),
                     child: Text(
                       state == FrameState.ended ? Strings.again : Strings.start,
                     ),

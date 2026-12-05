@@ -3,6 +3,7 @@
 // exactly at 60 s. (Defects D1/D2 are reproduced in gates/qa.md.)
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pinhole_bench/app/strings.dart';
 import 'package:pinhole_bench/features/countdown/countdown_screen.dart';
 import 'package:pinhole_bench/features/engine/optics.dart';
 import 'package:pinhole_bench/features/engine/reciprocity.dart';
@@ -42,7 +43,7 @@ void main() {
   setUp(clearAssets);
 
   testWidgets('longest f-number, f/16 at 60 s, power p = 2.0: result shows, '
-      'frame can be added and started without an exception', (tester) async {
+      'over the 30-day cap it is refused without an exception', (tester) async {
     resetData(
       cameras: [extremeCamera],
       films: [film(name: 'Slow', r: const Reciprocity.power(2))],
@@ -54,21 +55,20 @@ void main() {
     await enter(tester, 'meter-time', '60'); // t_p ≈ 2.3e7 s, t_c ≈ 5.5e14 s
     expect(tester.takeException(), isNull);
     expect(await readText(tester, 'corrected-time'), isNot('–'));
-    await tapKey(tester, 'add-to-countdown');
+    // Updated by flutter-builder for the D2 fix QA asked for (attempt 1):
+    // times over the 30-day cap are shown as "too long" and cannot be added,
+    // so the add/start half of this probe no longer applies.
+    expect(await readText(tester, 'corrected-time'), Strings.tooLongShort);
+    await reveal(tester, find.byKey(const Key('add-to-countdown')));
+    expect(
+      tester
+          .widget<FilledButton>(find.byKey(const Key('add-to-countdown')))
+          .onPressed,
+      isNull,
+    );
     await tapKey(tester, 'go-countdown');
     expect(find.byType(CountdownScreen), findsOneWidget);
-    final start = find.byWidgetPredicate(
-      (w) =>
-          w.key is ValueKey<String> &&
-          (w.key! as ValueKey<String>).value.startsWith('start-'),
-    );
-    await tester.tap(start.first);
-    await tester.pump(const Duration(milliseconds: 300));
     expect(tester.takeException(), isNull);
-    // ignore: avoid_print
-    print(
-      'QA-PROBE digits=${textOf(tester, 'big-digits')} sub=${textOf(tester, 'big-sub')} cues=${haptics.cues.length}',
-    );
   });
 
   test('display switches to m:ss exactly at 60 s', () {

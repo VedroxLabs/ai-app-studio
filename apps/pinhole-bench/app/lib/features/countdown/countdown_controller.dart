@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../engine/time_format.dart';
 import '../platform/device.dart';
 import '../storage/app_store.dart';
 import '../storage/models.dart';
@@ -74,7 +75,8 @@ class CountdownController extends ChangeNotifier {
   Future<void> start(String id) async {
     if (isRunning) return;
     final f = frames.where((e) => e.id == id).firstOrNull;
-    if (f == null) return;
+    // Refuse anything that cannot be timed (also covers stored data, QA D2).
+    if (f == null || !isTimeable(f.seconds)) return;
     _warned.remove(id);
     final ms = (f.seconds * 1000).round();
     await store.saveFrame(
@@ -118,8 +120,9 @@ class CountdownController extends ChangeNotifier {
       if (end == null || f.completed) continue;
       final left = end.difference(now);
       if (left > Duration.zero) {
-        final total = Duration(milliseconds: (f.seconds * 1000).round());
-        if (total >= warnFrom && left <= warnBefore && _warned.add(f.id)) {
+        if (f.seconds >= warnFrom.inSeconds &&
+            left <= warnBefore &&
+            _warned.add(f.id)) {
           unawaited(haptics.cue());
         }
         continue;
