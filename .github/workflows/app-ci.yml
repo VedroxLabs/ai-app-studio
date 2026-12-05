@@ -45,8 +45,12 @@ on:
 permissions:
   contents: read
 
+# One group per event type + ref, plus the slug for manual dispatches, so
+# dispatches for different apps on the same branch run side by side while a
+# repeat run for the same slug/branch (or a new push/PR commit) still cancels
+# the older one. Push/PR runs have no slug and fall into the "all" group.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}-${{ github.event.inputs.slug || 'all' }}
   cancel-in-progress: true
 
 env:

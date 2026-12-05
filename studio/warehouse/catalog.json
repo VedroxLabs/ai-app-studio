@@ -152,13 +152,17 @@
     {
       "slug": "pinhole-bench",
       "name": "Needle Hour",
-      "tagline": "Pinhole Exposure",
+      "tagline": "Pinhole Designer",
       "kind": "App",
       "niche": "Film photography",
-      "pitch": "Design a pinhole camera from its hole, then turn any meter reading into a corrected exposure with a countdown.",
-      "status": "testing",
-      "detail": "Built. QA PASS after rework; compliance, uniqueness and legal gates come next.",
-      "founder": [],
+      "pitch": "Size the hole for your pinhole camera, check coverage and log long exposures.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name and a privacy section.",
+      "founder": [
+        "F-26",
+        "F-27",
+        "F-28"
+      ],
       "about": "A pinhole-camera workbench. Design a camera from its hole (or measure one you made), save it, then turn a reading from any ordinary light meter into a corrected exposure and run the countdown frame by frame.",
       "features": [
         "Designer: optimal hole size, f-number, angle of view, corner falloff and nearest drill size",
@@ -169,7 +173,7 @@
         "No camera permission; works offline"
       ],
       "audience": "Adult film photographers making or using pinhole cameras.",
-      "ads": "None on the Exposure, Countdown or Solargraphy screens."
+      "ads": "Banners on the camera list, Designer and film list; nothing in the first session and never while a frame runs."
     },
     {
       "slug": "meterless",
@@ -179,7 +183,7 @@
       "niche": "Film photography",
       "pitch": "Judge a scene's light by eye, set aperture and shutter with no meter, and see your roll develop.",
       "status": "testing",
-      "detail": "Built. Waiting for QA.",
+      "detail": "Built. QA found defects on the first attempt; fixes are in progress.",
       "founder": [],
       "about": "A casual game for photo hobbyists: judge a drawn scene's light by eye, set aperture and shutter with no meter, and watch the roll develop into a contact sheet that grades every frame.",
       "features": [
