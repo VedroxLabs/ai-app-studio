@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <!-- Needle Hour adaptive foreground. Original work, studio (asset-art). 108dp canvas, safe zone r=33 around (54,54). -->
+  <rect x="34" y="28" width="40" height="19" rx="2.2" fill="#2E3440"/>
+  <path d="M54 73 L37.5 47 L70.5 47 Z" fill="#F4C430"/>
+  <path d="M46.5 32 L61.5 32 L54 42.5 Z" fill="#F4C430"/>
+  <rect x="33" y="72" width="17.4" height="5" rx="1.4" fill="#2E3440"/>
+  <rect x="57.6" y="72" width="17.4" height="5" rx="1.4" fill="#2E3440"/>
+  <circle cx="54" cy="74.5" r="3.9" fill="none" stroke="#2E3440" stroke-width="1.6"/>
+</svg>
