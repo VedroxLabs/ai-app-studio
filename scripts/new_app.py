@@ -13,6 +13,10 @@ What it does:
   4. Injects the AdMob App ID placeholder into AndroidManifest.xml. It defaults
      to Google's public TEST App ID and is overridable via the ADMOB_APP_ID env
      var at build time. Without it the ads SDK crashes on launch.
+     Also sets `lint { checkReleaseBuilds = false }` in android/app: release
+     builds otherwise fail in `:webview_flutter_android:lintVitalAnalyzeRelease`
+     (a lint crash on AndroidWebkitLibrary.g.kt; webview_flutter_android comes
+     in via google_mobile_ads). See LINT_MARKER below.
   5. Adds a `proposed` row to studio/registry/concepts.csv if one is missing.
 
 Use --out <dir> to scaffold only the Flutter project somewhere else (CI does
@@ -38,6 +42,23 @@ CORE = ROOT / "packages" / "studio_core"
 REGISTRY = ROOT / "studio" / "registry" / "concepts.csv"
 ORG = "com.vedroxlabs"
 TEST_ADMOB_APP_ID = "ca-app-pub-3940256099942544~3347511713"
+# Release-build lint workaround (2026-12-02). `flutter build apk/appbundle
+# --release` runs AGP's lintVital, which analyses the webview_flutter_android
+# plugin module and crashes inside lint itself ("Unexpected failure during lint
+# analysis of AndroidWebkitLibrary.g.kt (this is a bug in lint)"). Seen with
+# webview_flutter_android 4.14.1 (latest on pub.dev), AGP 9.3.1. No fixed
+# plugin version exists to pin. Trade-off: release builds skip lintVital's fatal
+# checks for our own thin Android module too (MainActivity + manifest); Dart code
+# is still covered by `flutter analyze`. Remove once lint/the plugin is fixed.
+LINT_MARKER = "studio: release lintVital workaround"
+LINT_BLOCK_KTS = (
+    "\n    // " + LINT_MARKER + " (see scripts/new_app.py LINT_MARKER).\n"
+    "    lint {\n        checkReleaseBuilds = false\n    }\n"
+)
+LINT_BLOCK_GROOVY = (
+    "\n    // " + LINT_MARKER + " (see scripts/new_app.py LINT_MARKER).\n"
+    "    lint {\n        checkReleaseBuilds false\n    }\n"
+)
 SLUG_RE = re.compile(r"^[a-z][a-z0-9-]{2,39}$")
 COPY_IGNORE = shutil.ignore_patterns(
     "build", ".dart_tool", "pubspec.lock", ".flutter-plugins*", "android", "ios", "*.iml"
@@ -95,6 +116,18 @@ def flutter_create(dest: Path, slug: str) -> None:
         (dest / "test" / "widget_test.dart").unlink(missing_ok=True)
 
 
+def add_lint_workaround(gradle_text: str, kts: bool) -> str:
+    """Insert the release lintVital workaround into android { } once."""
+    if LINT_MARKER in gradle_text:
+        return gradle_text
+    block = LINT_BLOCK_KTS if kts else LINT_BLOCK_GROOVY
+    out, n = re.subn(r"(^android\s*\{[^\n]*\n)", lambda m: m.group(1) + block.lstrip("\n"),
+                     gradle_text, count=1, flags=re.M)
+    if n != 1:
+        die("could not find android { in the app Gradle file")
+    return out
+
+
 def patch_android(dest: Path, name: str) -> None:
     manifest = dest / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
     if not manifest.exists():
@@ -126,7 +159,7 @@ def patch_android(dest: Path, name: str) -> None:
             g, n = re.subn(r"(defaultConfig\s*\{)", r"\1" + line, g, count=1)
             if n != 1:
                 die("could not find defaultConfig in build.gradle.kts")
-            gradle_kts.write_text(g)
+        gradle_kts.write_text(add_lint_workaround(g, kts=True))
     elif gradle.exists():
         g = gradle.read_text()
         if "admobAppId" not in g:
@@ -137,7 +170,7 @@ def patch_android(dest: Path, name: str) -> None:
             g, n = re.subn(r"(defaultConfig\s*\{)", r"\1" + line, g, count=1)
             if n != 1:
                 die("could not find defaultConfig in build.gradle")
-            gradle.write_text(g)
+        gradle.write_text(add_lint_workaround(g, kts=False))
     else:
         die("no android/app/build.gradle(.kts) found")
 

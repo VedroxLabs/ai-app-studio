@@ -1,0 +1,34 @@
+{
+  "id": 49,
+  "pack": 3,
+  "name": "Cross & Chain",
+  "rows": 10,
+  "stitches": 12,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [9,3,9,6,3,6,3,3,3,3],
+  "anchors": [
+    "-----C----M-",
+    "----C-----M-",
+    "C-----M-----",
+    "C-C-C-C-C-C-",
+    "---C----M---",
+    "-M-M-M-M-M-M",
+    "----M----C--",
+    "-----M----C-",
+    "M------C----",
+    "----C------M"
+  ],
+  "solution": [
+    "CCMCCCMCCCMC",
+    "CMMMCMMMCMMM",
+    "CCMCCCMCCCMC",
+    "CMCMCMCMCMCM",
+    "MMMCMMMCMMMC",
+    "CMCMCMCMCMCM",
+    "MCMMMCMMMCMM",
+    "MMCMMMCMMMCM",
+    "MMMCMMMCMMMC",
+    "CMMMCMMMCMMM"
+  ]
+}

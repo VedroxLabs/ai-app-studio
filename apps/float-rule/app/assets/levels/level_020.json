@@ -1,0 +1,34 @@
+{
+  "id": 20,
+  "pack": 1,
+  "name": "Pine & Leaf",
+  "rows": 10,
+  "stitches": 10,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [7,6,3,7,6,5,4,7,7,4],
+  "anchors": [
+    "--M--M--M-",
+    "M---MMM---",
+    "C---C-C---",
+    "--M--M--M-",
+    "--MM--MM--",
+    "M--MM--MM-",
+    "--CC--CC--",
+    "-M----C--M",
+    "-M--M--M--",
+    "--CC--CC--"
+  ],
+  "solution": [
+    "CCMCCMCCMC",
+    "MCCCMMMCCC",
+    "CMMMCMCMMM",
+    "CCMCCMCCMC",
+    "CCMMCCMMCC",
+    "MCCMMCCMMC",
+    "MMCCMMCCMM",
+    "CMCCCMCCCM",
+    "CMCCMCCMCC",
+    "MMCCMMCCMM"
+  ]
+}

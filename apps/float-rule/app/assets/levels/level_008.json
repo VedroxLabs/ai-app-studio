@@ -1,0 +1,26 @@
+{
+  "id": 8,
+  "pack": 1,
+  "name": "Ladder & Chain",
+  "rows": 6,
+  "stitches": 8,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [2,5,2,4,6,4],
+  "anchors": [
+    "--C-MC--",
+    "-M--M--M",
+    "--C--C--",
+    "C-CMC-C-",
+    "M----C--",
+    "-M-M-M-M"
+  ],
+  "solution": [
+    "MMCMMCMM",
+    "CMCCMCCM",
+    "MMCMMCMM",
+    "CMCMCMCM",
+    "MCCCMCCC",
+    "CMCMCMCM"
+  ]
+}

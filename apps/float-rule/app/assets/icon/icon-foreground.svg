@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <!-- Float Rule adaptive foreground. Original work, studio (asset-art). 108dp canvas, safe zone r=33. -->
+  <!-- two-colour V-stitch diamond: 25 knit stitches, rust centre cross, cream border -->
+  <ellipse cx="52.15" cy="31.20" rx="1.75" ry="3.5" transform="rotate(-28 52.15 31.20)" fill="#F4EEDC"/>
+  <ellipse cx="55.85" cy="31.20" rx="1.75" ry="3.5" transform="rotate(28 55.85 31.20)" fill="#F4EEDC"/>
+  <ellipse cx="44.15" cy="38.80" rx="1.75" ry="3.5" transform="rotate(-28 44.15 38.80)" fill="#F4EEDC"/>
+  <ellipse cx="47.85" cy="38.80" rx="1.75" ry="3.5" transform="rotate(28 47.85 38.80)" fill="#F4EEDC"/>
+  <ellipse cx="52.15" cy="38.80" rx="1.75" ry="3.5" transform="rotate(-28 52.15 38.80)" fill="#F4EEDC"/>
+  <ellipse cx="55.85" cy="38.80" rx="1.75" ry="3.5" transform="rotate(28 55.85 38.80)" fill="#F4EEDC"/>
+  <ellipse cx="60.15" cy="38.80" rx="1.75" ry="3.5" transform="rotate(-28 60.15 38.80)" fill="#F4EEDC"/>
+  <ellipse cx="63.85" cy="38.80" rx="1.75" ry="3.5" transform="rotate(28 63.85 38.80)" fill="#F4EEDC"/>
+  <ellipse cx="36.15" cy="46.40" rx="1.75" ry="3.5" transform="rotate(-28 36.15 46.40)" fill="#F4EEDC"/>
+  <ellipse cx="39.85" cy="46.40" rx="1.75" ry="3.5" transform="rotate(28 39.85 46.40)" fill="#F4EEDC"/>
+  <ellipse cx="44.15" cy="46.40" rx="1.75" ry="3.5" transform="rotate(-28 44.15 46.40)" fill="#F4EEDC"/>
+  <ellipse cx="47.85" cy="46.40" rx="1.75" ry="3.5" transform="rotate(28 47.85 46.40)" fill="#F4EEDC"/>
+  <ellipse cx="52.15" cy="46.40" rx="1.75" ry="3.5" transform="rotate(-28 52.15 46.40)" fill="#B5532E"/>
+  <ellipse cx="55.85" cy="46.40" rx="1.75" ry="3.5" transform="rotate(28 55.85 46.40)" fill="#B5532E"/>
+  <ellipse cx="60.15" cy="46.40" rx="1.75" ry="3.5" transform="rotate(-28 60.15 46.40)" fill="#F4EEDC"/>
+  <ellipse cx="63.85" cy="46.40" rx="1.75" ry="3.5" transform="rotate(28 63.85 46.40)" fill="#F4EEDC"/>
+  <ellipse cx="68.15" cy="46.40" rx="1.75" ry="3.5" transform="rotate(-28 68.15 46.40)" fill="#F4EEDC"/>
+  <ellipse cx="71.85" cy="46.40" rx="1.75" ry="3.5" transform="rotate(28 71.85 46.40)" fill="#F4EEDC"/>
+  <ellipse cx="28.15" cy="54.00" rx="1.75" ry="3.5" transform="rotate(-28 28.15 54.00)" fill="#F4EEDC"/>
+  <ellipse cx="31.85" cy="54.00" rx="1.75" ry="3.5" transform="rotate(28 31.85 54.00)" fill="#F4EEDC"/>
+  <ellipse cx="36.15" cy="54.00" rx="1.75" ry="3.5" transform="rotate(-28 36.15 54.00)" fill="#F4EEDC"/>
+  <ellipse cx="39.85" cy="54.00" rx="1.75" ry="3.5" transform="rotate(28 39.85 54.00)" fill="#F4EEDC"/>
+  <ellipse cx="44.15" cy="54.00" rx="1.75" ry="3.5" transform="rotate(-28 44.15 54.00)" fill="#B5532E"/>
+  <ellipse cx="47.85" cy="54.00" rx="1.75" ry="3.5" transform="rotate(28 47.85 54.00)" fill="#B5532E"/>
+  <ellipse cx="52.15" cy="54.00" rx="1.75" ry="3.5" transform="rotate(-28 52.15 54.00)" fill="#B5532E"/>
+  <ellipse cx="55.85" cy="54.00" rx="1.75" ry="3.5" transform="rotate(28 55.85 54.00)" fill="#B5532E"/>
+  <ellipse cx="60.15" cy="54.00" rx="1.75" ry="3.5" transform="rotate(-28 60.15 54.00)" fill="#B5532E"/>
+  <ellipse cx="63.85" cy="54.00" rx="1.75" ry="3.5" transform="rotate(28 63.85 54.00)" fill="#B5532E"/>
+  <ellipse cx="68.15" cy="54.00" rx="1.75" ry="3.5" transform="rotate(-28 68.15 54.00)" fill="#F4EEDC"/>
+  <ellipse cx="71.85" cy="54.00" rx="1.75" ry="3.5" transform="rotate(28 71.85 54.00)" fill="#F4EEDC"/>
+  <ellipse cx="76.15" cy="54.00" rx="1.75" ry="3.5" transform="rotate(-28 76.15 54.00)" fill="#F4EEDC"/>
+  <ellipse cx="79.85" cy="54.00" rx="1.75" ry="3.5" transform="rotate(28 79.85 54.00)" fill="#F4EEDC"/>
+  <ellipse cx="36.15" cy="61.60" rx="1.75" ry="3.5" transform="rotate(-28 36.15 61.60)" fill="#F4EEDC"/>
+  <ellipse cx="39.85" cy="61.60" rx="1.75" ry="3.5" transform="rotate(28 39.85 61.60)" fill="#F4EEDC"/>
+  <ellipse cx="44.15" cy="61.60" rx="1.75" ry="3.5" transform="rotate(-28 44.15 61.60)" fill="#F4EEDC"/>
+  <ellipse cx="47.85" cy="61.60" rx="1.75" ry="3.5" transform="rotate(28 47.85 61.60)" fill="#F4EEDC"/>
+  <ellipse cx="52.15" cy="61.60" rx="1.75" ry="3.5" transform="rotate(-28 52.15 61.60)" fill="#B5532E"/>
+  <ellipse cx="55.85" cy="61.60" rx="1.75" ry="3.5" transform="rotate(28 55.85 61.60)" fill="#B5532E"/>
+  <ellipse cx="60.15" cy="61.60" rx="1.75" ry="3.5" transform="rotate(-28 60.15 61.60)" fill="#F4EEDC"/>
+  <ellipse cx="63.85" cy="61.60" rx="1.75" ry="3.5" transform="rotate(28 63.85 61.60)" fill="#F4EEDC"/>
+  <ellipse cx="68.15" cy="61.60" rx="1.75" ry="3.5" transform="rotate(-28 68.15 61.60)" fill="#F4EEDC"/>
+  <ellipse cx="71.85" cy="61.60" rx="1.75" ry="3.5" transform="rotate(28 71.85 61.60)" fill="#F4EEDC"/>
+  <ellipse cx="44.15" cy="69.20" rx="1.75" ry="3.5" transform="rotate(-28 44.15 69.20)" fill="#F4EEDC"/>
+  <ellipse cx="47.85" cy="69.20" rx="1.75" ry="3.5" transform="rotate(28 47.85 69.20)" fill="#F4EEDC"/>
+  <ellipse cx="52.15" cy="69.20" rx="1.75" ry="3.5" transform="rotate(-28 52.15 69.20)" fill="#F4EEDC"/>
+  <ellipse cx="55.85" cy="69.20" rx="1.75" ry="3.5" transform="rotate(28 55.85 69.20)" fill="#F4EEDC"/>
+  <ellipse cx="60.15" cy="69.20" rx="1.75" ry="3.5" transform="rotate(-28 60.15 69.20)" fill="#F4EEDC"/>
+  <ellipse cx="63.85" cy="69.20" rx="1.75" ry="3.5" transform="rotate(28 63.85 69.20)" fill="#F4EEDC"/>
+  <ellipse cx="52.15" cy="76.80" rx="1.75" ry="3.5" transform="rotate(-28 52.15 76.80)" fill="#F4EEDC"/>
+  <ellipse cx="55.85" cy="76.80" rx="1.75" ry="3.5" transform="rotate(28 55.85 76.80)" fill="#F4EEDC"/>
+</svg>

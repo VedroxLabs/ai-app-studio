@@ -179,6 +179,22 @@ class NewAppTests(unittest.TestCase):
         new_app.patch_android(out, "Tide Timer")  # idempotent
         self.assertEqual(gradle.count("admobAppId"),
                          (out / "android" / "app" / "build.gradle.kts").read_text().count("admobAppId"))
+        self.assertEqual(gradle.count(new_app.LINT_MARKER), 1)
+        self.assertEqual((out / "android" / "app" / "build.gradle.kts").read_text().count("checkReleaseBuilds"), 1)
+
+    def test_lint_workaround_inside_android_block(self):
+        kts = "plugins {\n}\n\nandroid {\n    namespace = \"a\"\n}\n"
+        out = new_app.add_lint_workaround(kts, kts=True)
+        self.assertIn("android {\n    // " + new_app.LINT_MARKER, out)
+        self.assertIn("checkReleaseBuilds = false", out)
+        self.assertEqual(new_app.add_lint_workaround(out, kts=True), out)
+        groovy = new_app.add_lint_workaround("android {\n    namespace 'a'\n}\n", kts=False)
+        self.assertIn("checkReleaseBuilds false", groovy)
+
+    def test_existing_apps_have_lint_workaround(self):
+        for gradle in (new_app.ROOT / "apps").glob("*/app/android/app/build.gradle*"):
+            with self.subTest(app=gradle.parts[-5]):
+                self.assertIn(new_app.LINT_MARKER, gradle.read_text())
 
 
 class ValidateRepoTests(unittest.TestCase):

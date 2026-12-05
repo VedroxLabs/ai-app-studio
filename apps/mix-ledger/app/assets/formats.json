@@ -1,0 +1,9 @@
+{
+  "formats": [
+    {"id": "135-36", "label": "135-36", "equivalent": 1},
+    {"id": "135-24", "label": "135-24", "equivalent": 0.67},
+    {"id": "120", "label": "120", "equivalent": 1},
+    {"id": "4x5", "label": "4×5 sheet", "equivalent": 0.25},
+    {"id": "8x10", "label": "8×10 sheet", "equivalent": 1}
+  ]
+}

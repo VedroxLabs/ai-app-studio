@@ -1,0 +1,31 @@
+{
+  "id": 41,
+  "pack": 3,
+  "name": "Fir III",
+  "rows": 8,
+  "stitches": 12,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [3,9,6,6,3,9,6,8],
+  "anchors": [
+    "--C----M----",
+    "----M------C",
+    "-C-C-C-C-C-C",
+    "CC--CC--CC--",
+    "----M-----C-",
+    "----M------C",
+    "-C-C-C-C-C-C",
+    "-M--M--M--M-"
+  ],
+  "solution": [
+    "MMCMMMCMMMCM",
+    "MCCCMCCCMCCC",
+    "MCMCMCMCMCMC",
+    "CCMMCCMMCCMM",
+    "MMCMMMCMMMCM",
+    "MCCCMCCCMCCC",
+    "MCMCMCMCMCMC",
+    "CMCCMCCMCCMC"
+  ],
+  "tutorial": "round"
+}

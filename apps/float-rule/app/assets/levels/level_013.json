@@ -1,0 +1,30 @@
+{
+  "id": 13,
+  "pack": 1,
+  "name": "Fir & Snowflake",
+  "rows": 8,
+  "stitches": 9,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [7,2,4,5,7,4,7,5],
+  "anchors": [
+    "----C--M-",
+    "-C---CM--",
+    "-C-C-C-C-",
+    "M-M---M-M",
+    "---M-M---",
+    "--CC-C--C",
+    "C--M-M---",
+    "M-M---M-M"
+  ],
+  "solution": [
+    "CCCMCCCMC",
+    "MCMMMCMMM",
+    "MCMCMCMCM",
+    "MCMCCCMCM",
+    "CCCMCMCCC",
+    "MMCCMCMMC",
+    "CCCMCMCCC",
+    "MCMCCCMCM"
+  ]
+}

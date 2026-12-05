@@ -18,10 +18,7 @@ class DetailScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Text(item.body, style: Theme.of(context).textTheme.bodyLarge),
       ),
-      bottomNavigationBar: BannerSlot(
-        ads: services.ads,
-        enabled: services.ads.isReady,
-      ),
+      bottomNavigationBar: BannerSlot(ads: services.ads),
     );
   }
 }

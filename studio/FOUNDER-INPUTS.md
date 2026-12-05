@@ -1,0 +1,45 @@
+# Founder inputs: the one running list
+
+This is the only list of things that need the Founder. The Orchestrator adds every new item here
+the moment it appears. The Founder clears it weekly. Production never waits on this list:
+finished apps are stored in the warehouse (`studio/registry/board.md`) until their items clear.
+
+How to answer: reply in the project chat with the item IDs, for example "F-3 approved, F-7 nothing
+found", or tick the box here. Details for each item live in the linked file.
+
+Last updated: 2026-12-05
+
+## Open
+
+### Trademark searches (agents can't reach USPTO, WIPO Brand DB or TMview)
+About 5 minutes per name in a browser. "Nothing found" is enough of an answer. Details:
+`studio/decisions/2026-12-02-founder-checklist-first-release.md`, section H1.
+- [ ] **F-1** Shaping Steps: WIPO + TMview (H1-1 to H1-3)
+- [ ] **F-2** Yarn Runway: WIPO + TMview, plus live "runway" marks (H1-5)
+- [ ] **F-3** Float Rule: USPTO + WIPO + TMview, and check reg. 7077531 FLOAT (H1-7)
+- [ ] **F-4** Round Repeat: USPTO + WIPO + TMview, and open REPEAT / REPEAT CRAFTER ME (H1-9)
+- [ ] **F-5** Hook Across: USPTO + WIPO + TMview, and open HAPPILY HOOKED / HOOK (H1-11)
+
+### Name and privacy approvals (one word each)
+- [ ] **F-6** Accept "Round Repeat" or order a rename (H1-10). Agent view: low risk.
+- [ ] **F-7** Accept "Hook Across" or order a rename (H1-12). Agent view: low risk.
+- [ ] **F-8** Approve the US-state privacy section of Round Repeat (H2-4). Identical to the one you approved.
+- [ ] **F-9** Approve the US-state privacy section of Hook Across (H2-5). Identical to the one you approved.
+
+### Needed before the first upload (not needed to keep building)
+- [ ] **F-10** Create the Google Play Console developer account ($25 one-time; this is spend, so it is yours to decide).
+- [ ] **F-11** Create AdMob, then publish a "US states regulations" message under Privacy & messaging (H2-3). Share the app IDs and ad unit IDs privately, never in the repo.
+- [ ] **F-12** Choose a developer name and a support email for the store listings.
+- [ ] **F-13** Choose where the privacy policies are hosted (free options: GitHub Pages on a public repo, or Google Sites).
+- [ ] **F-14** Create an upload signing key and keep it off the repo (the agents can give you the one-line command).
+- [ ] **F-15** Hook Across: on a real Android phone, share some text from Chrome and from a PDF reader into the app. Reply "works" or what happened. If Chrome fails, the listing sentence changes.
+
+### Portfolio direction (added 2026-12-05)
+- [ ] **F-16** Paid and invite-only apps: set up a Google Play payments (merchant) profile with bank and tax details. Needed before the first paid app can be listed; we can build them before that.
+- [ ] **F-17** Invite-only apps need a small server to issue and check invites. Free tiers exist, but a server adds personal data (who invited whom) to our privacy promise. Say "ok to use a free server tier" when the first premium app is ready, or we ship it with offline invite codes instead.
+- [ ] **F-18** Kids' apps (under 13) are on hold until there is a legal entity: Google's Families policy and COPPA need a company, a reviewed privacy policy and kid-safe ad settings. Tell us when the entity exists.
+- [ ] **F-19** Host Folio (premium, paid): create the free code-signing key for its numbered "Founding Table" codes and keep it off the repo, like the upload key. Agents will give you the one-line command when the app is built.
+- [ ] **F-20** Host Folio: decide who receives the 300 numbered codes and how (handing codes to real people is contact outside the studio, so it is your call).
+
+## Done
+- 2026-12-02: names Shaping Steps, Yarn Runway, Float Rule accepted (H1-4/6/8); privacy sections approved (H2-1/2).

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <!-- Yarn Runway full icon (background + foreground). Original work, studio. -->
+  <rect width="108" height="108" fill="#A9D3EE"/>
+  <!-- single yarn strand: loose tail, one open loop, then a long straight runway line -->
+  <path d="M23 44 C 25 60, 41 63, 41 52 C 41 43, 30 45, 33 55 C 35 61, 40 64, 46 64 L 72 64" fill="none" stroke="#2E3338" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- ply twist marks along the runway part of the strand -->
+  <g stroke="#A9D3EE" stroke-width="1" stroke-linecap="round" opacity="0.9">
+    <path d="M48 65.8 L50.2 62.2"/><path d="M52.5 65.8 L54.7 62.2"/><path d="M57 65.8 L59.2 62.2"/><path d="M61.5 65.8 L63.7 62.2"/><path d="M66 65.8 L68.2 62.2"/>
+  </g>
+  <!-- runway edge lights -->
+  <g fill="#F2C230">
+    <circle cx="47" cy="71" r="1.6"/><circle cx="54" cy="71" r="1.6"/><circle cx="61" cy="71" r="1.6"/><circle cx="68" cy="71" r="1.6"/>
+  </g>
+  <!-- finish flag -->
+  <path d="M72 64 L72 30" fill="none" stroke="#2E3338" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M73 30.5 L85 30.5 L85 43.5 L73 43.5 Z" fill="#F2C230"/>
+  <g fill="#2E3338">
+    <rect x="73" y="30.5" width="4" height="4.33"/><rect x="81" y="30.5" width="4" height="4.33"/>
+    <rect x="77" y="34.83" width="4" height="4.33"/>
+    <rect x="73" y="39.17" width="4" height="4.33"/><rect x="81" y="39.17" width="4" height="4.33"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "id": 7,
+  "pack": 1,
+  "name": "Rain & Moss",
+  "rows": 6,
+  "stitches": 8,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [2,2,2,2,4,4],
+  "anchors": [
+    "C-M-C---",
+    "-C--M---",
+    "--C---C-",
+    "M-M----C",
+    "-M-M-M-M",
+    "MCM-M-M-"
+  ],
+  "solution": [
+    "CMMMCMMM",
+    "MCMMMCMM",
+    "MMCMMMCM",
+    "MMMCMMMC",
+    "CMCMCMCM",
+    "MCMCMCMC"
+  ]
+}

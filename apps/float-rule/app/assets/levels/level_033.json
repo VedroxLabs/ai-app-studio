@@ -1,0 +1,32 @@
+{
+  "id": 33,
+  "pack": 2,
+  "name": "Twig II",
+  "rows": 9,
+  "stitches": 12,
+  "floatLimit": 2,
+  "round": false,
+  "clues": [4,8,8,8,4,4,6,6,8],
+  "anchors": [
+    "C------M----",
+    "--C----M-C--",
+    "-C------M--M",
+    "----C------M",
+    "C------M----",
+    "--M---M--M--",
+    "-C-C-CM-MC-C",
+    "--CC--C-M-CC",
+    "------C----M"
+  ],
+  "solution": [
+    "CMMCMMCMMCMM",
+    "CMCCMCCMCCMC",
+    "CCMCCMCCMCCM",
+    "CCMCCMCCMCCM",
+    "CMMCMMCMMCMM",
+    "MCMMCMMCMMCM",
+    "MCMCMCMCMCMC",
+    "MMCCMMCCMMCC",
+    "CCMCCMCCMCCM"
+  ]
+}

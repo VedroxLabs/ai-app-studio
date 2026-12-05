@@ -7,6 +7,11 @@
 
 Both depend on `packages/studio_core` for consent, ads, analytics and settings.
 
+Banners: the starters use a bottom-bar `BannerSlot`. For a banner inside scrolling content
+(after results, at the end of a list), use `ContentBanner` from `studio_core`. Never hand-roll
+the gap, divider or inset handling. Put `ContentBanner.actionBarTopPadding` above the button of
+any pinned action bar.
+
 **Never copy these by hand.** Run:
 
 ```bash

@@ -1,0 +1,36 @@
+{
+  "id": 57,
+  "pack": 3,
+  "name": "Pine & Seed",
+  "rows": 11,
+  "stitches": 12,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [8,6,4,8,3,3,9,3,6,9,9],
+  "anchors": [
+    "M--M--M--M--",
+    "CC---CCC---C",
+    "--C-C---C-C-",
+    "M--M--M--M--",
+    "-C----M-----",
+    "------M----C",
+    "----M------C",
+    "----M-----C-",
+    "-M-M-M-M-M-M",
+    "---M------C-",
+    "---C-----M--"
+  ],
+  "solution": [
+    "MCCMCCMCCMCC",
+    "CCMMMCCCMMMC",
+    "MMCMCMMMCMCM",
+    "MCCMCCMCCMCC",
+    "MCMMMCMMMCMM",
+    "MMMCMMMCMMMC",
+    "MCCCMCCCMCCC",
+    "MMCMMMCMMMCM",
+    "CMCMCMCMCMCM",
+    "CCCMCCCMCCCM",
+    "CMCCCMCCCMCC"
+  ]
+}
