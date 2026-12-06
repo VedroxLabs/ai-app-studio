@@ -7,7 +7,7 @@ finished apps are stored in the warehouse (`studio/registry/board.md`) until the
 How to answer: reply in the project chat with the item IDs, for example "F-3 approved, F-7 nothing
 found", or tick the box here. Details for each item live in the linked file.
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 ## Open
 
@@ -21,6 +21,7 @@ About 5 minutes per name in a browser. "Nothing found" is enough of an answer. D
 - [ ] **F-5** Hook Across: USPTO + WIPO + TMview, and open HAPPILY HOOKED / HOOK (H1-11)
 - [ ] **F-24** Soup Count (renamed from Mix Ledger): USPTO + WIPO + TMview for "soup count", and open the SOUP marks listed in H1-15 (H1-15)
 - [ ] **F-26** Needle Hour (`pinhole-bench`): USPTO + WIPO + TMview for "needle hour", and open the NEEDLE marks listed in H1-17 (H1-17)
+- [ ] **F-29** Meterless: USPTO + WIPO + TMview for "meterless" (H1-19)
 
 ### Name and privacy approvals (one word each)
 - [ ] **F-6** Accept "Round Repeat" or order a rename (H1-10). Agent view: low risk.
@@ -31,6 +32,8 @@ About 5 minutes per name in a browser. "Nothing found" is enough of an answer. D
 - [ ] **F-23** Approve the US-state privacy section of Soup Count (formerly Mix Ledger) (H2-6). Identical to the one you approved.
 - [ ] **F-27** Accept "Needle Hour" or order a rename (H1-18). Agent view: low risk.
 - [ ] **F-28** Approve the US-state privacy section of Needle Hour (`pinhole-bench`) (H2-7). Identical to the one you approved.
+- [ ] **F-30** Accept "Meterless" or order a rename (H1-20). Agent view: low risk.
+- [ ] **F-31** Approve the US-state privacy section of Meterless (H2-8). Identical to the one you approved.
 
 ### Needed before the first upload (not needed to keep building)
 - [ ] **F-10** Create the Google Play Console developer account ($25 one-time; this is spend, so it is yours to decide).
