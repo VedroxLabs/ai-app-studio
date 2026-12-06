@@ -111,7 +111,7 @@ app code.
 ## Must stay consistent with
 - `store/privacy-policy.md`: same four SDK data groups, no developer collection, local
   storage, Android backup, deletion routes (including Reset progress), US-state sale/share
-  wording, the three ad formats and "no banner or full-screen ad in the first session".
+  wording, the three ad formats and "no banner or interstitial in the first session" (an optional rewarded ad the player chooses may play then).
 - Manifest permissions on the release build: app-ci run 47641237318 at 292535d, job
   "release-manifest" (success), as recorded in `gates/qa.md` attempt 3 ("the same 9
   permissions as attempt 2"):

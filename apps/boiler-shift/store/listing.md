@@ -28,7 +28,7 @@ protagonist's full name appears once, in the description. No superlatives, no "f
 
 ## Full description (≤ 4000 chars)
 
-Character count: 3,056 of 4,000.
+Character count: 3,162 of 4,000.
 
 ```
 Boiler Shift is a single-screen pixel arcade game set in an old boiler house at night. You are Ebba Fenwick, the night engineer. Three to seven pressure gauges climb at once. Run along the catwalks, climb the ladders and crank each valve before its needle reaches the red, and keep every gauge in one piece until the whistle ends your shift.
@@ -49,10 +49,10 @@ Controls
 Landscape, with on-screen buttons in the side margins, never over the play field: left and right, climb up and down, Jump and Crank (hold to turn a valve). The first shift walks you through each move with short hints.
 
 Optional ads for a second chance
-After a burst you can watch an optional ad for a Spare gauge: the shift continues with that gauge back at 50 %, once per attempt. Before a shift you can watch an optional ad for a Shift preview of its gauge order and rates. Each of these ads is offered first on a sheet with Watch ad and Not now, and nothing loads unless you pick Watch ad. If no ad is available, the sheet says so and nothing is used. No coins, no shop.
+After a burst you can watch an optional ad for a Spare gauge: the shift continues with that gauge back at 50 %, once per attempt. Before a shift you can watch an optional ad for a Shift preview of its gauge order and rates. Each of these ads is offered first on a sheet with Watch ad and Not now, and nothing loads unless you pick Watch ad. If no ad is available, the game says "No ad right now" and nothing is used. No coins, no shop.
 
 Ads, data and settings
-Boiler Shift is free and shows ads. Your opening session has none. Later, a banner may sit on the title screen, the shift list or the results card (never on a shift), and a full-screen ad may follow the results card after every second completed shift, no more than once in 3 minutes. There are no in-app purchases. Stars and best scores stay on your phone; there is no sign-in, and the game plays offline (ads need a connection). Music, sound effects, scanlines and vibration each have a switch in Settings.
+Boiler Shift is free and shows ads. Your opening session shows no banners and no interstitial ads; the only ad you can see then is an optional one you choose. Later, a banner may sit on the title screen, the shift list or the results card (never on a shift), and a full-screen ad may follow the results card after every second completed shift, no more than once in 3 minutes. There are no in-app purchases. Stars and best scores stay on your phone; there is no sign-in, and the game plays offline (ads need a connection). Music, sound effects, scanlines and vibration each have a switch in Settings.
 ```
 
 Copy notes (for the uniqueness, compliance and legal gates):
@@ -88,8 +88,11 @@ Copy notes (for the uniqueness, compliance and legal gates):
   - ad rules: banners only on Title, Shift select and Results (`ContentBanner`,
     `hideInFirstSession: true` on all three), interstitial only on leaving Results, every 2nd
     completed shift, ≥ 180 s, never in the first session (`AdBreaks`), QA sweep. The copy says
-    "Your opening session has none" for banners and full-screen ads and does **not** claim "no
-    ads at all": the rewarded extras are user-initiated and not blocked in the first session;
+    the opening session "shows no banners and no interstitial ads; the only ad you can see then
+    is an optional one you choose" and does **not** claim "no ads at all": the rewarded extras
+    are user-initiated and not blocked in the first session (compliance attempt 1, Defect 1,
+    wording adopted as given). On no-fill the sheet has already closed and the game shows a
+    "No ad right now" snackbar; the copy says exactly that;
   - offline play and local-only progress: `progress_store.dart` (shared_preferences), QA
     offline check; four Settings switches: `settings_screen.dart`.
 - **Binding copy bans (precheck C5, characters.md, Orchestrator brief 2026-12-06):** the title,
@@ -117,7 +120,7 @@ Copy notes (for the uniqueness, compliance and legal gates):
 Screening with `scripts/similarity_check.py`'s `features()` + `cosine()` and `name_ratio()`
 (short + full description of each listing.md; concept.md for apps without a listing; full title
 "Boiler Shift: Retro Arcade" for name ratios). Thresholds: 0.30 own portfolio, 0.40 store,
-name 0.85 (measured 2026-12-06, title 26, short 78, full 3,056 chars).
+name 0.85 (measured 2026-12-06, title 26, short 78, full 3,162 chars).
 
 | Compared with | Text cosine | Name ratio |
 |---|---|---|

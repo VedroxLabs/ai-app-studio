@@ -34,7 +34,7 @@ engineer who keeps the pressure gauges of a boiler room from bursting.
 The App saves, in its private storage on your device:
 - your progress: the stars and best score for each shift, and your best Overtime score;
 - your settings: music, sound effects, CRT scanlines and vibration on or off;
-- a count of how many times the App has been opened (used to keep banners and full-screen ads
+- a count of how many times the App has been opened (used to keep banners and interstitial ads
   out of your first session);
 - the privacy choice you make in Google's consent form, stored by Google's consent tool.
 
@@ -58,7 +58,7 @@ nothing is fetched from the internet to play.
 
 ## Advertising (Google AdMob)
 The App shows ads served by Google through the Google Mobile Ads SDK. No banner and no
-full-screen ad is shown in your first session. After that:
+interstitial ad is shown in your first session (an optional rewarded ad you choose may be). After that:
 - a banner may appear on the title screen, the list of shifts and the results card, never
   while you are playing a shift;
 - a full-screen ad may appear when you leave the results card, after every second completed
