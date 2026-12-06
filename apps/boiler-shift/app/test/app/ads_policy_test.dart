@@ -140,7 +140,8 @@ void main() {
               200,
               scrollable: find.byType(Scrollable).last,
             );
-            await tester.pump();
+            // Let the Android overscroll stretch settle before measuring.
+            await pumpFor(tester, const Duration(seconds: 1));
             final b = tester.getRect(area);
             expect(b.height, 50, reason: screen);
             final buttons = find.byWidgetPredicate(

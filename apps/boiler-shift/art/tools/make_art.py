@@ -84,8 +84,8 @@ def build_ebba() -> list[sp.Grid]:
     save(im, {
         "image": "ebba.png", "cell": [16, 24], "facing": "right (flip horizontally for left)",
         "anchor": [8, 23], "anchor_note": "bottom-centre: feet rest on the catwalk top edge",
-        "crank_wrench_jaw": [15, 12],
-        "crank_note": "wrench head and shaft (x 11-15) are pixel-identical in all crank frames (asserted at build); gauntlets slide on the handle; align the jaw with the valve nut; only the valve tile turns",
+        "crank_wrench_jaw": list(sp.CRANK_JAW),
+        "crank_note": "Ebba stands beside the valve; the open jaw (15, 20) sits on the valve nut; wrench head and shaft (x 11-15) are pixel-identical in all crank frames (asserted at build); gauntlets slide on the handle; only the valve tile turns",
         "climb_note": "back view; play while moving on a ladder, hold the current frame when still",
         "animations": anims,
     }, "ebba")
@@ -304,7 +304,7 @@ def build_feature() -> None:
     # Ebba cranking the valve on the middle catwalk; jet fires away from her along the catwalk
     im.alpha_composite(valve, (175, 64))
     crank = to_img(sp.ebba_crank(0))
-    im.alpha_composite(crank, (175 - 15 + 3, 64 - 12 + 4 + 0))
+    im.alpha_composite(crank, (175 + 4 - sp.CRANK_JAW[0], 64 + 4 - sp.CRANK_JAW[1]))
     for i, x in enumerate(range(183, 200, 8)):
         im.alpha_composite(to_img(jets["jet_h"][i % 3]), (x, 61))
     soot = to_img(sp.soot_frames()[0])

@@ -297,12 +297,16 @@ def compose(rng: random.Random, n_gauges: int, feats: dict) -> dict | None:
     def plain(x, row):
         return g[row][x] == "=" and (x, row) not in reserved and g[row - 1][x] == "."
 
+    def clear_of_valves(x, row, reach):
+        # Keep vents and fuse boxes out of every valve's crank stance.
+        return all(o["valve"]["row"] != row or abs(x - o["valve"]["x"]) > reach for o in gauges)
+
     vents = []
     # Floor vents (upward, periodic): below a catwalk 4-5 rows up -> steam hop.
     cand = []
     for row in rows:
         for x in range(2, W - 2):
-            if not plain(x, row):
+            if not plain(x, row) or not clear_of_valves(x, row, 2):
                 continue
             up = [rr for rr in range(row - 5, row - 3) if rr > 2 and any(
                 g[rr][xx] in STANDABLE for xx in range(x - 2, x + 3))]
@@ -328,7 +332,7 @@ def compose(rng: random.Random, n_gauges: int, feats: dict) -> dict | None:
                 x, d = a, "right"
             else:
                 x, d = b, "left"
-            if not plain(x, row):
+            if not plain(x, row) or not clear_of_valves(x, row, 2):
                 continue
             reserved.add((x, row))
             vents.append({"x": x, "row": row, "dir": d, "len": rng.randint(3, 5),
@@ -381,7 +385,7 @@ def compose(rng: random.Random, n_gauges: int, feats: dict) -> dict | None:
         for _try in range(30):
             row = rng.choice(rows)
             x = rng.randint(2, W - 3)
-            if g[row][x] in STANDABLE and g[row - 2][x] == "." and all(
+            if g[row][x] in STANDABLE and g[row - 2][x] == "." and clear_of_valves(x, row, 3) and all(
                     abs(x - o["x"]) > 2 for o in fuses) and not any(
                     o["x"] <= x <= o["x"] + 1 and o["y"] <= row - 2 <= o["y"] + 1 for o in gauges):
                 fuses.append({"x": x, "row": row, "period": rng.choice([4.0, 4.5, 5.0]),
@@ -468,6 +472,7 @@ def build_all() -> list[dict]:
             if any(pair_score(room, o) >= PAIR_MAX - 0.2 for o in rooms):
                 continue
             break
+        clear_soot_starts(room)
         rooms.append(_ordered(room))
     # Overtime: 7 gauges (3 live at the start, one more every 30 s).
     seed = 77001
@@ -485,8 +490,33 @@ def build_all() -> list[dict]:
         if any(pair_score(room, o) >= PAIR_MAX - 0.2 for o in rooms):
             continue
         break
+    clear_soot_starts(room)
     rooms.append(_ordered(room))
     return rooms
+
+
+def clear_soot_starts(room: dict) -> None:
+    """No soot cloud starts within reach of a valve on its catwalk (fair start:
+    every valve can be cranked at t = 0). Deterministic, uses no randomness."""
+    for s in room["soot"]:
+        valves = [o["valve"]["x"] * 8 + 4 for o in room["gauges"]
+                  if o["valve"]["row"] - 3 <= s["row"] <= o["valve"]["row"] - 1]
+        if not valves:
+            continue
+        x0, x1 = s["x0"] * 8, s["x1"] * 8
+
+        def gap(ph: float) -> float:
+            c = x0 + (x1 - x0) * ph + 8
+            return min(abs(c - v) for v in valves)
+
+        if gap(s["phase"]) >= 28:
+            continue
+        options = [round(i / 20, 2) for i in range(21)]
+        good = [ph for ph in options if gap(ph) >= 28]
+        if good:
+            s["phase"] = min(good, key=lambda ph: abs(ph - s["phase"]))
+        else:
+            s["phase"] = max(options, key=gap)
 
 
 def _ordered(room: dict) -> dict:

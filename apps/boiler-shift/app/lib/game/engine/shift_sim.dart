@@ -344,7 +344,9 @@ class ShiftSim {
       final g = room.gauges[i];
       if (g.valveRow != row) continue;
       final cx = g.valveX * Tuning.tile + Tuning.tile / 2;
-      if ((x - cx).abs() <= Tuning.valveReach) return i;
+      // In front of the valve, or in the crank stance beside it.
+      final d = (x - cx) * (facing >= 0 ? 1 : -1);
+      if (d >= -Tuning.crankStance - 1 && d <= Tuning.valveReach) return i;
     }
     return -1;
   }
@@ -384,7 +386,12 @@ class ShiftSim {
       crankGauge = valve;
       crankT += dt;
       vx = 0;
-      x = room.gauges[valve].valveX * Tuning.tile + Tuning.tile / 2;
+      // Crank stance: beside the valve, so the open jaw sits on the nut
+      // and the turning wheel stays in view (ebba.json crank_wrench_jaw).
+      x =
+          room.gauges[valve].valveX * Tuning.tile +
+          Tuning.tile / 2 -
+          facing * Tuning.crankStance;
       _setPose(Pose.crank);
       if (crankT >= Tuning.crankSeconds - 1e-9) {
         _bleed(valve);

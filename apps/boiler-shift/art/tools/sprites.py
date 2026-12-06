@@ -179,31 +179,37 @@ def ebba_side(dy: int = 0, legs=((6, 0), (9, 0)), flare: int = 1, sway: int = 0,
     return g
 
 
-# Crank pose: the wrench is seated on the valve nut to her right and never moves. Jaw centre is
-# pixel (15, 12) of every crank frame and the head and shaft (x 11-15) are identical in all
-# four frames; the builder aligns it with the valve nut. Only her body
-# shifts (push, pull) and only the valve wheel tile turns.
-CRANK_HANDLE = [(8, 12, "R"), (9, 12, "R"), (10, 12, "R")]  # under the gauntlets
-CRANK_WRENCH = [(11, 12, "R"), (12, 12, "R"), (13, 12, "R"), (14, 11, "R"), (14, 13, "R"),
-                (15, 11, "r"), (15, 13, "r")]
+# Crank pose (revised after QA attempt 1): Ebba stands beside the valve (to its left when facing
+# right) and reaches down with both gauntlets; the wrench runs diagonally down from her hands and
+# its open jaw sits on the valve nut at knee height. Jaw centre is pixel (15, 20) of every crank
+# frame (the nut shows through the open jaw), and the shaft and head (x 11-15) are identical in
+# all four frames. The wrench is drawn after the body outline so it covers as little of the
+# valve wheel as possible; only her body shifts (push, pull) and only the valve wheel turns.
+CRANK_HANDLE = [(9, 15, "R"), (10, 16, "R")]  # under the gauntlets
+CRANK_WRENCH = [(11, 17, "R"), (12, 18, "R"), (13, 19, "R"), (13, 20, "D"), (13, 21, "R"),
+                (14, 19, "R"), (14, 21, "R"), (15, 19, "r"), (15, 21, "r")]
+CRANK_JAW = (15, 20)
 
 
 def ebba_crank(shift: int) -> Grid:
     g = Grid(16, 24)
-    leg(g, 5 + shift, 0)
-    leg(g, 8 + shift, 0)
-    coat(g, 4 + shift, 10, 19, 1, 0)
-    flask(g, 3 + shift, 15)
-    g.blit(HEAD_SIDE, 4 + shift, 3)
-    for x, y, k in CRANK_HANDLE + CRANK_WRENCH:
-        g.set(x, y, k)
-    # both forearms forward, both gauntlets on the handle
-    g.set(8 + shift, 11, "C")
-    g.set(9 + shift, 11, "C")
-    g.set(9 + shift, 12, "O")
-    g.set(10 + shift, 12, "O")
-    g.set(10 + shift, 13, "O")
+    leg(g, 3 + shift, 0)
+    leg(g, 6 + shift, 0)
+    coat(g, 2 + shift, 10, 19, 1, 0)
+    flask(g, 1 + shift, 15)
+    g.blit(HEAD_SIDE, 2 + shift, 3)
+    # both arms reach forward and down, both gauntlets on the handle
+    for y in (11, 12, 13):
+        g.set(8 + shift, y, "C")
+    g.set(9 + shift, 13, "C")
     g.outline()
+    for x, y, k in CRANK_HANDLE:
+        g.set(x, y, k)
+    g.set(8 + shift, 14, "O")
+    g.set(9 + shift, 14, "O")
+    g.set(9 + shift, 15, "O")
+    for x, y, k in CRANK_WRENCH:
+        g.set(x, y, k)
     return g
 
 

@@ -29,6 +29,11 @@ abstract final class Tuning {
   /// How far from the valve tile centre Ebba may stand and still crank.
   static const double valveReach = 5;
 
+  /// While cranking, Ebba's centre stands this far from the valve centre
+  /// (behind it, against her facing): the sprite's jaw (15, 20) then sits on
+  /// the nut and her body leaves the wheel visible.
+  static const double crankStance = 7;
+
   /// Hold Crank this long at a valve to bleed it.
   static const double crankSeconds = 0.6;
 

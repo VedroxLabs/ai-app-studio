@@ -145,9 +145,12 @@ class _ShiftSelectScreenState extends State<ShiftSelectScreen> {
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               sliver: SliverGrid(
-                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                // Tiles grow with the system text size (Android allows
+                // up to 200 %), so their three lines never overflow.
+                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                   maxCrossAxisExtent: 112,
-                  mainAxisExtent: 76,
+                  mainAxisExtent:
+                      16 + MediaQuery.textScalerOf(context).scale(64),
                   crossAxisSpacing: 8,
                   mainAxisSpacing: 8,
                 ),
@@ -177,6 +180,7 @@ class _ShiftSelectScreenState extends State<ShiftSelectScreen> {
                         child: Padding(
                           padding: const EdgeInsets.all(6),
                           child: Column(
+                            mainAxisSize: MainAxisSize.min,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(

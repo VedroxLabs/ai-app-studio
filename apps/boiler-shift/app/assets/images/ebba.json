@@ -12,9 +12,9 @@
  "anchor_note": "bottom-centre: feet rest on the catwalk top edge",
  "crank_wrench_jaw": [
   15,
-  12
+  20
  ],
- "crank_note": "wrench head and shaft (x 11-15) are pixel-identical in all crank frames (asserted at build); gauntlets slide on the handle; align the jaw with the valve nut; only the valve tile turns",
+ "crank_note": "Ebba stands beside the valve; the open jaw (15, 20) sits on the valve nut; wrench head and shaft (x 11-15) are pixel-identical in all crank frames (asserted at build); gauntlets slide on the handle; only the valve tile turns",
  "climb_note": "back view; play while moving on a ladder, hold the current frame when still",
  "animations": {
   "idle": {

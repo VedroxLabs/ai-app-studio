@@ -176,6 +176,27 @@ void main() {
     expect(sim.state, ShiftState.running);
   });
 
+  test('fair start: every valve in every room can be cranked at t = 0', () {
+    final problems = <String>[];
+    for (final room in all) {
+      for (var g = 0; g < room.gauges.length; g++) {
+        final sim = ShiftSim(room)..activeGauges = room.gauges.length;
+        final spec = room.gauges[g];
+        sim.x = spec.valveX * Tuning.tile + Tuning.tile / 2;
+        sim.y = spec.valveRow * Tuning.tile;
+        sim.pressure[g] = 50;
+        sim.controls.crank = true;
+        for (var i = 0; i < 12; i++) {
+          sim.step(Tuning.step);
+        }
+        if (sim.pose != Pose.crank) {
+          problems.add('room ${room.id} gauge $g: ${sim.pose}');
+        }
+      }
+    }
+    expect(problems, isEmpty);
+  });
+
   test('Content paths match the files', () {
     expect(Content.shiftPath(7), 'assets/levels/shift_07.json');
     expect(File(Content.overtimePath).existsSync(), isTrue);

@@ -28,3 +28,9 @@
 1. Run `checklists/qa-release.md`, including the app-ci APK build and emulator smoke test (API 24 and 34) and a profile run of shift 30 / Overtime.
 2. Play shifts 1, 11 and 30 by hand and check the controls feel and the difficulty.
 3. Write `apps/boiler-shift/gates/qa.md`.
+
+## QA attempt 1 fixes (2026-12-06)
+- Defect 1 (crank, C2 / AC 2): new crank row in `art/tools/sprites.py` (jaw on the nut at (15, 20), wheel visible). `ShiftSim` puts Ebba in a crank stance 7 px behind the valve centre (`Tuning.crankStance`), and the valve reach accepts that stance.
+- Defect 2 (2.0x text): Shift select tile height now scales with the system text size.
+- Defect 3 (FOREGROUND_SERVICE): kept, per Orchestrator. audioplayers_android and flame_audio declare no permissions. The release list is the standard ads SDK set (as for meterless), to be confirmed by the app-ci release-manifest job.
+- QA's `test/qa/` tests pass and are committed. Also new: a content test that every valve in every room can be cranked at t = 0. The generator now keeps floor/wall vents and fuse boxes out of valve stances and starts soot clouds away from valves, so rooms 11-30 and Overtime changed. All room rules still pass (worst mirror 0.39, worst pair 0.33).
