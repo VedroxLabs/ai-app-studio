@@ -23,9 +23,29 @@ Author: market-analyst · Date: 2026-12-05 · Status: pre-design research (befor
 ## Object: the ticket
 A pink-and-cream admission ticket with a stub. It is never given a face. The only text printed on it is a fictional act and time.
 - Close references: the paper planes in Chase the Wind (malina19.itch.io/chase-the-wind) and RibbonChase (rawg.io/games/ribbonchase). In both the player controls the paper. Ours is uncontrollable.
-- **Open item:** the band name "The Low Tides" is a placeholder. Legal-screen must check it against real band names (a band may already use it) and replace it if one exists.
+- **Resolved 2026-12-06:** the placeholder "The Low Tides" was replaced by "Quillfen" (see "Band rename" below; live web search still open).
 
 Name check: searching for "Tove Rundle" with game or character terms found no fictional or game character (2026-12-05). The title "Gust Chase" was dropped because of the 1983 Gust Buster (en.wikipedia.org/wiki/Gust_Buster). "Flyaway Ticket" found only the 2014 arcade redemption game "Flying Tickets" (nextquest.dev/games/flying-tickets), which is a different name and genre.
+
+## Band rename: "The Low Tides" → "Quillfen" (product-spec, 2026-12-06)
+Required by uniqueness-precheck condition 1 (Lowtide is an active Melbourne band; Low Tide Trio and Low Tide String Band also exist). The ticket reads "QUILLFEN · 9 PM". No venue is named.
+
+**Why "Quillfen":** an invented compound (quill + fen), not a common phrase, with no "Tide"/"Tides", as the precheck prefers.
+
+**Rejected candidates**
+| Name | Reason |
+|---|---|
+| The Night Tides / Riptide variants | Contain "Tide" (banned by condition 1). |
+| The Dusk Lanterns, Paper Moon, Velvet Static | Common phrases; real bands or songs likely. |
+| Marrowlark | Kept as the fallback. |
+
+**Checks done (2026-12-06)**
+- **Repo check.** `grep -ri "quillfen\|marrowlark"` over the repository found no other use.
+- **Own knowledge.** product-spec knows of no band, artist, label or fictional act called Quillfen or Marrowlark.
+- **Not done: the live web search.** The searches `"Quillfen" band` and `"Quillfen" music` were **not run**, because this product-spec session had no web-search tool. This is an open item: uniqueness-auditor or legal-screen must run them and record the result here **before any ticket art or store text is final**. Any active band, artist or label hit switches to the fallback, Marrowlark, which needs the same two searches. Only the ticket sprite text and strings change.
+
+## Move redesign: lamp-post swing-up → post vault (product-spec, 2026-12-06)
+Required by uniqueness-precheck condition 2 (one-arm swing around a lamp post in weather = *Singin' in the Rain*). New move: **post vault**, a two-hand vault from a bollard or crate stack up to the awning or roof lane. Lamp posts are scenery only. No rain, umbrella or dance pose anywhere, and the vault is never a hero pose on the icon, feature graphic or screenshots.
 
 ## Rules for asset-art
 1. No cap, hoodie, headphones, skates, red accents or blue-with-red pairing on the hero.

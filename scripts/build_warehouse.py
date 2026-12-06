@@ -201,7 +201,7 @@ def write_catalog(catalog: dict, out: Path) -> None:
             (out / rel).parent.mkdir(parents=True, exist_ok=True)
             from PIL import Image
             im = Image.open(png).convert("RGB")
-            im.thumbnail((360, 720), Image.LANCZOS)
+            im.thumbnail((720, 360) if im.width > im.height else (360, 720), Image.LANCZOS)
             im.save(out / rel, "WEBP", quality=80)
             caption = re.sub(r"^\d+[-_]", "", png.stem).replace("-", " ").replace("_", " ")
             e["shots"].append({"src": rel, "caption": caption[:1].upper() + caption[1:]})

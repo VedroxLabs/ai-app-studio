@@ -1,0 +1,99 @@
+{
+ "image": "hazards.png",
+ "frames": {
+  "jet_h": [
+   [
+    0,
+    0,
+    8,
+    8
+   ],
+   [
+    8,
+    0,
+    8,
+    8
+   ],
+   [
+    16,
+    0,
+    8,
+    8
+   ]
+  ],
+  "jet_v": [
+   [
+    24,
+    0,
+    8,
+    8
+   ],
+   [
+    32,
+    0,
+    8,
+    8
+   ],
+   [
+    40,
+    0,
+    8,
+    8
+   ]
+  ],
+  "spark": [
+   [
+    48,
+    0,
+    8,
+    8
+   ],
+   [
+    56,
+    0,
+    8,
+    8
+   ],
+   [
+    64,
+    0,
+    8,
+    8
+   ]
+  ],
+  "puff": [
+   [
+    72,
+    0,
+    8,
+    8
+   ],
+   [
+    80,
+    0,
+    8,
+    8
+   ]
+  ],
+  "soot": [
+   [
+    0,
+    8,
+    16,
+    8
+   ],
+   [
+    16,
+    8,
+    16,
+    8
+   ]
+  ]
+ },
+ "notes": {
+  "jet_h": "horizontal jet segment, tile it along the catwalk; flip for leftward",
+  "jet_v": "upward jet segment from floor vents (steam hop)",
+  "soot": "drifts horizontally on a fixed lane",
+  "all": "faceless by design; no hazard ever moves downward"
+ }
+}

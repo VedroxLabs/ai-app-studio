@@ -199,6 +199,33 @@
       ],
       "audience": "Adults learning or practising exposure, especially film shooters.",
       "ads": "No ads in the first session or during a roll; banners on Home, roll list and Field notes; optional videos only when you ask for a hint."
+    },
+    {
+      "slug": "boiler-shift",
+      "name": "Boiler Shift",
+      "tagline": "Retro Arcade",
+      "kind": "Game",
+      "niche": "Retro arcade",
+      "orientation": "landscape",
+      "pitch": "Run, climb, crank: bleed the gauges before they burst in a retro pixel arcade.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name and hero name, and a privacy section.",
+      "founder": [
+        "F-34",
+        "F-35",
+        "F-36"
+      ],
+      "about": "A single-screen pixel arcade game in an old boiler house at night. As night engineer Ebba Fenwick you run the catwalks, climb ladders and crank valves before any pressure gauge bursts, and every valve you open sends steam that changes your route.",
+      "features": [
+        "30 hand-built shifts of 90 to 150 seconds, with 3 to 7 gauges climbing at once",
+        "Each bleed fires a steam jet that blocks the catwalk; floor vents give a steam hop three tiles higher",
+        "Stars for low peak pressure; later shifts add conveyors, soot clouds and a sparking fuse box",
+        "Overtime after shift 10: one endless room that adds a gauge every 30 seconds",
+        "16-colour pixel art, optional CRT scanlines and an original chiptune soundtrack",
+        "No enemies and no shop; plays offline in landscape"
+      ],
+      "audience": "Adults and teens 16+ who like short, skill-based retro arcade games.",
+      "ads": "No banners or full-screen ads in the first session and never during a shift; optional videos for a spare gauge or a shift preview."
     }
   ]
 }

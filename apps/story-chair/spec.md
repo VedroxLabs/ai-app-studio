@@ -1,4 +1,4 @@
-# Spec: Baithak Voice (`story-chair`)
+# Spec: Roz Ek Sawal (`story-chair`)
 
 Author: product-spec · Builder: flutter-builder · Date: 2026-12-06 · Tier: simple
 Concept: `concept.md` (working name Story Chair) · Pre-check: `gates/uniqueness-precheck.md` (PASS, conditions **[U1–U6]**) ·

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ (API 31+). compliance-prebuild SC-7:
+     recordings, picture cards and the export cache never go to cloud backup;
+     a user-started device-to-device transfer may carry them. Settings and
+     question-deck state (shared prefs) may back up. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="recordings/" />
+        <exclude domain="file" path="cards/" />
+        <exclude domain="root" path="cache/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="." />
+        <include domain="sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>

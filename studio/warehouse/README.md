@@ -20,7 +20,8 @@ Phone-only features (notifications, sharing in from other apps) do nothing in th
   (`warehouse` | `testing` | `building` | `shipped-ready` | `live`), detail (one line), founder
   (open `F-` ids from `studio/FOUNDER-INPUTS.md`; closed ones drop off automatically), and the
   brief details shown beside the running app: `about` (2 sentences), `features` (4-6 bullets),
-  `audience`, `ads` (where ads appear in the real app). Write them from the store listing and
+  `audience`, `ads` (where ads appear in the real app), and `"orientation": "landscape"` for
+  landscape-only games (the preview then runs at 780x360 scaled into a wide frame). Write them from the store listing and
   spec; every claim must match shipped behaviour. Store screenshots in
   `apps/<slug>/store/screenshots/*.png` are added automatically (as `shots/<slug>/*.webp`).
 - `index.html`: the catalog page (reads `catalog.json`).

@@ -7,7 +7,7 @@ finished apps are stored in the warehouse (`studio/registry/board.md`) until the
 How to answer: reply in the project chat with the item IDs, for example "F-3 approved, F-7 nothing
 found", or tick the box here. Details for each item live in the linked file.
 
-Last updated: 2026-12-06
+Last updated: 2026-12-06 (F-32 to F-38 added)
 
 ## Open
 
@@ -22,6 +22,8 @@ About 5 minutes per name in a browser. "Nothing found" is enough of an answer. D
 - [ ] **F-24** Soup Count (renamed from Mix Ledger): USPTO + WIPO + TMview for "soup count", and open the SOUP marks listed in H1-15 (H1-15)
 - [ ] **F-26** Needle Hour (`pinhole-bench`): USPTO + WIPO + TMview for "needle hour", and open the NEEDLE marks listed in H1-17 (H1-17)
 - [ ] **F-29** Meterless: USPTO + WIPO + TMview for "meterless" (H1-19)
+- [ ] **F-32** Ghar Register: USPTO + WIPO + TMview + IP India for "ghar register" / "घर रजिस्टर", and open the GHAR marks listed in H1-21 (H1-21)
+- [ ] **F-34** Boiler Shift: USPTO + WIPO + TMview for "boiler shift" and the hero name "Ebba Fenwick", and open the FENWICK marks listed in H1-25 (H1-25)
 
 ### Name and privacy approvals (one word each)
 - [ ] **F-6** Accept "Round Repeat" or order a rename (H1-10). Agent view: low risk.
@@ -34,6 +36,11 @@ About 5 minutes per name in a browser. "Nothing found" is enough of an answer. D
 - [ ] **F-28** Approve the US-state privacy section of Needle Hour (`pinhole-bench`) (H2-7). Identical to the one you approved.
 - [ ] **F-30** Accept "Meterless" or order a rename (H1-20). Agent view: low risk.
 - [ ] **F-31** Approve the US-state privacy section of Meterless (H2-8). Identical to the one you approved.
+- [ ] **F-33** Accept "Ghar Register" or order a rename (H1-22). Agent view: low risk.
+- [ ] **F-35** Accept "Boiler Shift" and the hero name "Ebba Fenwick", or order a rename (H1-26). Agent view: low risk.
+- [ ] **F-36** Approve the US-state privacy sections of Ghar Register (H2-9) and Boiler Shift (H2-13). Identical to the one you approved.
+- [ ] **F-37** Baithak Voice (being renamed, see board): approve its US-state section and confirm the sentence "does not collect or use sensitive personal information" still fits an app that records voice on the phone only (H2-11).
+- [ ] **F-38** Have a fluent Hindi reader check the Hindi privacy policies of Ghar Register and the senior voice app; one check covers both (H2-10, H2-12).
 
 ### Needed before the first upload (not needed to keep building)
 - [ ] **F-10** Create the Google Play Console developer account ($25 one-time; this is spend, so it is yours to decide).
