@@ -13,6 +13,7 @@ import '../../game/meterless_game.dart';
 import '../../theme/mt_palette.dart';
 import '../ads/ad_breaks.dart';
 import '../ads/ad_loading_overlay.dart';
+import '../ads/rewarded_offer.dart';
 import '../common/widgets.dart';
 import 'dial.dart';
 import '../sheet/contact_sheet_screen.dart';
@@ -125,7 +126,13 @@ class _ShootScreenState extends State<ShootScreen> {
   }
 
   Future<void> _spot() async {
-    if (_adLoading.value || !session.canSpot) return;
+    if (_adLoading.value || !session.canSpot || _card) return;
+    final watch = await showRewardedOffer(
+      context,
+      title: Strings.spotMeter,
+      body: Strings.spotOffer(session.spotLeft),
+    );
+    if (!watch || !mounted || _adLoading.value || !session.canSpot) return;
     _adLoading.value = true;
     RewardedResult result;
     try {

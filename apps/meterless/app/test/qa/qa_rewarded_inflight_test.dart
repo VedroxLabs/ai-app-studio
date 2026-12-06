@@ -30,7 +30,7 @@ void main() {
       ShootScreen(ctx: ctx, roll: content.roll(7)),
     );
     await pumpFor(tester, ShootScreen.filmCardTime);
-    await tapAndWait(tester, find.byKey(const Key('spot-meter')));
+    await tapRewarded(tester, find.byKey(const Key('spot-meter')));
     await tester.tap(find.byKey(const Key('spot-meter')), warnIfMissed: false);
     await pumpFor(tester, const Duration(milliseconds: 300));
     expect(ads.rewardedRequests, 1);
@@ -52,7 +52,7 @@ void main() {
     final s = finishedSession(content.roll(1), perfect: true);
     await pumpSheet(tester, ctx, s);
     await tapAndWait(tester, find.byKey(const Key('reshoot')));
-    await tapAndWait(tester, find.byKey(const Key('frame-0')));
+    await tapRewarded(tester, find.byKey(const Key('frame-0')));
     expect(ads.isRewardedLoadPending, isTrue);
     // Home is covered by the overlay.
     await tester.tap(find.byKey(const Key('sheet-home')), warnIfMissed: false);
@@ -81,7 +81,7 @@ void main() {
     final s = finishedSession(content.roll(1), perfect: true);
     await pumpSheet(tester, ctx, s);
     await tapAndWait(tester, find.byKey(const Key('reshoot')));
-    await tapAndWait(tester, find.byKey(const Key('frame-1')));
+    await tapRewarded(tester, find.byKey(const Key('frame-1')));
     await tester.binding.handlePopRoute();
     await pumpFor(tester, const Duration(seconds: 1));
     ads.completeRewardedLoad();
@@ -101,7 +101,7 @@ void main() {
     final s = finishedSession(content.roll(1), perfect: true);
     await pumpSheet(tester, ctx, s);
     await tapAndWait(tester, find.byKey(const Key('reshoot')));
-    await tapAndWait(tester, find.byKey(const Key('frame-0')));
+    await tapRewarded(tester, find.byKey(const Key('frame-0')));
     // The overlay covers the other frames.
     await tester.tap(find.byKey(const Key('frame-2')), warnIfMissed: false);
     await pumpFor(tester, const Duration(milliseconds: 500));

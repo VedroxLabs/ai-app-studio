@@ -33,7 +33,7 @@ void main() {
     await startRoll(tester, ctx, 7);
     final frames = content.framesFor(content.roll(7));
     expect(find.byKey(const Key('spot-reading')), findsNothing);
-    await tapAndWait(tester, find.byKey(const Key('spot-meter')));
+    await tapRewarded(tester, find.byKey(const Key('spot-meter')));
     expect(ads.rewardedRequests, 1);
     expect(
       find.text(
@@ -48,7 +48,7 @@ void main() {
       findsNothing,
       reason: 'per frame',
     );
-    await tapAndWait(tester, find.byKey(const Key('spot-meter')));
+    await tapRewarded(tester, find.byKey(const Key('spot-meter')));
     expect(ads.rewardedRequests, 2);
     await tapAndWait(tester, find.byKey(const Key('shutter-button')));
     expect(find.text('0 left this roll'), findsOneWidget);
@@ -68,7 +68,7 @@ void main() {
     ads.rewardedResult = RewardedResult.unavailable;
     final ctx = await makeCtx(ads: ads);
     await startRoll(tester, ctx, 7);
-    await tapAndWait(tester, find.byKey(const Key('spot-meter')));
+    await tapRewarded(tester, find.byKey(const Key('spot-meter')));
     expect(find.text('No ad right now. Nothing was used.'), findsOneWidget);
     expect(find.byKey(const Key('spot-reading')), findsNothing);
     expect(find.text('2 left this roll'), findsOneWidget);
@@ -79,7 +79,7 @@ void main() {
     ads.rewardedResult = RewardedResult.notRewarded;
     final ctx = await makeCtx(ads: ads);
     await startRoll(tester, ctx, 7);
-    await tapAndWait(tester, find.byKey(const Key('spot-meter')));
+    await tapRewarded(tester, find.byKey(const Key('spot-meter')));
     expect(find.byKey(const Key('spot-reading')), findsNothing);
     expect(find.text('2 left this roll'), findsOneWidget);
   });
@@ -104,7 +104,7 @@ void main() {
     await tapAndWait(tester, find.byKey(const Key('reshoot')));
     expect(find.text('Tap the frame to re-shoot.'), findsOneWidget);
     expect(ads.rewardedRequests, 0, reason: 'no ad until a frame is picked');
-    await tapAndWait(
+    await tapRewarded(
       tester,
       find.byKey(const Key('frame-2')),
       const Duration(seconds: 1),
@@ -152,7 +152,7 @@ void main() {
     final s = finishedSession(content.roll(1));
     await pumpSheet(tester, ctx, s);
     await tapAndWait(tester, find.byKey(const Key('reshoot')));
-    await tapAndWait(tester, find.byKey(const Key('frame-0')));
+    await tapRewarded(tester, find.byKey(const Key('frame-0')));
     expect(find.text('No ad right now. Nothing was used.'), findsOneWidget);
     expect(s.reshootUsed, 0);
     expect(find.byKey(const Key('reshot-0')), findsNothing);

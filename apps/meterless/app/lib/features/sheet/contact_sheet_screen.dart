@@ -13,6 +13,7 @@ import '../../game/render/scene_painter.dart';
 import '../../theme/mt_palette.dart';
 import '../ads/ad_breaks.dart';
 import '../ads/ad_loading_overlay.dart';
+import '../ads/rewarded_offer.dart';
 import '../common/widgets.dart';
 import '../shoot/shoot_screen.dart';
 
@@ -126,10 +127,14 @@ class _ContactSheetScreenState extends State<ContactSheetScreen>
 
   Future<void> _reshoot(int i) async {
     if (_busy || !session.canReshoot) return;
-    setState(() {
-      _busy = true;
-      _picking = false;
-    });
+    setState(() => _picking = false);
+    final watch = await showRewardedOffer(
+      context,
+      title: Strings.reshoot,
+      body: Strings.reshootOffer(i + 1),
+    );
+    if (!watch || !mounted || _busy || !session.canReshoot) return;
+    setState(() => _busy = true);
     var granted = false;
     final result = await requestRewarded(
       ctx.services.ads,

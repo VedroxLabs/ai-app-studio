@@ -158,3 +158,15 @@ Future<void> pumpOverHome(
   await pumpHome(tester, ctx);
   await push(tester, screen);
 }
+
+/// Taps [finder]; if that opens the rewarded offer sheet, chooses
+/// "Watch ad" (explicit opt-in) and pumps [after].
+Future<void> tapRewarded(
+  WidgetTester tester,
+  Finder finder, [
+  Duration after = const Duration(milliseconds: 500),
+]) async {
+  await tapAndWait(tester, finder);
+  final watch = find.byKey(const Key('watch-ad'));
+  if (watch.evaluate().isNotEmpty) await tapAndWait(tester, watch, after);
+}

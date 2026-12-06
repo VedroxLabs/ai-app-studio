@@ -34,6 +34,15 @@ abstract final class Strings {
       'Spot meter: EV $ev at ISO 100, before light direction';
   static const noAd = 'No ad right now. Nothing was used.';
   static const loadingAd = 'Loading ad…';
+  static const watchAd = 'Watch ad';
+  static const notNow = 'Not now';
+  static String spotOffer(int left) =>
+      'Watch a short ad to see a spot reading for this frame: the scene\'s '
+      'base EV at ISO 100, before light direction. No setting is suggested. '
+      '$left left this roll.';
+  static String reshootOffer(int frame) =>
+      'Watch a short ad to shoot frame $frame again. One re-shoot per roll; '
+      'the new frame is tagged re-shot and replaces the old one.';
   static const wider = 'Wider aperture';
   static const smaller = 'Smaller aperture';
   static const slower = 'Slower shutter';

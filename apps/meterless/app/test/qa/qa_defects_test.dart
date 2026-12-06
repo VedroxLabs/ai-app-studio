@@ -40,7 +40,7 @@ void main() {
     (tester) async {
       final ads = await heldAds();
       await startR7(tester, ads);
-      await tapAndWait(tester, find.byKey(const Key('spot-meter')));
+      await tapRewarded(tester, find.byKey(const Key('spot-meter')));
       expect(ads.isRewardedLoadPending, isTrue);
       expect(find.byKey(const Key('ad-loading')), findsOneWidget);
       expect(find.text('Loading ad…'), findsOneWidget);
@@ -75,7 +75,7 @@ void main() {
   ) async {
     final ads = await heldAds();
     await startR7(tester, ads);
-    await tapAndWait(tester, find.byKey(const Key('spot-meter')));
+    await tapRewarded(tester, find.byKey(const Key('spot-meter')));
     await tapAndWait(tester, find.byKey(const Key('cancel-ad')));
     expect(find.byKey(const Key('ad-loading')), findsNothing);
     ads.completeRewardedLoad();
@@ -93,7 +93,7 @@ void main() {
   ) async {
     final ads = await heldAds();
     await startR7(tester, ads);
-    await tapAndWait(tester, find.byKey(const Key('spot-meter')));
+    await tapRewarded(tester, find.byKey(const Key('spot-meter')));
     await tester.binding.handlePopRoute();
     await pumpFor(tester, const Duration(milliseconds: 500));
     expect(find.byType(ShootScreen), findsOneWidget);
@@ -111,7 +111,7 @@ void main() {
     final ctx = await makeCtx(ads: ads);
     await pumpSheet(tester, ctx, finishedSession(content.roll(1)));
     await tapAndWait(tester, find.byKey(const Key('reshoot')));
-    await tapAndWait(tester, find.byKey(const Key('frame-0')));
+    await tapRewarded(tester, find.byKey(const Key('frame-0')));
     expect(find.byKey(const Key('ad-loading')), findsOneWidget);
     ads.completeRewardedLoad();
     await pumpFor(tester, const Duration(seconds: 1));
