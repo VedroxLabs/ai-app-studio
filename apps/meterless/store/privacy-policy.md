@@ -65,8 +65,9 @@ full-screen ad is shown in your first session. After that:
 
 At any time you may choose to watch a rewarded video ad for one of two optional hints: a
 **Spot meter** reading on the frame you are shooting (up to 2 per roll), or a **Re-shoot** of
-one frame on the contact sheet (once per roll, not on the daily roll). These play only when
-you tap the button. If no ad is available, nothing is used. The shooting screen, the contact
+one frame on the contact sheet (once per roll, not on the daily roll). Before any such ad
+loads, the App shows what you would get, with **Watch ad** and **Not now**; an ad plays only
+if you choose Watch ad. If no ad is available, nothing is used. The shooting screen, the contact
 sheet and Settings show no banner. The App has no in-app purchases and no virtual currency.
 
 To serve and measure ads and to prevent fraud, Google's SDK collects the following from your

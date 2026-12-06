@@ -291,6 +291,11 @@ void main() {
     await _shootAt(tester, ctx, content.roll(19), [0, 1], 2);
     await tester.tap(find.byKey(const Key('spot-meter')));
     await pumpFor(tester, const Duration(milliseconds: 800));
+    // Since 9b6eb3e the reward is disclosed first; choose "Watch ad".
+    expect(find.byKey(const Key('rewarded-offer')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('watch-ad')));
+    await pumpFor(tester, const Duration(milliseconds: 800));
+    expect(find.byKey(const Key('rewarded-offer')), findsNothing);
     expect(find.byKey(const Key('spot-reading')), findsOneWidget);
     await _shot(tester, '06-spot-meter');
   });

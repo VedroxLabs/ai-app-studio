@@ -17,7 +17,9 @@ Basis:
   9.2.0 is in `pubspec.lock`). Meterless uses three ad formats from that SDK: banner (Home after
   the first session, Rolls, Field notes), interstitial (leaving the Contact sheet, ≥ 90 s
   apart, never during a roll, never in the first session) and **rewarded** (opt-in Spot meter,
-  ≤ 2 per roll, and Re-shoot, ≤ 1 per roll, not on daily rolls). The rewarded format adds no
+  ≤ 2 per roll, and Re-shoot, ≤ 1 per roll, not on daily rolls). Since 9b6eb3e each rewarded ad is preceded by an offer
+  sheet ("Watch a short ad to …", Watch ad / Not now); no ad is requested unless the player
+  chooses Watch ad. The rewarded format adds no
   data type of its own: the reward callback runs on the device and only changes the current
   roll in memory. Nothing about the reward is sent by our code.
 - **Audio:** `audioplayers` 6.8.1 (`audioplayers_android` 5.3.0) plays three bundled WAV files

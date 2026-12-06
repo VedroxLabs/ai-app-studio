@@ -32,7 +32,7 @@ description uses no other British/US variant words, so one text serves en-GB and
 
 ## Full description (≤ 4000 chars)
 
-Character count: 3,352 of 4,000.
+Character count: 3,449 of 4,000.
 
 ```
 Meterless is a casual game about reading light by eye. Each run is a roll of film. You look at a drawn scene, judge how bright it is, set the aperture and shutter yourself, and press the shutter. Apart from one tip on the opening frame of the test strip, nothing on screen tells you the answer. When the roll is finished, it develops into a contact sheet and shows you how close you were.
@@ -61,7 +61,7 @@ Daily roll and free play
 After roll 5, a daily roll of 12 frames opens. It is built from the date, so everyone who plays on the same day gets the same frames, even offline. After roll 10, free play deals 12 mixed frames with any film and any camera.
 
 Optional hints
-On any frame you can ask for a spot reading: watch an optional video ad to see the scene's base light value at ISO 100, before light direction. Up to 2 per roll. On the contact sheet you can watch one optional video to re-shoot a single frame (not on the daily roll). If no ad is available, nothing is used. There are no coins and nothing to buy.
+On any frame you can ask for a spot reading: watch an optional video ad to see the scene's base light value at ISO 100, before light direction. Up to 2 per roll. On the contact sheet you can watch one optional video to re-shoot a single frame (not on the daily roll). Before any ad loads, a sheet says what you get, with Watch ad or Not now; Not now costs nothing. If no ad is available, nothing is used. There are no coins and nothing to buy.
 
 Good to know
 • Meterless is a game. It gives no settings for a real camera and does not use your camera.
@@ -98,7 +98,9 @@ Copy notes (for the uniqueness, compliance and legal gates):
   - Spot meter ≤ 2 per roll, base EV100 at ISO 100 before light direction
     (`Strings.spotReading`), Re-shoot ≤ 1 per roll, not on daily rolls, unavailable → nothing
     used (`Strings.noAd`), no currency: AC7, `rewarded_test`, `qa_defects_test`,
-    `qa_ad_overlay_test`; screenshot 06;
+    `qa_ad_overlay_test`; screenshot 06. Since 9b6eb3e (compliance fix) every rewarded ad is
+    preceded by an offer sheet ("Watch a short ad to …", Watch ad / Not now; Not now or back
+    spends nothing and requests no ad): `rewarded_offer.dart`, `rewarded_offer_test`;
   - "gives no settings for a real camera and does not use your camera": B1, AC1, release
     manifest has no CAMERA (QA);
   - sound and haptics toggles: settings screen; offline play and local progress:
@@ -129,7 +131,7 @@ Copy notes (for the uniqueness, compliance and legal gates):
 Screening with `scripts/similarity_check.py`'s `features()` + `cosine()` and `name_ratio()`
 (short + full description of each listing.md; concept.md for apps without a listing; full title
 "Meterless: Exposure by Eye" for name ratios). Thresholds: 0.30 own portfolio, 0.40 store,
-name 0.85 (measured 2026-12-06, title 26, short 78, full 3,352 chars).
+name 0.85 (measured 2026-12-06, title 26, short 78, full 3,449 chars).
 
 | Compared with | Text cosine | Name ratio |
 |---|---|---|
@@ -200,7 +202,8 @@ Research (2026-12-06, free sources only, no logins):
      windows and a lamp, dials f/1.4 · 1/640.
   6. `06-spot-meter.png`: Roll 19 "Gold hour", frame 3 / 12, B&W 400, golden-hour street,
      reading "Spot meter: EV 12 at ISO 100, before light direction", "1 left this roll"
-     (button disabled: one per frame).
+     (button disabled: one per frame). Reached through the offer sheet (Watch ad), which
+     has closed before the capture.
   7. `07-rolls.png`: Rolls list at Chapter 2 "Hard light" (rolls 11–20 with film, camera,
      frames and stars) and the Chapter 3 header.
   8. `08-field-notes.png`: Field notes: Film latitude, Hazy sun, Bright overcast, Equivalent
@@ -214,7 +217,8 @@ Research (2026-12-06, free sources only, no logins):
   `SharedPreferences` (as if from earlier sessions), builds sessions with the engine (dials
   chosen per frame for a given error) and pushes the real screens over Home with fake,
   never-initialised ad services (no ad slot appears). Shot 06 alone initialises the fake ads
-  service so the opt-in rewarded request grants at once; the shot shows only the game's own
+  service, taps Spot meter and then Watch ad on the offer sheet, so the opt-in rewarded request
+  grants at once; the shot shows only the game's own
   result line. It runs with `flutter run` on the headless flutter-tester device so real Roboto
   glyphs render. The SDK's Roboto lacks "⅓", "⅔", "✓", "★" and "☆" (a phone draws them from
   its fallback fonts), so `test_store/make_store_fonts.py` (needs fontTools) writes Roboto
