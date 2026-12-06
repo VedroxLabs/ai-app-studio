@@ -7,6 +7,9 @@ Claude Code agents. You, the Founder, decide only the one-way doors in §6.4 of 
 > Status: **Phase 0 pilot (setup).** There are no developer accounts or legal entity yet, and
 > the budget is **$0**. Nothing in this repo spends money or publishes anything on its own.
 
+**Want to run an app?** See [docs/run-on-android.md](docs/run-on-android.md). Open
+`apps/<app-name>/app` in Android Studio, not the repo root.
+
 ## How it works
 
 ```
