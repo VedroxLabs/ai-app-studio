@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baithak Voice (slug story-chair) art generator. Original work, studio (asset-art), 2026-12-06.
+"""Roz Ek Sawal (slug story-chair; formerly Baithak Voice) art generator. Original work, studio (asset-art), 2026-12-06.
 
 All geometry is written by hand in this file (SVG paths), rendered with cairosvg + Pillow.
 Raster text uses the bundled Noto Sans and Noto Sans Devanagari (OFL), shaped by Pillow + libraqm.
@@ -9,7 +9,7 @@ Outputs (relative to apps/story-chair/):
   art/android/app/src/main/res/mipmap-*/ic_launcher*.png + mipmap-anydpi-v26/ic_launcher.xml
   art/assets/glyphs/<name>.svg and {,2.0x/,3.0x/}<name>.png (alpha masks, shown WITH text labels)
   art/design/story-card.png, art/design/screenshot-direction.png (references, not bundled)
-  store/icon-512.png, store/feature-graphic.png
+  store/icon-512.png, art/design/feature-graphic-draft.png (draft; shipped graphic comes from compose_store.py)
 
 usage: python3 apps/story-chair/art/tools/make_art.py
 """
@@ -209,7 +209,7 @@ def story_card() -> None:
     mtext(d, (130, H - 110), "— Kamla  ·  6 Dec 2026", 40, IVORY, bold=True)
     mtext(d, (W - 130, H - 102), "", 30, IVORY)
     f = font("NotoSans-Regular.ttf", 30)
-    d.text((W - 110, H - 75), "Baithak Voice", font=f, fill=SAND, anchor="rm")
+    d.text((W - 110, H - 75), "Roz Ek Sawal", font=f, fill=SAND, anchor="rm")
     (ART / "design").mkdir(parents=True, exist_ok=True)
     img.convert("RGB").save(ART / "design/story-card.png")
 
@@ -245,12 +245,13 @@ def feature_graphic() -> None:
     waves = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="34 6 40 28" width="40" height="28">{WAVES}</svg>'
     img.alpha_composite(svg_png(waves, 160, 112), (140, 14))
     d = ImageDraw.Draw(img)
-    mtext(d, (500, 92), "बैठक वॉइस", 84, MAROON, bold=True)
-    mtext(d, (504, 222), "Baithak Voice", 56, MAROON, bold=True)
-    mtext(d, (506, 318), "रोज़ एक सवाल · अपनी आवाज़ में", 36, BROWN)
+    mtext(d, (500, 92), "रोज़ एक सवाल", 84, MAROON, bold=True)
+    mtext(d, (504, 222), "Roz Ek Sawal", 56, MAROON, bold=True)
+    mtext(d, (506, 318), "हर दिन एक सवाल · अपनी आवाज़ में", 36, BROWN)
     mtext(d, (506, 372), "A question a day, in your own voice", 29, BROWN)
     wave_bars(d, 506, 450, 440, 50, MARIGOLD)
-    img.convert("RGB").save(STORE / "feature-graphic.png")
+    # The shipped feature graphic is drawn by app/test_store/compose_store.py; this draft stays in art/design.
+    img.convert("RGB").save(ART / "design/feature-graphic-draft.png")
 
 
 def screenshot_direction() -> None:

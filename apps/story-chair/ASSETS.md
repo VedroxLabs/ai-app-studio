@@ -1,4 +1,4 @@
-# Assets & dependencies: Baithak Voice (`story-chair`)
+# Assets & dependencies: Roz Ek Sawal (`story-chair`, formerly Baithak Voice)
 
 Owner: asset-art (assets), builders (dependencies). The legal-screen gate rejects the app if any
 file under `app/assets/` is missing from this table.
@@ -23,7 +23,7 @@ file under `app/assets/` is missing from this table.
 - Senior glyphs: 8 bold, filled-or-thick glyphs (speak, stop, play, send, listen, another, saved, shelf), always paired with a text label.
 
 ## Feature graphic and screenshot direction (for growth-publisher)
-`store/feature-graphic.png` was redrawn by growth-publisher on 2026-12-06 (centred-arch layout; see store/listing.md "Graphics"; the asset-art draft below mirrored Ghar Register's art-left/text-right bilingual layout). Asset-art draft: maroon left panel with an original, dignified silhouette of an older woman (grey bun, round spectacles, shawl, walking stick at the chair arm) seated in the marigold wingback under the voice bars; ivory right panel with "बैठक वॉइस" / "Baithak Voice", "रोज़ एक सवाल · अपनी आवाज़ में" and "A question a day, in your own voice". Screenshots: real app screens in a frame like `art/design/screenshot-direction.png` (maroon caption band "Speak. Stop. Send." / "बोलें · रोकें · भेजें", the same storyteller silhouette at a corner). The storyteller is always an older adult; grandchildren appear only as names of listeners, never as figures. No bedtime, kids, AI, therapy or memory-care wording (AC 13). Hindi copy needs the fluent review.
+`store/feature-graphic.png` was redrawn by growth-publisher on 2026-12-06 (centred-arch layout, renamed to Roz Ek Sawal in 280473c; see store/listing.md "Graphics"; the asset-art draft below mirrored Ghar Register's art-left/text-right bilingual layout). Asset-art draft: maroon left panel with an original, dignified silhouette of an older woman (grey bun, round spectacles, shawl, walking stick at the chair arm) seated in the marigold wingback under the voice bars; ivory right panel with the app name (now "रोज़ एक सवाल" / "Roz Ek Sawal"), "हर दिन एक सवाल · अपनी आवाज़ में" and "A question a day, in your own voice". Screenshots: real app screens in a frame like `art/design/screenshot-direction.png` (maroon caption band "Speak. Stop. Send." / "बोलें · रोकें · भेजें", the same storyteller silhouette at a corner). The storyteller is always an older adult; grandchildren appear only as names of listeners, never as figures. No bedtime, kids, AI, therapy or memory-care wording (AC 13). Hindi copy needs the fluent review.
 
 ## Assets
 | File (under app/) | Type | Source | Licence | URL / tool | Author | Credit needed? |
@@ -85,6 +85,6 @@ file under `app/assets/` is missing from this table.
 | path_provider | ^2.1.6 | BSD-3-Clause | App-private support and cache directories. |
 | shared_preferences | ^2.5.6 | BSD-3-Clause | Local settings and question queue. |
 
-Runtime permissions use no plugin either: `MainActivity.kt` (`baithak_voice/permissions` channel: status, request, open app settings). permission_handler was dropped because permission_handler_android 14.x needs compileSdk 37 (app-ci run 47615394984).
+Runtime permissions use no plugin either: `MainActivity.kt` (`roz_ek_sawal/permissions` channel: status, request, open app settings). permission_handler was dropped because permission_handler_android 14.x needs compileSdk 37 (app-ci run 47615394984).
 
 Notifications use no plugin: `MainActivity.kt` / `ReminderScheduler.kt` (AlarmManager `setInexactRepeating`, boot receiver). flutter_local_notifications was not used because it merges `VIBRATE`, which is outside the SC-1 allow-list.

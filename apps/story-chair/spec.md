@@ -4,7 +4,7 @@ Author: product-spec · Builder: flutter-builder · Date: 2026-12-06 · Tier: si
 Concept: `concept.md` (working name Story Chair) · Pre-check: `gates/uniqueness-precheck.md` (PASS, conditions **[U1–U6]**) ·
 Compliance pre-build: `gates/compliance-prebuild.md` (PASS, conditions **[SC-0–SC-14]**) ·
 Permissions exception: `studio/decisions/log.md` 2026-12-05, matrix row 13 (SC-0 met). All conditions are binding.
-**Name [U1]:** "Baithak Voice" (the family sitting room), first choice of the pre-check. The slug stays `story-chair`. "Story" may appear in descriptions, never in the title or launcher label. Store name search and a similarity re-run under the new name are still due (see handoff 02).
+**Name [U1]:** "Roz Ek Sawal" / "रोज़ एक सवाल" ("one question every day"), chosen 2026-12-06 after legal found a live "Baithak" voice app (uniqueness-precheck Addendum 1). Formerly "Baithak Voice". The slug stays `story-chair`. "Story" may appear in descriptions, never in the title or launcher label. Store name search and a similarity re-run under the new name are still due (see handoff 02).
 
 ## Goal
 For older adults (18+, not a kids' product [U5, SC-14]): hear one warm question a day in Hindi or English, answer it by talking, and send the recording to family through any messaging app, with three taps and no account.
@@ -16,7 +16,7 @@ Senior-first everywhere: question text ≥ 32 sp, body ≥ 22 sp, buttons ≥ 64
 | 1 | Language (first run) | Choose language | Two big buttons "हिन्दी" / "English" | none |
 | 2 | Setup (first run, for the family helper) | Optional set-up | Storyteller first name (optional, card only); deck choice; "Add your own questions"; reminder time (off by default) **[SC-9]**; one big "Start" button. Everything skippable. | none |
 | 3 | **Today (home) [U6]** | The daily question | Today's question, very large; "सुनें / Listen" (system TTS reads it); giant round marigold "बोलें / Speak" button; "Another question"; "My Stories" button | **none** |
-| 4 | Mic explanation **[SC-2]** | Before the system prompt | Full screen, shown only on the first Speak tap: "Baithak Voice uses the microphone only while you are recording an answer. Your recordings are saved on this phone. Nothing is sent anywhere unless you tap Send." Buttons "Continue" / "Not now"; Back = Not now | none |
+| 4 | Mic explanation **[SC-2]** | Before the system prompt | Full screen, shown only on the first Speak tap: "Roz Ek Sawal uses the microphone only while you are recording an answer. Your recordings are saved on this phone. Nothing is sent anywhere unless you tap Send." Buttons "Continue" / "Not now"; Back = Not now | none |
 | 5 | Recording **[SC-3]** | Answer | Large "● Recording / रिकॉर्डिंग हो रही है" banner (colour + text), elapsed time, big "Stop" button. Screen kept on. Countdown only in the last 60 s of the 15-min cap | none |
 | 6 | Saved | Send | Haptic + large "Saved ✓"; Play; "भेजें / Send" (system share sheet: AAC + optional story card); "Record again"; "Done" | none |
 | 7 | Mic declined **[SC-4]** | Stay usable | One calm explanation, "Open settings", "Back". Never re-prompts in a loop | none |
@@ -57,7 +57,7 @@ Mood: warm, dignified sitting room; calm, unhurried. Palette: warm ivory #FFF8EC
 10. **Ads [SC-10].** No ad in the first session; banner only on My Stories with ≥ 32 dp clearance; no interstitial/app-open/rewarded code path; rating G; test IDs only.
 11. **Permissions and SDKs [SC-1].** Merged release manifest = AdMob/UMP set + the three allowed permissions; no other third-party SDK.
 12. **Content [U4, SC-14].** ≥ 300 questions per language in assets (target 365); a scan finds no illness/death/money prompts and no film, song or brand names; one question per day, custom questions first.
-13. **Copy and name [U1, U2, U5, SC-13].** Title and launcher label "Baithak Voice"; no "Story" in the title; strings contain none of: dementia, Alzheimer, memory loss, memory care, cognitive, brain, therapy, AI, secure, encrypted, WhatsApp, bedtime, kids. Privacy line present: "Recordings stay on your phone until you choose to send them."
+13. **Copy and name [U1, U2, U5, SC-13].** Title and launcher label "Roz Ek Sawal" / "रोज़ एक सवाल"; no "Story" in the title; strings contain none of: dementia, Alzheimer, memory loss, memory care, cognitive, brain, therapy, AI, secure, encrypted, WhatsApp, bedtime, kids. Privacy line present: "Recordings stay on your phone until you choose to send them."
 14. **Language.** Every string in Hindi and English (ARB); Devanagari renders correctly on screens, card and notification.
 15. App passes `checklists/qa-release.md`; `flutter analyze` clean, `flutter test` passes.
 
