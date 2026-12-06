@@ -34,3 +34,6 @@
 - Defect 2 (2.0x text): Shift select tile height now scales with the system text size.
 - Defect 3 (FOREGROUND_SERVICE): kept, per Orchestrator. audioplayers_android and flame_audio declare no permissions. The release list is the standard ads SDK set (as for meterless), to be confirmed by the app-ci release-manifest job.
 - QA's `test/qa/` tests pass and are committed. Also new: a content test that every valve in every room can be cranked at t = 0. The generator now keeps floor/wall vents and fuse boxes out of valve stances and starts soot clouds away from valves, so rooms 11-30 and Overtime changed. All room rules still pass (worst mirror 0.39, worst pair 0.33).
+
+## QA attempt 2 fix (2026-12-06)
+- The crank stance now goes on the side of the valve that has catwalk underneath, and Ebba turns round if only the other side does. If neither side has catwalk she stays on the valve; this does not happen in any shipped room, and a content test checks that. QA's `test/qa/crank_stance_test.dart` passes and is committed.

@@ -197,6 +197,19 @@ void main() {
     expect(problems, isEmpty);
   });
 
+  test('every valve has catwalk for the crank stance on one side', () {
+    final problems = <String>[];
+    for (final room in all) {
+      for (final (g, v) in room.gauges.indexed) {
+        if (!room.standableAt(v.valveX - 1, v.valveRow) &&
+            !room.standableAt(v.valveX + 1, v.valveRow)) {
+          problems.add('room ${room.id} gauge $g');
+        }
+      }
+    }
+    expect(problems, isEmpty);
+  });
+
   test('Content paths match the files', () {
     expect(Content.shiftPath(7), 'assets/levels/shift_07.json');
     expect(File(Content.overtimePath).existsSync(), isTrue);

@@ -388,10 +388,19 @@ class ShiftSim {
       vx = 0;
       // Crank stance: beside the valve, so the open jaw sits on the nut
       // and the turning wheel stays in view (ebba.json crank_wrench_jaw).
-      x =
-          room.gauges[valve].valveX * Tuning.tile +
-          Tuning.tile / 2 -
-          facing * Tuning.crankStance;
+      // Take the stance on the side that has catwalk under it; turn round
+      // if only the other side does. (Every shipped valve has support on
+      // at least one side; the content test checks this.)
+      final cx = room.gauges[valve].valveX * Tuning.tile + Tuning.tile / 2;
+      final row = _footRow;
+      if (_supportedAt(cx - facing * Tuning.crankStance, row)) {
+        x = cx - facing * Tuning.crankStance;
+      } else if (_supportedAt(cx + facing * Tuning.crankStance, row)) {
+        facing = -facing;
+        x = cx - facing * Tuning.crankStance;
+      } else {
+        x = cx;
+      }
       _setPose(Pose.crank);
       if (crankT >= Tuning.crankSeconds - 1e-9) {
         _bleed(valve);
