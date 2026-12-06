@@ -14,11 +14,15 @@ Founder items live in `studio/FOUNDER-INPUTS.md`. WIP limit: **3** apps between 
 | round-repeat | app (mid) | QA, compliance, uniqueness PASS; warehouse; legal waits on Founder items H1-9, H1-10, H2-4 | Founder | studio/decisions/2026-12-02-founder-checklist-first-release.md | 1 | 2026-12-04 |
 | mix-ledger (Soup Count) | app (simple) | warehouse; QA, compliance, uniqueness PASS; legal waits on Founder items F-23, F-24, F-25 | Founder | studio/FOUNDER-INPUTS.md | 4 | 2026-12-05 |
 | pinhole-bench (Needle Hour) | app (simple) | warehouse; QA, compliance, uniqueness PASS; legal waits on Founder items F-26, F-27, F-28 | Founder | studio/FOUNDER-INPUTS.md | 5 | 2026-12-05 |
-| meterless | game | qa (attempt 1 FAIL, fixing) | game-builder | – | 1 | 2026-12-05 |
+| meterless | game | warehouse; QA (attempt 3), compliance (attempt 2), uniqueness (attempt 2) PASS; legal waits on Founder items F-29, F-30, F-31 | Founder | studio/FOUNDER-INPUTS.md | 3 | 2026-12-06 |
 
 ## Registry status values
 `proposed` → `approved` (pre-check PASS) → `in-build` → `shipped-ready` (all gates PASS) →
 `ready-to-publish` (listing done) → `live` → `killed` · or `rejected` at any stage.
 
 ### Approved backlog
-Empty. Film-photography batch (mix-ledger, pinhole-bench, meterless) moved to build on 2026-12-05. A sixth craft concept needs a portfolio uniqueness check first.
+Film-photography batch (mix-ledger, pinhole-bench, meterless) moved to build on 2026-12-05. A sixth craft concept needs a portfolio uniqueness check first.
+
+- Week of 2026-12-14: ghar-register, story-chair (rename pending), boiler-shift (first retro game; hero renamed from "Ida", see precheck conditions).
+- Week of 2026-12-21: host-folio (ads-free).
+- Retro backlog (precheck PASS with conditions): flyaway-ticket, cable-harp. One retro game per weekly batch.

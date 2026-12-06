@@ -147,6 +147,35 @@ void main() {
     });
   }
 
+  // Keepers stay readable: Colour Neg 400 at +2 and −1 (its latitude edges).
+  for (final (e, name) in [(6, 'cn400_p2_keeper'), (-3, 'cn400_m1_keeper')]) {
+    testWidgets('golden: $name', (tester) async {
+      expect(gradeThirds(e, Film.colourNeg400), Grade.keeper);
+      final frame = FrameSpec(street, 4242, 0);
+      final colors = developedColors(street, e, Film.colourNeg400);
+      expect(colors.count(ToneState.clipped), 0);
+      expect(colors.count(ToneState.blocked), 0);
+      await tester.pumpWidget(
+        Center(
+          child: RepaintBoundary(
+            key: const Key('frame'),
+            child: SizedBox(
+              width: 300,
+              height: 200,
+              child: CustomPaint(
+                painter: ScenePainter(frame: frame, colors: colors),
+              ),
+            ),
+          ),
+        ),
+      );
+      await expectLater(
+        find.byKey(const Key('frame')),
+        matchesGoldenFile('goldens/contact_$name.png'),
+      );
+    });
+  }
+
   test('a rendered frame at +2 has more pure white pixels than at 0', () async {
     Future<(int, int)> whitesAndBlacks(int e) async {
       final frame = FrameSpec(street, 4242, 0);

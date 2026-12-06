@@ -86,7 +86,7 @@ void main() {
         expect(find.byKey(const Key('film-card')), findsOneWidget);
         expect(tester.takeException(), isNull, reason: 'film card R$id');
         await pumpFor(tester, ShootScreen.filmCardTime);
-        await tapAndWait(tester, find.byKey(const Key('spot-meter')));
+        await tapRewarded(tester, find.byKey(const Key('spot-meter')));
         expect(find.byKey(const Key('spot-reading')), findsOneWidget);
         expect(tester.takeException(), isNull, reason: 'shoot R$id');
         // Touch targets.
@@ -141,7 +141,7 @@ void main() {
         ),
       );
       expect(tester.takeException(), isNull, reason: 'sheet R46');
-      await tapAndWait(tester, find.byKey(const Key('frame-0')));
+      await tapRewarded(tester, find.byKey(const Key('frame-0')));
       expect(find.byKey(const Key('reason-sheet')), findsOneWidget);
       expect(tester.takeException(), isNull, reason: 'reason sheet');
     });

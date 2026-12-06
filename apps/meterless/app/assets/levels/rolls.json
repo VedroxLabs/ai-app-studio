@@ -11,15 +11,15 @@
   },
   {
    "id": 3,
-   "title": "Thin latitude"
+   "title": "Thin margins"
   },
   {
    "id": 4,
-   "title": "Odd cameras"
+   "title": "Odd cameras, low light"
   },
   {
    "id": 5,
-   "title": "After dark"
+   "title": "Night and full rolls"
   }
  ],
  "rolls": [
@@ -1154,7 +1154,7 @@
   {
    "id": 36,
    "chapter": 4,
-   "title": "Blue hour",
+   "title": "Fast film",
    "frames": 24,
    "film": "fastbw1600",
    "camera": "field",
@@ -1189,7 +1189,7 @@
     "night-street"
    ],
    "seed": 20546289,
-   "note": "dusk"
+   "note": "fast-film"
   },
   {
    "id": 37,
@@ -1234,7 +1234,7 @@
   {
    "id": 38,
    "chapter": 4,
-   "title": "Lamp light",
+   "title": "Blue hour",
    "frames": 24,
    "film": "fastbw1600",
    "camera": "field",
@@ -1269,12 +1269,12 @@
     "night-street"
    ],
    "seed": 20562127,
-   "note": "night-street"
+   "note": "dusk"
   },
   {
    "id": 39,
    "chapter": 4,
-   "title": "Fast film",
+   "title": "Lamp light",
    "frames": 24,
    "film": "bw400",
    "camera": "folder",
@@ -1309,7 +1309,7 @@
     "night-street"
    ],
    "seed": 20570046,
-   "note": "fast-film"
+   "note": "night-street"
   },
   {
    "id": 40,

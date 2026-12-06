@@ -12,6 +12,8 @@ import '../../game/engine/rolls.dart';
 import '../../game/meterless_game.dart';
 import '../../theme/mt_palette.dart';
 import '../ads/ad_breaks.dart';
+import '../ads/ad_loading_overlay.dart';
+import '../ads/rewarded_offer.dart';
 import '../common/widgets.dart';
 import 'dial.dart';
 import '../sheet/contact_sheet_screen.dart';
@@ -49,7 +51,9 @@ class _ShootScreenState extends State<ShootScreen> {
   late final RollSession session;
   late final MeterlessGame game;
   bool _card = false;
-  bool _rewardBusy = false;
+
+  /// A rewarded request is loading or showing: the screen is modal.
+  final ValueNotifier<bool> _adLoading = ValueNotifier<bool>(false);
   Timer? _cardTimer;
 
   GameContext get ctx => widget.ctx;
@@ -78,6 +82,7 @@ class _ShootScreenState extends State<ShootScreen> {
   void dispose() {
     _cardTimer?.cancel();
     ctx.services.ads.cancelRewarded();
+    _adLoading.dispose();
     super.dispose();
   }
 
@@ -87,6 +92,7 @@ class _ShootScreenState extends State<ShootScreen> {
   }
 
   bool _step(bool Function(int) f, int dir) {
+    if (_adLoading.value) return false;
     final moved = f(dir);
     if (moved) {
       ctx.tick();
@@ -96,7 +102,7 @@ class _ShootScreenState extends State<ShootScreen> {
   }
 
   void _shoot() {
-    if (_card) return;
+    if (_card || _adLoading.value) return;
     ctx.sfx.shutter();
     ctx.tick();
     game.fireShutter();
@@ -120,22 +126,37 @@ class _ShootScreenState extends State<ShootScreen> {
   }
 
   Future<void> _spot() async {
-    if (_rewardBusy || !session.canSpot) return;
-    setState(() => _rewardBusy = true);
-    final frame = session.index;
-    final result = await requestRewarded(
-      ctx.services.ads,
-      onReward: () {
-        if (session.index == frame) session.grantSpot();
-      },
+    if (_adLoading.value || !session.canSpot || _card) return;
+    final watch = await showRewardedOffer(
+      context,
+      title: Strings.spotMeter,
+      body: Strings.spotOffer(session.spotLeft),
     );
+    if (!watch || !mounted || _adLoading.value || !session.canSpot) return;
+    _adLoading.value = true;
+    RewardedResult result;
+    try {
+      // The overlay blocks the shutter and dials, so the frame cannot move
+      // on while the ad loads: the reward always lands on this frame.
+      result = await requestRewarded(
+        ctx.services.ads,
+        onReward: session.grantSpot,
+      );
+    } finally {
+      if (mounted) _adLoading.value = false;
+    }
     if (!mounted) return;
-    setState(() => _rewardBusy = false);
+    setState(() {});
     if (result == RewardedResult.unavailable) {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(const SnackBar(content: Text(Strings.noAd)));
     }
+  }
+
+  void _cancelLoading() {
+    ctx.services.ads.cancelRewarded();
+    if (mounted) _adLoading.value = false;
   }
 
   Future<void> _confirmLeave() async {
@@ -173,11 +194,21 @@ class _ShootScreenState extends State<ShootScreen> {
     final roll = widget.roll;
     final showCoach = !_reshoot && session.index == 0 && roll.coach != null;
     final frameNo = _reshoot ? widget.reshootIndex! + 1 : session.index + 1;
-    return PopScope(
-      canPop: _reshoot || session.index == 0,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _confirmLeave();
-      },
+    return ValueListenableBuilder<bool>(
+      valueListenable: _adLoading,
+      builder: (context, loading, child) => PopScope(
+        canPop: !loading && (_reshoot || session.index == 0),
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop) return;
+          loading ? _cancelLoading() : _confirmLeave();
+        },
+        child: Stack(
+          children: [
+            child!,
+            if (loading) AdLoadingOverlay(onCancel: _cancelLoading),
+          ],
+        ),
+      ),
       child: Scaffold(
         appBar: AppBar(
           title: Text(_title, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -294,7 +325,7 @@ class _ShootScreenState extends State<ShootScreen> {
                               ? const SizedBox.shrink()
                               : _SpotButton(
                                   left: session.spotLeft,
-                                  enabled: session.canSpot && !_rewardBusy,
+                                  enabled: session.canSpot,
                                   onPressed: _spot,
                                 ),
                         ),

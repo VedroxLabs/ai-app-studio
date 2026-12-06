@@ -1,4 +1,4 @@
-# Concept brief: Story Chair
+# Concept brief: Baithak Voice (slug story-chair; formerly "Story Chair")
 
 - **Slug:** `story-chair`  ·  **Kind:** app  ·  **Tier:** simple
 - **Category (Play):** Lifestyle  ·  **Author:** market-analyst  ·  **Date:** 2026-12-05

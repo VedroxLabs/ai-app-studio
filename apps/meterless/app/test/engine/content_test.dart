@@ -46,6 +46,28 @@ void main() {
     }
   });
 
+  test('notes that introduce a film or camera unlock on its first roll', () {
+    int firstFilm(Film f) => rolls.firstWhere((r) => r.film == f).id;
+    expect(content.rollForNote('fast-film')!.id, firstFilm(Film.fastBw1600));
+    expect(content.rollForNote('slide')!.id, firstFilm(Film.slide100));
+    expect(content.rollForNote('bw-latitude')!.id, firstFilm(Film.bw400));
+    expect(
+      content.rollForNote('cameras')!.id,
+      rolls.firstWhere((r) => r.camera != Camera.field).id,
+    );
+    // A roll titled after a film uses that film.
+    for (final r in rolls.where((r) => r.title == 'Fast film')) {
+      expect(r.film, Film.fastBw1600, reason: 'R${r.id}');
+    }
+    expect(content.chapters.map((c) => c.title), [
+      'First light',
+      'Hard light',
+      'Thin margins',
+      'Odd cameras, low light',
+      'Night and full rolls',
+    ]);
+  });
+
   group('rolls.json follows the difficulty table', () {
     test('exactly 50 rolls in 5 chapters of 10, ids 1..50', () {
       expect(rolls, hasLength(50));

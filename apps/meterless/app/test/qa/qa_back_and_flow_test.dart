@@ -123,7 +123,7 @@ void main() {
     final before = s.results[1].errorThirds;
     await pumpSheet(tester, ctx, s);
     await tapAndWait(tester, find.byKey(const Key('reshoot')));
-    await tapAndWait(
+    await tapRewarded(
       tester,
       find.byKey(const Key('frame-1')),
       const Duration(seconds: 1),
@@ -161,7 +161,7 @@ void main() {
     expect(find.byKey(const Key('next-roll')), findsNothing);
     expect(ctx.store.isUnlocked(2), isFalse);
     await tapAndWait(tester, find.byKey(const Key('reshoot')));
-    await tapAndWait(
+    await tapRewarded(
       tester,
       find.byKey(const Key('frame-3')),
       const Duration(seconds: 1),

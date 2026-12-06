@@ -32,7 +32,7 @@ void main() {
       find.bySemanticsLabel(RegExp(r'^Frame 1, \+2, Miss')),
       findsOneWidget,
     );
-    await tapAndWait(tester, find.byKey(const Key('frame-0')));
+    await tapRewarded(tester, find.byKey(const Key('frame-0')));
     expect(find.textContaining('2 stops over'), findsOneWidget);
     expect(
       find.textContaining('Slide 100 holds ½ under / ½ over'),
