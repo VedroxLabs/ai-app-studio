@@ -743,7 +743,7 @@ abstract class AppLocalizations {
   /// No description provided for @creditsBody.
   ///
   /// In en, this message translates to:
-  /// **'Hindi font: Noto Sans Devanagari by the Noto Project Authors, SIL Open Font License 1.1. Icons and drawings: original studio work.'**
+  /// **'Hindi font: Noto Sans Devanagari by the Noto Project Authors, SIL Open Font License 1.1. Icons: Material Icons by Google (CC BY 4.0) and original studio drawings. Full licence texts are under Open-source licences.'**
   String get creditsBody;
 
   /// No description provided for @watchAd.

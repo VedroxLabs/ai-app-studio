@@ -192,6 +192,35 @@ void main() {
     });
   });
 
+  group('credits (legal D1)', () {
+    test('both languages credit Material Icons, none claims all icons', () {
+      for (final f in ['lib/l10n/app_en.arb', 'lib/l10n/app_hi.arb']) {
+        final body =
+            (jsonDecode(File(f).readAsStringSync())
+                    as Map<String, dynamic>)['creditsBody']
+                as String;
+        expect(body, contains('Material Icons'), reason: f);
+        expect(body, contains('Google'), reason: f);
+        expect(body, contains('CC BY 4.0'), reason: f);
+        expect(body, contains('Noto Sans Devanagari'), reason: f);
+        expect(body.contains('Icons and drawings: original'), isFalse);
+        expect(body.contains('आइकन और चित्र: स्टूडियो का अपना काम'), isFalse);
+      }
+    });
+
+    testWidgets('Settings → Credits shows the Material Icons credit', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await tapKey(tester, 'tab-settings');
+      await tapKey(tester, 'credits');
+      expect(
+        find.textContaining('Material Icons by Google (CC BY 4.0)'),
+        findsOneWidget,
+      );
+    });
+  });
+
   group('deletion', () {
     testWidgets('delete everything returns to vendor setup', (tester) async {
       final app = await pumpApp(tester);

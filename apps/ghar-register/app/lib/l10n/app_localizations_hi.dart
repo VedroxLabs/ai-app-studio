@@ -358,7 +358,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get creditsBody =>
-      'हिंदी फ़ॉन्ट: Noto Sans Devanagari (Noto Project Authors), SIL Open Font License 1.1। आइकन और चित्र: स्टूडियो का अपना काम।';
+      'हिंदी फ़ॉन्ट: Noto Sans Devanagari (Noto Project Authors), SIL Open Font License 1.1। आइकन: Google के Material Icons (CC BY 4.0) और स्टूडियो के अपने चित्र। पूरे लाइसेंस टेक्स्ट Open-source licences में हैं।';
 
   @override
   String get watchAd => 'विज्ञापन देखें';
