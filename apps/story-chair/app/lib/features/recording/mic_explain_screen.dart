@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/strings.dart';
+import '../../theme/bv_palette.dart';
 import '../common/widgets.dart';
 import '../core/app_scope.dart';
 
@@ -17,7 +18,14 @@ class MicExplainScreen extends StatelessWidget {
       appBar: AppBar(title: Text(s.micExplainTitle)),
       body: PageBody(
         children: [
-          const Center(child: GlyphIcon(Glyph.speak, size: 72)),
+          const Center(
+            child: GlyphIcon(
+              Glyph.speak,
+              key: Key('mic-explain-glyph'),
+              size: 72,
+              color: BvPalette.deepMaroon,
+            ),
+          ),
           gap24,
           Text(
             s.micExplainBody,

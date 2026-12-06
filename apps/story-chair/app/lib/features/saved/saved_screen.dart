@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/strings.dart';
 import '../../app/theme.dart';
+import '../../theme/bv_palette.dart';
 import '../common/widgets.dart';
 import '../core/app_scope.dart';
 import '../questions/question.dart';
@@ -50,7 +51,14 @@ class _SavedScreenState extends State<SavedScreen> {
       appBar: AppBar(title: Text(s.appTitle), automaticallyImplyLeading: false),
       body: PageBody(
         children: [
-          const Center(child: GlyphIcon(Glyph.saved, size: 72)),
+          const Center(
+            child: GlyphIcon(
+              Glyph.saved,
+              key: Key('saved-glyph'),
+              size: 72,
+              color: BvPalette.deepMaroon,
+            ),
+          ),
           const SizedBox(height: 8),
           Text(
             s.saved,

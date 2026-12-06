@@ -62,6 +62,8 @@ class AppTheme {
         bodySmall: text(bodySize, color: BvPalette.warmBrown),
         labelLarge: text(buttonTextSize, bold: true),
       ),
+      // Glyphs outside buttons take this colour (default would be black).
+      iconTheme: const IconThemeData(color: BvPalette.deepMaroon),
       appBarTheme: AppBarTheme(
         backgroundColor: BvPalette.deepMaroon,
         foregroundColor: BvPalette.onMaroon,

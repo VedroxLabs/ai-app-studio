@@ -18,7 +18,7 @@ class GlyphIcon extends StatelessWidget {
     'assets/glyphs/${glyph.name}.png',
     width: size,
     height: size,
-    color: color ?? IconTheme.of(context).color,
+    color: color ?? IconTheme.of(context).color ?? BvPalette.deepMaroon,
     excludeFromSemantics: true,
   );
 }
