@@ -126,4 +126,15 @@ void main() {
       expect(lock, isNot(contains(sdk)), reason: sdk);
     }
   });
+
+  test('application ID is set in exactly one place', () {
+    final gradle = File('android/app/build.gradle.kts').readAsStringSync();
+    final ids = RegExp(r'val studioApplicationId = "([a-z_.]+)"')
+        .allMatches(gradle)
+        .toList();
+    expect(ids, hasLength(1));
+    expect(ids.single.group(1), startsWith('com.vedroxlabs.'));
+    expect(gradle, contains('applicationId = studioApplicationId'));
+    expect(RegExp('applicationId = "').hasMatch(gradle), isFalse);
+  });
 }
