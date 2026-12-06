@@ -3,6 +3,13 @@
 Owner: platform-core. Every change to `starter/**` or `packages/studio_core` adds a line here,
 noting whether existing apps must pick it up.
 
+## Unreleased (2026-12-06)
+- Retro audio decision (`docs/retro-audio.md`): play our own pre-rendered chiptune WAVs with
+  `flame_audio` (MIT). There is no runtime synth module. New stdlib renderer `scripts/chiptune.py`
+  (square, pulse, triangle and noise channels, SFX sweeps, pitch sets), tested in
+  `scripts/tests/test_chiptune.py`. No starter or core code changed, so existing apps
+  (meterless, float-rule) need no pickup.
+
 ## Unreleased (2026-12-05)
 - New package `packages/studio_base` (host-folio compliance-prebuild HF-1): the ads-free half
   of the core. It holds `AnalyticsService`, `SessionTracker`, `registerStudioLicenses()` and
