@@ -37,7 +37,7 @@ and **en-US** translations (en-US uses the English text unchanged).
 
 ## Full description, Hindi (default; ≤ 4000 chars)
 
-Character count: 2,241 of 4,000 (Unicode code points). **Needs the fluent Hindi review before upload.**
+Character count: 2,212 of 4,000 (Unicode code points). **Needs the fluent Hindi review before upload.**
 
 ```
 महीने के आख़िर में दूधवाला, अख़बार वाला या बाई जितना माँगे, घर रजिस्टर उसे आपके रजिस्टर से मिलाता है। रकम लिखिए, और फ़र्क़ के साथ वे दिन देखिए जिनसे फ़र्क़ आया: कब दूध नहीं आया, कब छुट्टी थी, कब रेट बदला।
@@ -67,17 +67,17 @@ Character count: 2,241 of 4,000 (Unicode code points). **Needs the fluent Hindi 
 हिन्दी और अंग्रेज़ी
 पूरा ऐप हिन्दी और अंग्रेज़ी में। चाहें तो अंक १२३ में दिखाएँ। बड़े बटन, बड़े अक्षरों में भी ठीक।
 
-जानने की बातें
+संक्षेप में
 • कोई अकाउंट नहीं, कोई लॉगिन नहीं। आपका रजिस्टर हमारे पास कभी नहीं आता।
-• बिना इंटरनेट के चलता है। विज्ञापनों के लिए इंटरनेट चाहिए।
-• रोज़ याद दिलाने वाली सूचना तभी चालू होती है जब आप चालू करें।
-• यह पैसे भेजने या लेने का ऐप नहीं है; यह सिर्फ़ गिनती और हिसाब मिलाने के लिए है।
-• मुफ़्त, विज्ञापनों के साथ। पहली बार इस्तेमाल में कोई विज्ञापन नहीं। उसके बाद "आज" और "वेंडर" स्क्रीन पर नीचे एक बैनर दिख सकता है। साल का PDF बनाने के लिए विज्ञापन सिर्फ़ आपके चुनने पर। कुछ ख़रीदना नहीं।
+• यहाँ पैसे का लेन-देन नहीं होता; ऐप सिर्फ़ दिन गिनता है और बिल मिलाता है।
+• रजिस्टर बिना नेट के भरें; नेट सिर्फ़ विज्ञापन लाने में लगता है।
+• इस्तेमाल मुफ़्त है। पहले सेशन में कोई विज्ञापन नहीं; बाद में "आज" और "वेंडर" के नीचे बैनर। साल के PDF वाला विज्ञापन तभी, जब आप "विज्ञापन देखें" चुनें। ख़रीदने को कुछ नहीं।
+• सुबह की याद अपने आप चालू नहीं होती; चाहें तो सेटिंग में चालू करें।
 ```
 
 ## Full description, English (≤ 4000 chars)
 
-Character count: 2,472 of 4,000.
+Character count: 2,466 of 4,000.
 
 ```
 At month end, Ghar Register checks what the milkman, the paper man or your household help asks for against your own register. Type the amount and see the difference, with the days that explain it: when the milk didn't come, when there was a leave, when the rate changed.
@@ -107,12 +107,12 @@ One page per vendor for the year: each month's register and what was settled. Ma
 Hindi and English
 The whole app is in Hindi and English, with the option to show numbers as १२३. Big buttons, and it works with large text.
 
-Good to know
+In short
 • No account, no login. We never receive your register.
-• Works offline. Ads need a connection.
-• The daily reminder is on only if you turn it on.
-• This is not an app for sending or receiving money; it only counts and checks the bill.
-• Free, with ads. No ads in your first session. After that, a banner can appear at the bottom of the Aaj and Vendors screens. The ad for the year PDF plays only when you choose it. Nothing to buy.
+• No money moves through the app; it counts days and checks bills, nothing more.
+• Fill the register without a network; only ads use the internet.
+• Free to use. Your first session has no ads; later, a banner sits under Aaj and Vendors. The year-PDF ad runs only after you pick Watch ad. Nothing for sale.
+• The morning reminder stays off until you switch it on in Settings.
 ```
 
 Copy notes (for the uniqueness, compliance and legal gates):

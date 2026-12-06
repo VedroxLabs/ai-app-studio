@@ -35,7 +35,7 @@ translations. en-US uses the English text unchanged (no British/US variant words
 
 ## Full description, English (≤ 4000 chars)
 
-Character count: 2,507 of 4,000.
+Character count: 2,510 of 4,000.
 
 ```
 Baithak Voice asks one question a day, and you answer it by speaking. No typing, no account, no sign-in. Your family hears the answer in your own voice.
@@ -64,15 +64,15 @@ Recordings stay on your phone until you choose to send them. The microphone work
 A family member can set it up
 The first screen asks for the language. Then a family member can add the storyteller's first name, choose topics, add questions and set a daily reminder. Everything is optional and the reminder is off unless you turn it on.
 
-Good to know
-• Works offline. Ads need a connection.
-• Free, with ads. There are no ads in your first session. After that, one banner can appear at the end of the My Stories list. There are no full-screen or video ads and nothing to buy.
-• The app does not turn speech into text and has no artificial voices; your recording is the answer.
+Before you start
+• Your recording is the answer: nothing is turned into text and no computer voice speaks for you.
+• Costs nothing. A single banner may show at the bottom of the My Stories list, never during your first session. No pop-up or video ads, no purchases.
+• Questions, recording and playback need no internet; only the banner does.
 ```
 
 ## Full description, Hindi (≤ 4000 chars)
 
-Character count: 2,457 of 4,000 (Unicode code points). **Needs the fluent Hindi review before upload.**
+Character count: 2,445 of 4,000 (Unicode code points). **Needs the fluent Hindi review before upload.**
 
 ```
 बैठक वॉइस रोज़ एक सवाल पूछता है, और आप बोलकर जवाब देते हैं। न टाइप करना, न खाता, न साइन-इन। आपका परिवार जवाब आपकी अपनी आवाज़ में सुनता है।
@@ -101,10 +101,10 @@ Character count: 2,457 of 4,000 (Unicode code points). **Needs the fluent Hindi 
 परिवार का कोई सदस्य तैयार कर सकता है
 पहली स्क्रीन पर भाषा चुनें। फिर परिवार का कोई सदस्य कहने वाले का पहला नाम, विषय, अपने सवाल और रोज़ की सूचना का समय चुन सकता है। सब कुछ अपनी मर्ज़ी से है, और सूचना तभी चालू होती है जब आप उसे चालू करें।
 
-जानने की बातें
-• बिना इंटरनेट के चलता है। विज्ञापनों के लिए इंटरनेट चाहिए।
-• मुफ़्त, विज्ञापनों के साथ। पहली बार इस्तेमाल में कोई विज्ञापन नहीं। उसके बाद "मेरी कहानियाँ" सूची के आख़िर में एक बैनर दिख सकता है। पूरी स्क्रीन वाले या वीडियो विज्ञापन नहीं, और कुछ ख़रीदना नहीं।
-• ऐप बोली को लिखाई में नहीं बदलता और इसमें कोई बनावटी आवाज़ नहीं है; आपकी रिकॉर्डिंग ही जवाब है।
+शुरू करने से पहले
+• आपकी रिकॉर्डिंग ही जवाब है: कुछ भी लिखाई में नहीं बदलता, और कोई मशीनी आवाज़ आपकी जगह नहीं बोलती।
+• कोई ख़र्च नहीं। "मेरी कहानियाँ" सूची के नीचे सिर्फ़ एक बैनर आ सकता है, पहली बार इस्तेमाल में कभी नहीं। बीच में खुलने वाले या वीडियो विज्ञापन नहीं, कोई ख़रीदारी नहीं।
+• सवाल, रिकॉर्डिंग और सुनना बिना इंटरनेट के; इंटरनेट सिर्फ़ बैनर के लिए।
 ```
 
 Copy notes (for the uniqueness, compliance and legal gates):
