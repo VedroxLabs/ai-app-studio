@@ -28,7 +28,7 @@ protagonist's full name appears once, in the description. No superlatives, no "f
 
 ## Full description (≤ 4000 chars)
 
-Character count: 3,162 of 4,000.
+Character count: 3,186 of 4,000.
 
 ```
 Boiler Shift is a single-screen pixel arcade game set in an old boiler house at night. You are Ebba Fenwick, the night engineer. Three to seven pressure gauges climb at once. Run along the catwalks, climb the ladders and crank each valve before its needle reaches the red, and keep every gauge in one piece until the whistle ends your shift.
@@ -37,7 +37,7 @@ Every bleed changes the room
 Cranking a valve drops its gauge to zero, and a jet of steam fires along the catwalk for 2 seconds. That jet blocks the way, and walking into it knocks you back. Floor vents puff steam upward on a timer: jump into one for a steam hop that lifts you three tiles higher than a normal jump. Each valve you open changes the route to the next one, so every shift is a quick route-planning puzzle under pressure.
 
 30 shifts and Overtime
-Thirty hand-made rooms, built from flat catwalks, ladders, drop-chutes and conveyor belts. Later shifts add drifting soot clouds and a sparking fuse box, and fast gauges set far apart. A shift lasts 90 to 150 seconds. Reach the whistle for one star and the next shift; keep the peak pressure at 85 % or lower for two stars, 70 % or lower for three. If a gauge reaches 100 %, it bursts and the shift is over. After shift 10, Overtime opens: one endless room that adds a gauge every 30 seconds, up to seven, scored on how long you last and how many valves you bleed.
+Thirty rooms, each a fixed layout built for this game from flat catwalks, ladders, drop-chutes and conveyor belts. Later shifts add drifting soot clouds and a sparking fuse box, and fast gauges set far apart. A shift lasts 90 to 150 seconds. Reach the whistle for one star and the next shift; keep the peak pressure at 85 % or lower for two stars, 70 % or lower for three. If a gauge reaches 100 %, it bursts and the shift is over. After shift 10, Overtime opens: one endless room that adds a gauge every 30 seconds, up to seven, scored on how long you last and how many valves you bleed.
 
 No enemies, just pressure
 Ebba never fights anything. Her copper wrench only turns valves. The danger in the room comes from the steam, the soot and the sparks, and from the valves you choose to open.
@@ -66,7 +66,9 @@ Copy notes (for the uniqueness, compliance and legal gates):
   - crank = hold, gauge to 0 %, horizontal jet for 2 s that blocks the catwalk, touching a jet
     knocks Ebba back (1-tile knockback, 1.2 s stagger); floor vents on a timer, steam hop
     +3 tiles above a normal jump: AC 5, `Tuning`; screenshots 02, 03, 05;
-  - 30 hand-made rooms (shift 1 by hand, 2–30 from `tool/gen_rooms.py`, ASSETS.md) with flat
+  - 30 fixed rooms, each a set layout (shift 1 laid out by hand, 2–30 and Overtime generated
+    once by our seeded `tool/gen_rooms.py` and shipped as JSON, ASSETS.md; legal D1: not
+    described as made by hand) with flat
     catwalks, ladders, drop-chutes (from shift 8) and conveyor belts (from shift 6); soot and
     fuse boxes from shift 11; shift length 90–150 s (measured: 90 to 150): AC 4, rooms_test;
   - stars: whistle = ★ and unlocks the next shift, ★★ peak ≤ 85 %, ★★★ peak ≤ 70 %;
@@ -120,7 +122,7 @@ Copy notes (for the uniqueness, compliance and legal gates):
 Screening with `scripts/similarity_check.py`'s `features()` + `cosine()` and `name_ratio()`
 (short + full description of each listing.md; concept.md for apps without a listing; full title
 "Boiler Shift: Retro Arcade" for name ratios). Thresholds: 0.30 own portfolio, 0.40 store,
-name 0.85 (measured 2026-12-06, title 26, short 78, full 3,162 chars).
+name 0.85 (measured 2026-12-06, title 26, short 78, full 3,186 chars).
 
 | Compared with | Text cosine | Name ratio |
 |---|---|---|
@@ -249,13 +251,13 @@ See `store/data-safety.md`. It must match `store/privacy-policy.md`.
 ## Release notes (v1.0.0)
 ```
 Initial release.
-• 30 hand-made boiler-room shifts and an endless Overtime room.
+• 30 fixed boiler-room shifts and an endless Overtime room.
 • Run, climb and jump to crank valves before the gauges burst.
 • Every bleed fires steam that blocks a catwalk or lifts you higher.
 • Up to three stars a shift for keeping the pressure low.
 • 16-colour pixel art, CRT scanlines and an original chiptune. Plays offline.
 ```
-348 of 500 characters.
+344 of 500 characters.
 
 ## Release plan
 Track: internal → closed (≥ 12 testers × 14 days on a new personal account) → production.

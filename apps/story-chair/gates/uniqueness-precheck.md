@@ -62,3 +62,40 @@ attempt: 1
   6. **The three-tap home loop is the entry point.** First run after the setup screen opens on today's question with the record button. The My Stories shelf is secondary.
 - For the legal gate: Storyworth, Remento and StoryCorps are trademarks. Store copy must not compare by name or use "Storyworth alternative" as a keyword.
 - The final gate must be run independently, with the icon hash compared once art exists. Armchair with a sound wave is fine. It must not look like a children's reading chair.
+
+## Addendum 1 (2026-12-06): second rename after legal H1-24
+
+**Trigger.** The legal gate (`gates/legal.md`, H1-24) found a live "Baithak" app (ByteBeetle Technology Private Limited, India; Hindi/English chat and live voice rooms). The distinctive word, the market and the medium are the same, so "Baithak Voice" is withdrawn. The concept verdict (PASS) and binding conditions 2–6 are unchanged. Condition 1 now also requires a web and Play search on the **distinctive word on its own**, not just the full name. Missing that is why the original precheck did not catch "Baithak".
+
+**Ruling: the new name is `Roz Ek Sawal` ("one question every day").** Hindi title: **रोज़ एक सवाल**. Proposed applicationId: `com.vedroxlabs.roz_ek_sawal`. The slug stays `story-chair`. The registry `name` column was updated on 2026-12-06. Store title pattern: `Roz Ek Sawal: Voice Diary` or a similar descriptive subtitle. "Story" may appear in the descriptions but never in the title. No "quiz", "GK" or "exam" wording anywhere, so the app is not filed alongside quiz apps.
+
+### Candidates
+
+| Candidate | Max name ratio (registry + competitors.csv, excluding our withdrawn name) | Search result | Ruling |
+|---|---|---|---|
+| Aangan Voice | 0.40 (SpeakDiary) | **"Aangan: Indian Kids Stories"** (App Store id6790282038, Education): a narrated bedtime-story app for young children with Panchatantra, Krishna and Akbar-Birbal tales, offline. There is also **The Aangan Trust**, a Mumbai child-protection NGO, and "Chahakta Aangan Foundation" on Play. "Aangan" also evokes *anganwadi* (child-care centres). | **REJECT.** Same distinctive word as a live Indian kids' audio-story app. It reads as a kids' product, which breaks rule 5 and condition 1. |
+| Daily Telling | 0.42 (Talk to Koe) | No app or mark with the exact name. However, the "Tell" namespace in this exact function is crowded: **"Tell Me Your Story: Connect"** (Lifestyle, 4+) sends a parent one question at a time with audio answers and a keepsake book; **"TELL - A world of stories"** (Tell Technologies, Books, 4+) is a children's and family story app with interview recording; "TellMeYourStory Memoir Books" also exists. | **REJECT.** Same problem as "Story___": it sits next to a direct functional competitor and a kids' story app. Under "any doubt → don't ship", it would not pass the final gate's confusingly-similar check. |
+| **Roz Ek Sawal** | **0.417 (Round Repeat)**; store max 0.25 (HereAfter AI) | No app, company or mark named "Roz Ek Sawal" / "रोज़ एक सवाल". "Ek Sawal" on Play: none. "Sawal/Sawaal" in Indian voice, social and family apps: none (results were Vokal, Khul Ke, Mobile Vaani, Kutumb, Bolkar and Hoote, none of which use the word). The nearest phrases are the "Aap Ke Sawal" podcast (different phrase, different medium) and the generic "Aaj ka sawal" quiz phrasing, which we avoid. English-language "one question a day" journal apps (One Question a Day - Diary, DailyQ, TodayQuestion) do not share the Hindi words. | **PASS.** An adult, plain-Hindi descriptive name. It is not childlike, has no "Story", "Tale", "Kahani", "Bolo", "Memory" or "Yaad", and echoes no film or song title. |
+
+Other names screened by ratio only and not taken forward: Chaupal Voice, Dalaan Voice, Verandah Voice, Jharokha Voice (all 0.59–0.67 vs the withdrawn "Baithak Voice", and they keep the "___ Voice" pattern), Aaj Ka Sawal (a quiz phrase), Voice Heirloom ("Heirloom 4 Life" exists).
+
+### Searches (2026-12-06, web search)
+- `"Aangan" app India voice OR audio OR family`: Aangan: Indian Kids Stories (id6790282038); Raj Aangan (a Rajasthan government portal).
+- `"Aangan" Google Play app`: Chahakta Aangan Foundation (NGO app); no voice or social app.
+- `Aangan Trust NGO children India`: The Aangan Trust (child protection, Mumbai).
+- `"Daily Telling" app`, `play.google.com "Daily Telling"`, `"Daily Telling" trademark OR company OR podcast OR voice`, `"DailyTelling" OR "Daily Tellings" app family grandparents voice India`: no exact match; TELL (id1497729889) surfaced.
+- `"Telling" app voice recording family stories Google Play`: Tell Me Your Story: Connect (id6754656872), TellMeYourStory Memoir Books, TELL.
+- `"Roz Ek Sawal" app OR channel OR podcast`: no match ("Aap Ke Sawal" podcast only).
+- `"रोज़ एक सवाल" OR "roz ek sawaal" app`: no match (Al-Roznama, One Question a Day - Diary, DailyQ, TodayQuestion).
+- `"Ek Sawal" app Google Play`: no match.
+- `"Sawal" OR "Sawaal" app India voice OR social OR family OR community`: no app using the word.
+- Limits: this was a web search only. IP India and the Play in-store search were not queried directly, so the legal gate still owns the trademark search for ROZ EK SAWAL in classes 9, 38 and 41.
+
+### Similarity re-run (2026-12-06)
+- `python3 scripts/similarity_check.py apps/story-chair/concept.md --registry studio/registry/concepts.csv --competitors apps/story-chair/research/competitors.csv` → **Verdict: PASS, exit 0**. Own max text 0.068 (Ghar Register); store max text 0.217 (Storied). Note: the script takes the name from the concept.md title, which still says "Baithak Voice".
+- A direct `compare()` with name = "Roz Ek Sawal" → PASS. Highest name ratio vs own apps is 0.417 (Round Repeat) and vs store apps 0.25 (HereAfter AI), all below 0.50. Text scores are unchanged.
+
+### Follow-ups (owners)
+- product-spec / market-analyst: retitle concept.md and spec.md as "Roz Ek Sawal".
+- flutter-builder: change the app label to Roz Ek Sawal / रोज़ एक सवाल and the applicationId to `com.vedroxlabs.roz_ek_sawal`. Data-safety, policy and listing follow.
+- legal-screen: re-run section 1 for the new name. The final uniqueness gate re-checks the name, and the icon if it changes.
