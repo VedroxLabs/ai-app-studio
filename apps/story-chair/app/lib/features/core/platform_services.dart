@@ -4,7 +4,6 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -97,29 +96,38 @@ class TtsQuestionSpeaker implements QuestionSpeaker {
   Future<void> stop() => _tts.stop();
 }
 
-class HandlerMicPermission implements MicPermission {
-  static MicStatus _map(PermissionStatus s) => switch (s) {
-    PermissionStatus.granted || PermissionStatus.limited => MicStatus.granted,
-    PermissionStatus.permanentlyDenied ||
-    PermissionStatus.restricted => MicStatus.permanentlyDenied,
+/// Runtime permissions through `MainActivity.kt` (no plugin).
+class _PermissionChannel {
+  static const channel = MethodChannel('baithak_voice/permissions');
+
+  static MicStatus map(String? s) => switch (s) {
+    'granted' => MicStatus.granted,
+    'permanentlyDenied' => MicStatus.permanentlyDenied,
     _ => MicStatus.denied,
   };
 
-  @override
-  Future<MicStatus> status() async => _map(await Permission.microphone.status);
-
-  @override
-  Future<MicStatus> request() async =>
-      _map(await Permission.microphone.request());
-
-  @override
-  Future<void> openSettings() => openAppSettings();
+  static Future<MicStatus> call(String method, String name) async =>
+      map(await channel.invokeMethod<String>(method, {'name': name}));
 }
 
-class HandlerNotificationPermission implements NotificationPermission {
+class ChannelMicPermission implements MicPermission {
+  @override
+  Future<MicStatus> status() => _PermissionChannel.call('status', 'microphone');
+
+  @override
+  Future<MicStatus> request() =>
+      _PermissionChannel.call('request', 'microphone');
+
+  @override
+  Future<void> openSettings() =>
+      _PermissionChannel.channel.invokeMethod<void>('openSettings');
+}
+
+class ChannelNotificationPermission implements NotificationPermission {
   @override
   Future<bool> request() async =>
-      (await Permission.notification.request()).isGranted;
+      await _PermissionChannel.call('request', 'notification') ==
+      MicStatus.granted;
 }
 
 /// Talks to `MainActivity.kt` (AlarmManager, inexact, no exact alarms).

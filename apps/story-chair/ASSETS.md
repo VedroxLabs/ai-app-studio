@@ -80,9 +80,10 @@ file under `app/assets/` is missing from this table.
 | share_plus | ^13.3.1 | BSD-3-Clause | System share sheet via its FileProvider (SC-5/SC-6). No permissions. |
 | archive | ^4.7.1 | MIT | Pure-Dart zip for "Send all" (built in cache, deleted after sharing). |
 | flutter_tts | ^4.2.5 | MIT | Listen: system TTS engine. No permissions; app manifest adds a `TTS_SERVICE` `<queries>` entry. |
-| permission_handler | ^13.0.2 (permission_handler_android 14.1.1) | MIT | Microphone and notification permission status/request, open app settings. Merges no permissions. |
 | wakelock_plus | ^1.8.2 | BSD-3-Clause | Keep screen on while recording via the window `FLAG_KEEP_SCREEN_ON` flag; merges no permission (no WAKE_LOCK). Pulls package_info_plus (BSD-3-Clause, no permissions). |
 | path_provider | ^2.1.6 | BSD-3-Clause | App-private support and cache directories. |
 | shared_preferences | ^2.5.6 | BSD-3-Clause | Local settings and question queue. |
+
+Runtime permissions use no plugin either: `MainActivity.kt` (`baithak_voice/permissions` channel: status, request, open app settings). permission_handler was dropped because permission_handler_android 14.x needs compileSdk 37 (app-ci run 47615394984).
 
 Notifications use no plugin: `MainActivity.kt` / `ReminderScheduler.kt` (AlarmManager `setInexactRepeating`, boot receiver). flutter_local_notifications was not used because it merges `VIBRATE`, which is outside the SC-1 allow-list.
