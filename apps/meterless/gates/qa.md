@@ -3,8 +3,8 @@ gate: qa
 app: meterless
 verdict: PASS
 reviewer: qa
-date: 2026-12-05
-attempt: 2
+date: 2026-12-06
+attempt: 3
 ---
 
 # QA gate: Meterless
@@ -152,3 +152,30 @@ None blocking.
 2. **Device check still pending** (Firebase Test Lab): low-end frame rate while dialling, cold start, audio, and the overlay on a real rewarded load (test unit), including airplane mode.
 3. **For product-spec:** R16 is still the steepest step. Watch its star rate once live.
 4. **Not committed:** QA committed nothing. Commit the two new QA test files with the next meterless commit.
+
+## Attempt 3 (delta at 9b6eb3e): PASS
+This attempt checks the change made for compliance C25/E47: a "Watch a short ad to …" offer sheet with Watch ad and Not now now appears before both rewarded ads. The attempt-2 verdict and evidence above still apply to everything else.
+
+- **QA assertions are unchanged.** I diffed every `test/qa` file against 266f5f2, and against QA's own copies for the two attempt-2 files, with `tapAndWait(` and `tapRewarded(` normalised. The only differences are that call. `tapRewarded` taps the control and then "Watch ad" if the offer opens (`test/helpers.dart`). No `expect` changed.
+- **Offer flows** (new `qa_rewarded_offer_test`, 12 tests, all pass):
+  - **Not now:** no ad request and nothing spent. Shooting continues, and a later Watch ad grants the reading.
+  - **Offer text:** states the reward and the uses left ("2 left", then "1 left").
+  - **Tap outside:** no ad request and nothing spent.
+  - **Back:** closes only the offer. Mid-roll it does not open "Leave this roll?". On the Contact sheet it does not leave the sheet (no interstitial), Re-shoot stays offered and the use is not spent.
+  - **Watch ad, then the load times out:** the overlay clears, "No ad right now" shows, and nothing is spent.
+  - **Re-shoot, Watch ad then Cancel, then Watch ad then grant:** the re-shoot screen opens and exactly one ad is shown.
+- **Layout:** both offers fit at 320×568 and 360×640, at 1.0×, 1.3× and 2.0× text, with a 48 dp nav bar. There is no overflow, and "Not now" and "Watch ad" are each at least 48 dp tall and fully above the nav bar. The builder's `rewarded_offer_test` also covers 320×640 at 1.0× and 1.3×.
+- **Code review:**
+  - `_spot()` refuses while the film card is up, and checks again after the offer before requesting.
+  - `_reshoot()` sets busy only after "Watch ad", and checks `canReshoot` again.
+  - The offer is a modal route, so the Shoot screen and the Contact sheet cannot change underneath it.
+- **Suite:**
+  - **Local:** format 0 changed (61 files), analyze clean, 190 tests pass with none skipped (178 at 9b6eb3e plus 12 new QA tests).
+  - **CI run 47589256570** at 9b6eb3e, dispatched with emulator and release_inspect, ad_units banner,interstitial,rewarded: https://github.com/VedroxLabs/ai-app-studio/actions/runs/47589256570
+    - build: 178 tests passed and the debug APK built
+    - emulator API 24 and API 34: success
+    - release-manifest: success, with the same 8 ads-SDK permissions and no CAMERA
+    - release-guard: fails by design, with the same 6 items
+- **Attempt-2 Note 1 is resolved.** The golden-failure PNGs under `test/render/failures/` were deleted in 9b6eb3e.
+- **New QA test, not committed:** `apps/meterless/app/test/qa/qa_rewarded_offer_test.dart` (12 tests).
+- **Defects:** none.
