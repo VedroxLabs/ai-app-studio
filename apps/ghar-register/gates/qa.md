@@ -1,15 +1,17 @@
 ---
 gate: qa
 app: ghar-register
-verdict: FAIL
+verdict: PASS
 reviewer: qa
 date: 2026-12-06
-attempt: 1
+attempt: 2
 ---
 
 # QA gate: Ghar Register
 
-## Verdict
+Current verdict: **PASS** at 1c151f4 (attempt 2, below). Attempt 1 follows unchanged.
+
+## Verdict (attempt 1)
 **FAIL** at 839d5b7. The core loop, the bill arithmetic, range marking, the Hisaab check, the first-session ad rules and permissions all pass. Three defects fail:
 - the rewarded year PDF has no offer sheet (D1);
 - leaving Settings while the rewarded ad loads shows the ad over Aaj and skips the PDF (D2);
@@ -119,3 +121,42 @@ AC10 (size and performance) is also unverified (D4).
   - the year PDF is ad-free in the first session or when consent blocks ads.
 - Hindi strings, the reminder explanation and the privacy copy still need a fluent review before listing.
 - QA test files (uncommitted): `apps/ghar-register/app/test/qa/` contains `qa_flow_test.dart`, `qa_bill_arithmetic_test.dart`, `qa_rewarded_test.dart`, `qa_accessibility_test.dart` and `qa_consent_test.dart`.
+
+---
+
+# Attempt 2 (2026-12-06): PASS at 1c151f4
+
+## Verdict
+**PASS.** D1–D3 are fixed. D4 is handled as below, and it does not block.
+
+## Automated (clean worktree at 1c151f4)
+- [x] `dart format --set-exit-if-changed lib test`: 48 files, 0 changed.
+- [x] `flutter analyze`: no issues.
+- [x] `flutter test`: 88 pass, none skipped. The total includes all 26 QA tests. I diffed the five files in `test/qa/` against the attempt-1 originals and they are byte-identical.
+- [x] The `ads_test` GR-6 change is legitimate. It now goes through the offer sheet, and a new test checks that Cancel on the loading overlay discards a late ad. Nothing was weakened.
+- [x] app-ci run https://github.com/VedroxLabs/ai-app-studio/actions/runs/47640355943 (workflow_dispatch, head 1c151f4):
+  - build (job 146053147311): success. 88 tests pass and the debug APK builds.
+  - emulator-smoke API 24 (job 146054594256): success.
+  - emulator-smoke API 34 (job 146054594260): success.
+  - release-manifest (job 146053147274): success. The permissions are unchanged: the 9-permission AdMob/UMP set + POST_NOTIFICATIONS + RECEIVE_BOOT_COMPLETED.
+  - release-guard: failure, expected in Phase 0. The privacy URL, AdMob IDs and upload key are not set.
+
+## Defect re-check
+1. **D1 fixed.** `features/ads/rewarded_offer.dart` shows a bottom sheet before any request. It states the reward ("Watch a short ad to make your {year} PDF", in Hindi and English) and has **Watch ad** / **Not now**. Not now, back or a scrim tap make no request. Test: `qa_rewarded_test` "offer sheet".
+2. **D2 fixed.**
+   - `SettingsScreen.dispose()` calls `cancelRewarded()`.
+   - A loading overlay with Cancel and a PopScope blocks back.
+   - Once an ad has shown, the PDF is made from captured services, so a mounted State is no longer needed.
+   - Test: `qa_rewarded_test` "leaving Settings mid-load", where the late ad is discarded and none is shown.
+3. **D3 fixed.** The Hindi and English 2.0× sweeps on 360 × 640 are clean on every screen, Month included. The 48 dp and 56 dp tap-target tests still pass.
+4. **D4 (AC10): non-blocking open item**, handled as for meterless and pinhole-bench.
+   - Size: CI reports a universal release APK of **60.1 MB** (arm, arm64 and x86_64 in one file). That is not the per-ABI Play download that AC10 limits to 15 MB, and no CI step measures that figure yet.
+   - Recommendation: add `flutter build appbundle` + `bundletool get-size total` to app-ci before listing.
+   - Cold start ≤ 2 s and 60 fps on Aaj are device-only checks, owed to Firebase Test Lab once Firebase exists.
+
+## Acceptance criteria (attempt 2)
+AC1–9, 11 and 12: PASS (AC6 now passes). AC10: open, non-blocking (D4 above). AC13: PASS.
+
+## Still pending (not QA defects)
+- Max ad content rating G and the Hindi labels on StudioSettingsTiles wait on platform-core request 03.
+- Hindi copy and the privacy text still need a fluent review before listing.
