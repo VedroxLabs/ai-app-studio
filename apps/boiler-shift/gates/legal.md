@@ -4,13 +4,69 @@ app: boiler-shift
 verdict: BLOCK
 reviewer: legal-screen
 date: 2026-12-06
-attempt: 1
+attempt: 2
 ---
 
-# Legal gate: Boiler Shift (`boiler-shift`) (attempt 1)
+# Legal gate: Boiler Shift (`boiler-shift`) (attempt 2)
 
 > **Automated pre-screen by an AI agent; not legal advice.** The legal-screen is not a lawyer.
 > Items marked **[HUMAN]** can only be closed by the Founder or counsel they choose.
+
+## Attempt 2 (2026-12-06, delta re-check)
+
+Screened: HEAD 16eb952 (branch `claude/project-thread-o8otn6`). Delta since attempt 1
+(7ccea06): only `store/listing.md` (commit 16eb952) and `gates/qa.md`. `app/`, `ASSETS.md`,
+`store/privacy-policy.md`, `store/data-safety.md` and the graphics are unchanged, and the
+working tree is clean for `apps/boiler-shift`.
+
+### Verdict
+**BLOCK on Founder items only.** D1 is fixed. No new studio defect. The only open items are
+**H1-25, H1-26 and H2-13** (FOUNDER-INPUTS F-34, F-35, F-36), and none of them is recorded yet in
+`studio/decisions/`.
+
+| Area | Attempt 2 result |
+|---|---|
+| 1. Name and trademark | **Open [HUMAN] H1-25, H1-26** (unchanged; not re-searched, name unchanged) |
+| 2. Assets | OK (unchanged) |
+| 3. Dependencies | OK (`pubspec.lock` unchanged) |
+| 4. Notices and credits | OK (unchanged) |
+| 5. Privacy policy and data safety | OK, except **open [HUMAN] H2-13** (unchanged) |
+| 6. Store copy | **OK: D1 closed** |
+| 7. Open matters | OK (none) |
+
+### D1 check (store copy)
+- Full description now reads: "Thirty rooms, each a fixed layout built for this game from flat
+  catwalks, ladders, drop-chutes and conveyor belts." Release notes: "30 fixed boiler-room
+  shifts and an endless Overtime room." Both are true: the rooms are set layouts shipped as JSON
+  (shift 1 laid out by hand, 2-30 and Overtime generated once by the seeded
+  `tool/gen_rooms.py`), and neither line claims they were made by hand.
+- A grep of `store/`, `app/lib` and `app/test` for `hand-made|handmade|hand-crafted|by hand`
+  finds only the internal copy notes (which state the generation accurately) and one QA note.
+  None of these is uploaded text.
+- Lengths re-measured: full description 3,186/4,000, release notes 344/500, which match the
+  counts in listing.md.
+- `flutter test test/app/copy_and_assets_test.dart` passes (5/5; banned words, name, ASSETS.md
+  coverage, test ad IDs only).
+- No new brand names, superlatives or health, financial or legal claims were added.
+
+### Notes (not defects)
+- `studio/decisions/log.md` (2026-12-06 entry) still says "30 hand-made rooms". It is an
+  internal log, not store copy, so it is not a gate item. The Orchestrator may want to correct
+  it so the copy does not drift back.
+- The working tree has uncommitted `platform-core` edits in `packages/studio_base` and
+  `packages/studio_core` (localisable settings-tile labels; a configurable ad content rating
+  that defaults to PG). They are not in HEAD, so they were not screened. The defaults keep the
+  current behaviour. Once committed, a delta check of the "Open-source licences" tile and the max
+  ad rating (PG in both policy files) is needed.
+
+### Re-screen
+Attempt 3 needs only the recorded outcomes of H1-25, H1-26 and H2-13, plus a delta check if
+store, assets, `pubspec.lock`, the name or the shared packages change. If the Founder orders a
+rename (fallback hero "Wenna"), the name search runs again.
+
+---
+
+# Attempt 1 (2026-12-06, kept for the record)
 
 Screened: HEAD 7ccea06 (branch `claude/project-thread-o8otn6`; the store package is committed,
 and compliance, uniqueness and QA are PASS). The working tree was clean for `apps/boiler-shift`

@@ -4,13 +4,70 @@ app: ghar-register
 verdict: BLOCK
 reviewer: legal-screen
 date: 2026-12-06
-attempt: 1
+attempt: 2
 ---
 
-# Legal gate: Ghar Register (`ghar-register`) (attempt 1)
+# Legal gate: Ghar Register (`ghar-register`) (attempt 2)
 
 > **Automated pre-screen by an AI agent; not legal advice.** The legal-screen is not a lawyer.
 > Items marked **[HUMAN]** can only be closed by the Founder or counsel they choose.
+
+## Attempt 2 (2026-12-06, delta re-check)
+
+Screened: HEAD 16eb952 (branch `claude/project-thread-o8otn6`; the fix is in 3455717). Delta since
+attempt 1 (7ccea06): `ASSETS.md` (one row), `creditsBody` in `app_en.arb` / `app_hi.arb` and the
+three generated `app_localizations*.dart` files, and `test/compliance_test.dart`. `pubspec.lock`,
+`app/assets/`, `store/` (listing and both policies) and data-safety are unchanged, so the `dbus`
+kernel check does not need to run again. The working tree is clean for `apps/ghar-register`.
+
+### Verdict
+**BLOCK on Founder items only.** D1 is fixed. No new studio defect. The only open items are
+**H1-21, H1-22, H2-9 and H2-10** (FOUNDER-INPUTS F-32, F-33, F-36, F-38), and none of them is
+recorded yet in `studio/decisions/`.
+
+| Area | Attempt 2 result |
+|---|---|
+| 1. Name and trademark | **Open [HUMAN] H1-21, H1-22** (unchanged; not re-searched, name unchanged) |
+| 2. Assets and content | OK (ASSETS.md now also lists the Flutter SDK Material Icons font) |
+| 3. Dependencies | OK (`pubspec.lock` unchanged) |
+| 4. Notices and credits | **OK: D1 closed** |
+| 5. Privacy policy (English + Hindi) and data safety | OK, except **open [HUMAN] H2-9, H2-10** (unchanged) |
+| 6. Store copy | OK (unchanged) |
+| 7. Open matters | OK (none) |
+
+### D1 check (credits)
+- English `creditsBody`: "Hindi font: Noto Sans Devanagari by the Noto Project Authors, SIL Open
+  Font License 1.1. Icons: Material Icons by Google (CC BY 4.0) and original studio drawings.
+  Full licence texts are under Open-source licences." This names the author, the work and the
+  licence, and it points to the full text. That is enough attribution for CC BY 4.0 together
+  with `registerStudioLicenses()` on the licence page.
+- Hindi `creditsBody`: "… आइकन: Google के Material Icons (CC BY 4.0) और स्टूडियो के अपने चित्र। पूरे
+  लाइसेंस टेक्स्ट Open-source licences में हैं।" It carries the same facts and no longer claims all icons
+  as studio work. Like every Hindi string, it is covered by the fluent review already pending for
+  the ARB files (ASSETS.md row). It is not a gate item.
+- The generated `app_localizations_en.dart` / `_hi.dart` match the ARBs.
+- The new ASSETS.md row (Flutter SDK `MaterialIcons-Regular.otf` via `uses-material-design`,
+  Google, CC BY 4.0, credited in Credits and under Open-source licences) is accurate.
+- `flutter test test/compliance_test.dart` passes (14/14), including the new "credits (legal
+  D1)" group: both ARBs name Material Icons, Google and CC BY 4.0, neither keeps the old "Icons
+  and drawings: original" claim, and the Settings → Credits widget shows the credit.
+
+### Notes (not defects)
+- The working tree has uncommitted `platform-core` edits in `packages/studio_base` and
+  `packages/studio_core` (localisable settings-tile labels, including a Hindi set; a configurable
+  ad content rating that defaults to PG). They are not in HEAD, so they were not screened. Once
+  committed, a delta check is needed if ghar-register adopts Hindi tile labels: the Hindi credits
+  line points to the "Open-source licences" tile by its English name.
+- Housekeeping from attempt 1 still stands: a one-line `dbus` (MPL-2.0, Linux only) note in
+  ASSETS.md.
+
+### Re-screen
+Attempt 3 needs only the recorded outcomes of H1-21, H1-22, H2-9 and H2-10, plus a delta check
+if store, assets, `pubspec.lock`, the name, the credits or the shared packages change.
+
+---
+
+# Attempt 1 (2026-12-06, kept for the record)
 
 Screened: ed7eb2c, then delta-checked at HEAD 7ccea06 (branch `claude/project-thread-o8otn6`).
 Between them: the Hisaab-card layout fix (code and test only) and 9ba4adb, which rewrote the
