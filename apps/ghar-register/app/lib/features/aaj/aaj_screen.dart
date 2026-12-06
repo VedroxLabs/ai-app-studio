@@ -37,92 +37,110 @@ class _AajScreenState extends State<AajScreen> {
     ];
     return Scaffold(
       appBar: AppBar(title: Text(s.aajTitle)),
+      // The strip and date row scroll with the rows, so nothing fixed can
+      // overflow at large text sizes (QA D3). Only the banner stays anchored.
       body: Column(
         children: [
-          SizedBox(
-            height: 76,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              itemCount: 7,
-              separatorBuilder: (_, _) => const SizedBox(width: 6),
-              itemBuilder: (context, i) {
-                final d = reg.today.add(-i);
-                final selected = i == _back;
-                return Semantics(
-                  selected: selected,
-                  button: true,
-                  child: InkWell(
-                    key: Key('strip-$i'),
-                    borderRadius: BorderRadius.circular(12),
-                    onTap: () => setState(() => _back = i),
-                    child: Container(
-                      width: 60,
-                      decoration: BoxDecoration(
-                        color: selected ? GrPalette.inkBlue : GrPalette.paper,
-                        border: Border.all(color: GrPalette.ruleLine),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Padding(
-                          padding: const EdgeInsets.all(4),
-                          child: Column(
-                            children: [
-                              Text(
-                                i == 0 ? s.today : fmt.weekday(d),
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: selected
-                                      ? GrPalette.onInk
-                                      : GrPalette.pencilGrey,
-                                ),
-                              ),
-                              Text(
-                                fmt.digits('${d.day}'),
-                                style: TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w700,
-                                  color: selected
-                                      ? GrPalette.onInk
-                                      : GrPalette.inkBlue,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    fmt.dayMonth(day),
-                    key: const Key('aaj-date'),
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                ),
-                TextButton.icon(
-                  key: const Key('away'),
-                  onPressed: reg.vendors.isEmpty
-                      ? null
-                      : () => showAwaySheet(context),
-                  icon: const Icon(Icons.luggage_outlined),
-                  label: Text(s.away),
-                ),
-              ],
-            ),
-          ),
           Expanded(
-            child: vendors.isEmpty
-                ? Center(
+            child: ListView.builder(
+              key: const Key('aaj-list'),
+              padding: const EdgeInsets.only(bottom: 8),
+              itemCount: 2 + (vendors.isEmpty ? 1 : vendors.length),
+              itemBuilder: (context, i) {
+                if (i == 0) {
+                  return SizedBox(
+                    height: 76,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      itemCount: 7,
+                      separatorBuilder: (_, _) => const SizedBox(width: 6),
+                      itemBuilder: (context, i) {
+                        final d = reg.today.add(-i);
+                        final selected = i == _back;
+                        return Semantics(
+                          selected: selected,
+                          button: true,
+                          child: InkWell(
+                            key: Key('strip-$i'),
+                            borderRadius: BorderRadius.circular(12),
+                            onTap: () => setState(() => _back = i),
+                            child: Container(
+                              width: 60,
+                              decoration: BoxDecoration(
+                                color: selected
+                                    ? GrPalette.inkBlue
+                                    : GrPalette.paper,
+                                border: Border.all(color: GrPalette.ruleLine),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(4),
+                                  child: Column(
+                                    children: [
+                                      Text(
+                                        i == 0 ? s.today : fmt.weekday(d),
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: selected
+                                              ? GrPalette.onInk
+                                              : GrPalette.pencilGrey,
+                                        ),
+                                      ),
+                                      Text(
+                                        fmt.digits('${d.day}'),
+                                        style: TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.w700,
+                                          color: selected
+                                              ? GrPalette.onInk
+                                              : GrPalette.inkBlue,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                }
+                if (i == 1) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    // Wraps at large text sizes (QA D3).
+                    child: Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 8,
+                      children: [
+                        Text(
+                          fmt.dayMonth(day),
+                          key: const Key('aaj-date'),
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        TextButton.icon(
+                          key: const Key('away'),
+                          onPressed: reg.vendors.isEmpty
+                              ? null
+                              : () => showAwaySheet(context),
+                          icon: const Icon(Icons.luggage_outlined),
+                          label: Text(s.away),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                if (vendors.isEmpty) {
+                  return Center(
                     child: Padding(
                       padding: const EdgeInsets.all(24),
                       child: Column(
@@ -141,14 +159,11 @@ class _AajScreenState extends State<AajScreen> {
                         ],
                       ),
                     ),
-                  )
-                : ListView.builder(
-                    key: const Key('aaj-list'),
-                    padding: const EdgeInsets.only(top: 4, bottom: 8),
-                    itemCount: vendors.length,
-                    itemBuilder: (context, i) =>
-                        VendorDayRow(vendor: vendors[i], day: day),
-                  ),
+                  );
+                }
+                return VendorDayRow(vendor: vendors[i - 2], day: day);
+              },
+            ),
           ),
           AnchoredBanner(services: deps.services),
         ],

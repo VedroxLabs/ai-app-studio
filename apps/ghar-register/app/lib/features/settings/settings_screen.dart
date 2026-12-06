@@ -7,6 +7,7 @@ import '../../app/strings.dart';
 import '../../theme/gr_palette.dart';
 import '../export/year_pdf.dart';
 import '../hisaab/hisaab_card_screen.dart';
+import '../ads/rewarded_offer.dart';
 import '../platform/file_share.dart';
 import '../register/day.dart';
 import '../vendors/vendors_screen.dart';
@@ -128,58 +129,82 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _adFree(StudioServices services) =>
       services.session.isFirstSession || !services.ads.isReady;
 
+  /// Set while an opt-in rewarded ad loads; cancelled if Settings goes
+  /// away (QA D2), so a late ad is discarded and never shows over Aaj.
+  AdsService? _pendingAds;
+
+  @override
+  void dispose() {
+    _pendingAds?.cancelRewarded();
+    super.dispose();
+  }
+
+  void _cancelAd() => _pendingAds?.cancelRewarded();
+
   Future<void> _yearPdf() async {
     if (_busy) return;
     final deps = AppScope.read(context);
     final s = context.s;
-    if (deps.register.vendors.isEmpty) {
+    final fmt = context.fmt;
+    final messenger = ScaffoldMessenger.of(context);
+    final reg = deps.register;
+    final year = reg.today.year;
+    if (reg.vendors.isEmpty) {
       _snack(s.noVendors);
       return;
     }
-    setState(() => _busy = true);
-    try {
-      // No ad of any kind in the first session, and none when consent does
-      // not allow ads: the PDF is made straight away.
-      if (!_adFree(deps.services)) {
-        while (true) {
-          // Always grants: rewarded or closed early, the PDF is made.
-          final result = await deps.services.ads.showRewarded(onReward: () {});
-          if (result == RewardedResult.cancelled) return;
-          if (result.wasShown) break;
-          if (!mounted) return;
-          final choice = await showDialog<String>(
-            context: context,
-            builder: (c) => AlertDialog(
-              key: const Key('ad-failed'),
-              title: Text(s.adFailedTitle),
-              content: Text(s.adFailedBody),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(c, 'cancel'),
-                  child: Text(s.cancel),
-                ),
-                TextButton(
-                  key: const Key('ad-make-anyway'),
-                  onPressed: () => Navigator.pop(c, 'make'),
-                  child: Text(s.makeWithoutAd),
-                ),
-                TextButton(
-                  key: const Key('ad-retry'),
-                  onPressed: () => Navigator.pop(c, 'retry'),
-                  child: Text(s.retry),
-                ),
-              ],
-            ),
-          );
-          if (choice == 'retry') continue;
-          if (choice == 'make') break;
-          return;
-        }
+    // No ad of any kind in the first session, and none when consent does
+    // not allow ads: the PDF is made straight away.
+    if (!_adFree(deps.services)) {
+      // Offer first (GR-6): nothing loads unless the user taps Watch ad.
+      final watch = await showRewardedOffer(
+        context,
+        title: s.offerTitle,
+        body: s.offerBody(fmt.digits('$year')),
+      );
+      if (!watch || !mounted) return;
+      final ads = deps.services.ads;
+      while (true) {
+        setState(() => _pendingAds = ads);
+        // Always grants: rewarded or closed early, the PDF is made.
+        final result = await ads.showRewarded(onReward: () {});
+        if (mounted) setState(() => _pendingAds = null);
+        if (result == RewardedResult.cancelled) return;
+        if (result.wasShown) break;
+        if (!mounted) return;
+        final choice = await showDialog<String>(
+          context: context,
+          builder: (c) => AlertDialog(
+            key: const Key('ad-failed'),
+            title: Text(s.adFailedTitle),
+            content: Text(s.adFailedBody),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(c, 'cancel'),
+                child: Text(s.cancel),
+              ),
+              TextButton(
+                key: const Key('ad-make-anyway'),
+                onPressed: () => Navigator.pop(c, 'make'),
+                child: Text(s.makeWithoutAd),
+              ),
+              TextButton(
+                key: const Key('ad-retry'),
+                onPressed: () => Navigator.pop(c, 'retry'),
+                child: Text(s.retry),
+              ),
+            ],
+          ),
+        );
+        if (choice == 'retry' && mounted) continue;
+        if (choice == 'make') break;
+        return;
       }
-      if (!mounted) return;
-      final reg = deps.register;
-      final year = reg.today.year;
-      final fmt = context.fmt;
+    }
+    // Once an ad was shown the PDF is made even if Settings is gone: the
+    // work below uses only captured services, never this State.
+    if (mounted) setState(() => _busy = true);
+    try {
       final household = reg.settings.householdName.trim();
       final pages = YearPageData.fromRegister(
         reg,
@@ -200,7 +225,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       );
       deps.services.analytics.logEvent('year_pdf');
     } catch (e) {
-      if (mounted) _snack(s.shareFailed);
+      messenger.showSnackBar(SnackBar(content: Text(s.shareFailed)));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -307,142 +332,158 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final s = context.s;
+    return Scaffold(
+      appBar: AppBar(title: Text(s.tabSettings)),
+      body: PopScope(
+        canPop: _pendingAds == null,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) _cancelAd();
+        },
+        child: Stack(
+          children: [
+            _list(context),
+            if (_pendingAds != null) AdLoadingOverlay(onCancel: _cancelAd),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _list(BuildContext context) {
     final deps = AppScope.of(context);
     final reg = deps.register;
     final settings = reg.settings;
     final s = context.s;
     final fmt = context.fmt;
     final adFree = _adFree(deps.services);
-    return Scaffold(
-      appBar: AppBar(title: Text(s.tabSettings)),
-      body: ListView(
-        key: const Key('settings-list'),
-        children: [
-          ListTile(title: Text(s.language)),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Wrap(
-              spacing: 8,
-              children: [
-                ChoiceChip(
-                  key: const Key('settings-lang-hi'),
-                  label: const Text(FixedText.hindi),
-                  selected: settings.language == 'hi',
-                  onSelected: (_) =>
-                      reg.updateSettings(settings.copyWith(language: 'hi')),
-                ),
-                ChoiceChip(
-                  key: const Key('settings-lang-en'),
-                  label: const Text(FixedText.english),
-                  selected: settings.language == 'en',
-                  onSelected: (_) =>
-                      reg.updateSettings(settings.copyWith(language: 'en')),
+    return ListView(
+      key: const Key('settings-list'),
+      children: [
+        ListTile(title: Text(s.language)),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Wrap(
+            spacing: 8,
+            children: [
+              ChoiceChip(
+                key: const Key('settings-lang-hi'),
+                label: const Text(FixedText.hindi),
+                selected: settings.language == 'hi',
+                onSelected: (_) =>
+                    reg.updateSettings(settings.copyWith(language: 'hi')),
+              ),
+              ChoiceChip(
+                key: const Key('settings-lang-en'),
+                label: const Text(FixedText.english),
+                selected: settings.language == 'en',
+                onSelected: (_) =>
+                    reg.updateSettings(settings.copyWith(language: 'en')),
+              ),
+            ],
+          ),
+        ),
+        SwitchListTile(
+          key: const Key('hindi-numerals'),
+          title: Text(s.hindiNumerals),
+          subtitle: Text(s.hindiNumeralsHint),
+          value: settings.hindiNumerals,
+          onChanged: (v) =>
+              reg.updateSettings(settings.copyWith(hindiNumerals: v)),
+        ),
+        const Divider(),
+        SwitchListTile(
+          key: const Key('reminder-toggle'),
+          title: Text(s.reminder),
+          subtitle: Text(s.reminderHint),
+          value: settings.reminderOn,
+          onChanged: _toggleReminder,
+        ),
+        ListTile(
+          key: const Key('reminder-time'),
+          enabled: settings.reminderOn,
+          leading: const Icon(Icons.schedule),
+          title: Text(s.reminderTime),
+          trailing: Text(fmt.time(settings.reminderMinutes)),
+          onTap: _pickTime,
+        ),
+        const Divider(),
+        ListTile(
+          key: const Key('household'),
+          leading: const Icon(Icons.home_outlined),
+          title: Text(s.householdName),
+          subtitle: Text(
+            settings.householdName.isEmpty
+                ? s.householdHelper
+                : settings.householdName,
+          ),
+          onTap: _editHousehold,
+        ),
+        ListTile(
+          key: const Key('year-pdf'),
+          leading: _busy
+              ? const SizedBox.square(
+                  dimension: 24,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.picture_as_pdf_outlined),
+          title: Text(adFree ? s.yearPdf : s.yearPdfWithAd),
+          subtitle: Text(s.yearPdfHint(fmt.digits('${reg.today.year}'))),
+          onTap: _busy ? null : _yearPdf,
+        ),
+        const Divider(),
+        ListTile(
+          key: const Key('delete-vendor'),
+          leading: const Icon(Icons.person_remove_outlined),
+          title: Text(s.deleteVendor),
+          enabled: reg.vendors.isNotEmpty,
+          onTap: _deleteVendor,
+        ),
+        ListTile(
+          key: const Key('delete-month'),
+          leading: const Icon(Icons.event_busy_outlined),
+          title: Text(s.deleteMonth),
+          onTap: _deleteMonth,
+        ),
+        ListTile(
+          key: const Key('delete-all'),
+          leading: const Icon(Icons.delete_forever_outlined),
+          title: Text(s.deleteAll),
+          onTap: _deleteAll,
+        ),
+        const Divider(),
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: Text(
+            s.privacyLine,
+            key: const Key('privacy-line'),
+            style: const TextStyle(color: GrPalette.pencilGrey),
+          ),
+        ),
+        StudioSettingsTiles(
+          services: deps.services,
+          appName: AppConfig.appName,
+        ),
+        ListTile(
+          key: const Key('credits'),
+          leading: const Icon(Icons.info_outline),
+          title: Text(s.credits),
+          onTap: () => showDialog<void>(
+            context: context,
+            builder: (c) => AlertDialog(
+              title: Text(s.credits),
+              content: SingleChildScrollView(child: Text(s.creditsBody)),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(c),
+                  child: Text(s.done),
                 ),
               ],
             ),
           ),
-          SwitchListTile(
-            key: const Key('hindi-numerals'),
-            title: Text(s.hindiNumerals),
-            subtitle: Text(s.hindiNumeralsHint),
-            value: settings.hindiNumerals,
-            onChanged: (v) =>
-                reg.updateSettings(settings.copyWith(hindiNumerals: v)),
-          ),
-          const Divider(),
-          SwitchListTile(
-            key: const Key('reminder-toggle'),
-            title: Text(s.reminder),
-            subtitle: Text(s.reminderHint),
-            value: settings.reminderOn,
-            onChanged: _toggleReminder,
-          ),
-          ListTile(
-            key: const Key('reminder-time'),
-            enabled: settings.reminderOn,
-            leading: const Icon(Icons.schedule),
-            title: Text(s.reminderTime),
-            trailing: Text(fmt.time(settings.reminderMinutes)),
-            onTap: _pickTime,
-          ),
-          const Divider(),
-          ListTile(
-            key: const Key('household'),
-            leading: const Icon(Icons.home_outlined),
-            title: Text(s.householdName),
-            subtitle: Text(
-              settings.householdName.isEmpty
-                  ? s.householdHelper
-                  : settings.householdName,
-            ),
-            onTap: _editHousehold,
-          ),
-          ListTile(
-            key: const Key('year-pdf'),
-            leading: _busy
-                ? const SizedBox.square(
-                    dimension: 24,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.picture_as_pdf_outlined),
-            title: Text(adFree ? s.yearPdf : s.yearPdfWithAd),
-            subtitle: Text(s.yearPdfHint(fmt.digits('${reg.today.year}'))),
-            onTap: _busy ? null : _yearPdf,
-          ),
-          const Divider(),
-          ListTile(
-            key: const Key('delete-vendor'),
-            leading: const Icon(Icons.person_remove_outlined),
-            title: Text(s.deleteVendor),
-            enabled: reg.vendors.isNotEmpty,
-            onTap: _deleteVendor,
-          ),
-          ListTile(
-            key: const Key('delete-month'),
-            leading: const Icon(Icons.event_busy_outlined),
-            title: Text(s.deleteMonth),
-            onTap: _deleteMonth,
-          ),
-          ListTile(
-            key: const Key('delete-all'),
-            leading: const Icon(Icons.delete_forever_outlined),
-            title: Text(s.deleteAll),
-            onTap: _deleteAll,
-          ),
-          const Divider(),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              s.privacyLine,
-              key: const Key('privacy-line'),
-              style: const TextStyle(color: GrPalette.pencilGrey),
-            ),
-          ),
-          StudioSettingsTiles(
-            services: deps.services,
-            appName: AppConfig.appName,
-          ),
-          ListTile(
-            key: const Key('credits'),
-            leading: const Icon(Icons.info_outline),
-            title: Text(s.credits),
-            onTap: () => showDialog<void>(
-              context: context,
-              builder: (c) => AlertDialog(
-                title: Text(s.credits),
-                content: SingleChildScrollView(child: Text(s.creditsBody)),
-                actions: [
-                  TextButton(
-                    onPressed: () => Navigator.pop(c),
-                    child: Text(s.done),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 24),
-        ],
-      ),
+        ),
+        const SizedBox(height: 24),
+      ],
     );
   }
 }

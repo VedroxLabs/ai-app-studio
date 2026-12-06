@@ -745,6 +745,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hindi font: Noto Sans Devanagari by the Noto Project Authors, SIL Open Font License 1.1. Icons and drawings: original studio work.'**
   String get creditsBody;
+
+  /// No description provided for @watchAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch ad'**
+  String get watchAd;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// No description provided for @offerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Year PDF'**
+  String get offerTitle;
+
+  /// No description provided for @offerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch a short ad to make your {year} PDF. One page per vendor.'**
+  String offerBody(String year);
+
+  /// No description provided for @loadingAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading ad…'**
+  String get loadingAd;
 }
 
 class _AppLocalizationsDelegate

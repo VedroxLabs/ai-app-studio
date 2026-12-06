@@ -107,5 +107,10 @@
   "deleteAllBody": "सारे वेंडर, निशान, रेट और निपटाए महीने इस फ़ोन से मिट जाएँगे।",
   "privacyLine": "कोई अकाउंट नहीं, कोई लॉगिन नहीं। आपका रजिस्टर हमारे पास कभी नहीं आता।",
   "credits": "श्रेय",
-  "creditsBody": "हिंदी फ़ॉन्ट: Noto Sans Devanagari (Noto Project Authors), SIL Open Font License 1.1। आइकन और चित्र: स्टूडियो का अपना काम।"
+  "creditsBody": "हिंदी फ़ॉन्ट: Noto Sans Devanagari (Noto Project Authors), SIL Open Font License 1.1। आइकन और चित्र: स्टूडियो का अपना काम।",
+  "watchAd": "विज्ञापन देखें",
+  "notNow": "अभी नहीं",
+  "offerTitle": "साल का PDF",
+  "offerBody": "एक छोटा विज्ञापन देखकर अपना {year} का PDF बनाएँ। हर वेंडर एक पेज पर।",
+  "loadingAd": "विज्ञापन खुल रहा है…"
 }

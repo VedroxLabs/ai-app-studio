@@ -176,5 +176,17 @@
   "deleteAllBody": "All vendors, marks, rates and settled months are deleted from this phone.",
   "privacyLine": "No account, no login. We never receive your register.",
   "credits": "Credits",
-  "creditsBody": "Hindi font: Noto Sans Devanagari by the Noto Project Authors, SIL Open Font License 1.1. Icons and drawings: original studio work."
+  "creditsBody": "Hindi font: Noto Sans Devanagari by the Noto Project Authors, SIL Open Font License 1.1. Icons and drawings: original studio work.",
+  "watchAd": "Watch ad",
+  "notNow": "Not now",
+  "offerTitle": "Year PDF",
+  "offerBody": "Watch a short ad to make your {year} PDF. One page per vendor.",
+  "@offerBody": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "loadingAd": "Loading ad…"
 }

@@ -163,10 +163,10 @@ void main() {
       await tapKey(tester, 'tab-settings');
       expect(find.text('Watch an ad to make the year PDF'), findsOneWidget);
       app.ads.rewardedResult = RewardedResult.unavailable;
-      // The tile shows a progress spinner while busy, so pump by hand.
-      await tester.tap(find.byKey(const Key('year-pdf')));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
+      await tapKey(tester, 'year-pdf');
+      expect(find.byKey(const Key('rewarded-offer')), findsOneWidget);
+      expect(app.ads.rewardedRequests, 0, reason: 'offer before any load');
+      await tapKey(tester, 'watch-ad');
       expect(find.byKey(const Key('ad-failed')), findsOneWidget);
       app.ads.rewardedResult = RewardedResult.notRewarded;
       await tester.tap(find.byKey(const Key('ad-retry')));
@@ -178,6 +178,28 @@ void main() {
       expect(File(app.sharer.paths.single).existsSync(), isFalse);
       expect(app.ads.interstitialsShown, 0);
     });
+  });
+
+  testWidgets('GR-6 Cancel on the loading overlay stops the request', (
+    tester,
+  ) async {
+    final app = await pumpApp(tester);
+    app.ads.holdRewardedLoad = true;
+    await tapKey(tester, 'tab-settings');
+    await tapKey(tester, 'year-pdf');
+    await tester.tap(find.byKey(const Key('watch-ad')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('ad-loading')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('cancel-ad')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('ad-loading')), findsNothing);
+    app.ads.completeRewardedLoad();
+    await tester.pumpAndSettle();
+    expect(app.ads.rewardedShown, 0);
+    expect(app.ads.lateRewardedDiscarded, 1);
+    expect(app.pdf.made, 0);
   });
 
   test('GR-5: no interstitial code path in v1', () {

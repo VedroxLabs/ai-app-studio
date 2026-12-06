@@ -359,4 +359,21 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get creditsBody =>
       'हिंदी फ़ॉन्ट: Noto Sans Devanagari (Noto Project Authors), SIL Open Font License 1.1। आइकन और चित्र: स्टूडियो का अपना काम।';
+
+  @override
+  String get watchAd => 'विज्ञापन देखें';
+
+  @override
+  String get notNow => 'अभी नहीं';
+
+  @override
+  String get offerTitle => 'साल का PDF';
+
+  @override
+  String offerBody(String year) {
+    return 'एक छोटा विज्ञापन देखकर अपना $year का PDF बनाएँ। हर वेंडर एक पेज पर।';
+  }
+
+  @override
+  String get loadingAd => 'विज्ञापन खुल रहा है…';
 }
