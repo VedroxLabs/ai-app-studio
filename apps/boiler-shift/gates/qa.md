@@ -4,7 +4,7 @@ app: boiler-shift
 verdict: FAIL
 reviewer: qa
 date: 2026-12-06
-attempt: 1
+attempt: 2
 ---
 
 # QA gate: Boiler Shift
@@ -89,3 +89,56 @@ Performance
 - QA tests were added (uncommitted) under `apps/boiler-shift/app/test/qa/`: `crank_render_test.dart`, `small_screen_test.dart` and `robustness_test.dart`. The builder must commit them with the fix and must not weaken them.
 - At 568x320 the field drops to 2 physical px per field px (about 0.76 dp per px; Ebba is about 18 dp tall). That is legal integer scaling, but it is small. Product-spec could consider narrower gutters.
 - Not done by QA (no device or human): hand play of shifts 1, 11 and 30, and the low-end profile run. Re-test on attempt 2.
+
+---
+
+# Attempt 2 (commit 3473b75, 2026-12-06)
+
+## Verdict
+**FAIL.** Both attempt-1 defects are fixed, and the crank art now meets precheck C2. The new crank stance causes a new defect: at 28 of the valve/facing combinations, the stance puts Ebba over air. She hangs there for the whole crank and then drops to the catwalk below.
+
+## Checklist results
+- [x] `dart format --set-exit-if-changed lib test`: clean.
+- [x] `flutter analyze`: no issues.
+- [!] `flutter test`: the committed suite (103 tests, including the attempt-1 QA tests) all passes. With the new QA test, the count is 103 passed and 1 failed (`test/qa/crank_stance_test.dart`).
+  - I checked that the attempt-1 QA assertions were not weakened. These are unchanged: jaw on the valve tile, at least 50 % of the wheel visible, identical wrench pixels, the 1.3x and 2.0x text cases, and the robustness checks.
+  - The builder added a "fair start" crank test in `rooms_test.dart`.
+  - The builder also added a 1 s settle to the banner sweep in `ads_policy_test.dart`. This waits out the overscroll stretch before the banner is measured. The ≥ 32 dp check itself is unchanged, so it is accepted.
+- [x] app-ci run 47640340471 (3473b75):
+  - `build` (debug APK) passed.
+  - `emulator-smoke` passed on API 24 (pid 4023) and on API 34 (pid 3562), still running after 20 s.
+  - `release-manifest` passed. The permissions are unchanged: AD_ID, INTERNET, FOREGROUND_SERVICE, ACCESS_NETWORK_STATE, WAKE_LOCK, ACCESS_ADSERVICES_AD_ID/ATTRIBUTION/TOPICS, plus the app's own DYNAMIC_RECEIVER_NOT_EXPORTED permission.
+  - `release-guard` failed, which is expected: the IDs, privacy URL and signing are still placeholders, which are Founder items.
+  - The run's overall "failure" comes from release-guard alone.
+
+## Re-checks
+- **Crank art vs precheck C2: PASS.** Ebba now stands 7 px beside the valve. The wrench reaches down, and its jaw (15, 20) sits on the nut. The wheel is fully visible and turns. The wrench pixels are identical in all 4 crank frames, so it never swings. In every other pose the wrench is carried over the shoulder. No hammer exists, and no frame shows a strike. Checked by compositing the sprite sheet with the valve tile in both facings.
+- **Text at 2.0x: PASS.** The Shift select tiles now grow with the text scale. No overflow at 568x320 or 640x360 at 1.3x or 2.0x.
+- **Changed rooms 9–30 and Overtime: PASS.**
+  - All 31 files pass the room rules: size, flat catwalks, at least 3 off-axis gauges, no top-centre goal, no four-tier layout, mirror match under 60 %, pairwise match under 80 %, and every valve reachable.
+  - No hazard ever moves downward (data test plus random play over every room).
+- **Difficulty: OK on paper.** Slack is measured with the QA tour model: the fastest gauge's 0→95 % time minus the shortest closed tour of all valves plus cranks.
+  - Shifts 11–20: 27–45 s of slack.
+  - Shifts 21–30: 12–23 s of slack.
+  - Shift 23 is still the tightest at 12.4 s (up from 9.6 s). Shift 27 has 13.5 s. Shift 30 has 17.0 s and needs a bleed about every 7.8 s.
+  - A human playtest of shifts 23, 27 and 30 is still advised.
+
+## Defects
+1. **The crank stance floats Ebba over air, then she drops.**
+   - What is wrong: `ShiftSim._player` always snaps x to `valve centre − facing × crankStance`, without checking support. When she faces away from the catwalk at an edge valve, she cranks standing in mid-air. Once the crank ends, the normal support check drops her to the floor below. The player loses the position the room was designed around. Ebba can turn on the spot at a valve, so either facing happens in normal play.
+   - Where it happens: 28 cases, found by `test/qa/crank_stance_test.dart`. Examples:
+     - shift 6 gauge 1, facing right: falls from row 14 to row 21.
+     - shift 10 gauges 2 and 3.
+     - shift 12 gauge 0.
+     - shift 17 gauges 1 and 5.
+     - shift 23 gauge 1.
+     - shifts 24, 25 and 27.
+     - Overtime gauges 0 and 5.
+   - Fix: pick the stance side that has catwalk support. If the side behind her has no support, flip her facing to the supported side, or fall back to the valve centre with a mirrored crank frame. The jaw must stay on the nut in both cases, and the attempt-1 crank tests must still pass. Then make `crank_stance_test.dart` pass.
+   - Owner: game-builder.
+
+## Notes
+- New QA test, not committed: `apps/boiler-shift/app/test/qa/crank_stance_test.dart`.
+- Snapping into the stance moves Ebba by up to 12 px in a single step. This is cosmetic, but the builder could lerp it over about 80 ms.
+- Cases where the crank was cut short at t = 0 by a timed hazard are not counted as defects. There were 4: soot or fuse at shift 23 gauge 3, shift 24 gauge 0, shift 30 gauge 6, and Overtime gauge 0.
+- The low-end profile run and hand play are still not done.
