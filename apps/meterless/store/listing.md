@@ -32,7 +32,7 @@ description uses no other British/US variant words, so one text serves en-GB and
 
 ## Full description (≤ 4000 chars)
 
-Character count: 3,378 of 4,000.
+Character count: 3,352 of 4,000.
 
 ```
 Meterless is a casual game about reading light by eye. Each run is a roll of film. You look at a drawn scene, judge how bright it is, set the aperture and shutter yourself, and press the shutter. Apart from one tip on the opening frame of the test strip, nothing on screen tells you the answer. When the roll is finished, it develops into a contact sheet and shows you how close you were.
@@ -61,7 +61,7 @@ Daily roll and free play
 After roll 5, a daily roll of 12 frames opens. It is built from the date, so everyone who plays on the same day gets the same frames, even offline. After roll 10, free play deals 12 mixed frames with any film and any camera.
 
 Optional hints
-On any frame you can ask for a spot reading (the "Spot meter" button): watch an optional video ad to see the scene's base light value at ISO 100, before light direction. Up to 2 per roll. On the contact sheet you can watch one optional video to re-shoot a single frame (not on the daily roll). If no ad is available, nothing is used. There are no coins and nothing to buy.
+On any frame you can ask for a spot reading: watch an optional video ad to see the scene's base light value at ISO 100, before light direction. Up to 2 per roll. On the contact sheet you can watch one optional video to re-shoot a single frame (not on the daily roll). If no ad is available, nothing is used. There are no coins and nothing to buy.
 
 Good to know
 • Meterless is a game. It gives no settings for a real camera and does not use your camera.
@@ -109,10 +109,9 @@ Copy notes (for the uniqueness, compliance and legal gates):
     user-initiated and the code does not block them in the first session.
 - **Wording rule B1 (no "calculator", "meter" or "exposure tool" wording):** "calculator",
   "exposure tool" and "light meter" do not occur. "meter" occurs only inside the brand name
-  "Meterless" and once as the quoted in-game button label "Spot meter" (the spec's one allowed
-  UI exception), after the copy's own name for the hint, "spot reading". The **uniqueness
-  gate decides** whether the quoted label may stay; if not, delete ` (the "Spot meter"
-  button)` and the sentence still reads.
+  "Meterless"; the hint is called "spot reading" in the copy. The quoted label "Spot meter" was
+  removed from the description on the uniqueness gate's ruling (2026-12-06); it stays only as
+  the in-app button label (the spec's one allowed UI exception), visible in screenshot 06.
 - **B2–B6:** latitude scoring and the contact-sheet reveal lead the description; scenes are
   procedural (B3); films and cameras are generic and labelled "made up for the game" (B4); no
   pinhole, reciprocity, grid or deduction words (B5, B6).
@@ -130,7 +129,7 @@ Copy notes (for the uniqueness, compliance and legal gates):
 Screening with `scripts/similarity_check.py`'s `features()` + `cosine()` and `name_ratio()`
 (short + full description of each listing.md; concept.md for apps without a listing; full title
 "Meterless: Exposure by Eye" for name ratios). Thresholds: 0.30 own portfolio, 0.40 store,
-name 0.85 (measured 2026-12-06, title 26, short 78, full 3,378 chars).
+name 0.85 (measured 2026-12-06, title 26, short 78, full 3,352 chars).
 
 | Compared with | Text cosine | Name ratio |
 |---|---|---|
