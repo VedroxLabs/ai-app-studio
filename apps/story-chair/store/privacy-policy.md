@@ -1,4 +1,4 @@
-# Privacy Policy for Baithak Voice
+# Privacy Policy for Roz Ek Sawal
 
 _Last updated: 2026-12-06_
 
@@ -19,7 +19,7 @@ _Last updated: 2026-12-06_
 > - The compliance-gate checks this text against `store/data-safety.md` and the merged
 >   release manifest.
 
-This policy describes how Baithak Voice (the "App"), published by {{Developer name}} ("we",
+This policy describes how Roz Ek Sawal (the "App"), published by {{Developer name}} ("we",
 "us"), handles information. The App asks one question a day, in Hindi or English. You answer
 by speaking, and you can send your recording to your family with your phone's share menu. The
 App is free and shows ads.
