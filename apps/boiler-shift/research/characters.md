@@ -53,3 +53,6 @@ Required by uniqueness-precheck condition 1 ("Ida" is the protagonist of *Monume
 1. Silhouette test: at 16×24 px her coat hem and the wrench over her shoulder must read. She must not read as a short, round, capped figure.
 2. Banned palette pairings on the character: red with blue, yellow hard hat, red polka dots.
 3. No face or eyes on any hazard.
+
+## Orchestrator name check: "Ebba" (2026-12-06)
+Web search for "Ebba Fenwick" and "Ebba" as a game protagonist: no character named Ebba Fenwick. "Ebba" exists only as a minor non-player character in an Assassin's Creed wiki entry, not a protagonist or mascot, with no shared look or role (boiler engineer). Kept; the uniqueness and legal gates re-check at listing. Fallback name: Wenna.
