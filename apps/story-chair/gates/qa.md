@@ -1,13 +1,15 @@
 ---
 gate: qa
 app: story-chair
-verdict: FAIL
+verdict: PASS
 reviewer: qa
 date: 2026-12-06
-attempt: 1
+attempt: 2
 ---
 
 # QA gate: Baithak Voice
+
+> **Current verdict: PASS (attempt 2, c9373da).** See "Attempt 2" at the end. The attempt 1 report below is kept as history.
 
 ## Verdict
 **FAIL** at 74e67ef: two microphone-flow defects break SC-3 and the core loop for a common Android 11+ permission choice. Both are reproduced by new failing QA tests. Two lower-severity defects are also listed.
@@ -155,3 +157,58 @@ attempt: 1
 - `share_plus` copies shared files into its own cache folder, and that copy of the zip stays until the next share. It is in cache (not backed up, cleared by the OS), so this is not a defect. Compliance may want to note it against SC-5.
 - The banner sits inline at the end of the My Stories list, not anchored adaptive as the spec says. SC-10 clearance is met. Leave it to Compliance and product-spec whether this matters.
 - For attempt 2, rerun all 4 QA files. D1 and D2 are closed only when `qa_mic_start_race_test` and `qa_mic_regrant_test` pass unchanged.
+
+---
+
+## Attempt 2 (2026-12-06, c9373da)
+
+### Verdict
+**PASS**: D1–D4 are fixed. All four QA files pass unchanged (byte-identical to attempt 1). Format, analyze, the 88 tests, and the CI build, manifest and emulator jobs are all green.
+
+### Checklist results
+- [x] `dart format --set-exit-if-changed lib test`: 41 files, 0 changed.
+- [x] `flutter analyze`: no issues.
+- [x] `flutter test`: 88/88 pass, none skipped. That is 81 builder tests, 6 QA cases and 1 new store test.
+- [x] `flutter build apk --debug`: app-ci run 47639827017 (headSha c9373da), `build (story-chair)` green.
+- [x] `release-manifest`: the same 12 permissions as attempt 1 (AdMob's 9 + RECORD_AUDIO, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED).
+- [x] `emulator-smoke` on API 24 and API 34: green.
+- n/a `release-guard`: red, as expected before publishing (placeholder privacy URL, no AdMob IDs, debug signing).
+- [x] Required tests (boot, every screen reachable, consent before ads, no ad on the first screen of the first session): pass.
+- [x] Acceptance criteria 1–15: AC4 and AC5 now pass. The other criteria stay as in attempt 1. The device parts of AC9 and AC14 are still owed.
+
+### Defect closure
+1. **D1: closed.**
+   - `_recording` is set as soon as `recorder.start` returns.
+   - Leaving the foreground before or during the start (`_leftForeground`, or `lifecycleState` is not resumed) stops and saves at once with the "left" notice.
+   - The `!mounted` path now really stops the recorder.
+   - Screen-awake is disabled again if `enable()` finishes after a stop.
+   - `qa_mic_start_race_test` passes.
+2. **D2: closed.**
+   - `speak_flow.dart` asks once per Speak tap when the status is `denied`.
+   - `MainActivity.status()` now returns only granted or denied.
+   - `permanentlyDenied` is decided only in `onRequestPermissionsResult`: refused and no rationale.
+   - An empty `grantResults` (dialog dismissed) counts as `denied`.
+   - Both `qa_mic_regrant_test` cases pass. The flows_test "no re-prompt loop" case still passes.
+3. **D3: closed.** `bodySmall`, list subtitles, input label and helper text are now 22 sp. The 200% layout tests and the AAA contrast test pass.
+4. **D4: closed.**
+   - `ZipFileEncoder.addFileSync` streams each file from disk inside `Isolate.run`.
+   - A large non-dismissible "Preparing…" dialog shows while it runs, with Hindi and English strings.
+   - The zip is still deleted in `finally`.
+   - The new 40 × 256 KB store test passes.
+
+### Native code re-review (MainActivity.kt)
+**OK:**
+- One request at a time (`busy` guard).
+- Results map correctly.
+- On API < 33 the notification permission is treated as granted.
+- `ReminderScheduler.kt` is unchanged from attempt 1, which was OK.
+
+**Behaviour to know (not a defect):** `status()` never reports `permanentlyDenied` now. After "don't ask again", each Speak tap makes one silent `requestPermissions` call, which Android answers at once without a dialog, and then shows Declined. That is one call per user tap and no loop, so SC-4 is met. In production the Dart branch "permanentlyDenied → no request" is reached only through the request result.
+
+**Residual minor items, unchanged:** a lost `pendingResult` if the activity is recreated during the dialog; the channel name is the app title.
+
+### Notes
+- **First-grant path:** the permission result and the `resumed` lifecycle event arrive on the same ordered platform channel before the recorder-start reply. So the new foreground check should not stop a recording right after "Allow". Confirm this in the owed device run (explanation → Allow → record).
+- **Still owed, non-blocking:** real-device checks (mic path and screen capture, call and screen-off stop, reminder after reboot, Devanagari on screen, card and notification).
+- **Still pending, known:** G max ad content rating and the Hindi `StudioSettingsTiles` labels (studio_core change).
+- The QA tests in `app/test/qa/` were committed in c9373da by the builder or Orchestrator, not by QA.
