@@ -8,7 +8,7 @@ Author: market-analyst · Date: 2026-12-05 · Status: pre-design research (befor
 - No formal trademark database search has been done; that is a legal-screen item.
 
 ## Character 1: Halvard Nye (playable)
-**Design (as proposed):** a man in his 30s with a compact, stocky build. Bottle-green cable-knit jumper, lime climbing harness with two carabiners, charcoal rolled beanie, short dark beard, fingerless leather gloves. Quiet and methodical, and he whistles your last melody. Moves: pluck-catch, tuck release.
+**Design (as proposed; jumper recoloured to oatmeal on 2026-12-06, see "Recolour" below):** a man in his 30s with a compact, stocky build. Bottle-green cable-knit jumper, lime climbing harness with two carabiners, charcoal rolled beanie, short dark beard, fingerless leather gloves. Quiet and methodical, and he whistles your last melody. Moves: pluck-catch, tuck release.
 
 | Closest existing | Why it is close | Source | Change made |
 |---|---|---|---|
@@ -24,6 +24,11 @@ Author: market-analyst · Date: 2026-12-05 · Status: pre-design research (befor
 Related non-game: the "Human Harp" art project (Di Mainstone, Clifton Suspension Bridge, 2013; cliftonbridge.org.uk/human-harp) turned bridge cables into an instrument. There is no character, but the store copy must not use "Human Harp" or show the Clifton bridge.
 
 Name check: searching for "Halvard Nye" with game or character terms found no fictional or game character (2026-12-05). For "Cable Harp", only harp-instrument apps were found (harpSampler, Harp Real, Harp Sim). Legal-screen should check musical-instrument and app class marks.
+
+## Recolour (product-spec, 2026-12-06)
+Required by uniqueness-precheck condition 1 (a mostly green figure swinging between hanging lines reads as the 1983 Hunchback hero). The bottle-green jumper is replaced by an **oatmeal cable-knit jumper (#CDB98F)**, which is the dominant sprite colour. Lime (#A8D13B) stays only on the harness straps. Beanie charcoal, gloves brown, beard dark. Stocky and upright, no hunch, tunic or hood.
+- Rust was rejected because it sits near Boiler Shift's copper; slate was rejected because Ebba Fenwick wears a slate-grey coat (precheck condition 5, sibling separation).
+- Acceptance test (spec AC 1): green/lime hues < 15 % of the hero sheet's opaque pixels, and the most common colour is not green. Silhouette test at 16×24: he must not read as a green figure on a rope.
 
 ## Rules for asset-art
 1. Silhouette: stocky, beanie, harness straps visible at 16×24. Must not read as hunched.
