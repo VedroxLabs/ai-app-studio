@@ -1,10 +1,10 @@
 ---
 gate: qa
 app: boiler-shift
-verdict: FAIL
+verdict: PASS
 reviewer: qa
 date: 2026-12-06
-attempt: 2
+attempt: 3
 ---
 
 # QA gate: Boiler Shift
@@ -142,3 +142,39 @@ Performance
 - Snapping into the stance moves Ebba by up to 12 px in a single step. This is cosmetic, but the builder could lerp it over about 80 ms.
 - Cases where the crank was cut short at t = 0 by a timed hazard are not counted as defects. There were 4: soot or fuse at shift 23 gauge 3, shift 24 gauge 0, shift 30 gauge 6, and Overtime gauge 0.
 - The low-end profile run and hand play are still not done.
+
+---
+
+# Attempt 3 (commit 292535d, 2026-12-06)
+
+## Verdict
+**PASS**: the attempt-2 defect is fixed, every automated check is green, and nothing new was found.
+
+## Checklist results
+- [x] `dart format --set-exit-if-changed lib test`: clean.
+- [x] `flutter analyze`: no issues.
+- [x] `flutter test`: 105 passed, none skipped or failing. This includes all four QA files (`test/qa/`).
+  - The QA tests are byte-identical to the versions QA wrote, so none was weakened.
+  - The builder added a content test: every valve has catwalk on at least one side, which the crank stance needs.
+- [x] app-ci run 47641237318 (workflow_dispatch, 292535d):
+  - `build`: success (debug APK built).
+  - `emulator-smoke`: success on API 24 (pid 4089) and API 34 (pid 3537), still running after 20 s.
+  - `release-manifest`: success, with the same 9 permissions as attempt 2.
+  - `release-guard`: failure, which is **expected**. The same 6 placeholder items remain (privacy URL, 4 AdMob IDs plus the App ID, upload-key signing); these are Founder items RP-1/3/4.
+
+## Re-checks
+- **Crank stance: PASS.**
+  - `ShiftSim` now takes the stance on the side that has catwalk under it, and turns Ebba round if needed. The mirrored crank frame keeps the jaw on the nut.
+  - Support is checked at stance x ± 2 px, which is the column next to the valve. This matches the new content test.
+  - The valve-centre fallback is never reached in shipped rooms.
+  - `crank_stance_test.dart` passes: no falls in any valve/facing combination across all 31 rooms.
+- **Crank art vs C2: PASS.** The crank tests are unchanged and still pass: jaw on the valve tile, wheel visible, wrench pixels identical across frames, no hammer, swing or strike frames.
+- **Rooms and difficulty:** unchanged since attempt 2 (no asset diff from 3473b75), so the attempt-2 results still hold.
+
+## Notes for the Orchestrator and the next gates
+- Still not done (no device or human available):
+  - The low-end cold-start and jank profile run.
+  - Hand play of shifts 23, 27 and 30, the tightest shifts at 12–17 s of slack.
+  - Neither is a checklist failure, but schedule both before listing.
+- FOREGROUND_SERVICE in the merged manifest is for compliance-gate to confirm.
+- The live web check on "Ebba" is still with uniqueness-auditor and legal-screen.
