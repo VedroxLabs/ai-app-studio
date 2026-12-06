@@ -1,0 +1,110 @@
+{
+  "units": "mm",
+  "paper": {
+    "A4": [
+      210,
+      297
+    ],
+    "Letter": [
+      215.9,
+      279.4
+    ],
+    "A5": [
+      148,
+      210
+    ]
+  },
+  "fonts": {
+    "serif": "Cormorant Garamond (Medium 500, SemiBold 600, Medium Italic)",
+    "sans": "Inter (Regular 400, SemiBold 600)"
+  },
+  "colours": {
+    "paper": "#FCFAF6",
+    "ink": "#1B2340",
+    "muted": "#555B70",
+    "gold": "#B08D57"
+  },
+  "notes": "Place cards print as tent folds: the face is drawn twice, the top copy rotated 180 deg, with a dashed fold line between. Founding-only layouts need a verified Founding or Guest code; they swap in the matching seal. Gold appears only on the seal and Founding-only layouts.",
+  "layouts": {
+    "menu-salon": {
+      "type": "menu",
+      "foundingOnly": false,
+      "face": [
+        148,
+        210
+      ],
+      "description": "Centred: double hairline border, ring crest top, italic occasion, tracked date, course labels in small sans caps, dishes centred serif, diamond separators.",
+      "reference": "art/design/cards/menu-salon.png"
+    },
+    "menu-margin": {
+      "type": "menu",
+      "foundingOnly": false,
+      "face": [
+        148,
+        210
+      ],
+      "description": "Left aligned: lozenge crest with occasion beside it, full-width rules top and bottom, course labels right-aligned in a 36 mm margin column, hairline gutter.",
+      "reference": "art/design/cards/menu-margin.png"
+    },
+    "place-tent": {
+      "type": "place",
+      "foundingOnly": false,
+      "face": [
+        90,
+        55
+      ],
+      "description": "Tent face: single hairline frame, small octagon crest above a centred serif name and a short rule.",
+      "reference": "art/design/cards/place-tent.png"
+    },
+    "place-corner": {
+      "type": "place",
+      "foundingOnly": false,
+      "face": [
+        90,
+        55
+      ],
+      "description": "Tent face: corner brackets, cartouche crest top right, italic name low left with a tracked date.",
+      "reference": "art/design/cards/place-corner.png"
+    },
+    "thanks-note": {
+      "type": "thanks",
+      "foundingOnly": false,
+      "face": [
+        148,
+        105
+      ],
+      "description": "A6 landscape note: quatrefoil crest top left, italic 'Thank you', tracked dinner line, rule, host's message, italic sign-off right.",
+      "reference": "art/design/cards/thanks-note.png"
+    },
+    "thanks-fold": {
+      "type": "thanks",
+      "foundingOnly": false,
+      "face": [
+        105,
+        148
+      ],
+      "description": "Folded card front: large sunburst crest centred, italic 'With thanks', diamond, tracked roman-numeral date.",
+      "reference": "art/design/cards/thanks-fold.png"
+    },
+    "founding-menu": {
+      "type": "menu",
+      "foundingOnly": true,
+      "face": [
+        148,
+        210
+      ],
+      "description": "Founding only: gold bead border outside a navy double hairline, scallop crest, Founding seal at the foot (Guest seal for Guest owners).",
+      "reference": "art/design/cards/founding-menu.png"
+    },
+    "founding-place": {
+      "type": "place",
+      "foundingOnly": true,
+      "face": [
+        90,
+        55
+      ],
+      "description": "Founding only: gold frame with diamond corners, seal left, hairline divider, serif name, small rule crest.",
+      "reference": "art/design/cards/founding-place.png"
+    }
+  }
+}

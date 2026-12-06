@@ -1,0 +1,101 @@
+{
+  "viewBox": [
+    200,
+    200
+  ],
+  "ink": "#1B2340",
+  "font": "Cormorant Garamond SemiBold",
+  "rule": "1-2 initials equal size; 3 initials with the middle letter 1.0 and outer letters 0.72; letter gap 0.06 em; fit cap height to slot height and total width to slot width",
+  "styles": {
+    "ring": {
+      "file": "assets/crests/ring.svg",
+      "slot": {
+        "cx": 100,
+        "cy": 100,
+        "w": 104,
+        "h": 56
+      }
+    },
+    "lozenge": {
+      "file": "assets/crests/lozenge.svg",
+      "slot": {
+        "cx": 100,
+        "cy": 100,
+        "w": 84,
+        "h": 44
+      }
+    },
+    "octagon": {
+      "file": "assets/crests/octagon.svg",
+      "slot": {
+        "cx": 100,
+        "cy": 100,
+        "w": 100,
+        "h": 54
+      }
+    },
+    "wreath": {
+      "file": "assets/crests/wreath.svg",
+      "slot": {
+        "cx": 100,
+        "cy": 104,
+        "w": 96,
+        "h": 52
+      }
+    },
+    "cartouche": {
+      "file": "assets/crests/cartouche.svg",
+      "slot": {
+        "cx": 100,
+        "cy": 100,
+        "w": 128,
+        "h": 58
+      }
+    },
+    "quatrefoil": {
+      "file": "assets/crests/quatrefoil.svg",
+      "slot": {
+        "cx": 100,
+        "cy": 100,
+        "w": 92,
+        "h": 50
+      }
+    },
+    "hexagon": {
+      "file": "assets/crests/hexagon.svg",
+      "slot": {
+        "cx": 100,
+        "cy": 100,
+        "w": 104,
+        "h": 54
+      }
+    },
+    "sunburst": {
+      "file": "assets/crests/sunburst.svg",
+      "slot": {
+        "cx": 100,
+        "cy": 100,
+        "w": 92,
+        "h": 50
+      }
+    },
+    "scallop": {
+      "file": "assets/crests/scallop.svg",
+      "slot": {
+        "cx": 100,
+        "cy": 100,
+        "w": 96,
+        "h": 52
+      }
+    },
+    "rule": {
+      "file": "assets/crests/rule.svg",
+      "slot": {
+        "cx": 100,
+        "cy": 100,
+        "w": 150,
+        "h": 62
+      }
+    }
+  }
+}

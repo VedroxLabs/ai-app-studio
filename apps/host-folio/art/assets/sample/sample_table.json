@@ -1,0 +1,140 @@
+{
+  "note": "Fictional sample data for 'Try a sample table'. No real people, no alcohol.",
+  "host": {
+    "initials": "EV",
+    "crest": "ring"
+  },
+  "guests": [
+    {
+      "id": "g1",
+      "name": "Priya N.",
+      "likes": "citrus desserts, long walks after dinner",
+      "avoids": [
+        "mushrooms"
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Daniel O.",
+      "likes": "anything slow-roasted",
+      "avoids": [
+        "coriander"
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Asha R.",
+      "likes": "spicy starters",
+      "avoids": []
+    },
+    {
+      "id": "g4",
+      "name": "Tom A.",
+      "likes": "bread in every form",
+      "avoids": [
+        "prefers tea after dinner"
+      ]
+    },
+    {
+      "id": "g5",
+      "name": "Mei L.",
+      "likes": "green vegetables",
+      "avoids": [
+        "olives"
+      ]
+    },
+    {
+      "id": "g6",
+      "name": "Lucas B.",
+      "likes": "cheese course",
+      "avoids": []
+    }
+  ],
+  "dinners": [
+    {
+      "id": "d1",
+      "date": "2026-10-12",
+      "occasion": "Harvest lunch",
+      "guests": [
+        "g1",
+        "g2",
+        "g3",
+        "g4"
+      ],
+      "menu": {
+        "Starter": [
+          "Roast squash soup"
+        ],
+        "Main": [
+          "Lemon and thyme chicken",
+          "Crushed new potatoes"
+        ],
+        "Dessert": [
+          "Pear and cardamom tart"
+        ],
+        "Coffee & tea": [
+          "Mint tea"
+        ]
+      }
+    },
+    {
+      "id": "d2",
+      "date": "2026-11-14",
+      "occasion": "An Autumn Supper",
+      "guests": [
+        "g2",
+        "g4",
+        "g5",
+        "g6"
+      ],
+      "menu": {
+        "Starter": [
+          "Chilled cucumber and yoghurt soup",
+          "Warm flatbread, za'atar butter"
+        ],
+        "Main": [
+          "Slow-roasted lamb shoulder",
+          "Herbed freekeh, charred lemon"
+        ],
+        "Sides": [
+          "Green beans with toasted almonds"
+        ],
+        "Dessert": [
+          "Pear and cardamom tart"
+        ],
+        "Coffee & tea": [
+          "Mint tea, dark chocolate thins"
+        ]
+      }
+    },
+    {
+      "id": "d3",
+      "date": "2027-01-03",
+      "occasion": "New Year supper",
+      "guests": [
+        "g1",
+        "g3",
+        "g5",
+        "g6"
+      ],
+      "menu": {
+        "Starter": [
+          "Mushroom and chestnut tartlets"
+        ],
+        "Main": [
+          "Saffron fish stew"
+        ],
+        "Sides": [
+          "Fennel and orange salad"
+        ],
+        "Dessert": [
+          "Pear and cardamom tart"
+        ]
+      }
+    }
+  ],
+  "guardExamples": [
+    "Pear and cardamom tart: From your notes: Priya had this on 12 Oct 2026",
+    "Mushroom and chestnut tartlets: Your note says: avoids mushrooms"
+  ]
+}
