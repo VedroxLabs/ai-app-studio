@@ -39,6 +39,82 @@ class HisaabCardData {
   double get difference => asked - register;
 }
 
+/// Vertical layout of the Hisaab card in 1080 × 1350 space. The "Paid ✓"
+/// stamp sits in its own band below the double rule, right of the footer,
+/// so it never covers the totals (store screenshot bug). The card is drawn
+/// without the system text scale, so the layout holds at any font size.
+class HisaabCardLayout {
+  HisaabCardLayout._(this.rows);
+
+  factory HisaabCardLayout.forMonth(Month m) {
+    final lead = m.first.weekday - 1;
+    return HisaabCardLayout._(((lead + m.length) / 7).ceil());
+  }
+
+  final int rows;
+
+  static const double x0 = HisaabCardSpec.contentX;
+  static const double right = HisaabCardSpec.width - 110;
+  static const double pageBottom =
+      HisaabCardSpec.height - HisaabCardSpec.pageInset;
+  static const double totalsStep = 56;
+
+  /// Totals text is at most this tall (40 px bold, Devanagari included).
+  static const double totalsTextH = 56;
+
+  double get cellH => rows > 5 ? 84.0 : 96.0;
+  double get gridBottom =>
+      HisaabCardSpec.gridTop + 44 + rows * (cellH + HisaabCardSpec.cellGap);
+  double get legendY => gridBottom + 12;
+  double get rowsTop => gridBottom + 64;
+  double totalsRowY(int i) => rowsTop + i * totalsStep;
+
+  /// Top of the double rule closing the totals.
+  double get ruleY => rowsTop + 3 * totalsStep + 4;
+
+  /// Footer text (app name), left of the stamp.
+  double get footerY => pageBottom - 50;
+
+  /// Area of the last totals row (Difference).
+  Rect get differenceRect =>
+      Rect.fromLTRB(x0, totalsRowY(2), right, totalsRowY(2) + totalsTextH);
+
+  static final double _sin = math.sin(
+    HisaabCardSpec.stampTurnDegrees.abs() * math.pi / 180,
+  );
+  static final double _cos = math.cos(
+    HisaabCardSpec.stampTurnDegrees.abs() * math.pi / 180,
+  );
+
+  /// Unscaled bounding box of the rotated stamp.
+  static Size get _stampBox => Size(
+    HisaabCardSpec.stampW * _cos + HisaabCardSpec.stampH * _sin + 8,
+    HisaabCardSpec.stampW * _sin + HisaabCardSpec.stampH * _cos + 8,
+  );
+
+  double get _bandTop => ruleY + 8 + 14;
+  double get _bandBottom => pageBottom - 8;
+
+  /// Shrinks the stamp to fit the band under the rule (never enlarges).
+  double get stampScale =>
+      math.min(1.0, (_bandBottom - _bandTop) / _stampBox.height);
+
+  Offset get stampCenter {
+    final box = _stampBox * stampScale;
+    return Offset(right - box.width / 2, _bandTop + box.height / 2);
+  }
+
+  /// Axis-aligned bounds of the rotated, scaled stamp.
+  Rect get stampBounds {
+    final box = _stampBox * stampScale;
+    return Rect.fromCenter(
+      center: stampCenter,
+      width: box.width,
+      height: box.height,
+    );
+  }
+}
+
 /// Our own register-page card (ASSETS.md "Hisaab card"): ruled page,
 /// margin double rule, dog-ear corner, Monday-first day grid, legend,
 /// Register / Vendor asked / Difference closed by a double rule, and a
@@ -142,16 +218,19 @@ class HisaabCardPainter extends CustomPainter {
     // Grid.
     final days = Day.monthDays(data.month.year, data.month.month);
     final lead = days.first.weekday - 1;
-    final rows = ((lead + days.length) / 7).ceil();
-    const cellW = HisaabCardSpec.cellW;
-    final cellH = rows > 5 ? 88.0 : HisaabCardSpec.cellH;
+    final layout = HisaabCardLayout.forMonth(data.month);
+    // cellW is the column step (as in the reference render); the drawn
+    // cell is one gap narrower, so 7 columns stay inside the page.
+    const step = HisaabCardSpec.cellW;
+    const cellW = step - HisaabCardSpec.cellGap;
+    final cellH = layout.cellH;
     const gap = HisaabCardSpec.cellGap;
     const gridTop = HisaabCardSpec.gridTop;
     for (var i = 0; i < 7; i++) {
       _text(
         canvas,
         CalendarNames.weekdaysEn[i],
-        x0 + i * (cellW + gap) + 12,
+        x0 + i * step + 12,
         gridTop - 4,
         28,
         bold: true,
@@ -165,7 +244,7 @@ class HisaabCardPainter extends CustomPainter {
       ..strokeWidth = 2;
     for (var i = 0; i < days.length; i++) {
       final slot = lead + i;
-      final cx = x0 + (slot % 7) * (cellW + gap);
+      final cx = x0 + (slot % 7) * step;
       final cy = gridTop + 44 + (slot ~/ 7) * (cellH + gap);
       final rect = RRect.fromRectAndRadius(
         Rect.fromLTWH(cx, cy, cellW, cellH),
@@ -219,7 +298,6 @@ class HisaabCardPainter extends CustomPainter {
           );
       }
     }
-    final gridBottom = gridTop + 44 + rows * (cellH + gap);
 
     // Legend.
     final usual = data.bill.vendor.shape == ServiceShape.presence
@@ -229,21 +307,20 @@ class HisaabCardPainter extends CustomPainter {
       canvas,
       '✓ $usual   ·   — नहीं आया · Didn\'t come   ·   छु छुट्टी · Leave',
       x0,
-      gridBottom + 18,
+      layout.legendY,
       26,
       color: GrPalette.pencilGrey,
       maxW: textW + 40,
     );
 
     // Totals.
-    final rowsTop = gridBottom + 82;
     final lines = [
       ('रजिस्टर · Register', fmt.rupees(data.register)),
       ('वेंडर ने माँगा · Vendor asked', fmt.rupees(data.asked)),
       ('फ़र्क · Difference', fmt.rupees(data.difference, signed: true)),
     ];
     for (var i = 0; i < lines.length; i++) {
-      final y = rowsTop + i * 62.0;
+      final y = layout.totalsRowY(i);
       _text(canvas, lines[i].$1, x0, y, 36, maxW: 560);
       _text(
         canvas,
@@ -256,7 +333,7 @@ class HisaabCardPainter extends CustomPainter {
         align: TextAlign.right,
       );
     }
-    final ruleY = rowsTop + lines.length * 62.0 + 6;
+    final ruleY = layout.ruleY;
     final ink = Paint()
       ..color = GrPalette.inkBlue
       ..strokeWidth = 3;
@@ -266,19 +343,21 @@ class HisaabCardPainter extends CustomPainter {
       canvas,
       '${FixedText.appNameHi} · ${FixedText.appName}',
       x0,
-      h - inset - 62,
+      layout.footerY,
       28,
       color: GrPalette.pencilGrey,
+      maxW: layout.stampBounds.left - x0 - 16,
     );
-    if (data.paid) _stamp(canvas, const Offset(w - 300, h - inset - 120));
+    if (data.paid) _stamp(canvas, layout.stampCenter, layout.stampScale);
   }
 
   String _qtyLabel(double q) =>
       '${data.fmt.qty(q)} ${data.bill.vendor.unit}'.trim();
 
-  void _stamp(Canvas canvas, Offset center) {
+  void _stamp(Canvas canvas, Offset center, double scale) {
     canvas.save();
     canvas.translate(center.dx, center.dy);
+    canvas.scale(scale);
     canvas.rotate(HisaabCardSpec.stampTurnDegrees * math.pi / 180);
     final paint = Paint()
       ..color = GrPalette.tickGreen
