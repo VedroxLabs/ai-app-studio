@@ -107,6 +107,13 @@ class ShiftSim {
   double poseTime = 0;
   int scalds = 0;
 
+  /// Gauge whose jet caused the last scald (-1: another hazard).
+  int lastScaldGauge = -1;
+
+  /// The jet Ebba just opened never scalds her: she is immune to it until
+  /// she steps out of it (or it stops).
+  int _ownJet = -1;
+
   // Event queue.
   static const int _maxEvents = 64;
   final Int32List _eventCodes = Int32List(_maxEvents);
@@ -167,6 +174,8 @@ class ShiftSim {
     pose = Pose.idle;
     poseTime = 0;
     scalds = 0;
+    lastScaldGauge = -1;
+    _ownJet = -1;
     controls.clear();
     eventCount = 0;
   }
@@ -252,6 +261,7 @@ class ShiftSim {
     jetLeft[i] = Tuning.jetSeconds;
     bleeds++;
     _lastBleedAt = time;
+    _ownJet = i;
     _emit(SimEvent.bleed, i);
   }
 
@@ -391,13 +401,18 @@ class ShiftSim {
       // Take the stance on the side that has catwalk under it; turn round
       // if only the other side does. (Every shipped valve has support on
       // at least one side; the content test checks this.)
-      final cx = room.gauges[valve].valveX * Tuning.tile + Tuning.tile / 2;
+      // Take the stance on the side away from the valve's jet, facing the
+      // valve; use the other side only if the away side has no catwalk.
+      final spec = room.gauges[valve];
+      final cx = spec.valveX * Tuning.tile + Tuning.tile / 2;
       final row = _footRow;
-      if (_supportedAt(cx - facing * Tuning.crankStance, row)) {
-        x = cx - facing * Tuning.crankStance;
-      } else if (_supportedAt(cx + facing * Tuning.crankStance, row)) {
-        facing = -facing;
-        x = cx - facing * Tuning.crankStance;
+      final away = spec.jetDir == JetDir.right ? -1 : 1;
+      if (_supportedAt(cx + away * Tuning.crankStance, row)) {
+        x = cx + away * Tuning.crankStance;
+        facing = -away;
+      } else if (_supportedAt(cx - away * Tuning.crankStance, row)) {
+        x = cx - away * Tuning.crankStance;
+        facing = away;
       } else {
         x = cx;
       }
@@ -579,11 +594,17 @@ class ShiftSim {
       }
     }
     for (var i = 0; i < room.gauges.length; i++) {
-      if (jetLeft[i] <= 0) continue;
-      final g = room.gauges[i];
-      if (_hitsHorizontalJet(g.valveX, g.valveRow, g.jetDir, g.jetLen)) {
-        _scald();
+      if (jetLeft[i] <= 0) {
+        if (_ownJet == i) _ownJet = -1;
+        continue;
       }
+      final g = room.gauges[i];
+      final hit = _hitsHorizontalJet(g.valveX, g.valveRow, g.jetDir, g.jetLen);
+      if (_ownJet == i) {
+        if (!hit) _ownJet = -1;
+        continue;
+      }
+      if (hit) _scald(gauge: i);
     }
     for (var i = 0; i < room.soot.length; i++) {
       final top = room.soot[i].row * t;
@@ -608,9 +629,10 @@ class ShiftSim {
     _emit(SimEvent.hop);
   }
 
-  void _scald() {
+  void _scald({int gauge = -1}) {
     if (stagger > 0 || _grace > 0) return;
     scalds++;
+    lastScaldGauge = gauge;
     if (!onLadder) {
       // Knocked one tile back, away from where she faces.
       x = (x - facing * Tuning.knockback).clamp(

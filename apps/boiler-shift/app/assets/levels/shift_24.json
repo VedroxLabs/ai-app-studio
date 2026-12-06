@@ -38,7 +38,7 @@
     {"x": 22, "row": 17, "dir": "up", "len": 3, "period": 3.0, "on": 1.5, "phase": 0.85},
     {"x": 27, "row": 21, "dir": "up", "len": 3, "period": 3.0, "on": 1.5, "phase": 1.51},
     {"x": 20, "row": 17, "dir": "right", "len": 4, "period": 5.0, "on": 1.5, "phase": 1.87},
-    {"x": 32, "row": 12, "dir": "left", "len": 5, "period": 5.0, "on": 1.5, "phase": 0.04}
+    {"x": 32, "row": 12, "dir": "left", "len": 5, "period": 5.0, "on": 1.5, "phase": 2.0}
   ],
   "soot": [
     {"row": 10, "x0": 21, "x1": 31, "speed": 14, "phase": 0.13},

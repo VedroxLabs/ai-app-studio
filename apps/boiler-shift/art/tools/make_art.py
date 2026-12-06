@@ -11,7 +11,9 @@ Outputs (relative to apps/boiler-shift/):
   art/assets/icon/icon-{foreground,background}-54.png (pixel sources, 54 px = 108 dp)
   art/android/app/src/main/res/mipmap-*/ic_launcher*.png + mipmap-anydpi-v26/ic_launcher.xml
   art/design/preview.png (all sprites at 4x, not bundled)
-  store/icon-512.png, store/feature-graphic.png
+  store/icon-512.png
+  art/design/feature-graphic-generated.png (draft only: the store feature graphic in
+  store/feature-graphic.png is final and hand-finished; this script never writes it)
 
 usage: python3 apps/boiler-shift/art/tools/make_art.py
 """
@@ -317,7 +319,9 @@ def build_feature() -> None:
     text(im, "BEFORE THE WHISTLE", 10, 86, "H", 1)
     for i in range(3):
         im.alpha_composite(to_img(sp.ui_glyphs()["star_full"]), (10 + 18 * i, 94))
-    im.resize((W * 4, H * 4), Image.NEAREST).convert("RGB").save(STORE / "feature-graphic.png")
+    # Draft only. store/feature-graphic.png is the hand-finished final; never overwrite it.
+    (ART / "design").mkdir(parents=True, exist_ok=True)
+    im.resize((W * 4, H * 4), Image.NEAREST).convert("RGB").save(ART / "design" / "feature-graphic-generated.png")
 
 
 def build_palette() -> None:

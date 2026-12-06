@@ -38,7 +38,7 @@
   "vents": [
     {"x": 27, "row": 21, "dir": "up", "len": 3, "period": 3.5, "on": 1.5, "phase": 1.48},
     {"x": 20, "row": 16, "dir": "up", "len": 3, "period": 3.5, "on": 1.5, "phase": 0.81},
-    {"x": 39, "row": 21, "dir": "left", "len": 4, "period": 5.0, "on": 1.5, "phase": 2.03},
+    {"x": 39, "row": 21, "dir": "left", "len": 4, "period": 5.0, "on": 1.5, "phase": 2.0},
     {"x": 31, "row": 6, "dir": "left", "len": 4, "period": 4.0, "on": 1.5, "phase": 0.89}
   ],
   "soot": [

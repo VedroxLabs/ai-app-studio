@@ -473,6 +473,7 @@ def build_all() -> list[dict]:
                 continue
             break
         clear_soot_starts(room)
+        clear_vent_starts(room)
         rooms.append(_ordered(room))
     # Overtime: 7 gauges (3 live at the start, one more every 30 s).
     seed = 77001
@@ -491,6 +492,7 @@ def build_all() -> list[dict]:
             continue
         break
     clear_soot_starts(room)
+    clear_vent_starts(room)
     rooms.append(_ordered(room))
     return rooms
 
@@ -517,6 +519,19 @@ def clear_soot_starts(room: dict) -> None:
             s["phase"] = min(good, key=lambda ph: abs(ph - s["phase"]))
         else:
             s["phase"] = max(options, key=gap)
+
+
+def clear_vent_starts(room: dict) -> None:
+    """A wall vent whose jet crosses a valve stance starts in its off phase
+    (fair start: every valve can be cranked at t = 0). Deterministic."""
+    for v in room["vents"]:
+        if v["dir"] == "up":
+            continue
+        span = range(v["x"] + 1, v["x"] + 1 + v["len"]) if v["dir"] == "right" \
+            else range(v["x"] - v["len"], v["x"])
+        if any(o["valve"]["row"] == v["row"] and any(abs(c - o["valve"]["x"]) <= 1 for c in span)
+               for o in room["gauges"]):
+            v["phase"] = round(v["on"] + 0.5, 2)
 
 
 def _ordered(room: dict) -> dict:

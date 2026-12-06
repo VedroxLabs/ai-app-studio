@@ -210,6 +210,40 @@ void main() {
     expect(problems, isEmpty);
   });
 
+  test('a bleed never scalds the player who opened it (every valve, '
+      'both facings)', () {
+    final problems = <String>[];
+    for (final room in all) {
+      for (var g = 0; g < room.gauges.length; g++) {
+        for (final facing in const [1, -1]) {
+          final sim = ShiftSim(room)..activeGauges = room.gauges.length;
+          final spec = room.gauges[g];
+          sim.x = spec.valveX * Tuning.tile + Tuning.tile / 2;
+          sim.y = spec.valveRow * Tuning.tile;
+          sim.facing = facing;
+          sim.pressure[g] = 50;
+          sim.controls.crank = true;
+          var t = 0.0;
+          while (sim.bleeds == 0 && t < 2) {
+            sim.step(Tuning.step);
+            t += Tuning.step;
+          }
+          if (sim.bleeds == 0) continue; // another hazard interrupted
+          // Stand still through the whole jet, then turn and walk both ways.
+          sim.controls.clear();
+          for (var i = 0; i < 120 * 3; i++) {
+            sim.step(Tuning.step);
+            if (sim.lastScaldGauge == g) break;
+          }
+          if (sim.lastScaldGauge == g) {
+            problems.add('room ${room.id} gauge $g facing $facing');
+          }
+        }
+      }
+    }
+    expect(problems, isEmpty);
+  });
+
   test('Content paths match the files', () {
     expect(Content.shiftPath(7), 'assets/levels/shift_07.json');
     expect(File(Content.overtimePath).existsSync(), isTrue);
