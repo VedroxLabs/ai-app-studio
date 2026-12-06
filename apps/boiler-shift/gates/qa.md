@@ -4,7 +4,7 @@ app: boiler-shift
 verdict: PASS
 reviewer: qa
 date: 2026-12-06
-attempt: 3
+attempt: 4
 ---
 
 # QA gate: Boiler Shift
@@ -178,3 +178,42 @@ Performance
   - Neither is a checklist failure, but schedule both before listing.
 - FOREGROUND_SERVICE in the merged manifest is for compliance-gate to confirm.
 - The live web check on "Ebba" is still with uniqueness-auditor and legal-screen.
+
+---
+
+# Attempt 4: delta (commit 992fc5e, 2026-12-06)
+
+## Verdict
+**PASS.** The self-scald fix and the wall-vent timing changes cause no regressions, and every automated check is green.
+
+## Checklist results
+- [x] `dart format --set-exit-if-changed lib test`: clean.
+- [x] `flutter analyze`: no issues.
+- [x] `flutter test`: 106 passed, none skipped or failing.
+  - The `test/qa/` files are unchanged since attempt 3 (no diff from 292535d).
+  - The builder added a test: a bleed never scalds the player who opened it, for every valve and both facings.
+- [x] app-ci run 47670502455 (workflow_dispatch, 992fc5e):
+  - `build`: success.
+  - `emulator-smoke`: success on API 24 (pid 4170) and API 34 (pid 3553), still running after 20 s.
+  - `release-manifest`: success, with the same 9 permissions.
+  - `release-guard`: failure, which is **expected**. The same 6 placeholder items remain, for the Founder (RP-1/3/4).
+
+## Re-checks
+- **New crank behaviour: PASS.**
+  - Ebba now cranks on the side away from the valve's jet, facing the valve. She uses the jet side only when the away side has no catwalk.
+  - On the jet side she is immune to her own jet until she is out of it or it stops. The immunity clears on the first step she is not in it.
+  - When she cranks from the away side she is never in her own jet. In that case the jet still blocks the catwalk, and walking into it still scalds her.
+  - Other gauges' jets still scald her.
+- **Crank stance stays on the catwalk: PASS.** `crank_stance_test.dart` passes: no falls in any valve/facing combination across all 31 rooms. `crank_render_test.dart` (jaw on the nut, wheel visible, wrench never moves) also passes.
+- **Changed shifts 16, 23, 24 and 26: PASS.**
+  - Only one wall-vent phase changed in each room, each now 2.0. Tiles and gauges are unchanged, so the room rules and asymmetry still hold (content tests green).
+  - Slack in the tour model is unchanged, because vent phase does not affect it:
+    - shift 23: 12.4 s (still the tightest)
+    - shift 24: 19.7 s
+    - shift 26: 22.7 s
+    - shift 16: 44.7 s
+- n/a The store feature graphic and listing files are outside the QA scope; they belong to the growth-publisher, uniqueness and legal gates.
+
+## Notes
+- **For product-spec to ratify (not a defect):** 28 of the 151 valves sit at a catwalk end whose only catwalk side lies in the jet's path. There Ebba cranks from the jet side and is immune to her own jet for as long as she stays in it. So she can walk out along her own jet, which deviates from "touching a jet any other way scalds". Without this, the scald could not be avoided, so the choice is reasonable, but it should be written into spec.md "Rules". Examples: shift 6 gauge 1, shift 23 gauge 1, Overtime gauges 0 and 5.
+- Still open, as before: the low-end profile run and hand play of shifts 23, 27 and 30.
