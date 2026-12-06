@@ -4,10 +4,10 @@ app: meterless
 verdict: BLOCK
 reviewer: legal-screen
 date: 2026-12-06
-attempt: 1
+attempt: 2
 ---
 
-# Legal gate: Meterless (`meterless`) (attempt 1)
+# Legal gate: Meterless (`meterless`) (attempt 2)
 
 > **Automated pre-screen by an AI agent; not legal advice.** The legal-screen is not a lawyer.
 > Items marked **[HUMAN]** can only be closed by the Founder or counsel they choose.
@@ -17,12 +17,35 @@ Screened: commit 5e66b2f (full screen). Inputs: `app/` (pubspec, `pubspec.lock`,
 `store/data-safety.md`, `store/feature-graphic.png`, `store/icon-512.png`,
 `gates/uniqueness-precheck.md`, `research/competitors.csv`.
 
-## Verdict
+## Attempt 2 (delta, 2026-12-06): rewarded-ad offer sheet
+Screened: commit ede0315, delta against attempt 1 (5e66b2f). Changes: app code 9b6eb3e (new
+`lib/features/ads/rewarded_offer.dart`, offer strings, Shoot and Contact-sheet wiring, tests),
+and store copy e629b5f (`privacy-policy.md`, `data-safety.md`, `listing.md`).
+- **Dependencies and assets: unchanged.** `git diff 5e66b2f ede0315` is empty for
+  `pubspec.yaml`, `pubspec.lock`, `ASSETS.md`, `app/assets/` and `app/android/`. The new file
+  imports only `material_ui` and the app's own strings. The attempt-1 licence result (113
+  hosted packages, all BSD/MIT/Apache-2.0) still holds. **OK**
+- **US-state section: still word-for-word identical** to the approved float-rule text (diffed
+  again at ede0315). The policy edit is confined to the "Advertising" paragraph. **H2-8 still
+  applies.**
+- **Policy vs data safety: still match.** Both now say that each rewarded ad is preceded by an
+  offer sheet (Watch ad / Not now) and that no ad is requested unless the player chooses Watch
+  ad. No data type, recipient, permission, local-storage item or deletion route changed in
+  either file. **OK**
+- **Store copy:** the description now explains the offer sheet ("Not now costs nothing"). The
+  quoted "Spot meter" label was removed from the description. Still no third-party brands, no
+  superlatives, no health, financial or legal claims. The new in-app strings
+  (`spotOffer`, `reshootOffer`) say "No setting is suggested" and make no claims. **OK**
+- **Name and Founder items:** unchanged. H1-19, H1-20 and H2-8 (Founder list F-29, F-30, F-31)
+  are not yet recorded in `studio/decisions/`, so the verdict stays **BLOCK (for human review
+  only)**.
+
+## Verdict (attempt 1, still valid)
 **BLOCK (for human review). No agent-fixable defects were found.** The open items are the same
 kind we hold for every app: the three trademark databases cannot be searched by the agent, the
 name needs a written accept, and the US-state privacy section needs a one-line confirmation.
-This BLOCK stays until a human records **H1-19, H1-20 and H2-8**. After the outcomes are
-recorded, attempt 2 is expected to PASS unless the searches find a conflict.
+This BLOCK stays until a human records **H1-19, H1-20 and H2-8** (Founder list **F-29, F-30, F-31**). After the outcomes are
+recorded, attempt 3 is expected to PASS unless the searches find a conflict.
 
 | Area | Result |
 |---|---|
@@ -168,6 +191,6 @@ Each outcome is recorded as a line in `studio/decisions/log.md`. These are not Â
 doors, so no `/escalate` is needed.
 
 ## Re-screen
-Attempt 2 will check the recorded outcomes of H1-19, H1-20 and H2-8. Everything else only needs
+Attempt 3 will check the recorded outcomes of H1-19, H1-20 and H2-8. Everything else only needs
 a delta check (store, assets, `pubspec.lock`, name), unless dependencies, assets or the name
 change.
