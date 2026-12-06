@@ -1,10 +1,10 @@
 ---
 gate: compliance
 app: boiler-shift
-verdict: BLOCK
+verdict: PASS
 reviewer: compliance-gate
 date: 2026-12-06
-attempt: 1
+attempt: 2
 ---
 
 # Compliance gate: Boiler Shift
@@ -132,3 +132,38 @@ attempt: 1
 - Spec AC 6 says "no ad appears anywhere in the first session". The rewarded flow is user-initiated, so that is acceptable, but product-spec should reword it to "no banner or interstitial". This is not blocking.
 - Attempt 2 should be a delta check: the copy fix plus the committed scald-fix diff (no ads or data impact expected). Recapture 01, 05 and the feature graphic if the sprites change.
 - Founder or release items stay open: RP-1 (privacy URL), developer name and email, real AdMob IDs, the US-states message (H2-3), signed AAB re-check of the 9 permissions and targetSdk 36.
+
+---
+
+# Attempt 2 (HEAD cda155b, 2026-12-06)
+
+## Verdict
+**PASS**: Defect 1 is fixed in all three store files. The scald fix (992fc5e) has no effect on ads, data, permissions or content rating.
+
+## Delta check
+- **Scope:** `git diff 292535d cda155b -- apps/boiler-shift packages starter`.
+  - Commit 992fc5e changes:
+    - `shift_sim.dart`: the stance goes on the side away from the jet, and the player is immune to their own jet.
+    - 4 room JSONs: vent phase only.
+    - `rooms_test.dart` and `tool/gen_rooms.py`.
+    - `make_art.py`: it now writes a draft to `art/design/` and no longer overwrites `store/feature-graphic.png`.
+  - Commit cda155b changes the copy only.
+  - The 992fc5e diff of `lib/` has no change to imports, ads, analytics, prefs or network. There is no change to `android/`, `pubspec.*` or committed `packages/`.
+  - So B11–B14, C19–C30 and D31–D35 stand as verified in attempt 1, against the 9 permissions in the CI log.
+- **E47 and F60 now [x]:**
+  - `listing.md:55` now reads "shows no banners and no interstitial ads; the only ad you can see then is an optional one you choose".
+  - `listing.md:52` now reads 'the game says "No ad right now"'.
+  - Privacy policy lines 37–38 and 61 now say "banners and interstitial ads" and "(an optional rewarded ad you choose may be)".
+  - data-safety.md lines 99 and 114 are now consistent with the above.
+  - The full description is 3,162 of 4,000 characters.
+  - The US-state section is unchanged: the privacy-policy diff touches only those 2 lines.
+- **E46 and D37:** unchanged. The scald is still a knock-back with no injury shown, so the IARC answers stand.
+- **E56 [x]:** the screenshots and feature graphic are unchanged and were made with the real renderer. Shots 01 and 05 may now show Ebba on the other side of a valve compared with the new stance logic. That is still real gameplay and not misleading. Recapturing them with the harness is optional (listing open item 8).
+
+## Notes
+- **Uncommitted working-tree changes (not reviewed):** `packages/studio_core` (`ads_service.dart`, `bootstrap.dart`, settings tiles) and `packages/studio_base` hold uncommitted platform-core work.
+  - The PG evidence in attempt 1 (C27) was read from that working tree.
+  - At HEAD, `ads_service.dart` hard-codes `MaxAdContentRating.pg`, so C27 holds either way, and Boiler Shift does not override the default.
+  - When that work is committed, it touches consent and ads code, so every ad-supported app needs a compliance delta check.
+- **QA has not run on 992fc5e.** QA attempt 3 was at 292535d. The Orchestrator should get a QA re-run on 992fc5e. That is QA's gate, not a compliance item.
+- **Release items still open:** RP-1 (privacy URL), developer name and email, real AdMob IDs, H2-3, and the signed-AAB re-check of the 9 permissions and targetSdk 36.
