@@ -3,9 +3,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:story_chair/app/app_config.dart';
-import 'package:story_chair/app/strings.dart';
-import 'package:story_chair/theme/bv_palette.dart';
+import 'package:baithak_voice/app/app_config.dart';
+import 'package:baithak_voice/app/strings.dart';
+import 'package:baithak_voice/theme/bv_palette.dart';
 
 /// Source text of the strings file without comments.
 String stringsSource() =>

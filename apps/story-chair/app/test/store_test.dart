@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:story_chair/features/stories/send.dart';
-import 'package:story_chair/features/stories/story_store.dart';
+import 'package:baithak_voice/features/stories/send.dart';
+import 'package:baithak_voice/features/stories/story_store.dart';
 
 void main() {
   late Directory root;

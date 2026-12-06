@@ -1,4 +1,4 @@
-package com.vedroxlabs.story_chair
+package com.vedroxlabs.baithak_voice
 
 import android.content.Intent
 import android.content.pm.PackageManager

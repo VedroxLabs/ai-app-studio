@@ -10,10 +10,10 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:story_chair/app/strings.dart';
-import 'package:story_chair/app/studio_app.dart';
-import 'package:story_chair/features/core/app_controller.dart';
-import 'package:story_chair/features/core/services.dart';
+import 'package:baithak_voice/app/strings.dart';
+import 'package:baithak_voice/app/studio_app.dart';
+import 'package:baithak_voice/features/core/app_controller.dart';
+import 'package:baithak_voice/features/core/services.dart';
 
 import '../helpers.dart';
 

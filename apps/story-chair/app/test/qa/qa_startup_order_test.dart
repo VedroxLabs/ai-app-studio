@@ -4,9 +4,9 @@
 // a new install session) must never show an ad. No interstitial ever.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:story_chair/app/studio_app.dart';
-import 'package:story_chair/features/core/app_controller.dart';
-import 'package:story_chair/app/strings.dart';
+import 'package:baithak_voice/app/studio_app.dart';
+import 'package:baithak_voice/features/core/app_controller.dart';
+import 'package:baithak_voice/app/strings.dart';
 import 'package:studio_core/studio_core.dart';
 import 'package:studio_core/testing.dart';
 

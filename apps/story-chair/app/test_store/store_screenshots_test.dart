@@ -37,10 +37,10 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:story_chair/app/strings.dart';
-import 'package:story_chair/features/core/services.dart';
-import 'package:story_chair/features/stories/story_card.dart';
-import 'package:story_chair/theme/bv_palette.dart';
+import 'package:baithak_voice/app/strings.dart';
+import 'package:baithak_voice/features/core/services.dart';
+import 'package:baithak_voice/features/stories/story_card.dart';
+import 'package:baithak_voice/theme/bv_palette.dart';
 
 import '../test/helpers.dart';
 

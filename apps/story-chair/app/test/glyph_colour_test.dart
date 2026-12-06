@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:story_chair/app/theme.dart';
-import 'package:story_chair/features/common/widgets.dart';
-import 'package:story_chair/features/core/services.dart';
-import 'package:story_chair/theme/bv_palette.dart';
+import 'package:baithak_voice/app/theme.dart';
+import 'package:baithak_voice/features/common/widgets.dart';
+import 'package:baithak_voice/features/core/services.dart';
+import 'package:baithak_voice/theme/bv_palette.dart';
 
 import 'helpers.dart';
 

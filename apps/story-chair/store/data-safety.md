@@ -55,7 +55,7 @@ From the CI `release-manifest` job at c9373da (app-ci run 47639827017; unchanged
 | `android.permission.ACCESS_ADSERVICES_AD_ID` | Google Mobile Ads SDK | Privacy Sandbox ad ID |
 | `android.permission.ACCESS_ADSERVICES_ATTRIBUTION` | Google Mobile Ads SDK | Privacy Sandbox attribution |
 | `android.permission.ACCESS_ADSERVICES_TOPICS` | Google Mobile Ads SDK | Privacy Sandbox topics |
-| `com.vedroxlabs.story_chair.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | AndroidX core (merged) | Internal, protects the app's own dynamic receivers |
+| `com.vedroxlabs.baithak_voice.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | AndroidX core (merged) | Internal, protects the app's own dynamic receivers |
 
 The 9 SDK-merged permissions are the same AdMob set as hook-across and float-rule (QA). No
 camera, location, contacts, storage/media, phone-state, Bluetooth or exact-alarm permission.

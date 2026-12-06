@@ -3,17 +3,17 @@
 // them except My Stories after the first session.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:story_chair/features/core/services.dart';
-import 'package:story_chair/features/onboarding/language_screen.dart';
-import 'package:story_chair/features/onboarding/setup_screen.dart';
-import 'package:story_chair/features/questions/own_questions_screen.dart';
-import 'package:story_chair/features/recording/mic_declined_screen.dart';
-import 'package:story_chair/features/recording/mic_explain_screen.dart';
-import 'package:story_chair/features/recording/recording_screen.dart';
-import 'package:story_chair/features/saved/saved_screen.dart';
-import 'package:story_chair/features/settings/settings_screen.dart';
-import 'package:story_chair/features/shelf/my_stories_screen.dart';
-import 'package:story_chair/features/today/today_screen.dart';
+import 'package:baithak_voice/features/core/services.dart';
+import 'package:baithak_voice/features/onboarding/language_screen.dart';
+import 'package:baithak_voice/features/onboarding/setup_screen.dart';
+import 'package:baithak_voice/features/questions/own_questions_screen.dart';
+import 'package:baithak_voice/features/recording/mic_declined_screen.dart';
+import 'package:baithak_voice/features/recording/mic_explain_screen.dart';
+import 'package:baithak_voice/features/recording/recording_screen.dart';
+import 'package:baithak_voice/features/saved/saved_screen.dart';
+import 'package:baithak_voice/features/settings/settings_screen.dart';
+import 'package:baithak_voice/features/shelf/my_stories_screen.dart';
+import 'package:baithak_voice/features/today/today_screen.dart';
 import 'package:studio_core/studio_core.dart';
 
 import '../helpers.dart';

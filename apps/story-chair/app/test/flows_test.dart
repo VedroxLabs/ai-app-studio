@@ -2,11 +2,11 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:story_chair/app/strings.dart';
-import 'package:story_chair/features/core/services.dart';
-import 'package:story_chair/features/recording/recording_screen.dart';
-import 'package:story_chair/features/saved/saved_screen.dart';
-import 'package:story_chair/features/today/today_screen.dart';
+import 'package:baithak_voice/app/strings.dart';
+import 'package:baithak_voice/features/core/services.dart';
+import 'package:baithak_voice/features/recording/recording_screen.dart';
+import 'package:baithak_voice/features/saved/saved_screen.dart';
+import 'package:baithak_voice/features/today/today_screen.dart';
 import 'package:studio_core/studio_core.dart';
 
 import 'helpers.dart';

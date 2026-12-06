@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:story_chair/features/core/services.dart';
-import 'package:story_chair/features/stories/story_card.dart';
+import 'package:baithak_voice/features/core/services.dart';
+import 'package:baithak_voice/features/stories/story_card.dart';
 
 void main() {
   testWidgets('picture card renders a 1080 x 1350 PNG', (tester) async {
