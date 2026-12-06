@@ -4,13 +4,158 @@ app: story-chair
 verdict: BLOCK
 reviewer: legal-screen
 date: 2026-12-06
-attempt: 1
+attempt: 2
 ---
 
-# Legal gate: Baithak Voice (`story-chair`) (attempt 1)
+# Legal gate: Roz Ek Sawal / रोज़ एक सवाल (`story-chair`) (attempt 2)
 
 > **Automated pre-screen by an AI agent; not legal advice.** The legal-screen is not a lawyer.
 > Items marked **[HUMAN]** can only be closed by the Founder or counsel they choose.
+
+## Attempt 2 (2026-12-06, full name screen + delta re-check after the rename)
+
+Screened: HEAD 280473c (branch `claude/project-thread-o8otn6`). App rename 544f1ed, store package
+280473c. Delta since attempt 1 (7ccea06): `pubspec.yaml` name/description (`roz_ek_sawal`),
+`namespace`/`applicationId` `com.vedroxlabs.roz_ek_sawal` (one gradle constant), Kotlin package
+and method-channel names, a new launcher label resource (`values/strings.xml` "Roz Ek Sawal",
+`values-hi/strings.xml` "रोज़ एक सवाल"), name strings in `strings.dart`, `app_config.dart`,
+`language_screen.dart`, `send.dart` (zip file name), `bv_palette.dart` (comment), the store
+listing, both privacy policies (name only), data-safety (name and the merged receiver-permission
+ID), the feature graphic and 8 screenshots (01, 03, 04 and 06 in en and hi).
+**Unchanged:** `pubspec.lock`, every file under `app/assets/` (43), `ASSETS.md`, `studio_core` /
+`studio_base` pubspecs. The working tree is clean for `apps/story-chair` apart from
+`gates/uniqueness.md` (another gate's file).
+
+### Verdict
+**BLOCK.** Not "Founder items only": **D1 from attempt 1 is still open** (agent-fixable).
+1. **Name: no conflict found** for ROZ EK SAWAL / रोज़ एक सवाल in web and store searches. The
+   official databases could not be read by the agent, so the name stays open as **[HUMAN] H1-27**
+   (database search, including IP India classes 9/38/41) and **H1-28** (name acceptance).
+   H1-23/H1-24 (Baithak) are **superseded**.
+2. **D1 (BLOCK, agent-fixable: growth-publisher), still open.** The rename commit kept "More than
+   700 questions" / "700 से ज़्यादा सवाल" in both full descriptions and both release notes
+   (`store/listing.md` lines 52, 89, 280, 289). The app ships 365 questions, each in two
+   languages. Fix as described in attempt 1, section 6.
+
+| Area | Attempt 2 result |
+|---|---|
+| 1. Name and trademark ("Roz Ek Sawal: Daily Question" / "रोज़ एक सवाल: आवाज़ में जवाब") | **Open [HUMAN] H1-27, H1-28.** Web/store: nothing identical or confusingly similar. Agent view: low risk. |
+| 2. Assets and content | OK (unchanged; new name text in graphics is studio-original) |
+| 3. Dependencies | OK (`pubspec.lock` byte-identical to attempt 1) |
+| 4. Notices and credits | OK (credits line now says "original to Roz Ek Sawal") |
+| 5. Privacy policy (English + Hindi) and data safety | OK, except **open [HUMAN] H2-11, H2-12** (still apply under the new name) |
+| 6. Store copy | **BLOCK D1** (unchanged "700"). Rename copy otherwise OK |
+| 7. Open matters | OK (none) |
+
+### 1. Name and trademark
+**Official databases: not searched by the agent.** Tried once each on 2026-12-06 for
+`roz ek sawal`, no workaround attempted: tmsearch.uspto.gov and tmdn.org/tmview returned only
+JavaScript shells (no results in the HTML), branddb.wipo.int returned a 1.7 kB shell with no
+results, and tmrsearch.ipindia.gov.in was refused by the session's egress proxy. All four move
+to **[HUMAN] H1-27**. Per policy, the agent does not guess: this alone keeps the name open.
+
+Web and store searches (2026-12-06):
+`"Roz Ek Sawal"`; `"रोज़ एक सवाल"`; `"Ek Sawal" app OR show OR channel OR trademark`;
+`play.google.com "Roz" app daily question Hindi`; `"Sawal" app Google Play voice OR family OR
+daily question`; `"Roz Ek Sawaal" OR "Rozana Ek Sawal" OR "Roz Ka Ek Sawal" OR "Har Din Ek
+Sawal"`; `"Ek Sawal" YouTube channel OR podcast OR show Hindi`; `"ROZ EK" OR "ROZ KA SAWAL" OR
+"EK SAWAL" trademark India application`; `"ONE QUESTION A DAY" trademark registration`.
+
+| Mark / name | Status | Goods | Relevance |
+|---|---|---|---|
+| ROZ EK SAWAL / रोज़ एक सवाल | no app, company, channel or mark found | n/a | none |
+| **T.V. Today Network Ltd (Aaj Tak), IN 6971951 (class 38) and IN 6971952 (class 41)** | applications filed 2025-04-23, "Formalities Chk Pass" (registerkaro.in mirror, snapshot 2026-06-08) | broadcasting, online forums (38); entertainment, TV programming, education, electronic publication of videos (41) | **Unknown wording.** The mirror masks the word mark as "----" (it may be in Devanagari). A search for "Ek Sawal" returned it; the next numbers (6971953/54) are DANGAL, an Aaj Tak show. Probably a news-show title. **The Founder must open both in IP India (H1-27).** If either is SAWAL/EK SAWAL-based, that is a doubt and the name needs a decision. |
+| ROZE, ROZE24, ROZEC, ROZDEN, ROZKADAI, ROZMILK, ROZIROTI (IN mirror) | various | food, cosmetics and others | different goods and different words |
+| "Ek Sawal" (Amrita Pritam book; nazms by Niyaz Haidar and Iftikhar Arif on Rekhta); "Sawaal" (1982 Hindi film); "Aap Ke Sawal" podcast; "Seedha Sawal" (TV segment tag); BBC Sajha Sawal (Nepali programme) | literary/media titles | books, poems, film, podcast, TV | Different full phrases. "Sawal" (question) and "Ek Sawal" (a question) are ordinary Hindi/Urdu words. None is an app, and none uses "Roz Ek Sawal". |
+| English "one question a day" apps (DailyQuestion iOS id1580603003, One Question a Day - Diary, DailyQ, TodayQuestion) and the "Daily GK Questions in Hindi" quiz app | live apps | journals / quiz | Share only the descriptive meaning, not the Hindi words. Our subtitle "Daily Question" is descriptive. QUESTION OF THE DAY (US sn 75586982) is an old filing; its status was not opened. |
+
+- Google Play could not be searched in-store (no device or Play web search results for the
+  exact phrase). The web searches above index Play and found no "Roz Ek Sawal" or "Ek Sawal" app.
+  The uniqueness pre-check Addendum 1 ran similar searches on the same day with the same result.
+- The name is not a famous brand, celebrity, franchise or character, in any language. It does not
+  echo a film or song title (checked: "Sawaal" 1982 is a different word string).
+- **Agent assessment.** "Roz Ek Sawal" means "one question every day" and describes the app, so
+  any rights in it are narrow. That cuts both ways: low risk that we infringe, and little that we
+  could protect. **Risk: low**, subject to H1-27 (especially IN 6971951/6971952). The agent is not
+  a lawyer.
+- The applicationId `com.vedroxlabs.roz_ek_sawal` follows the name. It is permanent after the first
+  upload, so H1-27/H1-28 should be closed before any upload.
+
+### 2. Assets and content
+- `app/assets/` (43 files) and `ASSETS.md` are unchanged since attempt 1, so every file still has a
+  row and the licences are the same (Original, and SIL OFL 1.1 for the four Noto files).
+- New in the rename: two Android string resources (studio-original text) and redrawn store
+  graphics. I viewed `store/feature-graphic.png` and screenshots en/06, en/07, hi/04 and hi/05: the
+  only text is the new name, taglines and app screens, rendered with Noto (OFL) by
+  `test_store/compose_store.py`; the art is the same original storyteller, chair and voice bars.
+  No old name, no third-party marks. **OK**
+- **Housekeeping (not blocking, owner asset-art / growth-publisher):**
+  - `ASSETS.md` still has the "Baithak Voice" title, describes the asset-art feature-graphic draft
+    with "बैठक वॉइस" / "Baithak Voice", and cites the `baithak_voice/permissions` channel (now
+    `roz_ek_sawal/permissions`). Update these to the new name.
+  - `art/tools/make_art.py` `feature_graphic()` still writes `store/feature-graphic.png` with
+    "बैठक वॉइस" / "Baithak Voice". **Re-running it would overwrite the store graphic with the
+    withdrawn name.** Point it at a draft path or update the text. `art/design/story-card.png` and
+    `art/lib/theme/bv_palette.dart` also show the old name (reference only, not shipped).
+  - `spec.md` lines 7, 19 and 60 still quote "Baithak Voice" (product-spec).
+
+### 3. Dependencies
+`pubspec.lock` is byte-identical to attempt 1 (`git diff 7ccea06 HEAD` is empty; 108 hosted
+packages, `dbus` still transitive). `flutter` is not installed in this session, so
+`flutter pub deps --style=compact` could not run again. The resolved set is fixed by the
+unchanged lock file, so the attempt-1 classification (88 BSD, 15 MIT, 4 Apache-2.0, 1 MPL-2.0
+`dbus`, Linux-only and absent from the Android AOT kernel) still applies. The root package was
+renamed (`roz_ek_sawal`), which does not change any third-party package. **OK**
+
+### 4. Notices and credits
+`showLicensePage` is still reached from Settings → `StudioSettingsTiles` (`appName:
+Strings.appName`, now "Roz Ek Sawal"). `registerFontLicenses()` is unchanged. The credits line
+reads "Questions, icon and art are original to Roz Ek Sawal" / "… "रोज़ एक सवाल" के अपने हैं".
+**OK**
+
+### 5. Privacy policy and data safety
+- Both policies changed only in the app name ("Roz Ek Sawal" / "रोज़ एक सवाल") and the Hindi
+  phrase "हर दिन एक सवाल". AdMob / Google Mobile Ads SDK, the partner-sites link,
+  `{{SUPPORT_EMAIL}}`, 18+ / not directed to children under 13 are all still present.
+- `store/data-safety.md` changed only in the name and the merged permission
+  `com.vedroxlabs.roz_ek_sawal.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. It still matches the
+  policy. **OK**
+- The English US-state section is still **word-for-word identical** to float-rule's approved
+  section (diffed today, 33 lines). **[HUMAN] H2-11** and **H2-12** still apply under the new name.
+
+### 6. Store copy
+- New name copy: "Roz Ek Sawal ("one question every day" in Hindi) asks one question a day…";
+  in Hindi sentences the name is quoted and "हर दिन एक सवाल" is used for the plain phrase. No
+  third-party brands, no "best"/"#1"/"most", no quiz/GK/exam wording, no health, financial or
+  legal claims. **OK**
+- **D1: still open (BLOCK).** See the verdict. Fix all four places, for example "365 questions,
+  written for this app, in nine topics, each in Hindi and English" / "365 सवाल, इसी ऐप के लिए
+  लिखे गए, नौ विषयों में, हर सवाल हिन्दी और अंग्रेज़ी में". Also update the matching copy note
+  (line 121). Then re-run the uniqueness text score if required.
+
+### 7. Open matters
+No takedown, complaint, legal threat or regulator contact. **OK**
+
+### Human items (in `studio/decisions/2026-12-02-founder-checklist-first-release.md`)
+- **H1-23, H1-24 (Baithak Voice): SUPERSEDED** by the rename. No action needed.
+- **H1-27** (FOUNDER-INPUTS **F-39**): search USPTO, WIPO, TMview and **IP India (classes 9, 38,
+  41)** for `roz ek sawal`, `रोज़ एक सवाल`, `ek sawal` / `एक सवाल` and `roz ek sawaal`. Open
+  **IN 6971951 and IN 6971952** (T.V. Today Network, classes 38/41) and note their wording. Save
+  screenshots to `apps/story-chair/research/`.
+- **H1-28** (FOUNDER-INPUTS **F-40**): accept "Roz Ek Sawal" / "रोज़ एक सवाल" in writing, or order a
+  rename. Agent view: low risk.
+- **H2-11** (F-37) and **H2-12** (F-38): unchanged, now for Roz Ek Sawal.
+
+None of these is a §6.4 one-way door; no `/escalate`.
+
+### Re-screen (attempt 3)
+After growth-publisher fixes D1: re-check the four "700" places and the copy note, and delta-check
+`pubspec.lock`, assets and store. If only H1-27, H1-28, H2-11 and H2-12 remain, the verdict will be
+"BLOCK on Founder items only".
+
+---
+
+# Attempt 1 (2026-12-06, Baithak Voice, kept for the record)
 
 Screened: ed7eb2c, then delta-checked at HEAD 7ccea06 (branch `claude/project-thread-o8otn6`).
 Between them: d85a439 renamed the Dart package and Android `namespace`/`applicationId` to

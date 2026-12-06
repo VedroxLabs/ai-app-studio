@@ -40,7 +40,7 @@ translations. en-US uses the English text unchanged (no British/US variant words
 
 ## Full description, English (≤ 4000 chars)
 
-Character count: 2,545 of 4,000.
+Character count: 2,535 of 4,000.
 
 ```
 Roz Ek Sawal ("one question every day" in Hindi) asks one question a day, and you answer it by speaking. No typing, no account, no sign-in. Your family hears the answer in your own voice.
@@ -49,7 +49,7 @@ Three taps
 Tap Speak, tell your answer in your own way, tap Stop. Then tap Send and choose where it goes: your family group, one person, or anyone you like, through the messaging apps already on your phone. Nothing is ever sent unless you tap Send.
 
 A question a day, in Hindi or English
-More than 700 questions, written for this app, in nine topics: childhood home, school days, work life, weddings and customs, festivals, food and kitchen, music and radio days, places and journeys, and lessons for the family. Each question is there in both Hindi and English. Family members can add their own questions too, and those come first. Not today's question? Tap Another question.
+365 questions, written for this app, in nine topics: childhood home, school days, work life, weddings and customs, festivals, food and kitchen, music and radio days, places and journeys, and lessons for the family. Each question is there in both Hindi and English. Family members can add their own questions too, and those come first. Not today's question? Tap Another question.
 
 Made for easy reading
 • Very large text and big buttons, at least 64 dp tall
@@ -77,7 +77,7 @@ Before you start
 
 ## Full description, Hindi (≤ 4000 chars)
 
-Character count: 2,459 of 4,000 (Unicode code points). **Needs the fluent Hindi review before upload.**
+Character count: 2,448 of 4,000 (Unicode code points). **Needs the fluent Hindi review before upload.**
 
 ```
 "रोज़ एक सवाल" आपसे हर दिन एक सवाल पूछता है, और आप बोलकर जवाब देते हैं। न टाइप करना, न खाता, न साइन-इन। आपका परिवार जवाब आपकी अपनी आवाज़ में सुनता है।
@@ -86,7 +86,7 @@ Character count: 2,459 of 4,000 (Unicode code points). **Needs the fluent Hindi 
 "बोलें" दबाएँ, अपने ढंग से जवाब दें, "रोकें" दबाएँ। फिर "भेजें" दबाएँ और चुनें कि कहाँ भेजना है: परिवार का ग्रुप, कोई एक व्यक्ति, या जिसे भी आप चाहें, आपके फ़ोन में पहले से मौजूद मैसेज ऐप से। जब तक आप "भेजें" न दबाएँ, कुछ भी नहीं भेजा जाता।
 
 हर दिन एक सवाल, हिन्दी या अंग्रेज़ी में
-700 से ज़्यादा सवाल, इसी ऐप के लिए लिखे गए, नौ विषयों में: बचपन का घर, स्कूल के दिन, काम-काज, शादियाँ और रीति-रिवाज, त्योहार, खाना और रसोई, संगीत और रेडियो के दिन, जगहें और यात्राएँ, और परिवार के लिए सीख। हर सवाल हिन्दी और अंग्रेज़ी दोनों में है। परिवार के लोग अपने सवाल भी जोड़ सकते हैं, और वे पहले आते हैं। आज का सवाल पसंद नहीं? "दूसरा सवाल" दबाएँ।
+365 सवाल, इसी ऐप के लिए लिखे गए, नौ विषयों में: बचपन का घर, स्कूल के दिन, काम-काज, शादियाँ और रीति-रिवाज, त्योहार, खाना और रसोई, संगीत और रेडियो के दिन, जगहें और यात्राएँ, और परिवार के लिए सीख। हर सवाल हिन्दी और अंग्रेज़ी दोनों में है। परिवार के लोग अपने सवाल भी जोड़ सकते हैं, और वे पहले आते हैं। आज का सवाल पसंद नहीं? "दूसरा सवाल" दबाएँ।
 
 आसानी से पढ़ने के लिए
 • बहुत बड़े अक्षर और बड़े बटन
@@ -118,8 +118,8 @@ Copy notes (for the uniqueness, compliance and legal gates):
   - three taps Speak → Stop → Send to the system share sheet, no send without a tap: AC1,
     SC-6, `flows_test` "three taps" and "nothing is shared without a Send tap"; screenshots
     01–03;
-  - "More than 700 questions … nine topics … both Hindi and English": 365 + 365 with the
-    same ids (`questions_test`), the nine deck names are `Strings.deckName`; own questions
+  - "365 questions … nine topics … both Hindi and English": 365 questions, each in both
+    languages with the same ids (`questions_test`), the nine deck names are `Strings.deckName`; own questions
     first (`question.dart` queue rules); Another question: Today screen;
   - large text, ≥ 64 dp buttons, contrast, Listen via system TTS, glyph + label: AC2,
     `layout_test`, theme tokens, ASSETS.md "always paired with a text label". "AAA" is not
@@ -277,16 +277,16 @@ See `store/data-safety.md`. It must match `store/privacy-policy.md` and
 ## Release notes (v1.0.0)
 ```
 Initial release.
-• One question a day in Hindi or English, from more than 700 questions in nine topics.
+• One question a day in Hindi or English, from 365 questions in nine topics.
 • Speak, Stop, Send: answer in your own voice and share it with your family.
 • A picture card with each answer; My Stories keeps every answer on your phone.
 • Large text, big buttons, Listen reads the question aloud. Works offline.
 ```
-335 of 500 characters (Hindi: 328 of 500).
+325 of 500 characters (Hindi: 317 of 500).
 
 ```
 पहला संस्करण।
-• हर दिन एक सवाल, हिन्दी या अंग्रेज़ी में, नौ विषयों के 700 से ज़्यादा सवालों में से।
+• हर दिन एक सवाल, हिन्दी या अंग्रेज़ी में, नौ विषयों के 365 सवालों में से।
 • बोलें, रोकें, भेजें: अपनी आवाज़ में जवाब दें और परिवार को भेजें।
 • हर जवाब के साथ तस्वीर वाला कार्ड; "मेरी कहानियाँ" हर जवाब आपके फ़ोन में रखता है।
 • बड़े अक्षर, बड़े बटन, "सुनें" सवाल पढ़कर सुनाता है। बिना इंटरनेट के चलता है।
