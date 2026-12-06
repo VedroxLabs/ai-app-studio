@@ -40,6 +40,10 @@ class _RecordingScreenState extends State<RecordingScreen>
   String? _path;
   bool _recording = false;
   bool _finishing = false;
+
+  /// Set when the app leaves the foreground, even while the recorder is
+  /// still starting [SC-3].
+  bool _leftForeground = false;
   late final AppDeps _deps;
   late final AppController _ctrl;
 
@@ -68,12 +72,24 @@ class _RecordingScreenState extends State<RecordingScreen>
       return;
     }
     _path = path;
-    await deps.screenAwake.enable();
-    if (!mounted) {
-      await _finish(null);
+    // The mic is open from here on: any stop path below releases it.
+    _recording = true;
+    final foreground =
+        WidgetsBinding.instance.lifecycleState == null ||
+        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
+    if (!mounted || _leftForeground || !foreground) {
+      // Home, a call or screen-off while starting, or the screen is gone:
+      // stop and save at once, never record in the background.
+      await _finish(AutoStop.left);
       return;
     }
-    setState(() => _recording = true);
+    await deps.screenAwake.enable();
+    if (!mounted || _leftForeground || _finishing) {
+      if (!_finishing) await _finish(AutoStop.left);
+      await deps.screenAwake.disable();
+      return;
+    }
+    setState(() {});
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       setState(() => _elapsed += const Duration(seconds: 1));
       if (_elapsed >= AppConfig.maxClip) _finish(AutoStop.cap);
@@ -82,7 +98,9 @@ class _RecordingScreenState extends State<RecordingScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state != AppLifecycleState.resumed) _finish(AutoStop.left);
+    if (state == AppLifecycleState.resumed) return;
+    _leftForeground = true;
+    _finish(AutoStop.left);
   }
 
   /// Stops the recorder and saves the clip. Runs at most once.

@@ -183,6 +183,8 @@ class Strings {
 
   // 8. My Stories.
   String get sendAll => _p('Send all', 'सब भेजें');
+  String get preparing =>
+      _p('Preparing your stories…', 'आपकी कहानियाँ तैयार हो रही हैं…');
   String get deleteStoryTitle => _p('Delete this story?', 'यह कहानी मिटाएँ?');
   String get deleteStoryBody => _p(
     'The recording will be removed from this phone. This cannot be undone.',

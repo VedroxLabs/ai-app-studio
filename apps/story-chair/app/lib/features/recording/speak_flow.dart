@@ -12,7 +12,8 @@ import 'recording_screen.dart';
 /// [SC-2] The explanation appears in context, on the first Speak tap only,
 /// before the system dialog. "Not now" or Back leaves without asking.
 /// [SC-4] A refusal leads to one calm screen; the app never re-prompts in a
-/// loop: after the first request it only reads the status.
+/// loop: at most one system request per Speak tap, none once Android
+/// reports "don't ask again" (then Declined offers Open settings).
 Future<void> startSpeaking(BuildContext context, Question question) async {
   final ctrl = AppScope.read(context);
   final deps = AppScope.depsOf(context);
@@ -27,6 +28,9 @@ Future<void> startSpeaking(BuildContext context, Question question) async {
     status = await deps.mic.request();
   } else {
     status = await deps.mic.status();
+    // Re-askable (one-time grant expired, auto-reset, a single refusal):
+    // ask once for this tap. Only "don't ask again" skips the dialog.
+    if (status == MicStatus.denied) status = await deps.mic.request();
   }
   if (status != MicStatus.granted) {
     await nav.push<void>(

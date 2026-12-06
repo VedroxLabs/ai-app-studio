@@ -61,14 +61,16 @@ class MainActivity : FlutterActivity() {
         else -> null
     }
 
-    private fun askedPrefs() = getSharedPreferences("baithak_permissions", MODE_PRIVATE)
-
+    /**
+     * Granted or not. Android cannot tell "don't ask again" from a state where
+     * it would still show the dialog (one-time grant expired, auto-reset,
+     * dismissed dialog) without asking, so "permanentlyDenied" is decided
+     * only from a request result (see onRequestPermissionsResult).
+     */
     private fun status(permission: String?): String {
         if (permission == null) return "granted"
-        if (checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) return "granted"
-        val asked = askedPrefs().getBoolean(permission, false)
-        return if (asked && !shouldShowRequestPermissionRationale(permission)) {
-            "permanentlyDenied"
+        return if (checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) {
+            "granted"
         } else {
             "denied"
         }
@@ -85,7 +87,6 @@ class MainActivity : FlutterActivity() {
             result.error("busy", "A permission request is already running", null)
             return
         }
-        askedPrefs().edit().putBoolean(permission, true).apply()
         pendingPermission = permission
         pendingResult = result
         requestPermissions(arrayOf(permission), REQUEST_CODE)
@@ -102,7 +103,16 @@ class MainActivity : FlutterActivity() {
         val permission = pendingPermission
         pendingResult = null
         pendingPermission = null
-        result.success(status(permission))
+        val outcome = when {
+            permission == null -> "granted"
+            // Dialog dismissed or the request was interrupted.
+            grantResults.isEmpty() -> "denied"
+            grantResults[0] == PackageManager.PERMISSION_GRANTED -> "granted"
+            // Refused, and Android will not show the dialog again.
+            !shouldShowRequestPermissionRationale(permission) -> "permanentlyDenied"
+            else -> "denied"
+        }
+        result.success(outcome)
     }
 
     companion object {

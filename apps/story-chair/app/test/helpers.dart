@@ -9,6 +9,7 @@ import 'package:story_chair/app/studio_app.dart';
 import 'package:story_chair/features/core/app_controller.dart';
 import 'package:story_chair/features/core/services.dart';
 import 'package:story_chair/features/questions/question.dart';
+import 'package:story_chair/features/stories/send.dart';
 import 'package:story_chair/features/stories/story_store.dart';
 import 'package:studio_core/studio_core.dart';
 import 'package:studio_core/testing.dart';
@@ -221,6 +222,8 @@ class Harness {
     cacheDir: cacheDir,
     clock: () => now ?? DateTime(2026, 12, 7, 9),
     haptic: () async => haptics = true,
+    // Synchronous in tests: a real isolate never finishes in fake time.
+    runZip: (job) async => writeZip(job),
   );
 
   /// Prefs for a returning user who has finished first run.

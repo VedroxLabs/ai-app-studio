@@ -59,7 +59,7 @@ class AppTheme {
         titleMedium: text(bodySize, bold: true),
         bodyLarge: text(bodySize),
         bodyMedium: text(bodySize),
-        bodySmall: text(20, color: BvPalette.warmBrown),
+        bodySmall: text(bodySize, color: BvPalette.warmBrown),
         labelLarge: text(buttonTextSize, bold: true),
       ),
       appBarTheme: AppBarTheme(
@@ -94,7 +94,7 @@ class AppTheme {
       listTileTheme: ListTileThemeData(
         minTileHeight: minTarget,
         titleTextStyle: text(bodySize),
-        subtitleTextStyle: text(20, color: BvPalette.warmBrown),
+        subtitleTextStyle: text(bodySize, color: BvPalette.warmBrown),
         iconColor: BvPalette.deepMaroon,
       ),
       dialogTheme: DialogThemeData(
@@ -108,8 +108,8 @@ class AppTheme {
         closeIconColor: BvPalette.onMaroon,
       ),
       inputDecorationTheme: InputDecorationTheme(
-        labelStyle: text(20, color: BvPalette.warmBrown),
-        helperStyle: text(18, color: BvPalette.warmBrown),
+        labelStyle: text(bodySize, color: BvPalette.warmBrown),
+        helperStyle: text(bodySize, color: BvPalette.warmBrown),
         border: const OutlineInputBorder(),
         contentPadding: const EdgeInsets.all(18),
       ),

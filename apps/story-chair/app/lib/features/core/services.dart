@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 
 import '../../app/strings.dart';
+import '../stories/send.dart' show ZipJob, zipInBackground;
 import '../stories/story_store.dart';
 
 /// Microphone permission state, as the app needs it.
@@ -117,7 +118,9 @@ class AppDeps {
     required this.cacheDir,
     DateTime Function()? clock,
     this.haptic,
-  }) : clock = clock ?? DateTime.now;
+    Future<String> Function(ZipJob job)? runZip,
+  }) : clock = clock ?? DateTime.now,
+       runZip = runZip ?? zipInBackground;
 
   final StoryStore stories;
   final VoiceRecorder recorder;
@@ -133,6 +136,9 @@ class AppDeps {
   /// App cache, for the temporary "Send all" zip [SC-5].
   final Directory cacheDir;
   final DateTime Function() clock;
+
+  /// Writes the "Send all" zip; defaults to a background isolate.
+  final Future<String> Function(ZipJob job) runZip;
 
   /// Haptic on save. Null uses the platform default.
   final Future<void> Function()? haptic;

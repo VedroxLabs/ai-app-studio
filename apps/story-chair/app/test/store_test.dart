@@ -88,4 +88,31 @@ void main() {
     expect(txt, contains('First?'));
     expect(txt, contains('Second?'));
   });
+
+  test('Send all streams many larger recordings into the zip', () {
+    for (var i = 0; i < 40; i++) {
+      final at = DateTime(2026, 1, 1).add(Duration(days: i));
+      final path = store.newRecordingPath(at);
+      File(path).writeAsBytesSync(List.filled(256 * 1024, i % 251));
+      store.add(
+        path: path,
+        questionId: 'q$i',
+        question: 'Q$i?',
+        otherQuestion: '',
+        createdAt: at,
+      );
+    }
+    final cache = Directory('${root.path}/cache')..createSync();
+    final job = prepareStoriesZip(
+      store: store,
+      cacheDir: cache,
+      formatDate: (d) => '${d.day}',
+    );
+    expect(job.files, hasLength(40));
+    final zip = File(writeZip(job));
+    final archive = ZipDecoder().decodeBytes(zip.readAsBytesSync());
+    final m4a = archive.files.where((f) => f.name.endsWith('.m4a')).toList();
+    expect(m4a, hasLength(40));
+    expect(m4a.every((f) => f.size == 256 * 1024), isTrue);
+  });
 }
