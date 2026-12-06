@@ -1,0 +1,36 @@
+{
+  "id": 58,
+  "pack": 3,
+  "name": "Diamond & Chain",
+  "rows": 11,
+  "stitches": 12,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [8,6,6,6,8,6,9,6,9,3,9],
+  "anchors": [
+    "-M--M--M--M-",
+    "C-C-C-C-C-C-",
+    "MMM---MMM---",
+    "C-C-C-C-C-C-",
+    "-M--M--M--M-",
+    "-C-C-C-C-C-C",
+    "-M------C---",
+    "-C-C-C-C-C-C",
+    "---M------C-",
+    "-C-----M----",
+    "--C----M----"
+  ],
+  "solution": [
+    "CMCCMCCMCCMC",
+    "CMCMCMCMCMCM",
+    "MMMCCCMMMCCC",
+    "CMCMCMCMCMCM",
+    "CMCCMCCMCCMC",
+    "MCMCMCMCMCMC",
+    "CMCCCMCCCMCC",
+    "MCMCMCMCMCMC",
+    "CCCMCCCMCCCM",
+    "MCMMMCMMMCMM",
+    "CCCMCCCMCCCM"
+  ]
+}

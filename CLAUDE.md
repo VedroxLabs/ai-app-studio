@@ -76,6 +76,8 @@ for anything irreversible. For those, wait.
 
 - Flutter stable, Dart 3, `flutter analyze` must be clean, `flutter test` must pass.
 - New apps are created with `python3 scripts/new_app.py`, never by hand-copying.
-- Shared code lives in `packages/studio_core` (consent, ads, analytics, settings tiles). Apps
+- Shared code lives in `packages/studio_core` (consent, ads, analytics, settings tiles), which
+  re-exports `packages/studio_base` (no ads). Paid/ads-free apps use `studio_base` only
+  (`new_app.py --no-ads`). Apps
   depend on it by path. Changes go through `platform-core`. Never fork it inside an app.
 - Run `python3 scripts/validate_repo.py` before every commit.

@@ -1,0 +1,30 @@
+{
+  "id": 44,
+  "pack": 3,
+  "name": "Rain II",
+  "rows": 8,
+  "stitches": 12,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [3,3,3,3,6,6,6,6],
+  "anchors": [
+    "--M------C--",
+    "----C-----M-",
+    "-M-----C----",
+    "--C----M----",
+    "-MMM---MMM--",
+    "C---CCC---CC",
+    "M-M-M-M-M-M-",
+    "C-C-C-C-C-C-"
+  ],
+  "solution": [
+    "MCMMMCMMMCMM",
+    "CMMMCMMMCMMM",
+    "MMMCMMMCMMMC",
+    "MMCMMMCMMMCM",
+    "CMMMCCCMMMCC",
+    "CMMMCCCMMMCC",
+    "MCMCMCMCMCMC",
+    "CMCMCMCMCMCM"
+  ]
+}

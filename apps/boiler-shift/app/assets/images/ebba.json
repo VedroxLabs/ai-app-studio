@@ -1,0 +1,64 @@
+{
+ "image": "ebba.png",
+ "cell": [
+  16,
+  24
+ ],
+ "facing": "right (flip horizontally for left)",
+ "anchor": [
+  8,
+  23
+ ],
+ "anchor_note": "bottom-centre: feet rest on the catwalk top edge",
+ "crank_wrench_jaw": [
+  15,
+  20
+ ],
+ "crank_note": "Ebba stands beside the valve; the open jaw (15, 20) sits on the valve nut; wrench head and shaft (x 11-15) are pixel-identical in all crank frames (asserted at build); gauntlets slide on the handle; only the valve tile turns",
+ "climb_note": "back view; play while moving on a ladder, hold the current frame when still",
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 4,
+   "fps": 3,
+   "loop": true
+  },
+  "run": {
+   "row": 1,
+   "frames": 6,
+   "fps": 12,
+   "loop": true
+  },
+  "climb": {
+   "row": 2,
+   "frames": 4,
+   "fps": 8,
+   "loop": true
+  },
+  "jump": {
+   "row": 3,
+   "frames": 3,
+   "fps": 0,
+   "loop": false,
+   "note": "frame 0 while rising, 1 while falling, 2 for 80 ms on landing"
+  },
+  "crank": {
+   "row": 4,
+   "frames": 4,
+   "fps": 6,
+   "loop": true
+  },
+  "stagger": {
+   "row": 5,
+   "frames": 2,
+   "fps": 8,
+   "loop": false
+  },
+  "hop": {
+   "row": 6,
+   "frames": 2,
+   "fps": 10,
+   "loop": false
+  }
+ }
+}

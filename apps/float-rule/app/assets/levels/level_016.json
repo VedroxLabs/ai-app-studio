@@ -1,0 +1,32 @@
+{
+  "id": 16,
+  "pack": 1,
+  "name": "Leaf & Rain",
+  "rows": 9,
+  "stitches": 10,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [6,5,4,2,2,2,3,3,4],
+  "anchors": [
+    "-CMM--MM--",
+    "C--CC--CC-",
+    "--CC-MCC--",
+    "---M---M--",
+    "----M--C--",
+    "--C---C---",
+    "-C---C---C",
+    "C--M----C-",
+    "C--C--C--C"
+  ],
+  "solution": [
+    "CCMMCCMMCC",
+    "CMMCCMMCCM",
+    "MMCCMMCCMM",
+    "MMCMMMCMMM",
+    "MMMCMMMCMM",
+    "MMCMMMCMMM",
+    "MCMMMCMMMC",
+    "CMMMCMMMCM",
+    "CMMCMMCMMC"
+  ]
+}

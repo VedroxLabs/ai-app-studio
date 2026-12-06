@@ -1,0 +1,192 @@
+{
+  "@@locale": "en",
+  "aajTitle": "Today · Aaj",
+  "today": "Today",
+  "tabAaj": "Today",
+  "tabVendors": "Vendors",
+  "tabHisaab": "Bill check",
+  "tabSettings": "Settings",
+  "away": "Away",
+  "awayTitle": "Going away",
+  "awayHint": "Pause the ticked vendors for every day in these dates.",
+  "from": "From",
+  "to": "To",
+  "mark": "Mark",
+  "came": "Came",
+  "asUsual": "As usual",
+  "changed": "Changed",
+  "didntCome": "Didn't come",
+  "leave": "Leave",
+  "less": "Less",
+  "more": "More",
+  "saved": "Saved",
+  "undo": "Undo",
+  "noVendors": "No vendors yet. Add milk, paper, help and others.",
+  "addVendor": "Add vendor",
+  "addVendorsTitle": "Add vendors",
+  "addVendorsHint": "Tap a service to add it. You can change everything later.",
+  "addedVendors": "Added: {count}",
+  "@addedVendors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addOneVendor": "Add at least one vendor",
+  "done": "Done",
+  "newVendor": "New vendor",
+  "editVendor": "Edit vendor",
+  "fieldName": "Name or label",
+  "fieldShape": "How is it counted?",
+  "shapeQuantity": "Quantity a day",
+  "shapeCount": "Count per visit",
+  "shapePresence": "Present or not",
+  "fieldUsual": "Usual a day",
+  "fieldUnit": "Unit (L, kg, pcs)",
+  "fieldRateUnit": "Rate ₹ per unit",
+  "fieldRateMonthly": "Monthly amount ₹",
+  "fieldFreeLeaves": "Free leave days a month",
+  "fieldNoDeduction": "No deduction for leave",
+  "fieldNote": "Short note (optional)",
+  "fieldNoteHelper": "For example: comes before 7",
+  "enterName": "Enter a name",
+  "enterNumber": "Enter a number",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "perMonth": "month",
+  "freeLeavesShort": "{n} free leave",
+  "@freeLeavesShort": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rateFromDate": "Rate from date",
+  "monthView": "Month",
+  "deleteVendor": "Delete vendor",
+  "deleteVendorTitle": "Delete {name}?",
+  "@deleteVendorTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteVendorBody": "Its register, rates and settled months are deleted from this phone.",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "registerTotal": "Register total",
+  "usualAndChanged": "Usual days: {usual} · Changed days: {changed}",
+  "@usualAndChanged": {
+    "placeholders": {
+      "usual": {
+        "type": "String"
+      },
+      "changed": {
+        "type": "String"
+      }
+    }
+  },
+  "hisaabTitle": "Bill check",
+  "hisaabHint": "At month end, pick a vendor and type the amount they ask.",
+  "monthsSettled": "Months settled in a row: {n}",
+  "@monthsSettled": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "settled": "Settled",
+  "hisaabCheckTitle": "Bill check",
+  "vendorAsks": "Vendor asks ₹",
+  "difference": "Difference",
+  "matches": "Matches the register ✓",
+  "vendorAsksMore": "The vendor asks more than the register.",
+  "vendorAsksLess": "The vendor asks less than the register.",
+  "hintAllUsual": "Vendor counted every day as usual.",
+  "hintSingleRate": "Vendor used {rate} for the whole month.",
+  "@hintSingleRate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "daysThatExplain": "Days that explain it",
+  "noChangedDays": "Every day was as usual.",
+  "lineChanged": "Changed to {qty}",
+  "@lineChanged": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "lineRate": "Rate {oldRate} → {newRate}",
+  "@lineRate": {
+    "placeholders": {
+      "oldRate": {
+        "type": "String"
+      },
+      "newRate": {
+        "type": "String"
+      }
+    }
+  },
+  "freeLeave": "free",
+  "settle": "Settle",
+  "cardTitle": "Hisaab card",
+  "paidLabel": "Paid ✓ label",
+  "paidLabelHint": "Only a note for you on the card.",
+  "share": "Share",
+  "shareFailed": "Could not share. Please try again.",
+  "language": "Language",
+  "hindiNumerals": "Hindi numerals",
+  "hindiNumeralsHint": "Show १२३ instead of 123",
+  "reminder": "Daily reminder",
+  "reminderHint": "Off unless you turn it on",
+  "reminderTime": "Reminder time",
+  "reminderExplainTitle": "Daily reminder",
+  "reminderDenied": "Notifications are not allowed, so no reminder.",
+  "continueLabel": "Continue",
+  "householdName": "Household name",
+  "householdHelper": "Optional. Shown only on the Hisaab card.",
+  "yearPdf": "Make the year PDF",
+  "yearPdfWithAd": "Watch an ad to make the year PDF",
+  "yearPdfHint": "One page per vendor for {year}",
+  "@yearPdfHint": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "adFailedTitle": "The ad did not load",
+  "adFailedBody": "Try again, or make the PDF now.",
+  "retry": "Try again",
+  "makeWithoutAd": "Make PDF now",
+  "deleteMonth": "Delete a month",
+  "deleteMonthBody": "All marks and settlements of this month are deleted for every vendor.",
+  "deleteAll": "Delete everything",
+  "deleteAllBody": "All vendors, marks, rates and settled months are deleted from this phone.",
+  "privacyLine": "No account, no login. We never receive your register.",
+  "credits": "Credits",
+  "creditsBody": "Hindi font: Noto Sans Devanagari by the Noto Project Authors, SIL Open Font License 1.1. Icons and drawings: original studio work.",
+  "watchAd": "Watch ad",
+  "notNow": "Not now",
+  "offerTitle": "Year PDF",
+  "offerBody": "Watch a short ad to make your {year} PDF. One page per vendor.",
+  "@offerBody": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "loadingAd": "Loading ad…"
+}

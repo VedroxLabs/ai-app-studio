@@ -17,6 +17,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SHIP_GATES = ("qa", "compliance", "uniqueness", "legal")
+# Pre-build reviews. They never count as a ship gate: `compliance-prebuild`
+# PASS does not satisfy `compliance`. gate_result() reads exactly
+# gates/<gate>.md, so these files are only read with --precheck.
+PRECHECK_GATES = ("uniqueness-precheck",)
+ADVISORY_GATES = ("compliance-prebuild",)
 VERDICTS = {"PASS", "FAIL", "BLOCK"}
 
 
@@ -58,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {app_dir} not found", file=sys.stderr)
         return 1
 
-    gates = ("uniqueness-precheck",) if args.precheck else SHIP_GATES
+    gates = PRECHECK_GATES if args.precheck else SHIP_GATES
     ok = True
     for gate in gates:
         verdict, note = gate_result(app_dir, gate)

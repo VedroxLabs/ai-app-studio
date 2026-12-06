@@ -1,0 +1,34 @@
+{
+  "id": 54,
+  "pack": 3,
+  "name": "Ring & Leaf",
+  "rows": 10,
+  "stitches": 12,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [6,6,6,6,6,6,6,9,9,9],
+  "anchors": [
+    "--CC--CC--CC",
+    "--MM--MM--MM",
+    "--MM--MM--MM",
+    "--CC--CC--CC",
+    "-CC--CC--CC-",
+    "--CC--CC--CC",
+    "C--CC--CC--C",
+    "-C----M-----",
+    "--M-----C---",
+    "M-----C-----"
+  ],
+  "solution": [
+    "MMCCMMCCMMCC",
+    "CCMMCCMMCCMM",
+    "CCMMCCMMCCMM",
+    "MMCCMMCCMMCC",
+    "MCCMMCCMMCCM",
+    "MMCCMMCCMMCC",
+    "CMMCCMMCCMMC",
+    "CCMCCCMCCCMC",
+    "CCMCCCMCCCMC",
+    "MCCCMCCCMCCC"
+  ]
+}

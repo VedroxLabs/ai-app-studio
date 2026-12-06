@@ -1,0 +1,25 @@
+name: studio_base
+description: Ads-free shared core for every studio app - analytics facade, session tracking, licences, settings compliance tiles. No ads SDK, no network. Owned by platform-core.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+# Policy (host-folio compliance-prebuild HF-1): this package must never depend,
+# directly or transitively, on google_mobile_ads, UMP, Firebase or any other
+# plugin that merges INTERNET, ACCESS_NETWORK_STATE or AD_ID into the app
+# manifest. Ads and consent live in packages/studio_core.
+# test/no_ads_dependency_test.dart enforces this on pubspec.lock.
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.12.0
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

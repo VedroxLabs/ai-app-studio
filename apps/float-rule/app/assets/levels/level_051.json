@@ -1,0 +1,34 @@
+{
+  "id": 51,
+  "pack": 3,
+  "name": "Rain & Ring",
+  "rows": 10,
+  "stitches": 12,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [9,9,9,9,6,6,6,6,3,3],
+  "anchors": [
+    "---M------C-",
+    "---C----M---",
+    "-M------C---",
+    "---C------M-",
+    "--MM--MM--MM",
+    "MM--MM--MM--",
+    "--CC--CC--CC",
+    "CC--CC--CC--",
+    "-C------M---",
+    "------M----C"
+  ],
+  "solution": [
+    "CCCMCCCMCCCM",
+    "MCCCMCCCMCCC",
+    "CMCCCMCCCMCC",
+    "CCMCCCMCCCMC",
+    "CCMMCCMMCCMM",
+    "MMCCMMCCMMCC",
+    "MMCCMMCCMMCC",
+    "CCMMCCMMCCMM",
+    "MCMMMCMMMCMM",
+    "MMMCMMMCMMMC"
+  ]
+}

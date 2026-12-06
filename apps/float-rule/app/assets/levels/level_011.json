@@ -1,0 +1,28 @@
+{
+  "id": 11,
+  "pack": 1,
+  "name": "Rain",
+  "rows": 7,
+  "stitches": 9,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [6,7,7,7,6,4,3],
+  "anchors": [
+    "M---MC--M",
+    "-M---M---",
+    "--M-CC---",
+    "---M---M-",
+    "M--M--M--",
+    "M-CC--CC-",
+    "---CCC---"
+  ],
+  "solution": [
+    "MCCCMCCCM",
+    "CMCCCMCCC",
+    "CCMCCCMCC",
+    "CCCMCCCMC",
+    "MCCMCCMCC",
+    "MMCCMMCCM",
+    "MMMCCCMMM"
+  ]
+}

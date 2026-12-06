@@ -43,6 +43,41 @@ void main() {
     expect((services.ads as FakeAdsService).bannersCreated, 1);
   });
 
+  testWidgets('home banner appears when ads become ready after first frame', (
+    tester,
+  ) async {
+    // Same order as main.dart: runApp first, bootstrap in the background.
+    final services = fakeStudioServices();
+    await tester.pumpWidget(StudioApp(services: services));
+    await tester.pumpAndSettle();
+    expect((services.ads as FakeAdsService).bannersCreated, 0);
+    await StudioBootstrap(services).run();
+    await tester.pumpAndSettle();
+    expect((services.ads as FakeAdsService).bannersCreated, 1);
+  });
+
+  testWidgets('no home banner after bootstrap when consent disallows ads', (
+    tester,
+  ) async {
+    final services = fakeStudioServices(allowAds: false);
+    await tester.pumpWidget(StudioApp(services: services));
+    await tester.pumpAndSettle();
+    await StudioBootstrap(services).run();
+    await tester.pumpAndSettle();
+    expect((services.ads as FakeAdsService).bannersCreated, 0);
+  });
+
+  testWidgets('no home banner after bootstrap in the first session', (
+    tester,
+  ) async {
+    final services = fakeStudioServices(firstSession: true);
+    await tester.pumpWidget(StudioApp(services: services));
+    await tester.pumpAndSettle();
+    await StudioBootstrap(services).run();
+    await tester.pumpAndSettle();
+    expect((services.ads as FakeAdsService).bannersCreated, 0);
+  });
+
   testWidgets('opening an item and returning is a natural break', (
     tester,
   ) async {

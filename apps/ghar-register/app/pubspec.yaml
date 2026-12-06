@@ -1,0 +1,42 @@
+name: ghar_register
+description: Ghar Register - Hindi/English household doorstep-service register with a month-end bill check.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_local_notifications: ^22.3.3
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.3
+  material_ui: ^1.12.0
+  path_provider: ^2.1.6
+  share_plus: ^13.3.1
+  sqflite: ^2.4.6
+  studio_core:
+    path: ../../../packages/studio_core
+  timezone: ^0.11.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/presets.json
+    - assets/glyphs/
+    - assets/fonts/OFL.txt
+  fonts:
+    - family: NotoSansDevanagari
+      fonts:
+        - asset: assets/fonts/NotoSansDevanagari-Regular.ttf
+        - asset: assets/fonts/NotoSansDevanagari-Bold.ttf
+          weight: 700

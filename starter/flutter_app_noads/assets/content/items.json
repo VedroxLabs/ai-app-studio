@@ -1,0 +1,5 @@
+[
+  {"id": 1, "title": "Sample item one", "body": "Replace this file with the app's original content set (see spec.md content quota)."},
+  {"id": 2, "title": "Sample item two", "body": "Content must be original, CC0 or generated, and listed in ASSETS.md."},
+  {"id": 3, "title": "Sample item three", "body": "This starter is ads-free and has no network code: nothing leaves the device."}
+]

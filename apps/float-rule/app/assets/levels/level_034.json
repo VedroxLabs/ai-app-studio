@@ -1,0 +1,32 @@
+{
+  "id": 34,
+  "pack": 2,
+  "name": "Twig & Checks",
+  "rows": 9,
+  "stitches": 12,
+  "floatLimit": 2,
+  "round": false,
+  "clues": [4,8,8,8,4,4,6,6,8],
+  "anchors": [
+    "------M----C",
+    "M------C----",
+    "--C--C----M-",
+    "----C------M",
+    "C------M----",
+    "--M-C-----C-",
+    "CC--CC--CC--",
+    "--CC-M-C-M-C",
+    "M-----M-----"
+  ],
+  "solution": [
+    "MMCMMCMMCMMC",
+    "MCCMCCMCCMCC",
+    "CMCCMCCMCCMC",
+    "CCMCCMCCMCCM",
+    "CMMCMMCMMCMM",
+    "MCMMCMMCMMCM",
+    "CCMMCCMMCCMM",
+    "MMCCMMCCMMCC",
+    "MCCMCCMCCMCC"
+  ]
+}
