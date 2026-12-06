@@ -1,0 +1,48 @@
+name: story_chair
+description: Baithak Voice
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  archive: ^4.7.1
+  audioplayers: ^6.8.1
+  flutter:
+    sdk: flutter
+  flutter_tts: ^4.2.5
+  material_ui: ^1.12.0
+  path_provider: ^2.1.6
+  permission_handler: ^13.0.2
+  record: ^7.2.0
+  share_plus: ^13.3.1
+  shared_preferences: ^2.5.6
+  studio_core:
+    path: ../../../packages/studio_core
+  wakelock_plus: ^1.8.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/questions/
+    - assets/glyphs/
+    - assets/fonts/OFL-NotoSans.txt
+    - assets/fonts/OFL-NotoSansDevanagari.txt
+  fonts:
+    - family: NotoSans
+      fonts:
+        - asset: assets/fonts/NotoSans-Regular.ttf
+        - asset: assets/fonts/NotoSans-Bold.ttf
+          weight: 700
+    - family: NotoSansDevanagari
+      fonts:
+        - asset: assets/fonts/NotoSansDevanagari-Regular.ttf
+        - asset: assets/fonts/NotoSansDevanagari-Bold.ttf
+          weight: 700

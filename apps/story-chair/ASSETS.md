@@ -61,6 +61,9 @@ file under `app/assets/` is missing from this table.
 | assets/fonts/NotoSansDevanagari-Bold.ttf | font | third party: Noto Project (hinted static, sha256 6a09c8d7…e5bc2) | SIL OFL 1.1 | https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansDevanagari/hinted/ttf/NotoSansDevanagari-Bold.ttf | The Noto Project Authors | licence text bundled and registered with LicenseRegistry; list under Licences |
 | assets/fonts/OFL-NotoSans.txt | licence text (Noto Sans) | third party | SIL OFL 1.1 (licence text) | https://raw.githubusercontent.com/google/fonts/main/ofl/notosans/OFL.txt | The Noto Project Authors | n/a |
 | assets/fonts/OFL-NotoSansDevanagari.txt | licence text (Noto Sans Devanagari) | third party | SIL OFL 1.1 (licence text) | https://raw.githubusercontent.com/google/fonts/main/ofl/notosansdevanagari/OFL.txt | The Noto Project Authors | n/a |
+| assets/questions/en.json | content: 365 daily questions (English), 9 decks, ids q001-q365 | original | Original (studio) | written fresh by flutter-builder for this app only (not from Storyworth, Remento, StoryCorps or "questions to ask your grandparents" lists); scanned in `test/questions_test.dart` for illness/death/money/brand/child-directed words | flutter-builder | no |
+| assets/questions/hi.json | content: 365 daily questions (Hindi), same ids and decks as en.json, written as natural Hindi; **needs a fluent review before listing** | original | Original (studio) | written fresh by flutter-builder; same scan | flutter-builder | no |
+| android/app/src/main/res/drawable/ic_notification.xml | notification small icon (white vector armchair silhouette) | original | Original (studio) | hand-written vector XML | flutter-builder | no |
 | lib/theme/bv_palette.dart | theme tokens (Dart constants): palette, contrast notes, story card geometry | original | Original (studio) | hand-written Dart | asset-art | no |
 | ../store/icon-512.png (apps/story-chair/store/) | Play store icon 512x512 (RGB) | original | Original (studio) | hand-written SVG (geometry in `art/tools/make_art.py`, asset-art); rendered with cairosvg 2.9.1 + Pillow 13.0.0 | asset-art | no |
 | ../store/feature-graphic.png (apps/story-chair/store/) | Play feature graphic 1024x500 (RGB): older woman (grey bun, spectacles, shawl, walking stick) seated in the wingback, voice bars, title in Hindi and English | original | Original (studio) | Pillow 13.0.0 + libraqm 0.11.0 and cairosvg (`art/tools/make_art.py`); text in bundled Noto Sans / Noto Sans Devanagari (OFL) | asset-art | no |
@@ -72,3 +75,14 @@ file under `app/assets/` is missing from this table.
 |---|---|---|---|
 | studio_core | path | Original (studio) | shared core |
 | material_ui | ^1.12.0 | BSD-3-Clause | UI widgets |
+| record | ^7.2.0 (7.2.0; record_android 2.3.0) | BSD-3-Clause | AAC-LC .m4a recorder, file output only. Merges only RECORD_AUDIO. Configured with `manageBluetooth: false` and `audioInterruption: pause` (focus loss → app stops and saves). |
+| audioplayers | ^6.8.1 | MIT | Play saved recordings. No manifest permissions; `stayAwake` left false (no wake lock). |
+| share_plus | ^13.3.1 | BSD-3-Clause | System share sheet via its FileProvider (SC-5/SC-6). No permissions. |
+| archive | ^4.7.1 | MIT | Pure-Dart zip for "Send all" (built in cache, deleted after sharing). |
+| flutter_tts | ^4.2.5 | MIT | Listen: system TTS engine. No permissions; app manifest adds a `TTS_SERVICE` `<queries>` entry. |
+| permission_handler | ^13.0.2 (permission_handler_android 14.1.1) | MIT | Microphone and notification permission status/request, open app settings. Merges no permissions. |
+| wakelock_plus | ^1.8.2 | BSD-3-Clause | Keep screen on while recording via the window `FLAG_KEEP_SCREEN_ON` flag; merges no permission (no WAKE_LOCK). Pulls package_info_plus (BSD-3-Clause, no permissions). |
+| path_provider | ^2.1.6 | BSD-3-Clause | App-private support and cache directories. |
+| shared_preferences | ^2.5.6 | BSD-3-Clause | Local settings and question queue. |
+
+Notifications use no plugin: `MainActivity.kt` / `ReminderScheduler.kt` (AlarmManager `setInexactRepeating`, boot receiver). flutter_local_notifications was not used because it merges `VIBRATE`, which is outside the SC-1 allow-list.
