@@ -37,10 +37,10 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:baithak_voice/app/strings.dart';
-import 'package:baithak_voice/features/core/services.dart';
-import 'package:baithak_voice/features/stories/story_card.dart';
-import 'package:baithak_voice/theme/bv_palette.dart';
+import 'package:roz_ek_sawal/app/strings.dart';
+import 'package:roz_ek_sawal/features/core/services.dart';
+import 'package:roz_ek_sawal/features/stories/story_card.dart';
+import 'package:roz_ek_sawal/theme/bv_palette.dart';
 
 import '../test/helpers.dart';
 

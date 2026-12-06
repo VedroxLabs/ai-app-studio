@@ -1,4 +1,4 @@
-package com.vedroxlabs.baithak_voice
+package com.vedroxlabs.roz_ek_sawal
 
 import android.Manifest
 import android.app.AlarmManager
@@ -24,8 +24,8 @@ import java.util.Calendar
  *   restore the schedule after a reboot (RECEIVE_BOOT_COMPLETED).
  */
 object ReminderScheduler {
-    const val CHANNEL = "baithak_voice/reminder"
-    private const val PREFS = "baithak_reminder"
+    const val CHANNEL = "roz_ek_sawal/reminder"
+    private const val PREFS = "roz_reminder"
     private const val NOTIFICATION_CHANNEL = "daily_question"
     private const val NOTIFICATION_ID = 1001
 
@@ -86,7 +86,7 @@ object ReminderScheduler {
         ) {
             return
         }
-        val title = p.getString("title", "Baithak Voice") ?: "Baithak Voice"
+        val title = p.getString("title", "Roz Ek Sawal") ?: "Roz Ek Sawal"
         val body = p.getString("body", "") ?: ""
         val manager =
             context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager

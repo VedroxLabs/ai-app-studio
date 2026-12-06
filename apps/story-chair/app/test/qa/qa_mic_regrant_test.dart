@@ -8,9 +8,9 @@
 // system Settings.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:baithak_voice/features/core/services.dart';
-import 'package:baithak_voice/features/recording/mic_declined_screen.dart';
-import 'package:baithak_voice/features/recording/recording_screen.dart';
+import 'package:roz_ek_sawal/features/core/services.dart';
+import 'package:roz_ek_sawal/features/recording/mic_declined_screen.dart';
+import 'package:roz_ek_sawal/features/recording/recording_screen.dart';
 
 import '../helpers.dart';
 

@@ -1,7 +1,7 @@
-/// Per-app configuration for Baithak Voice (`story-chair`).
+/// Per-app configuration for Roz Ek Sawal (`story-chair`).
 class AppConfig {
   /// Title and launcher label [U1]. "Story" never appears in the title.
-  static const String appName = 'Baithak Voice';
+  static const String appName = 'Roz Ek Sawal';
 
   /// Public URL of this app's privacy policy (see docs/tools-and-accounts.md #5).
   /// Until hosting exists this is a placeholder. compliance-gate blocks shipping

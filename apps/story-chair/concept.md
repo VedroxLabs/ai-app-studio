@@ -1,4 +1,4 @@
-# Concept brief: Baithak Voice (slug story-chair; formerly "Story Chair")
+# Concept brief: Roz Ek Sawal (slug story-chair; formerly "Baithak Voice" and "Story Chair")
 
 - **Slug:** `story-chair`  ·  **Kind:** app  ·  **Tier:** simple
 - **Category (Play):** Lifestyle  ·  **Author:** market-analyst  ·  **Date:** 2026-12-05

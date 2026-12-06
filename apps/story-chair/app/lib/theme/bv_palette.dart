@@ -1,4 +1,4 @@
-// Baithak Voice theme tokens. Original work, studio (asset-art), 2026-12-06.
+// Roz Ek Sawal theme tokens. Original work, studio (asset-art), 2026-12-06.
 // Copy to apps/story-chair/app/lib/theme/ after scripts/new_app.py.
 // Contrast ratios are WCAG 2.x, computed by asset-art. Text pairs are >= 7:1 (AAA) unless noted.
 import 'package:flutter/painting.dart';

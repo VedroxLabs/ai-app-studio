@@ -98,7 +98,7 @@ class TtsQuestionSpeaker implements QuestionSpeaker {
 
 /// Runtime permissions through `MainActivity.kt` (no plugin).
 class _PermissionChannel {
-  static const channel = MethodChannel('baithak_voice/permissions');
+  static const channel = MethodChannel('roz_ek_sawal/permissions');
 
   static MicStatus map(String? s) => switch (s) {
     'granted' => MicStatus.granted,
@@ -132,7 +132,7 @@ class ChannelNotificationPermission implements NotificationPermission {
 
 /// Talks to `MainActivity.kt` (AlarmManager, inexact, no exact alarms).
 class ChannelReminderScheduler implements ReminderScheduler {
-  static const _channel = MethodChannel('baithak_voice/reminder');
+  static const _channel = MethodChannel('roz_ek_sawal/reminder');
 
   @override
   Future<void> schedule({

@@ -1,4 +1,4 @@
-package com.vedroxlabs.baithak_voice
+package com.vedroxlabs.roz_ek_sawal
 
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -21,7 +21,7 @@ class MainActivity : FlutterActivity() {
                 "schedule" -> {
                     val hour = call.argument<Int>("hour") ?: 10
                     val minute = call.argument<Int>("minute") ?: 0
-                    val title = call.argument<String>("title") ?: "Baithak Voice"
+                    val title = call.argument<String>("title") ?: "Roz Ek Sawal"
                     val body = call.argument<String>("body") ?: ""
                     ReminderScheduler.save(this, hour, minute, title, body)
                     ReminderScheduler.schedule(this)
@@ -116,7 +116,7 @@ class MainActivity : FlutterActivity() {
     }
 
     companion object {
-        private const val PERMISSIONS_CHANNEL = "baithak_voice/permissions"
+        private const val PERMISSIONS_CHANNEL = "roz_ek_sawal/permissions"
         private const val REQUEST_CODE = 4711
     }
 }

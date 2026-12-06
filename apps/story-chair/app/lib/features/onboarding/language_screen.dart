@@ -23,7 +23,7 @@ class LanguageScreen extends StatelessWidget {
             style: AppTheme.text(AppTheme.questionSize, bold: true),
           ),
           Text(
-            'बैठक वॉइस',
+            'रोज़ एक सवाल',
             textAlign: TextAlign.center,
             style: AppTheme.text(28, bold: true),
           ),

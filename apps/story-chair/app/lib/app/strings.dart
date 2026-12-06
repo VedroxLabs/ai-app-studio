@@ -36,8 +36,8 @@ class Strings {
   String _p(String en, String hi) => lang == AppLang.hi ? hi : en;
 
   // App identity.
-  static const String appName = 'Baithak Voice';
-  String get appTitle => _p(appName, 'बैठक वॉइस');
+  static const String appName = 'Roz Ek Sawal';
+  String get appTitle => _p(appName, 'रोज़ एक सवाल');
 
   /// Required privacy claim [SC-13], exact wording in English.
   String get privacyLine => _p(
@@ -96,8 +96,8 @@ class Strings {
   // Reminder permission explanation [SC-9].
   String get notifyExplainTitle => _p('A daily reminder', 'रोज़ की सूचना');
   String get notifyExplainBody => _p(
-    'Baithak Voice will show one short notice a day: "Today\'s question is waiting". Your phone will now ask if notifications are allowed.',
-    'बैठक वॉइस दिन में एक बार छोटी सूचना दिखाएगा: "आज का सवाल आपका इंतज़ार कर रहा है"। अब आपका फ़ोन सूचनाओं की अनुमति पूछेगा।',
+    'Roz Ek Sawal will show one short notice a day: "Today\'s question is waiting". Your phone will now ask if notifications are allowed.',
+    '"रोज़ एक सवाल" दिन में एक बार छोटी सूचना दिखाएगा: "आज का सवाल आपका इंतज़ार कर रहा है"। अब आपका फ़ोन सूचनाओं की अनुमति पूछेगा।',
   );
   String get notifyDenied => _p(
     'Notifications are not allowed, so the reminder stays off.',
@@ -133,8 +133,8 @@ class Strings {
   // 4. Mic explanation [SC-2].
   String get micExplainTitle => _p('Before you speak', 'बोलने से पहले');
   String get micExplainBody => _p(
-    'Baithak Voice uses the microphone only while you are recording an answer. Your recordings are saved on this phone. Nothing is sent anywhere unless you tap Send.',
-    'बैठक वॉइस माइक्रोफ़ोन का इस्तेमाल सिर्फ़ तभी करता है जब आप जवाब रिकॉर्ड कर रहे हों। आपकी रिकॉर्डिंग इसी फ़ोन में सहेजी जाती हैं। जब तक आप "भेजें" न दबाएँ, कुछ भी कहीं नहीं भेजा जाता।',
+    'Roz Ek Sawal uses the microphone only while you are recording an answer. Your recordings are saved on this phone. Nothing is sent anywhere unless you tap Send.',
+    '"रोज़ एक सवाल" माइक्रोफ़ोन का इस्तेमाल सिर्फ़ तभी करता है जब आप जवाब रिकॉर्ड कर रहे हों। आपकी रिकॉर्डिंग इसी फ़ोन में सहेजी जाती हैं। जब तक आप "भेजें" न दबाएँ, कुछ भी कहीं नहीं भेजा जाता।',
   );
 
   // 5. Recording [SC-3].
@@ -176,8 +176,8 @@ class Strings {
   // 7. Mic declined [SC-4].
   String get micDeclinedTitle => _p('Microphone is off', 'माइक्रोफ़ोन बंद है');
   String get micDeclinedBody => _p(
-    'To record an answer, allow the microphone for Baithak Voice in your phone settings. You can still read questions, play and send your saved stories.',
-    'जवाब रिकॉर्ड करने के लिए फ़ोन की सेटिंग में बैठक वॉइस को माइक्रोफ़ोन की अनुमति दें। आप फिर भी सवाल पढ़ सकते हैं और सहेजी गई कहानियाँ चला और भेज सकते हैं।',
+    'To record an answer, allow the microphone for Roz Ek Sawal in your phone settings. You can still read questions, play and send your saved stories.',
+    'जवाब रिकॉर्ड करने के लिए फ़ोन की सेटिंग में "रोज़ एक सवाल" को माइक्रोफ़ोन की अनुमति दें। आप फिर भी सवाल पढ़ सकते हैं और सहेजी गई कहानियाँ चला और भेज सकते हैं।',
   );
   String get openSettings => _p('Open settings', 'सेटिंग खोलें');
 
@@ -221,8 +221,8 @@ class Strings {
       _p('All recordings deleted.', 'सारी रिकॉर्डिंग मिटा दी गईं।');
   String get aboutTitle => _p('About', 'जानकारी');
   String get credits => _p(
-    'Fonts: Noto Sans and Noto Sans Devanagari (SIL Open Font License). Questions, icon and art are original to Baithak Voice.',
-    'फ़ॉन्ट: Noto Sans और Noto Sans Devanagari (SIL Open Font License)। सवाल, आइकन और चित्र बैठक वॉइस के अपने हैं।',
+    'Fonts: Noto Sans and Noto Sans Devanagari (SIL Open Font License). Questions, icon and art are original to Roz Ek Sawal.',
+    'फ़ॉन्ट: Noto Sans और Noto Sans Devanagari (SIL Open Font License)। सवाल, आइकन और चित्र "रोज़ एक सवाल" के अपने हैं।',
   );
 
   // Story card.

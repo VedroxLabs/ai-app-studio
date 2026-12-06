@@ -7,14 +7,14 @@ plugins {
 // Play application ID: the ONLY place to change it (permanent after the first
 // upload). The Kotlin package / namespace below is internal and need not match.
 // app-ci emulator-smoke must launch this ID (see handoffs/05-...-platform-core.md).
-val studioApplicationId = "com.vedroxlabs.baithak_voice"
+val studioApplicationId = "com.vedroxlabs.roz_ek_sawal"
 
 android {
     // studio: release lintVital workaround (see scripts/new_app.py LINT_MARKER).
     lint {
         checkReleaseBuilds = false
     }
-    namespace = "com.vedroxlabs.baithak_voice"
+    namespace = "com.vedroxlabs.roz_ek_sawal"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 

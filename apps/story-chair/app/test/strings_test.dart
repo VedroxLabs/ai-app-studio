@@ -3,9 +3,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:baithak_voice/app/app_config.dart';
-import 'package:baithak_voice/app/strings.dart';
-import 'package:baithak_voice/theme/bv_palette.dart';
+import 'package:roz_ek_sawal/app/app_config.dart';
+import 'package:roz_ek_sawal/app/strings.dart';
+import 'package:roz_ek_sawal/theme/bv_palette.dart';
 
 /// Source text of the strings file without comments.
 String stringsSource() =>
@@ -27,14 +27,23 @@ double contrast(Color a, Color b) {
 
 void main() {
   group('copy and name [U1, U2, U5, SC-13]', () {
-    test('title and launcher label are Baithak Voice, without "Story"', () {
-      expect(AppConfig.appName, 'Baithak Voice');
-      expect(Strings.appName, 'Baithak Voice');
-      expect(AppConfig.appName.toLowerCase(), isNot(contains('story')));
-      final manifest = File('android/app/src/main/AndroidManifest.xml')
-          .readAsStringSync();
-      expect(manifest, contains('android:label="Baithak Voice"'));
-    });
+    test(
+      'title and launcher label are Roz Ek Sawal (EN + HI), without "Story"',
+      () {
+        expect(AppConfig.appName, 'Roz Ek Sawal');
+        expect(Strings.appName, 'Roz Ek Sawal');
+        expect(AppConfig.appName.toLowerCase(), isNot(contains('story')));
+        final manifest = File('android/app/src/main/AndroidManifest.xml')
+            .readAsStringSync();
+        expect(manifest, contains('android:label="@string/app_name"'));
+        String label(String dir) =>
+            File('android/app/src/main/res/$dir/strings.xml')
+                .readAsStringSync();
+        expect(label('values'), contains('>Roz Ek Sawal</string>'));
+        expect(label('values-hi'), contains('>रोज़ एक सवाल</string>'));
+        expect(const Strings(AppLang.hi).appTitle, 'रोज़ एक सवाल');
+      },
+    );
 
     test('no banned words in any user-facing string', () {
       final src = stringsSource();
@@ -81,7 +90,7 @@ void main() {
     test('mic explanation wording [SC-2]', () {
       expect(
         const Strings(AppLang.en).micExplainBody,
-        'Baithak Voice uses the microphone only while you are recording an '
+        'Roz Ek Sawal uses the microphone only while you are recording an '
         'answer. Your recordings are saved on this phone. Nothing is sent '
         'anywhere unless you tap Send.',
       );

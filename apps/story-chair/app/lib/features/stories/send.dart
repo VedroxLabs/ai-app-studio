@@ -79,7 +79,7 @@ ZipJob prepareStoriesZip({
   return ZipJob(
     files: files,
     index: index.toString(),
-    outPath: '${dir.path}/baithak-voice-stories.zip',
+    outPath: '${dir.path}/roz-ek-sawal-stories.zip',
   );
 }
 
