@@ -1,0 +1,125 @@
+{
+ "image": "street.png",
+ "frames": {
+  "ped_0_0": [
+   0,
+   0,
+   10,
+   22
+  ],
+  "ped_0_1": [
+   11,
+   0,
+   10,
+   22
+  ],
+  "ped_1_0": [
+   22,
+   0,
+   10,
+   22
+  ],
+  "ped_1_1": [
+   33,
+   0,
+   10,
+   22
+  ],
+  "ped_2_0": [
+   44,
+   0,
+   10,
+   22
+  ],
+  "ped_2_1": [
+   55,
+   0,
+   10,
+   22
+  ],
+  "ped_3_0": [
+   66,
+   0,
+   10,
+   22
+  ],
+  "ped_3_1": [
+   77,
+   0,
+   10,
+   22
+  ],
+  "ped_4_0": [
+   88,
+   0,
+   10,
+   22
+  ],
+  "ped_4_1": [
+   99,
+   0,
+   10,
+   22
+  ],
+  "ped_5_0": [
+   110,
+   0,
+   10,
+   22
+  ],
+  "ped_5_1": [
+   121,
+   0,
+   10,
+   22
+  ],
+  "pigeon_0": [
+   132,
+   0,
+   9,
+   8
+  ],
+  "pigeon_1": [
+   142,
+   0,
+   9,
+   8
+  ],
+  "pigeon_2": [
+   0,
+   23,
+   9,
+   8
+  ],
+  "pigeon_3": [
+   10,
+   23,
+   9,
+   8
+  ],
+  "tram": [
+   20,
+   23,
+   56,
+   28
+  ],
+  "cart_0": [
+   77,
+   23,
+   26,
+   18
+  ],
+  "cart_1": [
+   104,
+   23,
+   26,
+   18
+  ]
+ },
+ "notes": {
+  "pedestrians": "faceless two-tone (6 tone pairs x 2 walk frames, 4 fps); contact = 0.4 s stumble",
+  "pigeons": "faceless; 0 stand, 1 peck, 2/3 flap when scattered",
+  "tram": "Tram Depot only; no logo, number or operator name",
+  "cart": "market cart, wheel frames 0/1"
+ }
+}

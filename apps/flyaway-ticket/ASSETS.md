@@ -3,7 +3,10 @@
 Owner: asset-art (assets), builders (dependencies). The legal-screen gate rejects the app if any
 file under `app/assets/` is missing from this table.
 
-> **Staging note for game-builder (asset-art, 2026-12-07).** `apps/flyaway-ticket/app/` does not
+> **Copied into `app/` by game-builder on 2026-12-07** (assets, launcher mipmaps, theme Dart files;
+> folders registered in `app/pubspec.yaml`). The staging copy under `art/` stays as the source.
+>
+> **Staging note for game-builder (asset-art, 2026-12-07).** `apps/flyaway-ticket/app/` did not
 > exist yet, so every file is staged under `apps/flyaway-ticket/art/` with the same relative path it
 > must have under `app/`. After `python3 scripts/new_app.py flyaway-ticket --name "Flyaway Ticket" --kind game`,
 > copy `art/assets/**` → `app/assets/**`, `art/android/app/src/main/res/**` → `app/android/app/src/main/res/**`
@@ -75,6 +78,7 @@ All rows: Source original, Licence Original (studio), Author asset-art, Credit n
 | android/app/src/main/res/mipmap-{mdpi,…,xxxhdpi}/ic_launcher_foreground.png (5) | adaptive foreground (also monochrome) | original | Original (studio) | same | asset-art | no |
 | android/app/src/main/res/mipmap-{mdpi,…,xxxhdpi}/ic_launcher_background.png (5) | adaptive background | original | Original (studio) | same | asset-art | no |
 | android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml | adaptive icon XML | original | Original (studio) | written by `art/tools/px.py` | asset-art | no |
+| assets/levels/chase_01.json … chase_30.json | 30 chase layouts (5 districts x 6): lanes, vault points, lamp posts (scenery), chimneys, eddies, galleries, street obstacles, wind parameters and fixed seed | original | Original (studio) | authored with `app/tool/gen_chases.dart` (game-builder), checked by `app/test/content/chases_test.dart` | game-builder | no |
 | lib/theme/ft_palette.dart | `FtPalette` colour constants | original | Original (studio) | generated | asset-art | no |
 | lib/theme/ft_ticket_text.dart | `kTicketBand`, `kTicketTime`, `kTicketLine` | original | Original (studio) | generated from `BAND_NAME` | asset-art | no |
 | ../store/icon-512.png | Play store icon 512x512 (RGB) | original | Original (studio) | `art/tools/make_art.py` | asset-art | no |
@@ -93,4 +97,15 @@ No third-party asset, font, sample or AI-generated image is used. No CC-BY credi
 - **Audio** totals 1.1 MB (17 WAVs, 8-bit 22.05 kHz mono).
 
 ## Dependencies (pub.dev)
-To be added by game-builder (flame, flame_audio MIT, audioplayers MIT, shared_preferences), with versions and licences checked at build time.
+Added by game-builder (2026-12-07); versions from `app/pubspec.lock`, licences read from the package LICENSE files.
+| Package | Version | Licence | Why |
+|---|---|---|---|
+| studio_core | path | Original (studio) | shared core (consent, ads, analytics, session, settings tiles) |
+| material_ui | ^1.12.0 | BSD-3-Clause | UI widgets (starter dependency) |
+| flame | ^1.38.2 | MIT | game loop (starter dependency) |
+| flame_audio | ^2.12.2 | MIT | plays the pre-rendered WAVs (docs/retro-audio.md, option A) |
+| audioplayers | 6.8.1 (via flame_audio) | MIT | audio backend of flame_audio (Android SoundPool / MediaPlayer) |
+| shared_preferences | ^2.5.6 | BSD-3-Clause | local stars, bests, Daily Wind best and settings |
+| flame_test (dev) | ^2.3.1 | MIT | Flame widget tests |
+
+No font, sample, image or code from any third party or any existing game is bundled.

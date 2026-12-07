@@ -1,0 +1,404 @@
+{
+ "image": "tove.png",
+ "cell": [
+  32,
+  32
+ ],
+ "figure": "about 12 x 24 px upright (lanky adult); 32x32 cells so the lunge and vault fit",
+ "facing": "right (flip horizontally for left)",
+ "layout": "column = frame (see 'columns'); row = local wind level relative to facing: row 0 = -2 (strong headwind) ... row 2 = 0 (calm) ... row 4 = +2 (strong tailwind). Tote bag and windbreaker hem move with the row (gameplay tell, characters.md rule 2); odd columns carry the flutter variant",
+ "rows_wind": [
+  -2,
+  -1,
+  0,
+  1,
+  2
+ ],
+ "columns": [
+  "idle_0",
+  "idle_1",
+  "run_0",
+  "run_1",
+  "run_2",
+  "run_3",
+  "run_4",
+  "run_5",
+  "sprint_0",
+  "sprint_1",
+  "sprint_2",
+  "sprint_3",
+  "sprint_4",
+  "sprint_5",
+  "jump_0",
+  "jump_1",
+  "jump_2",
+  "vault_0",
+  "vault_1",
+  "vault_2",
+  "vault_3",
+  "drop_0",
+  "drop_1",
+  "lunge_0",
+  "lunge_1",
+  "lunge_2",
+  "recover_0",
+  "recover_1",
+  "stumble_0",
+  "stumble_1",
+  "catch_0",
+  "catch_1"
+ ],
+ "frames": {
+  "idle_0": {
+   "col": 0,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "idle_1": {
+   "col": 1,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "run_0": {
+   "col": 2,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "run_1": {
+   "col": 3,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "run_2": {
+   "col": 4,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "run_3": {
+   "col": 5,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "run_4": {
+   "col": 6,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "run_5": {
+   "col": 7,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "sprint_0": {
+   "col": 8,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "sprint_1": {
+   "col": 9,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "sprint_2": {
+   "col": 10,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "sprint_3": {
+   "col": 11,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "sprint_4": {
+   "col": 12,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "sprint_5": {
+   "col": 13,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "jump_0": {
+   "col": 14,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "jump_1": {
+   "col": 15,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "jump_2": {
+   "col": 16,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "vault_0": {
+   "col": 17,
+   "feet": [
+    12,
+    31
+   ],
+   "vault_hands": [
+    17,
+    23
+   ]
+  },
+  "vault_1": {
+   "col": 18,
+   "feet": [
+    12,
+    31
+   ],
+   "vault_hands": [
+    16,
+    20
+   ]
+  },
+  "vault_2": {
+   "col": 19,
+   "feet": [
+    12,
+    31
+   ],
+   "vault_hands": [
+    13,
+    19
+   ]
+  },
+  "vault_3": {
+   "col": 20,
+   "feet": [
+    12,
+    31
+   ],
+   "vault_hands": [
+    10,
+    19
+   ]
+  },
+  "drop_0": {
+   "col": 21,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "drop_1": {
+   "col": 22,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "lunge_0": {
+   "col": 23,
+   "feet": [
+    12,
+    31
+   ],
+   "reach_hand": [
+    17,
+    19
+   ]
+  },
+  "lunge_1": {
+   "col": 24,
+   "feet": [
+    12,
+    31
+   ],
+   "reach_hand": [
+    29,
+    19
+   ]
+  },
+  "lunge_2": {
+   "col": 25,
+   "feet": [
+    12,
+    31
+   ],
+   "reach_hand": [
+    28,
+    20
+   ]
+  },
+  "recover_0": {
+   "col": 26,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "recover_1": {
+   "col": 27,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "stumble_0": {
+   "col": 28,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "stumble_1": {
+   "col": 29,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "catch_0": {
+   "col": 30,
+   "feet": [
+    12,
+    31
+   ]
+  },
+  "catch_1": {
+   "col": 31,
+   "feet": [
+    12,
+    31
+   ]
+  }
+ },
+ "anchors": "feet = shoe soles on the lane surface; vault_hands = put the bollard / crate-stack top here (two hands); reach_hand = lunge catch point (reach ring 1.5 tiles around it)",
+ "animations": {
+  "idle": {
+   "frames": [
+    "idle_0",
+    "idle_1"
+   ],
+   "fps": 2,
+   "loop": true
+  },
+  "run": {
+   "frames": [
+    "run_0",
+    "run_1",
+    "run_2",
+    "run_3",
+    "run_4",
+    "run_5"
+   ],
+   "fps": 10,
+   "loop": true
+  },
+  "sprint": {
+   "frames": [
+    "sprint_0",
+    "sprint_1",
+    "sprint_2",
+    "sprint_3",
+    "sprint_4",
+    "sprint_5"
+   ],
+   "fps": 14,
+   "loop": true
+  },
+  "jump": {
+   "frames": [
+    "jump_0",
+    "jump_1",
+    "jump_2"
+   ],
+   "note": "0 take-off, 1 rising/apex, 2 falling"
+  },
+  "vault": {
+   "frames": [
+    "vault_0",
+    "vault_1",
+    "vault_2",
+    "vault_3"
+   ],
+   "fps": 12,
+   "loop": false,
+   "note": "two-hand post vault; align the post top (bollard or crate stack) with vault_hands"
+  },
+  "drop": {
+   "frames": [
+    "drop_0",
+    "drop_1"
+   ],
+   "fps": 10,
+   "loop": false
+  },
+  "lunge": {
+   "frames": [
+    "lunge_0",
+    "lunge_1",
+    "lunge_2"
+   ],
+   "fps": 12,
+   "loop": false,
+   "note": "0.35 s active: lunge_0 0.05 s, lunge_1 0.15 s, lunge_2 0.15 s; reach_hand = catch point"
+  },
+  "recover": {
+   "frames": [
+    "recover_0",
+    "recover_1"
+   ],
+   "fps": 4,
+   "loop": false,
+   "note": "0.5 s"
+  },
+  "stumble": {
+   "frames": [
+    "stumble_0",
+    "stumble_1"
+   ],
+   "fps": 5,
+   "loop": false,
+   "note": "0.4 s"
+  },
+  "catch": {
+   "frames": [
+    "catch_0",
+    "catch_1"
+   ],
+   "fps": 4,
+   "loop": false
+  }
+ },
+ "colour_rule": "teal / plum / mustard blocks; no red, no cap, hoodie, headphones or skates"
+}
