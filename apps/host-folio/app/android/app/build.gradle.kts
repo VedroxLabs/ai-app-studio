@@ -1,3 +1,6 @@
+import java.security.MessageDigest
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -65,14 +68,14 @@ gradle.taskGraph.whenReady {
         val raw = (project.findProperty("dart-defines") as String?) ?: ""
         val value = raw.split(",").filter { it.isNotBlank() }.map {
             try {
-                String(java.util.Base64.getDecoder().decode(it))
+                String(Base64.getDecoder().decode(it))
             } catch (e: IllegalArgumentException) {
                 ""
             }
         }.firstOrNull { it.startsWith("EDITION_PUBLIC_KEY=") }?.substringAfter("=")?.trim() ?: ""
         val bytes = if (value.startsWith("hfpk1.")) {
             try {
-                java.util.Base64.getUrlDecoder().decode(value.removePrefix("hfpk1."))
+                Base64.getUrlDecoder().decode(value.removePrefix("hfpk1."))
             } catch (e: IllegalArgumentException) {
                 null
             }
@@ -86,7 +89,7 @@ gradle.taskGraph.whenReady {
             emptySet()
         }
         val fingerprint = bytes?.let { b ->
-            java.security.MessageDigest.getInstance("SHA-256").digest(b).joinToString("") { "%02x".format(it) }
+            MessageDigest.getInstance("SHA-256").digest(b).joinToString("") { "%02x".format(it) }
         }
         val problem = when {
             value.isEmpty() -> "EDITION_PUBLIC_KEY is not set (Founder item F-19)."
