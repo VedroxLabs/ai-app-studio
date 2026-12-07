@@ -22,7 +22,7 @@
 - [x] AC 10/11: copy scan (banned title words, competitor names, venues/ticket brands, cabinet terms, landmarks, "Bridge"); Tove uses no brick or pink-dark; 16-colour palette.
 - [x] AC 12: all 17 WAVs re-render byte-identically from `audio/sounds.json` (checked 2026-12-07); Music/SFX toggles and background pause tested; tempo switches only on loop boundaries.
 - [x] AC 13: boot-and-tick Flame test; sim + paint ≤ 4 ms/frame on the host with 24 particles, no batch overflow. The 60 fps low-end device run is yours (profile run).
-- [ ] APK build and emulator smoke: from app-ci (no local Android SDK). Result: see the build commit message / Orchestrator report.
+- [x] app-ci run 47764919690 on commit 9d76a21: build (debug + release APK) success, emulator-smoke API 24 and API 34 success, release-manifest success; release-guard failed by design (placeholder privacy URL, test AdMob IDs, debug signing).
 
 ## Open issues / risks (spec deviations, for product-spec to confirm)
 - **Offer buttons say "Watch ad" / "Not now"** (Orchestrator's studio wording), not the spec's "No thanks". Equal width, 32 dp apart.
