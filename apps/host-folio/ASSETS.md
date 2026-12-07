@@ -96,6 +96,23 @@ file under `app/assets/` is missing from this table.
 | ../art/tools/make_art.py, ../art/tools/make_fonts.py | generator scripts, NOT bundled | original | Original (studio) | hand-written Python | asset-art | no |
 
 ## Dependencies (pub.dev)
+Added by flutter-builder 2026-12-07. Every plugin's Android manifest was checked: none declares a `uses-permission` (share_plus adds only a non-exported FileProvider and a receiver; the main manifest also strips INTERNET, ACCESS_NETWORK_STATE and AD_ID). No ads, IAP, Firebase or font-fetching package is in `pubspec.lock` (test/policy_test.dart).
+
 | Package | Version | Licence | Why |
 |---|---|---|---|
-| studio_base | path | Original (studio) | shared core, ads-free (builder fills the rest) |
+| studio_base | path | Original (studio) | shared core, ads-free: session, licences, settings compliance tiles |
+| material_ui | ^1.12.0 | BSD-3-Clause | Material widgets (starter) |
+| cryptography | 2.9.0 | Apache-2.0 | Ed25519 verification of edition codes (pure Dart), AES-256-GCM for the backup file |
+| crypto | 3.0.8 | BSD-3-Clause | SHA-256 key fingerprints; HMAC-SHA256 for PBKDF2 (600,000 iterations, in an isolate with progress) |
+| sqflite | 2.4.6 | BSD-2-Clause | local SQLite storage |
+| path | 1.9.1 | BSD-3-Clause | database path |
+| pdf | 3.13.1 | Apache-2.0 | offline card PDFs (A4, US Letter, A5) with the bundled OFL fonts embedded |
+| flutter_svg | 2.5.1 | MIT | renders the bundled crest, seal and ornament SVGs |
+| share_plus | 13.3.1 | BSD-3-Clause | system share sheet for cards and Guest codes |
+| sqflite_common_ffi (dev only) | 2.4.7 | BSD-2-Clause | runs the real SQLite store in tests (system libsqlite3, `hooks.user_defines`; nothing bundled) |
+
+Saving to a user-chosen location uses the Storage Access Framework through a small method channel in `MainActivity.kt` (no plugin, no permission).
+
+## Builder notes
+- `lib/theme/hf_palette.dart`: the generated file imported only `package:flutter/painting.dart`, which does not export `Cubic`, so it did not compile. The app copy adds `import 'package:flutter/animation.dart' show Cubic;`. asset-art: please make `art/tools/make_art.py` emit that import.
+- `assets/icon/*.svg` are copied for provenance but not registered in `pubspec.yaml` (not bundled).
