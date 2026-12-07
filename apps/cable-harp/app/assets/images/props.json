@@ -1,0 +1,103 @@
+{
+ "image": "props.png",
+ "frames": {
+  "gull_0": [
+   0,
+   0,
+   9,
+   6
+  ],
+  "gull_1": [
+   10,
+   0,
+   9,
+   6
+  ],
+  "gull_2": [
+   20,
+   0,
+   9,
+   6
+  ],
+  "cradle_0": [
+   30,
+   0,
+   22,
+   12
+  ],
+  "cradle_1": [
+   53,
+   0,
+   22,
+   12
+  ],
+  "pennant_0": [
+   76,
+   0,
+   10,
+   10
+  ],
+  "pennant_1": [
+   87,
+   0,
+   10,
+   10
+  ],
+  "pennant_2": [
+   98,
+   0,
+   10,
+   10
+  ],
+  "wisp_0": [
+   109,
+   0,
+   16,
+   6
+  ],
+  "wisp_1": [
+   126,
+   0,
+   16,
+   6
+  ],
+  "wisp_2": [
+   143,
+   0,
+   16,
+   6
+  ],
+  "lanyard_hook": [
+   160,
+   0,
+   4,
+   5
+  ],
+  "fog_0": [
+   0,
+   13,
+   64,
+   32
+  ],
+  "fog_1": [
+   65,
+   13,
+   64,
+   32
+  ],
+  "fog_2": [
+   130,
+   13,
+   64,
+   32
+  ]
+ },
+ "notes": {
+  "gull": "background only, faceless (no eye pixel); glide gull_0, flap gull_1/gull_2",
+  "cradle": "empty maintenance cradle, slides along the main cable; wheels at x 4 and 16, y 1; lamp blinks 2 fps",
+  "pennant": "gust tell on tower tops: 0 calm, 1 gust in ~2 s, 2 gust in ~1 s",
+  "wisp": "fog wisps drift with the wind; gust tell together with the pennant",
+  "fog": "fog bank, 3 frames, slow loop (2 fps); hides far cables (staff strip still shows their ticks)",
+  "lanyard_hook": "hook at the reel target cable; lanyard line drawn at runtime in S"
+ }
+}

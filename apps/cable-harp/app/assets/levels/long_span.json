@@ -1,0 +1,9 @@
+{
+  "mode": "pen",
+  "bay_cables": [8, 14],
+  "spacing": [30, 66],
+  "sag": [30, 42],
+  "fog_every": 3,
+  "cradle_every": 2,
+  "wind": {"period": 30, "duration": 1.6, "force": 70, "phase": 0, "sway": 2}
+}

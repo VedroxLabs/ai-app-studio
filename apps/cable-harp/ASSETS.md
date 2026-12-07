@@ -80,5 +80,21 @@ No third-party asset, font, sample or AI-generated image is used. No CC-BY credi
 - **Share WAV.** Mix the pluck/chord WAVs in Dart as the spec says; all share 22050 Hz / 8-bit / mono.
 - **Swing frames** are chosen by pendulum angle, not played as a loop; align the `grip` anchor with the cable point.
 
+## Levels (game-builder)
+| File (under app/) | Type | Source | Licence | URL / tool | Author | Credit needed? |
+|---|---|---|---|---|---|---|
+| assets/levels/span_01.json … span_30.json (30) | hand-tuned span layouts (hanger x / length, fog banks, cradles, wind, hints) | original | Original (studio) | per-span plans in `app/tool/make_spans.dart` (fixed seeds), laid out by `BayBuilder` and checked by `SpanRules` | game-builder | no |
+| assets/levels/long_span.json | Long Span generator rules (seeded endless) | original | Original (studio) | hand-written | game-builder | no |
+| app/tool/make_spans.dart | span authoring tool, NOT bundled | original | Original (studio) | `dart run tool/make_spans.dart` | game-builder | no |
+
 ## Dependencies (pub.dev)
-To be added by game-builder (flame, flame_audio MIT, audioplayers MIT, shared_preferences, share_plus), with versions and licences checked at build time.
+Checked 2026-12-07 from the pub cache LICENSE files.
+| Package | Version | Licence | Use |
+|---|---|---|---|
+| flame | ^1.38.2 | MIT | game loop (starter) |
+| flame_audio | ^2.12.2 | MIT | WAV playback, bgm |
+| audioplayers (via flame_audio) | 6.8.1 | MIT | low-latency AudioPool (Android SoundPool) |
+| shared_preferences | ^2.5.6 | BSD-3-Clause | local progress, settings, kept melodies |
+| share_plus | ^13.3.1 | BSD-3-Clause | Share WAV via the system share sheet (no permission) |
+| studio_core | path | studio | consent, ads (test IDs), settings tiles |
+| flame_test, flutter_lints, fake_async (dev only) | ^2.3.1 / ^6.0.0 / ^1.3.3 | MIT / BSD-3 / Apache-2.0 | tests only, not bundled |
