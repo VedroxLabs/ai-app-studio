@@ -1,4 +1,4 @@
-import 'dart:typed_data';
+import 'package:flutter/services.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:studio_base/studio_base.dart';
@@ -29,22 +29,28 @@ class SettingsScreen extends StatelessWidget {
     );
     if (pass == null || !context.mounted) return;
     final files = FolioScope.filesOf(context);
-    final bytes = await withProgress<Uint8List>(
-      context,
-      Strings.encrypting,
-      (progress) => encryptBackup(
-        c.backupPayload(),
-        pass,
-        iterations: iterations ?? backupIterations,
-        onProgress: (p) => progress.value = p,
-      ),
-    );
-    if (!context.mounted) return;
-    final ok = await files.saveDocument(
-      Strings.backupFileName,
-      backupMimeType,
-      bytes,
-    );
+    bool ok;
+    try {
+      final bytes = await withProgress<Uint8List>(
+        context,
+        Strings.encrypting,
+        (progress) => encryptBackup(
+          c.backupPayload(),
+          pass,
+          iterations: iterations ?? backupIterations,
+          onProgress: (p) => progress.value = p,
+        ),
+      );
+      if (!context.mounted) return;
+      ok = await files.saveDocument(
+        Strings.backupFileName,
+        backupMimeType,
+        bytes,
+      );
+    } on Object {
+      // Platform channel errors (busy, io) or an encryption failure.
+      ok = false;
+    }
     if (context.mounted) {
       showMessage(context, ok ? Strings.backupSaved : Strings.notSaved);
     }
@@ -52,8 +58,23 @@ class SettingsScreen extends StatelessWidget {
 
   Future<void> _restore(BuildContext context, FolioController c) async {
     final files = FolioScope.filesOf(context);
-    final file = await files.openDocument();
+    Uint8List? file;
+    try {
+      file = await files.openDocument();
+    } on PlatformException catch (e) {
+      if (context.mounted) {
+        showMessage(
+          context,
+          e.code == 'tooLarge' ? Strings.notABackup : Strings.couldNotOpen,
+        );
+      }
+      return;
+    } on Object {
+      if (context.mounted) showMessage(context, Strings.couldNotOpen);
+      return;
+    }
     if (file == null || !context.mounted) return;
+    final picked = file;
     final pass = await showDialog<String>(
       context: context,
       builder: (_) => const _PassphraseDialog(confirm: false),
@@ -65,7 +86,7 @@ class SettingsScreen extends StatelessWidget {
         context,
         Strings.decrypting,
         (progress) =>
-            decryptBackup(file, pass, onProgress: (p) => progress.value = p),
+            decryptBackup(picked, pass, onProgress: (p) => progress.value = p),
       );
     } on BackupException catch (e) {
       if (context.mounted) {
@@ -76,6 +97,9 @@ class SettingsScreen extends StatelessWidget {
               : Strings.notABackup,
         );
       }
+      return;
+    } on Object {
+      if (context.mounted) showMessage(context, Strings.notABackup);
       return;
     }
     if (!context.mounted) return;

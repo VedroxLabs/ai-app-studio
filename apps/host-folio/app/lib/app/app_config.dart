@@ -29,10 +29,19 @@ class AppConfig {
   static EditionPublicKey? editionKey({
     String define = editionPublicKeyDefine,
     bool releaseMode = kReleaseMode,
+    Set<String> testFingerprints = testKeyFingerprints,
   }) {
     final key = EditionPublicKey.parse(define);
     if (key == null) return null;
-    if (releaseMode && key.isTest) return null;
+    if (releaseMode &&
+        (key.isTest || testFingerprints.contains(key.fingerprint))) {
+      return null;
+    }
     return key;
   }
+
+  /// Fingerprints of listed test keys, mirrored from
+  /// tool/edition_test_keys.txt (a test keeps the two in sync). A release
+  /// build never activates these, whatever their prefix says.
+  static const Set<String> testKeyFingerprints = {};
 }

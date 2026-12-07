@@ -232,6 +232,7 @@ class Strings {
       'This file is not a Host Folio backup. Nothing was changed.';
   static const restoreConfirm =
       'Restore this backup? Everything on this phone is replaced by it.';
+  static const couldNotOpen = 'Couldn\'t open that file. Nothing was changed.';
   static const restored = 'Backup restored.';
   static const backupSaved = 'Backup saved.';
   static const backupFileName = 'host-folio-backup.hfbackup';

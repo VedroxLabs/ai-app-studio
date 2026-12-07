@@ -105,11 +105,18 @@ class _CardsScreenState extends State<CardsScreen> {
       mime = 'image/png';
     }
     if (!mounted) return;
-    if (destination == 'share') {
-      await files.shareFile(name, mime, bytes);
-    } else {
-      final ok = await files.saveDocument(name, mime, bytes);
-      if (mounted) showMessage(context, ok ? Strings.saved : Strings.notSaved);
+    try {
+      if (destination == 'share') {
+        await files.shareFile(name, mime, bytes);
+      } else {
+        final ok = await files.saveDocument(name, mime, bytes);
+        if (mounted) {
+          showMessage(context, ok ? Strings.saved : Strings.notSaved);
+        }
+      }
+    } on Object {
+      // Platform channel or share sheet failure (busy, io).
+      if (mounted) showMessage(context, Strings.notSaved);
     }
   }
 

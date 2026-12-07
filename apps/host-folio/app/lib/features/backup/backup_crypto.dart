@@ -17,6 +17,10 @@ import 'package:cryptography/cryptography.dart';
 
 const backupMagic = 'HFBK1\n';
 const backupIterations = 600000;
+
+/// Upper bound accepted when restoring, so a crafted header cannot pin the
+/// progress dialog for hours.
+const maxBackupIterations = 10000000;
 const backupMimeType = 'application/octet-stream';
 const backupExtension = 'hfbackup';
 
@@ -109,23 +113,39 @@ Future<Uint8List> _decrypt(
   }
   final nl = file.indexOf(10, magic.length);
   if (nl < 0) throw const BackupException('notABackup');
-  final headerText = utf8.decode(file.sublist(magic.length, nl));
-  final Map<String, dynamic> header;
+  final String headerText;
+  final int iterations;
+  final List<int> salt;
+  final List<int> nonce;
   try {
-    header = jsonDecode(headerText) as Map<String, dynamic>;
-  } on FormatException {
-    throw const BackupException('notABackup');
-  }
-  final iterations = header['iterations'];
-  if (header['kdf'] != 'pbkdf2-hmac-sha256' ||
-      header['cipher'] != 'aes-256-gcm' ||
-      iterations is! int ||
-      iterations < 1) {
+    headerText = utf8.decode(file.sublist(magic.length, nl));
+    final header = jsonDecode(headerText);
+    if (header is! Map<String, dynamic>) throw const FormatException();
+    final it = header['iterations'];
+    final s = header['salt'];
+    final n = header['nonce'];
+    if (header['kdf'] != 'pbkdf2-hmac-sha256' ||
+        header['cipher'] != 'aes-256-gcm' ||
+        it is! int ||
+        it < 1 ||
+        it > maxBackupIterations ||
+        s is! String ||
+        n is! String) {
+      throw const FormatException();
+    }
+    iterations = it;
+    salt = base64Decode(s);
+    nonce = base64Decode(n);
+    if (salt.length != 16 || nonce.length != 12) {
+      throw const FormatException();
+    }
+  } on Object {
+    // Any malformed or foreign header (bad JSON, types, base64, sizes).
     throw const BackupException('notABackup');
   }
   final key = pbkdf2Sha256(
     utf8.encode(passphrase),
-    base64Decode(header['salt'] as String),
+    salt,
     iterations,
     onProgress: (p) => onProgress(p * 0.95),
   );
@@ -136,7 +156,7 @@ Future<Uint8List> _decrypt(
     final plain = await aes.decrypt(
       SecretBox(
         body.sublist(0, body.length - 16),
-        nonce: base64Decode(header['nonce'] as String),
+        nonce: nonce,
         mac: Mac(body.sublist(body.length - 16)),
       ),
       secretKey: SecretKey(key),
@@ -159,6 +179,8 @@ Future<void> _worker((SendPort, bool, Uint8List, String, int) msg) async {
     out.send(TransferableTypedData.fromList([result]));
   } on BackupException catch (e) {
     out.send(e.reason);
+  } on Object {
+    out.send('notABackup');
   }
 }
 
