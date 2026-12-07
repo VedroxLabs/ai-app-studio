@@ -3,14 +3,83 @@ gate: legal
 app: story-chair
 verdict: BLOCK
 reviewer: legal-screen
-date: 2026-12-06
-attempt: 2
+date: 2026-12-07
+attempt: 3
 ---
 
-# Legal gate: Roz Ek Sawal / रोज़ एक सवाल (`story-chair`) (attempt 2)
+# Legal gate: Roz Ek Sawal / रोज़ एक सवाल (`story-chair`) (attempt 3)
 
 > **Automated pre-screen by an AI agent; not legal advice.** The legal-screen is not a lawyer.
 > Items marked **[HUMAN]** can only be closed by the Founder or counsel they choose.
+
+## Attempt 3 (2026-12-07, delta re-check for D1)
+
+Screened: HEAD 91cdc06 (branch `claude/project-thread-o8otn6`). Delta since attempt 2 (280473c),
+committed paths under `apps/story-chair`, `packages/` and `starter/`: `store/listing.md`
+(ea04ff0), `spec.md`, `ASSETS.md`, `art/tools/make_art.py` (7499579), and the gate files
+`gates/legal.md`, `gates/qa.md`, `gates/uniqueness.md`. **No change** to `app/` (code, `pubspec.lock`,
+the 43 files under `app/assets/`), `store/feature-graphic.png`, the screenshots, either privacy
+policy, `store/data-safety.md`, `packages/` or `starter/`. This matches QA attempt 3 (8360524).
+
+### Verdict
+**BLOCK on Founder items only.** D1 is closed. The remaining items are all **[HUMAN]**:
+**H1-27 / F-39** (official trademark database search, including IP India 9/38/41 and
+IN 6971951/6971952), **H1-28 / F-40** (written acceptance of the name), **H2-11 / F-37** and
+**H2-12 / F-38** (privacy-policy US-state section). No agent-fixable finding is open.
+
+| Area | Attempt 3 result |
+|---|---|
+| 1. Name and trademark | Unchanged from attempt 2: **open [HUMAN] H1-27, H1-28** (agent view: low risk) |
+| 2. Assets and content | OK (`app/assets/` and shipped graphics unchanged; housekeeping done) |
+| 3. Dependencies | OK (`pubspec.lock` unchanged since attempt 1) |
+| 4. Notices and credits | OK (unchanged) |
+| 5. Privacy policy and data safety | OK, except **open [HUMAN] H2-11, H2-12** (unchanged) |
+| 6. Store copy | **OK, D1 closed** |
+| 7. Open matters | OK (none) |
+
+### D1: closed
+- `store/listing.md` now says "365 questions" (English full description), "365 सवाल" (Hindi full
+  description), "from 365 questions in nine topics" and "नौ विषयों के 365 सवालों में से" (release
+  notes). `700` no longer appears anywhere in `store/`.
+- The claim is true: `app/assets/questions/en.json` and `hi.json` each hold 365 questions with the
+  same 365 ids, in 9 `deck` values. So "365 questions … in nine topics … each in both Hindi and
+  English" is accurate. The copy note now matches.
+- Character counts in the file are correct (counted the fenced blocks in Unicode code points):
+  2,535 / 4,000 (en), 2,448 / 4,000 (hi), 325 / 500 and 317 / 500 (release notes).
+- The rest of the copy diff is the count only. No new brand names, no "best"/"#1", no health,
+  financial or legal claims.
+
+### Housekeeping from attempt 2: done (7499579)
+- `ASSETS.md`: title now "Roz Ek Sawal (`story-chair`, formerly Baithak Voice)"; the draft
+  description uses the new name; the channel is `roz_ek_sawal/permissions`. Asset rows and licences
+  unchanged.
+- `art/tools/make_art.py`: `feature_graphic()` now writes `art/design/feature-graphic-draft.png`
+  with the new name, so re-running it can no longer overwrite `store/feature-graphic.png`. The
+  story-card reference text is the new name. It still writes `store/icon-512.png` (icon only, no
+  name text; unchanged).
+- `spec.md`: name, mic-explanation text and AC 13 now use "Roz Ek Sawal" / "रोज़ एक सवाल"; the
+  old name appears only as "Formerly …". Not shipped.
+- "बैठक" now appears in shipped files only as the ordinary verb form "बैठकर" in two questions
+  (`hi.json`), not as a name.
+
+### Note: uncommitted shared-package changes (not screened)
+The working tree has **uncommitted** edits under `packages/studio_base` and `packages/studio_core`
+(settings-tile labels, `ads_service.dart`, `bootstrap.dart`), apparently platform-core work in
+progress. They are not on the branch and are not part of this screen. If they are committed,
+story-chair depends on them by path, so the legal gate needs a delta check of the licence/credits
+tiles and the ads code before ship.
+
+### Human items (unchanged from attempt 2)
+H1-27 (F-39), H1-28 (F-40), H2-11 (F-37), H2-12 (F-38). Details are in attempt 2 below and in
+`studio/decisions/2026-12-02-founder-checklist-first-release.md`. None of these is a §6.4 one-way
+door; no `/escalate`.
+
+### Re-screen (attempt 4)
+After the Founder closes H1-27/H1-28 and H2-11/H2-12, check the recorded results (and any
+`research/` screenshots), then delta-check `app/`, `pubspec.lock`, assets, store and
+`packages/`. If nothing else changed, the verdict can move to PASS.
+
+---
 
 ## Attempt 2 (2026-12-06, full name screen + delta re-check after the rename)
 
