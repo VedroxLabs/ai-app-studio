@@ -1,0 +1,368 @@
+{
+  "updated": "2026-12-11",
+  "note": "One entry per app. status: warehouse | testing | building | shipped-ready | live. founder: open F- ids from studio/FOUNDER-INPUTS.md. Rebuild with scripts/build_warehouse.py.",
+  "apps": [
+    {
+      "slug": "shaping-steps",
+      "name": "Shaping Steps",
+      "tagline": "Knit Row Plans",
+      "kind": "App",
+      "niche": "Knitting & crochet",
+      "pitch": "Turn knit and crochet increases or decreases into a plan you follow row by row.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a trademark search.",
+      "founder": [
+        "F-1"
+      ],
+      "about": "A knitting and crochet calculator for pattern lines like \"decrease 12 stitches evenly over 40 rows\". It works out where every change goes, writes a numbered plan, then walks you through it row by row while you work.",
+      "features": [
+        "Three kinds of shaping: over rows (sleeves, necklines), evenly across one row, and buttonhole spacing",
+        "Knit or crochet, flat or in the round; crochet wording follows US or UK terms",
+        "Every plan checks that start and end stitch counts add up, and explains when the numbers can't work",
+        "Work mode: a big row card you tap to advance, with undo, rows-to-next-change and stitch count",
+        "Saves your plans and your place in each one, offline, with no account"
+      ],
+      "audience": "Knitters and crocheters following patterns with increases or decreases.",
+      "ads": "Banners on planning screens only; none in Work mode."
+    },
+    {
+      "slug": "yarn-runway",
+      "name": "Yarn Runway",
+      "tagline": "Enough Yarn?",
+      "kind": "App",
+      "niche": "Knitting & crochet",
+      "pitch": "Weigh a ball before and after a row to see if your yarn will reach the finish.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a trademark search.",
+      "founder": [
+        "F-2"
+      ],
+      "about": "Answers one question with a kitchen scale: is there enough yarn left to finish this piece? Weigh the ball, work a row, weigh again, and it tells you whether you make it.",
+      "features": [
+        "A clear verdict: Makes it, Tight or Short, with a runway bar and the figures behind it",
+        "When you're short it says what to do, such as start the bind-off by a given row or find a few grams more",
+        "Re-weigh later and the verdict updates from the cost already measured",
+        "Handles shaping and stripes (up to six colours, shows which runs out first)",
+        "Buy estimate: turns a weighed swatch into a ball count before you shop",
+        "Grams or ounces, cm or inches; works offline"
+      ],
+      "audience": "Knitters and crocheters near the end of a ball, or planning how much yarn to buy.",
+      "ads": "No full-screen ads or home banner in the first session; Settings never shows ads."
+    },
+    {
+      "slug": "float-rule",
+      "name": "Float Rule",
+      "tagline": "Colourwork Logic",
+      "kind": "Game",
+      "niche": "Knitting & crochet",
+      "pitch": "Fill stitch charts by logic: count the dark stitches, keep every float short.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a trademark search.",
+      "founder": [
+        "F-3"
+      ],
+      "about": "A calm logic puzzle based on a real rule from two-colour knitting: the yarn carried behind the work (the float) must stay short. Fill each stitch chart using its row counts and that rule; a solved chart turns into knitted colourwork.",
+      "features": [
+        "60 hand-made charts in three packs: Flat max 3, Flat max 2, and In the round (rows wrap)",
+        "Every chart has exactly one answer, reachable by deduction without guessing",
+        "Stars for finishing, no hints and no mistakes; stars open the next pack",
+        "Hints place one correct stitch; undo, restart and a How to play card",
+        "Colour-blind palette and large tap targets; plays offline"
+      ],
+      "audience": "Adults who like logic puzzles; knitters will recognise the rule, but no knitting is needed.",
+      "ads": "No ads until level 3 is done; never during a chart except an optional hint video."
+    },
+    {
+      "slug": "hook-across",
+      "name": "Hook Across",
+      "tagline": "US or UK Crochet?",
+      "kind": "App",
+      "niche": "Knitting & crochet",
+      "pitch": "See which terms make a crochet pattern read US or UK, then check every swap.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name and a privacy section.",
+      "founder": [
+        "F-5",
+        "F-7",
+        "F-9",
+        "F-15"
+      ],
+      "about": "UK and US crochet patterns use the same letters for different stitches. Hook Across works out which terms a pattern uses, shows the words that decided it, converts it, and highlights every change so you can check it.",
+      "features": [
+        "Paste a pattern or share text in; the verdict shows its evidence (for example \"Looks UK: htr ×6\")",
+        "Says \"Can't tell\" or \"Mixed\" instead of guessing, and lets you choose",
+        "Every changed term is highlighted; tap one to see the original and the rule used",
+        "Converts stitches, hook sizes, yarn weights and common terms; leaves ambiguous ones marked",
+        "Glossary of 60 terms and 21 hook sizes; saves up to 100 converted patterns"
+      ],
+      "audience": "Crocheters using patterns written in the other country's terms.",
+      "ads": "Banners on the pattern list and glossary only; never on Detect or Result."
+    },
+    {
+      "slug": "round-repeat",
+      "name": "Round Repeat",
+      "tagline": "Hat & Yoke Bands",
+      "kind": "App",
+      "niche": "Knitting & crochet",
+      "pitch": "Stack colourwork bands and find a stitch count that every repeat fits evenly.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name and a privacy section.",
+      "founder": [
+        "F-4",
+        "F-6",
+        "F-8"
+      ],
+      "about": "Colourwork hats, cowls and yokes are stacked bands of small motifs, and each band only lines up all the way round if the stitch count fits its repeat. Round Repeat designs the bands, finds a count that fits them all, and shows the seam before you cast on.",
+      "features": [
+        "Stack up to 8 bands; draw each chart with pencil, fill, mirror, flip and shift, with 50-step undo",
+        "A library of 37 original geometric motifs to start from",
+        "Fit finder: from a stitch count or your circumference and gauge, lists counts every band divides into",
+        "When nothing fits, suggests one-stitch fixes and shows what's left over",
+        "Seam view unrolls the whole round at true gauge and flags bands that break",
+        "Export a PNG of the round or one repeat per band"
+      ],
+      "audience": "Knitters designing or adapting circular colourwork.",
+      "ads": "Banners on lists, Fit and Library; never in the band editor or Seam view."
+    },
+    {
+      "slug": "mix-ledger",
+      "name": "Soup Count",
+      "tagline": "Film Bath Life",
+      "kind": "App",
+      "niche": "Film photography",
+      "pitch": "Log each darkroom bath: rolls through it, next time by your rule, when to dump.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name and a privacy section.",
+      "founder": [
+        "F-23",
+        "F-24",
+        "F-25"
+      ],
+      "about": "For people who develop film at home and reuse their chemistry. Soup Count keeps a card for every bath you mix, counts the rolls through it, works out the next development time by your own rule, and tells you when to dump it.",
+      "features": [
+        "A card per bath with rolls so far, age and status: Fresh, In use, Near limit or Dump",
+        "Your own reuse rule (percent or seconds per roll, fixed time, or replenish); no presets",
+        "Log sessions by format (35 mm, 120, sheets); mixed formats add up correctly",
+        "Fixer clip tests with a stopwatch; marks the bath exhausted when clearing time doubles",
+        "Mix calculator for dilutions; up to 200 batches, all on the phone"
+      ],
+      "audience": "Adult film photographers who develop at home.",
+      "ads": "Banners at the end of the batch list and in the mix calculator; never while logging."
+    },
+    {
+      "slug": "pinhole-bench",
+      "name": "Needle Hour",
+      "tagline": "Pinhole Designer",
+      "kind": "App",
+      "niche": "Film photography",
+      "pitch": "Size the hole for your pinhole camera, check coverage and log long exposures.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name and a privacy section.",
+      "founder": [
+        "F-26",
+        "F-27",
+        "F-28"
+      ],
+      "about": "A pinhole-camera workbench. Design a camera from its hole (or measure one you made), save it, then turn a reading from any ordinary light meter into a corrected exposure and run the countdown frame by frame.",
+      "features": [
+        "Designer: optimal hole size, f-number, angle of view, corner falloff and nearest drill size",
+        "Measured-hole mode shows how far your hole is from optimal",
+        "Exposure: transfers a meter reading to the pinhole f-number, with your film's reciprocity correction",
+        "Countdown with a frame queue and notes per frame",
+        "Your own films (power law or table), and a solargraphy log for months-long exposures",
+        "No camera permission; works offline"
+      ],
+      "audience": "Adult film photographers making or using pinhole cameras.",
+      "ads": "Banners on the camera list, Designer and film list; nothing in the first session and never while a frame runs."
+    },
+    {
+      "slug": "meterless",
+      "name": "Meterless",
+      "tagline": "Exposure by Eye",
+      "kind": "Game",
+      "niche": "Film photography",
+      "pitch": "Read the light, set aperture and shutter by eye, then watch your roll develop.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name and a privacy section.",
+      "founder": [
+        "F-29",
+        "F-30",
+        "F-31"
+      ],
+      "about": "A casual game for photo hobbyists: judge a drawn scene's light by eye, set aperture and shutter with no meter, and watch the roll develop into a contact sheet that grades every frame.",
+      "features": [
+        "50 rolls in 5 chapters, from full stops on a sunny day to tricky backlight and dusk",
+        "The contact sheet shows each frame at your exposure, how many stops off, and why",
+        "Fictional films with different latitude, and cameras with limits (box camera, old folder, fast lens)",
+        "Stars unlock rolls and 19 field notes explaining the rules (Sunny 16, shade, snow and more)",
+        "A daily roll from roll 5 and free play from roll 10; plays offline"
+      ],
+      "audience": "Adults learning or practising exposure, especially film shooters.",
+      "ads": "No ads in the first session or during a roll; banners on Home, roll list and Field notes; optional videos only when you ask for a hint."
+    },
+    {
+      "slug": "boiler-shift",
+      "name": "Boiler Shift",
+      "tagline": "Retro Arcade",
+      "kind": "Game",
+      "niche": "Retro arcade",
+      "orientation": "landscape",
+      "pitch": "Run, climb, crank: bleed the gauges before they burst in a retro pixel arcade.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name and hero name, and a privacy section.",
+      "founder": [
+        "F-34",
+        "F-35",
+        "F-36"
+      ],
+      "about": "A single-screen pixel arcade game in an old boiler house at night. As night engineer Ebba Fenwick you run the catwalks, climb ladders and crank valves before any pressure gauge bursts, and every valve you open sends steam that changes your route.",
+      "features": [
+        "30 hand-built shifts of 90 to 150 seconds, with 3 to 7 gauges climbing at once",
+        "Each bleed fires a steam jet that blocks the catwalk; floor vents give a steam hop three tiles higher",
+        "Stars for low peak pressure; later shifts add conveyors, soot clouds and a sparking fuse box",
+        "Overtime after shift 10: one endless room that adds a gauge every 30 seconds",
+        "16-colour pixel art, optional CRT scanlines and an original chiptune soundtrack",
+        "No enemies and no shop; plays offline in landscape"
+      ],
+      "audience": "Adults and teens 16+ who like short, skill-based retro arcade games.",
+      "ads": "No banners or full-screen ads in the first session and never during a shift; optional videos for a spare gauge or a shift preview."
+    },
+    {
+      "slug": "host-folio",
+      "name": "Host Folio",
+      "tagline": "Dinner Party Notes",
+      "kind": "App",
+      "niche": "Premium",
+      "pitch": "Recall who ate what, seat the table, and make monogrammed menus and place cards.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on searches, names, its first no-ads privacy policy and an encryption check.",
+      "founder": [
+        "F-41",
+        "F-42",
+        "F-43",
+        "F-44"
+      ],
+      "about": "A private, paid notebook for people who host dinners at home. It remembers guests, dinners and dishes, reminds you of your own notes while you plan a menu, helps you seat the table, and makes monogrammed menus, place cards and thank-you notes.",
+      "features": [
+        "While you build a menu it shows your notes, such as who had a dish last time or who avoids an ingredient",
+        "Guest profiles and a dish book that fill in their history on their own",
+        "Round or long tables with drag-to-seat; flags last time's neighbours and can mix them up",
+        "Monogram in ten crest styles; menus, place cards and thank-you notes as PDF or PNG",
+        "Invite-only numbered Founding Table seal (300 codes) adds a seal and two extra layouts",
+        "No ads, no analytics, no internet permission; encrypted backup with your own passphrase"
+      ],
+      "audience": "Affluent home hosts; the studio's first premium, paid-once app.",
+      "ads": "None: bought once, no ads and no in-app purchases."
+    },
+    {
+      "slug": "cable-harp",
+      "name": "Cable Harp",
+      "tagline": "Swing Melodies",
+      "kind": "Game",
+      "niche": "Retro arcade",
+      "orientation": "landscape",
+      "pitch": "Swing from cable to cable. Each catch plays a note, and your run becomes a tune.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name and hero name, and a privacy section.",
+      "founder": [
+        "F-45",
+        "F-46",
+        "F-47"
+      ],
+      "about": "A one-touch swing game where you compose as you go. As rigger Halvard Nye you swing across a bridge's hanger cables; every cable you catch plays a note, so each run becomes a melody you can replay, keep and share.",
+      "features": [
+        "One-touch control: hold to grab and swing, let go to fly; a tuck release at the top adds speed",
+        "Short cables play high notes and long ones low; catching on the beat adds chords and combo",
+        "30 spans in three musical modes, with wind gusts, moving cradles and fog in later spans",
+        "Falls are gentle: two safety-lanyard catches per span",
+        "Long Span endless mode after span 10",
+        "Keep up to 20 melodies and share one as a short audio file"
+      ],
+      "audience": "Adults and teens 16+ who like rhythm and timing games.",
+      "ads": "No banners or full-screen ads in the first session and never during a span; optional videos for a Safety Line or a mode preview."
+    },
+    {
+      "slug": "flyaway-ticket",
+      "name": "Flyaway Ticket",
+      "tagline": "Pixel Chase",
+      "kind": "Game",
+      "niche": "Retro arcade",
+      "orientation": "landscape",
+      "pitch": "Your concert ticket blew away. Read the wind, chase it across town and catch it.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name and hero name, and a privacy section.",
+      "founder": [
+        "F-48",
+        "F-49",
+        "F-50"
+      ],
+      "about": "A side-on pixel chase game. As record-shop clerk Tove Rundle you chase your concert ticket across town at dusk before the wind carries it into the river, reading laundry, smoke and awnings to see each gust coming.",
+      "features": [
+        "Every gust is announced by the town (laundry, smoke, awnings, leaves) one to two seconds ahead",
+        "A fair chase: the ticket follows only the wind, and the distance meter shows the true gap",
+        "Run, vault and lunge across three heights: street, awnings and rooftops",
+        "30 chases in five districts, plus a Daily Wind set by the date",
+        "A free gust-ghost replay shows what you missed when the ticket gets away",
+        "16-colour pixel art and an original chiptune that speeds up as you close in"
+      ],
+      "audience": "Adults and teens 16+ who like short, skill-based retro games.",
+      "ads": "No banners or full-screen ads in the first session and never during a chase; optional videos for a Second Wind or a slow-motion replay."
+    },
+    {
+      "slug": "ghar-register",
+      "name": "Ghar Register",
+      "tagline": "Doodh, Bai Bill",
+      "kind": "App",
+      "niche": "India household",
+      "shots_lang": "hi",
+      "pitch": "Check the milk, paper and help bills against your own daily register.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name, a privacy section and a Hindi review.",
+      "founder": [
+        "F-32",
+        "F-33",
+        "F-36",
+        "F-38"
+      ],
+      "about": "A Hindi-first household register for Indian homes. Every usual day of milk, newspaper or household help is filled in for you; at month end you type what the vendor asks and it shows the difference and the days that explain it.",
+      "features": [
+        "Check a bill: register total, the difference and the rupee effect of every changed day",
+        "Usual days count automatically; a change is one tap (more, less, didn't come, leave)",
+        "12 ready services counted by quantity, count or presence, with mid-month rate changes",
+        "Mark a leave for several vendors at once; month view with every day's mark",
+        "Hisaab card to share with the vendor or family; year PDF per vendor",
+        "Hindi and English, optional Hindi numerals, big buttons and large-text support"
+      ],
+      "audience": "Indian households, especially the person who settles daily vendors' bills.",
+      "ads": "No ads in the first session; later one banner under Aaj and Vendors; an optional video only for the year PDF."
+    },
+    {
+      "slug": "story-chair",
+      "name": "Roz Ek Sawal",
+      "tagline": "रोज़ एक सवाल · Daily Question",
+      "kind": "App",
+      "niche": "Seniors",
+      "shots_lang": "hi",
+      "pitch": "One question a day. Answer in your own voice and send it to your family.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name, a privacy section and a Hindi review.",
+      "founder": [
+        "F-37",
+        "F-38",
+        "F-39",
+        "F-40"
+      ],
+      "about": "For grandparents and older relatives: the app asks one question a day, in Hindi or English, and they answer by speaking. The recording is sent to the family through the messaging apps already on the phone, so everyone hears the answer in their own voice.",
+      "features": [
+        "Three taps: Speak, Stop, Send; nothing is sent unless you tap Send",
+        "365 original questions in nine topics, each in Hindi and English; family can add their own",
+        "Very large text, big labelled buttons, strong contrast, and Listen reads the question aloud",
+        "A picture card with the question and date goes with each answer",
+        "My Stories keeps every answer on the phone; Send all shares them in one file",
+        "A family member can set it up, choose topics and set a daily reminder"
+      ],
+      "audience": "Seniors in Indian families, and the children who set it up for them.",
+      "ads": "Only one banner at the bottom of My Stories, never in the first session; no pop-up or video ads."
+    }
+  ]
+}
