@@ -1,10 +1,10 @@
 # Store listing: Host Folio (`host-folio`)
 
-Author: growth-publisher · Date: 2026-12-11 · Gates: QA FAIL (2026-12-07, attempt 1, at 3bf96e4; fixes D1–D4 in 8ea8068, re-test pending); compliance, uniqueness, legal **pending**
+Author: growth-publisher · Date: 2026-12-11 · Gates: QA attempt 1 FAIL (2026-12-07, at 3bf96e4; fixes D1–D4 in 8ea8068), attempt 2 PASS (58ed4d3); uniqueness PASS (2eb2ede); compliance **BLOCK** (icon badge, fix in progress); legal **BLOCK** (credits/ASSETS, fix in progress)
 
 **Status: `draft (pre-gates)`.** Not `ready-to-publish`. That needs
-`python3 scripts/gate_status.py host-folio` to report all four gates PASS (today: QA FAIL,
-compliance/uniqueness/legal MISSING), a public privacy-policy URL, a support email, a Play
+`python3 scripts/gate_status.py host-folio` to report all four gates PASS (today: QA and uniqueness PASS,
+compliance and legal BLOCK pending fixes), a public privacy-policy URL, a support email, a Play
 payments profile, and the open items at the end. The ship gates read this draft.
 
 | Field | Value | Limit |

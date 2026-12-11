@@ -1,10 +1,10 @@
 # Store listing: Flyaway Ticket (`flyaway-ticket`)
 
-Author: growth-publisher · Date: 2026-12-11 · Gates: QA FAIL (2026-12-11, attempt 1, at 9d76a21: D1 core loop bypassed / flat difficulty, D2 back on escape panel); compliance, uniqueness, legal **pending**
+Author: growth-publisher · Date: 2026-12-11 · Gates: QA attempt 1 FAIL (2026-12-11, at 9d76a21: D1 core loop bypassed / flat difficulty, D2 back on escape panel), fixes in 8523df0, re-test pending; compliance, uniqueness, legal **pending**
 
 **Status: `draft (pre-gates)`.** Not `ready-to-publish`. That needs
 `python3 scripts/gate_status.py flyaway-ticket` to report all four gates PASS (today: QA
-FAIL, the others MISSING), a public privacy-policy URL, a support email, and the open items at the end. The ship
+attempt 1 FAIL with fixes in 8523df0 awaiting re-test, the others MISSING), a public privacy-policy URL, a support email, and the open items at the end. The ship
 gates read this draft.
 
 | Field | Value | Limit |
@@ -168,15 +168,15 @@ Research (2026-12-11, free sources only, no logins):
 - Phone screenshots, **1920×1080 landscape** (the game is landscape-locked; Play accepts
   landscape phone screenshots, 16:9, each side ≥ 1080 px), 24-bit PNG (no alpha), under
   `store/screenshots/`, in upload order:
-  1. `01-tram-depot.png`: Chase 12 (Tram Depot), Tove on the rooftop lane, the ticket ahead
-     over the street, gap meter 4.4 m, controls in the gutters.
+  1. `01-tram-depot.png`: Chase 11 (Tram Depot), Tove on the rooftop lane, the ticket ahead
+     over the street, gap meter 3.5 m, reach ring shown, controls in the gutters.
   2. `02-laundry-tell.png`: Chase 1, hint "Snapping laundry = gust coming", the ticket over
      the awnings.
   3. `03-lunge.png`: Chase 1, hint "Lunge!", the reach ring in front of Tove under the ticket.
   4. `04-caught.png`: the real Results card of that run: "Chase 1: caught!", ★★☆, time
      32.7 s, river left 219 m, score 2190, New best!, Menu / Retry / Next.
-  5. `05-ferry-steps.png`: Chase 27 (Ferry Steps), Tove on the awning lane, the ticket
-     fluttering just ahead.
+  5. `05-ferry-steps.png`: Chase 29 (Ferry Steps), Tove on the awning lane, the ticket
+     fluttering ahead and above her, gap meter 7.4 m.
   6. `06-gust-ghost.png`: "Chase 14: it got away", the gust-ghost replay with 7 tells marked,
      Replay, Slow-mo ghost offer button, Menu, Retry.
   7. `07-district-map.png`: Market Row and Tram Depot with stars and best times on chases
@@ -246,7 +246,7 @@ PASS. Release in a week with ≤ 3 releases and **not on the same day as Boiler 
 Harp** (the other retro/pixel games of this batch), per the release spacing rule.
 
 ## Open items before `ready-to-publish`
-0. **QA D1 rework (game-builder) changes this package.** Today the bot catches every chase in
+0. **Done (8523df0 retune; screenshots regenerated in 5dab198).** Original note: the QA D1 rework changed this package. Before the retune the bot caught every chase in
    about 6–16 s, before or at the first gust, so the "Read the wind" and district paragraphs
    describe the designed loop more than the current tuning. After the retune: re-run the
    harness (screenshots 01–07 show bot runs, the caught card's time/stars/score and the map's

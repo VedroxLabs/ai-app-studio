@@ -1,10 +1,10 @@
 # Store listing: Cable Harp (`cable-harp`)
 
-Author: growth-publisher · Date: 2026-12-11 · Gates: QA FAIL (2026-12-11, attempt 1, at be6d186: D1 sound-effect player leak); compliance, uniqueness, legal **pending**
+Author: growth-publisher · Date: 2026-12-11 · Gates: QA attempt 1 FAIL (2026-12-11, at be6d186: D1 sound-effect player leak), leak fixed in 419177d, re-test pending; compliance, uniqueness, legal **pending**
 
 **Status: `draft (pre-gates)`.** Not `ready-to-publish`. That needs
-`python3 scripts/gate_status.py cable-harp` to report all four gates PASS (today: QA FAIL, the
-others MISSING), a public privacy-policy URL, a support email, and the open items at the end.
+`python3 scripts/gate_status.py cable-harp` to report all four gates PASS (today: QA attempt 1 FAIL with the
+fix in 419177d awaiting re-test, the others MISSING), a public privacy-policy URL, a support email, and the open items at the end.
 The ship gates read this draft.
 
 | Field | Value | Limit |
