@@ -122,6 +122,27 @@ void main() {
     expect(find.text('Privacy policy'), findsOneWidget);
   });
 
+  testWidgets('Settings → Credits shows the Material Icons credit (legal D1)', (
+    tester,
+  ) async {
+    landscape(tester);
+    final ctx = await makeCtx();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildTheme(),
+        home: SettingsScreen(ctx: ctx),
+      ),
+    );
+    await tester.pump();
+    await tester.scrollUntilVisible(find.byKey(const Key('credits-tile')), 200);
+    await tapAndWait(tester, find.byKey(const Key('credits-tile')));
+    expect(
+      find.textContaining('Material Icons by Google (CC BY 4.0)'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('No CC-BY'), findsNothing);
+  });
+
   test('FlameGameAudio stays silent when Music / SFX are off', () {
     // With both toggles off it must return before touching any player.
     final a = FlameGameAudio(musicOn: () => false, sfxOn: () => false);

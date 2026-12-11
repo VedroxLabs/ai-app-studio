@@ -70,8 +70,9 @@ All "original" rows: Licence = Original (studio), Author = asset-art, Credit nee
 | ../audio/compose.py, ../audio/sounds.json | audio source (note data), NOT bundled | original | Original (studio) | hand-written Python / generated JSON | asset-art | no |
 | ../art/design/preview.png | review sheet of all sprites at 3x, NOT bundled | original | Original (studio) | `art/tools/make_art.py` | asset-art | no |
 | ../art/tools/px.py, halvard.py, make_art.py | generators, NOT bundled | original | Original (studio) | hand-written Python | asset-art | no |
+| (Flutter SDK) MaterialIcons-Regular.otf, bundled via `uses-material-design: true` | icon font: UI icons (`Icons.*` in `lib/`, e.g. title screen) | third party: Google, from the Flutter SDK | CC BY 4.0 (as the studio treats it; `packages/studio_base` `registerStudioLicenses()`) | Flutter SDK | Google | yes: credited in Settings → Credits ("Material Icons by Google (CC BY 4.0)") and full text under Open-source licences |
 
-No third-party asset, font, sample or AI-generated image is used. No CC-BY credit is needed.
+No other third-party asset, font, sample or AI-generated image is used. The only CC-BY item is the Material Icons font (row above), credited in Settings → Credits.
 
 ## Notes for game-builder
 - **Pitch mapping.** File index = scale degree from the lowest note (index 0 = longest mid-span cable). Pentatonic 15, Dorian 21, Mixolydian 21. On a clean catch, play `chord_<mode>_<i>` together with `pluck_<mode>_<i>`.

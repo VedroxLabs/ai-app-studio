@@ -112,6 +112,8 @@ abstract final class Strings {
       'Cable Harp by the studio.\n\n'
       'Pixel art, the Harp 5x7 font, music loops and every note are original '
       'studio work, generated from the studio’s own note data. No samples.\n\n'
+      'Icons: Material Icons by Google (CC BY 4.0), plus original studio '
+      'drawings.\n\n'
       'Built with Flutter and Flame. Open-source licences are listed under '
       'Licences.';
   static const String close = 'Close';
