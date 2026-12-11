@@ -1,13 +1,23 @@
 ---
 gate: compliance
 app: host-folio
-verdict: BLOCK
+verdict: PASS
 reviewer: compliance-gate
 date: 2026-12-11
-attempt: 1
+attempt: 2
 ---
 
 # Compliance gate: Host Folio
+
+## Attempt 2 (delta): PASS
+Scope: items 54 and 57 (Defect 1), plus a check that nothing else moved. Verdict is PASS for `ready-to-publish`; the RP-1 to RP-9 release preconditions below still apply and a Play upload needs a new attempt against the signed AAB.
+- **Item 54 (icon, no misleading badge): now [x].** Viewed `store/icon-512.png`, `mipmap-xxxhdpi/ic_launcher.png` and `ic_launcher_foreground.png` (regenerated in 1903856). The icon is a plate with HF monogram, fork and knife, and a plain flat gold disc at the rim. There are no lobes, no star, no number and no text, so it cannot read as an award or ranking badge and does not show the code-only Founding seal. Defect 1 option (b) is met.
+- **Item 57 (512x512 icon): now [x].** 512x512, original, mimics no system icon. All five legacy and foreground launcher densities were regenerated from the same source (git diff 4346888..HEAD); the foreground shows the same plain disc. ASSETS.md describes the plain disc, and the icon pHash is recorded (nearest 14, min 12, uniqueness).
+- **Nothing else changed since attempt 1** (`git diff 4346888 HEAD`): no change to `AndroidManifest.xml`, `pubspec.yaml`, `pubspec.lock`, `data-safety.md` or `privacy-policy.md`. In `lib/` only `Strings.credits` changed (cc0579c: Material Icons CC BY 4.0 credit, "icon" no longer claimed as original text), plus tests. No ads, permission, network or data change. The permission set is still the single approved androidx signature entry, so the data safety and privacy policy answers stand.
+- **Ruling kept:** `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` remains approved (see Ruling below).
+- Items 41 and 45 unchanged (uniqueness PASS; legal gate has its own file).
+
+## Attempt 1 (BLOCK, superseded)
 
 ## Verdict
 **BLOCK**: one defect, in the store icon. The app itself is clean. There is no network, no ads, nothing is collected, and Data safety, the privacy policy and the listing all agree with the code. The single release permission is approved (ruling below). The block is because the icon carries a gold scalloped rosette with a star in its corner. A reviewer or buyer can read that as an award or quality badge, and Play's icon rules forbid "badges ... that suggest ranking ... or otherwise mislead users". The rosette also shows the Founding seal, a cosmetic feature that only code holders get, on the icon of a paid app. Any doubt → BLOCK. The fix is cheap and art-only (Defect 1).
