@@ -4,10 +4,25 @@ app: host-folio
 verdict: BLOCK
 reviewer: legal-screen
 date: 2026-12-11
-attempt: 1
+attempt: 2
 ---
 
-# Legal gate: Host Folio (`host-folio`) (attempt 1)
+# Legal gate: Host Folio (`host-folio`) (attempt 2)
+
+> **Not legal advice; the legal-screen is not a lawyer.**
+
+## Attempt 2 (delta): verdict **BLOCK on Founder items only**
+D1 is **closed**. Checked at HEAD (fixes cc0579c, 1903856):
+- `Strings.credits` now ends "... Material Icons by Google (CC BY 4.0). Crests, seals and card layouts are original to Host Folio." A widget test (`app_test.dart`, "Credits shows the Material Icons credit (legal D1)") covers it.
+- `ASSETS.md` has the Material Icons font row (Google, CC BY 4.0, credited in Credits), the feature-graphic row now matches the test_store "CL" monogram render, and 8 screenshot rows exist (8 files in `store/screenshots/`). All are original studio renders.
+- New icon (viewed `store/icon-512.png`): plate, "HF" monogram, fork, knife and a plain flat gold disc. No rosette, text or number, as the ASSETS.md "Icon silhouette" line says. No new third-party element, so no new legal issue. (Older ASSETS.md lines about the Founding seal rosette refer to the in-app seal asset, not the icon.)
+- Since attempt 1 the only app-code change is `strings.dart`; `pubspec.lock` and the store copy are unchanged, so sections 1, 3, 5 and 6 stand. Uncommitted `studio_base`/`studio_core` edits are still not screened.
+
+Remaining, all Founder/counsel: **H1-29 (F-41), H1-30 (F-42), H2-14 (F-43), H2-15 (F-44)**. PASS once these are recorded in `studio/decisions/`. The attempt 1 text below is kept for the record; its D1 items are now resolved.
+
+---
+
+# Attempt 1 (record)
 
 > **Automated pre-screen by an AI agent; not legal advice.** The legal-screen is not a lawyer.
 > Items marked **[HUMAN]** can only be closed by the Founder or counsel they choose.
