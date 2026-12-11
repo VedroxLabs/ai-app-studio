@@ -128,6 +128,7 @@ abstract final class Strings {
       'Flyaway Ticket. You play Tove Rundle, record-shop clerk, chasing a '
       'ticket to a show by the fictional act on its stub.\n\n'
       'Sprites, tiles, the Ticket 5x7 pixel font, music, sound effects and '
-      'all 30 chases are original studio work made for this game.';
+      'all 30 chases are original studio work made for this game.\n\n'
+      'Icons: Material Icons by Google (CC BY 4.0).';
   static const String close = 'Close';
 }

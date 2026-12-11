@@ -145,6 +145,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('credits')), findsOneWidget);
     expect(find.textContaining('Tove Rundle'), findsOneWidget);
+    // legal D1
+    expect(
+      find.textContaining('Material Icons by Google (CC BY 4.0)'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Settings: reset progress after confirming', (tester) async {

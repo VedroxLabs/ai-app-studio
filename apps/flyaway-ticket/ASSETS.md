@@ -86,8 +86,9 @@ All rows: Source original, Licence Original (studio), Author asset-art, Credit n
 | ../audio/compose.py, ../audio/sounds.json | audio source (note data), NOT bundled | original | Original (studio) | hand-written Python / generated JSON | asset-art | no |
 | ../art/design/preview.png | review sheet, NOT bundled | original | Original (studio) | `art/tools/make_art.py` | asset-art | no |
 | ../art/tools/px.py, tove.py, make_art.py | generators, NOT bundled | original | Original (studio) | hand-written Python | asset-art | no |
+| (Flutter SDK) MaterialIcons-Regular.otf, bundled via `uses-material-design: true` | icon font: UI icons (`Icons.*` in `lib/`) | third party: Google, from the Flutter SDK | CC BY 4.0 (as the studio treats it; `packages/studio_base` `registerStudioLicenses()`) | Flutter SDK | Google | yes: credited in Settings → Credits ("Material Icons by Google (CC BY 4.0)") and full text under Open-source licences |
 
-No third-party asset, font, sample or AI-generated image is used. No CC-BY credit is needed.
+No other third-party asset, font, sample or AI-generated image is used. One CC-BY credit is needed: Material Icons by Google (CC BY 4.0), given in Settings → Credits.
 
 ## Notes for game-builder
 - **Wind rows.** Choose the `tove.png` row from the local wind component along her facing, quantised to −2..+2; flip the sprite for left and negate the wind sign.
