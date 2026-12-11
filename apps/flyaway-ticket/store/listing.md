@@ -1,10 +1,10 @@
 # Store listing: Flyaway Ticket (`flyaway-ticket`)
 
-Author: growth-publisher · Date: 2026-12-11 · Gates: QA **not run yet** (handoff 03, build 9d76a21); compliance, uniqueness, legal **pending**
+Author: growth-publisher · Date: 2026-12-11 · Gates: QA FAIL (2026-12-11, attempt 1, at 9d76a21: D1 core loop bypassed / flat difficulty, D2 back on escape panel); compliance, uniqueness, legal **pending**
 
 **Status: `draft (pre-gates)`.** Not `ready-to-publish`. That needs
-`python3 scripts/gate_status.py flyaway-ticket` to report all four gates PASS (today: all
-MISSING), a public privacy-policy URL, a support email, and the open items at the end. The ship
+`python3 scripts/gate_status.py flyaway-ticket` to report all four gates PASS (today: QA
+FAIL, the others MISSING), a public privacy-policy URL, a support email, and the open items at the end. The ship
 gates read this draft.
 
 | Field | Value | Limit |
@@ -246,6 +246,13 @@ PASS. Release in a week with ≤ 3 releases and **not on the same day as Boiler 
 Harp** (the other retro/pixel games of this batch), per the release spacing rule.
 
 ## Open items before `ready-to-publish`
+0. **QA D1 rework (game-builder) changes this package.** Today the bot catches every chase in
+   about 6–16 s, before or at the first gust, so the "Read the wind" and district paragraphs
+   describe the designed loop more than the current tuning. After the retune: re-run the
+   harness (screenshots 01–07 show bot runs, the caught card's time/stars/score and the map's
+   stars and times are computed from them), re-check the description's district sentence and
+   the star thresholds, and re-measure the counts. The wording itself stays true of the
+   mechanics (tells precede every gust, AC 5; no rubber-banding, AC 4).
 1. QA gate (handoff 03 asks: hand play of chases 1, 7, 13, 19, 25 and a Daily Wind; 60 fps
    profile; escaped Results on a small landscape phone; the Title overlap above), then
    compliance, uniqueness and legal all PASS. Uniqueness/legal: the web check of the
