@@ -14,6 +14,7 @@ Future<void> main() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   final services = StudioServices.production(
     privacyPolicyUrl: AppConfig.privacyPolicyUrl,
+    maxAdContentRating: AppConfig.maxAdContentRating,
   );
   // Start the UI right away and gather consent in the background, so the
   // first frame is never blocked by the network. Ads stay off until

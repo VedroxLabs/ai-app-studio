@@ -463,6 +463,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         StudioSettingsTiles(
           services: deps.services,
           appName: AppConfig.appName,
+          labels: StudioSettingsLabels.forLanguageCode(
+            Localizations.localeOf(context).languageCode,
+          ),
         ),
         ListTile(
           key: const Key('credits'),
