@@ -210,6 +210,10 @@ Future<(FolioController, _Seed)> _seed({String theme = 'light'}) async {
 }
 
 void _phone(WidgetTester tester) {
+  // Real elevation shadows from the first frame (the test default draws
+  // outlines instead), restored before the binding's invariant check.
+  debugDisableShadows = false;
+  addTearDown(() => debugDisableShadows = true);
   tester.view.physicalSize = const Size(1080, 1920);
   tester.view.devicePixelRatio = 2.625;
   addTearDown(tester.view.reset);
