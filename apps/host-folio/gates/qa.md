@@ -1,20 +1,142 @@
 ---
 gate: qa
 app: host-folio
-verdict: FAIL
+verdict: PASS
 reviewer: qa
-date: 2026-12-07
-attempt: 1
+date: 2026-12-11
+attempt: 2
 ---
 
-# QA gate: Host Folio
+# QA gate: Host Folio (attempt 2, delta re-test)
 
 ## Verdict
+**PASS.** All four attempt-1 defects are fixed in `8ea8068`, the full automated suite is green with nothing skipped, and CI on `8ea8068` passes build, release-manifest and emulator smoke on API 24 and API 34. The device checks listed under attempt-1 deviation 6 are still owed. They do not block this gate, but the Orchestrator must track them as a pre-`live` item.
+
+Tested: clean worktree at `origin/claude/project-thread-o8otn6` HEAD `b2794ef`. Host Folio app code there is identical to `8ea8068`; the later commits touch other apps only. The main checkout's uncommitted `packages/` and `apps/host-folio/store` edits were not used.
+
+## Automated (checklist)
+- [x] `dart format --set-exit-if-changed lib test tool`: 45 files, 0 changed.
+- [x] `flutter analyze`: no issues.
+- [x] `flutter test`: 53/53 pass, 0 skipped (no `skip:` in `test/`). This includes `qa_reach_test.dart` (4) and `qa_backup_malformed_test.dart` (4).
+- [x] `flutter build apk --debug`: CI run https://github.com/VedroxLabs/ai-app-studio/actions/runs/47765655275 (workflow_dispatch, slug host-folio, head `8ea8068`), job `build` passed. There is no Android SDK on the QA host.
+- [x] `app-ci` emulator smoke, same run: API 24 passed and API 34 passed.
+- [x] release-manifest passed. release-guard failed on exactly the two expected RP items: `PRIVACY_POLICY_URL is not set` and `release is signed with the debug key`. Both are by design until the Founder provides them.
+
+## Defect verification
+| # | Attempt-1 defect | Status | Evidence |
+|---|---|---|---|
+| D1 | Malformed backup gives an uncaught `StateError` | FIXED | `_decrypt` now validates the header (must be a Map; salt and nonce must be Strings; base64 must decode to 16 B and 12 B; iterations must be 1..10,000,000) inside `try`, and anything else becomes `BackupException('notABackup')`. `_worker` and `_restore` also catch `Object`. `test/qa_backup_malformed_test.dart` is byte-identical to appendix B and passes 4/4. The round-trip, wrong-passphrase and tamper tests still pass, and the encoder writes a 16 B salt and a 12 B AES-GCM nonce, so real backups are not rejected. |
+| D2 | SAF I/O on the main thread, unbounded read | FIXED (code review) | `MainActivity.kt`: I/O runs on a single-thread executor and results are posted to the main looper. `OpenableColumns.SIZE` is checked before the read, and `readCapped` stops past 50 MB, both returning `tooLarge`. `Throwable` (including OOM) becomes `result.error("io")`. A null output stream is an error. `startActivityForResult` failure is caught. The executor is shut down in `onDestroy`. The CI emulator smoke passes; the SAF picker itself is a device check (below). |
+| D3 | Unhandled `PlatformException` | FIXED | `_backup`, `_restore` (`openDocument` and `decryptBackup`) and `CardsScreen._export` are wrapped. `tooLarge` shows `notABackup`, other errors show the new `couldNotOpen` string, and save/share errors show `notSaved`. QA wrote the regression test `qa_channel_errors_test.dart` (appendix C). It passes 2/2 (`io` and `tooLarge` on Restore, no exception, correct message). It is not committed to the app; the builder may adopt it. |
+| D4 | No reachability tests for Add dish and Dish book | FIXED | `test/qa_reach_test.dart` is byte-identical to appendix A and passes 4/4 (1.0x and 2.0x font). |
+
+## New risks from the diff (non-blocking)
+- **N1 (flutter-builder, minor):** `AppConfig.testKeyFingerprints` (new runtime check that rejects listed test-key fingerprints in release) and `tool/edition_test_keys.txt` both say "a test keeps the two in sync (test/edition_test.dart)". No such test exists, and the new `testFingerprints` parameter has no test. Both lists are empty today, so nothing is wrong now. Add the sync test and one release-mode rejection case next time this app is touched.
+- Restore of an oversized file (`tooLarge`) says "This file is not a Host Folio backup." That is acceptable wording.
+- The other 300+ files in `b22ffd7..8ea8068` are `apps/cable-harp` (a separate app) and `apps/host-folio/app/test_store/` (the store screenshot harness, outside `test/`, so it is not part of the gate suite).
+
+## Acceptance criteria (spec.md): changes since attempt 1
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 2 | Zero permissions | OPEN: compliance ruling | Unchanged: only the androidx `com.vedroxlabs.host_folio.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (app-private, signature-level). compliance-gate must rule on it. |
+| 9 | Backup [HF-5] | PASS | D1 fixed (see above). Cloud exclusion, round trip, wrong passphrase, tamper and lost-passphrase warning are unchanged and pass. |
+| 12 | Craft | PARTIAL: device owed | Unchanged: cold start, 60 fps and TalkBack are owed on a device. |
+| 14 | Checklist, analyze, test | PASS | D1-D4 closed. |
+
+Every other criterion (1, 3, 4, 5, 6, 7, 8, 10, 11, 13) keeps its attempt-1 result of PASS (4 and 5: logic PASS, timing on a device). The touched code does not affect them, and their tests still pass.
+
+## Deviation rulings
+Attempt-1 rulings 1-6 stand unchanged (below). The ruling 1 gap "runtime rejects test keys by prefix only" is now partly closed by `testKeyFingerprints`; see N1.
+
+## Device checks still owed (pre-`live`, Orchestrator to track)
+They need a physical mid-range or low-end device, or Firebase Test Lab once the Founder creates Firebase:
+1. AC12: cold start under 2 s; 60 fps seating drag, no jank in a profile run.
+2. AC5: menu PDF under 3 s (PDF generation runs on the UI isolate).
+3. Backup key-derivation time at 600k iterations on a low-end device.
+4. TalkBack pass; both themes and 200% font visually.
+5. Back behaviour on a device.
+6. SAF save and open with a real provider (local, Drive), including a large non-backup file, which should give the "not a backup" message without a crash or ANR.
+
+## For other gates
+- **compliance-gate:** rule on `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (AC2).
+- **asset-art:** the `hf_palette.dart` generator `Cubic` import fix is still owed.
+
+## Appendix C: `test/qa_channel_errors_test.dart` (passes 2/2 on 8ea8068)
+```dart
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:host_folio/app/strings.dart';
+import 'package:host_folio/app/studio_app.dart';
+import 'package:host_folio/features/platform/file_export.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:studio_base/testing.dart';
+
+import 'support.dart';
+
+class _ThrowingFiles extends FileExport {
+  const _ThrowingFiles(this.code);
+  final String code;
+
+  @override
+  Future<Uint8List?> openDocument() async =>
+      throw PlatformException(code: code, message: 'qa');
+
+  @override
+  Future<bool> saveDocument(
+    String name,
+    String mimeType,
+    Uint8List bytes,
+  ) async => throw PlatformException(code: code, message: 'qa');
+}
+
+void main() {
+  setUp(rootBundle.clear);
+
+  final cases = {'io': Strings.couldNotOpen, 'tooLarge': Strings.notABackup};
+  for (final e in cases.entries) {
+    testWidgets('QA: restore with channel error ${e.key} shows a message', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(360, 640) * 3;
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final c = await tester.runAsync(sampleController);
+      await tester.pumpWidget(
+        StudioApp(
+          services: fakeStudioBaseServices(),
+          controller: c!,
+          files: _ThrowingFiles(e.key),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(Strings.settingsTitle));
+      await tester.pumpAndSettle();
+      final tile = find.text(Strings.restoreBackup);
+      await tester.scrollUntilVisible(
+        tile,
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(tile);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text(e.value), findsOneWidget);
+    });
+  }
+}
+```
+
+---
+
+# Attempt 1 (2026-12-07, FAIL): kept for history
+
+
+### Verdict
 **FAIL**: the automated suite is green and CI passes, but there are four defects. A malformed or foreign backup file fails restore with an uncaught `StateError` and no message (D1). The SAF open/save does file I/O on the Android main thread and reads any picked file whole, with no size cap, which risks an OOM crash or ANR (D2). Platform-channel failures in export, backup and restore are not caught (D3). Two spec screens (Add dish, Dish book) had no reachability test (D4).
 
 Tested: app code at `3bf96e4` (HEAD `b0d8ae6` adds only the handoff). I tested in a clean worktree because other agents have uncommitted `packages/studio_base` edits in the main checkout.
 
-## Checklist results (`checklists/qa-release.md`)
+### Checklist results (`checklists/qa-release.md`)
 
 ### Automated
 - [x] `dart format --set-exit-if-changed lib test tool`: 43 files, 0 changed.
@@ -45,7 +167,7 @@ Tested: app code at `3bf96e4` (HEAD `b0d8ae6` adds only the handoff). I tested i
 - [ ] 60 fps seating drag and no jank in a profile run: **device check owed**.
 - Host measurements: `mixItUp` worst case is 6 ms on a 14-seat round table and 4 ms on a 20-seat long table, each with three prior dinners of repeats. The node budget is 400k, so there is no ANR risk from seating. Menu PDF is < 3 s on the host (builder). PDF generation runs on the UI isolate, so measure it on a low-end device.
 
-## Acceptance criteria (spec.md)
+### Acceptance criteria (spec.md)
 | # | Criterion | Result | Evidence |
 |---|---|---|---|
 | 1 | Scaffold [HF-1] | PASS | `no_ads_dependency_test`, `policy_test` (pubspec.lock); depends on `studio_base` only |
@@ -63,7 +185,7 @@ Tested: app code at `3bf96e4` (HEAD `b0d8ae6` adds only the handoff). I tested i
 | 13 | Sample table | PASS | `app_test` create/remove; `sample_table.json` fictional names, no alcohol |
 | 14 | Checklist, analyze, test | FAIL | D1–D4 |
 
-## Builder-declared deviations: rulings
+### Builder-declared deviations: rulings
 1. **Key gate on app bundles only: ACCEPTED.** `bundleRelease` is the only Play artifact. The gate refuses missing, test-prefixed, malformed and listed keys, and the builder verified it against a stub. At runtime, a release build never activates an `hfpk1test.` key, and with no key codes stay inactive while every feature works. The keyless release APK exists only for CI manifest inspection. Condition: F-20 distribution must use the AAB only. If a release APK is ever distributed, extend the gate to `assembleRelease` first. Small gap, not a defect: the runtime check rejects test keys by prefix only, not by listed fingerprint. The build-time gate covers fingerprints.
 2. **PBKDF2-HMAC-SHA256, 600k iterations: ACCEPTED.** The spec explicitly allows "Argon2id (or PBKDF2-HMAC-SHA256 ≥ 600k)". The implementation matches the `cryptography` package (`backup_test`) and runs in an isolate with progress. Device check owed: key-derivation time on a low-end device; the progress dialog cannot be dismissed while it runs.
 3. **Founding layouts hidden, not locked; Review codes unlock them: ACCEPTED.** The spec doesn't require a locked teaser. Hiding avoids any "get a code" pressure (HF-6/HF-8), and Review unlocking lets the Play reviewer see everything.
@@ -71,7 +193,7 @@ Tested: app code at `3bf96e4` (HEAD `b0d8ae6` adds only the handoff). I tested i
 5. **Palette import fix: ACCEPTED** for the app copy. asset-art still owes the generator fix.
 6. **Speed/fps not measured: ACCEPTED as owed device checks**, not a pass. Still owed on a device: AC12 cold start < 2 s and 60 fps drag; AC5 menu PDF < 3 s; backup key-derivation time; TalkBack; both themes; 200% font (handoff ask 1).
 
-## Evidence
+### Evidence
 - `dart format`, `flutter analyze` and `flutter test` were run in a clean worktree of `b0d8ae6` (Flutter at `/home/user/sdk/flutter`). Results: 0 changed, no issues, 45 passed and 0 skipped.
 - `gh run view 47732054613` (head `3bf96e4`, workflow_dispatch):
   - Passed: build, release-manifest, emulator-smoke 24 and 34.
@@ -86,7 +208,7 @@ Tested: app code at `3bf96e4` (HEAD `b0d8ae6` adds only the handoff). I tested i
   - `android/app/src/main/kotlin/com/vedroxlabs/host_folio/MainActivity.kt`, `android/app/build.gradle.kts`, the manifest and `res/xml/*`.
 - `python3 scripts/validate_repo.py`: passed.
 
-## Defects (owner: flutter-builder unless noted)
+### Defects (owner: flutter-builder unless noted)
 1. **D1: Malformed or foreign backup file → uncaught `StateError`, no message.** In `lib/features/backup/backup_crypto.dart` `_decrypt`, these escape as non-`BackupException` errors: `jsonDecode(...) as Map` with a non-map header, `header['salt'] as String` / `header['nonce'] as String` when missing, and `base64Decode` on bad input. `_worker` catches only `BackupException`, so the isolate error comes back as `StateError`. `SettingsScreen._restore` catches only `BackupException`, so the user sees the progress dialog close with no message.
    → Fix:
    - Validate the header inside a `try` and map any `FormatException`/`TypeError` to `BackupException('notABackup')`. Check that the header is a `Map`, that salt and nonce are `String`s, decode to 16 B and 12 B, and that iterations are between 1 and 10,000,000. The upper bound stops a crafted header from pinning the non-dismissable progress dialog for hours.
@@ -107,12 +229,12 @@ Not defects, for other gates:
 - **compliance-gate:** rule on `com.vedroxlabs.host_folio.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (AC2). Debug/profile manifests keep Flutter's INTERNET by design.
 - **asset-art:** fix the `Cubic` import in the `hf_palette.dart` generator.
 
-## Notes
+### Notes
 - On re-test after the fixes, I will re-run the full automated suite and the two QA test files, and re-check CI (build, emulator API 24/34, release-manifest).
 - The device checks under deviation 6 stay open after a re-test PASS. They need a physical mid-range device or Firebase Test Lab (once the Founder creates Firebase), and the Orchestrator should track them as a pre-`live` item.
 - I could not run `flutter build apk --debug` locally (no Android SDK on the QA host). The debug APK evidence is CI run 47732054613.
 
-## Appendix A: `test/qa_reach_test.dart` (passes 4/4 on 3bf96e4)
+### Appendix A: `test/qa_reach_test.dart` (passes 4/4 on 3bf96e4)
 ```dart
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -237,7 +359,7 @@ void main() {
 }
 ```
 
-## Appendix B: `test/qa_backup_malformed_test.dart` (fails 3/4 on 3bf96e4; must pass after D1)
+### Appendix B: `test/qa_backup_malformed_test.dart` (fails 3/4 on 3bf96e4; must pass after D1)
 ```dart
 import 'dart:convert';
 import 'dart:typed_data';
