@@ -1,15 +1,86 @@
 ---
 gate: qa
 app: flyaway-ticket
-verdict: FAIL
+verdict: PASS
 reviewer: qa
 date: 2026-12-11
-attempt: 1
+attempt: 2
 ---
 
-# QA gate: Flyaway Ticket
+# QA gate: Flyaway Ticket (attempt 2)
 
 ## Verdict
+**PASS.** Attempt 1 defects D1 (core loop bypassed) and D2 (back swallowed on the escape panel) are fixed and verified. The automated suite is green and my independent bot probe meets every target. Two device-only items remain owed (cold start, particle jank), as the Orchestrator directed. They do not block this gate.
+
+Tested at origin HEAD 5dab198 (branch claude/project-thread-o8otn6) in a clean worktree, using the committed `packages/`. Changes since attempt 1 (b2794ef) in `lib/`: `play_screen.dart`, `title_screen.dart`, `chase.dart`, `chase_bot.dart`, `wind.dart`. No ad, consent or studio_core file changed.
+
+## Automated
+- [x] `dart format --set-exit-if-changed lib test tool`: 51 files, 0 changed
+- [x] `flutter analyze`: no issues
+- [x] `flutter test`: 95/95 passed, none skipped (attempt 1: 88)
+- [x] Debug APK build: no Android SDK on the QA host, so CI. app-ci run 48803990429 (head 5dab198): build, release-manifest, emulator-smoke API 24 and API 34 all success. release-guard fails by design (placeholder policy URL, test IDs, debug signing); not a QA item.
+
+## D1 re-measurement (Appendix A probe, extended to 60 Daily Wind dates)
+Oracle = ChaseBot. d15 = the same bot with every press 0.25 s late. ratio = oracle catch time / escape time. The oracle caught all 90 runs (0 misses).
+
+| Group | esc (s) | ratio min / mean | oracle avg stars | d15 avg stars | d15 3-star |
+|---|---|---|---|---|---|
+| (Chase 1 alone, authored) | 72 | 0.45 | 2 (32.7 s) | 2 | 0 |
+| Market Row 1-6 | 52-72 | 0.17 / 0.25 | 2.83 | 2.83 | 5 of 6 |
+| Tram Depot 7-12 | 56-66 | 0.41 / 0.43 | 2.00 | 1.83 | 0 |
+| Old Arcade 13-18 | 60-71 | 0.42 / 0.45 | 2.17 | 1.83 | 1 |
+| Dockside 19-24 | 56-66 | 0.46 / 0.50 | 2.00 | 1.67 | 0 |
+| Ferry Steps 25-30 | 72-86 | 0.48 / 0.50 | 2.00 | 1.83 | 0 |
+| Daily Wind, 60 dates | 60-88 | 0.17 / 0.42 | 2.25 | 1.92 | 10 |
+
+Targets:
+- Catch >= 35 % of escape time from Tram Depot on: **met**. The minimum is 0.41. The mean ratio rises by district (0.25, 0.43, 0.45, 0.50, 0.50).
+- 0.25 s delayed bot averages <= 2 stars in Ferry Steps: **met** (1.83; the oracle itself scores 2.00).
+- Chase 1 intro unchanged: **met**. Escape 72 s and catch 32.7 s (2 stars), both identical to attempt 1.
+- Daily Wind: **met**. Every Tram Depot or later layout (48 of 60 dates) has ratio >= 0.35. The 11 dates below 0.35 are all Market Row layouts, which have no 35 % requirement. The oracle caught all of them. The shipped `difficulty_test.dart` also enforces the bands on 10 seeds per district.
+- Escape times: all chases 52-86 s and all Daily Wind dates 60-88 s, inside the spec's 45-90 s.
+- Fairness and softlock: AC 5 (tells with 1.0-2.0 s lead) and AC 7 (oracle catches every chase) tests are green. No uncatchable chase in 90 runs. Delayed bots sometimes miss (0.25 s: 1 of 30 plus 2 Daily dates; 0.40 s: many). That is expected for late presses and is not a softlock, because a missed chase ends in a normal escape with Results and retry.
+
+## D2 re-verification
+`rewarded_test.dart` "back on the escape panel = Let it go: lands on Results" passes. PopScope now treats back as Let it go while the panel is open. Back behaviour elsewhere is unchanged.
+
+## Decision recorded (Orchestrator, 2026-12-11)
+**Accepted trade-off: 3 stars is unreachable in Ferry Steps.** In my probe, the oracle bot (perfect input) scores at most 2 stars in all six Ferry Steps chases, and delayed bots score no higher. The Orchestrator accepts this builder trade-off. The spec's star thresholds are unchanged. Tram Depot and Dockside also cap the oracle at 2 stars. Market Row is the easy district, where 3 stars is common (5 of 6 chases, oracle and delayed bot alike).
+
+## Rules unaffected
+- Rewarded (Second Wind, Slow-mo ghost) runs only through `runRewarded`, and Second Wind is offered only after the chase has ended. Interstitials fire only on leaving Results, every 3rd chase, >= 180 s apart, never in session 1, never mid-chase. Banners are hidden in the first session. All of this is covered by `ads_policy_test`, `rewarded_test` and the banner sweep, all green. The ad and consent code is untouched since attempt 1.
+- Title overlap fix (`title_screen.dart`): covered by `screens_test`, green. Font scale 1.3 sweep green.
+
+## Merged release permissions (release APK, CI release-manifest)
+Standard AdMob set plus the DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION:
+- `android.permission.INTERNET`
+- `android.permission.ACCESS_NETWORK_STATE`
+- `android.permission.WAKE_LOCK`
+- `android.permission.FOREGROUND_SERVICE`
+- `com.google.android.gms.permission.AD_ID`
+- `android.permission.ACCESS_ADSERVICES_AD_ID`
+- `android.permission.ACCESS_ADSERVICES_ATTRIBUTION`
+- `com.vedroxlabs.flyaway_ticket.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (an androidx-injected signature permission for the app's own receivers)
+
+No location, storage, camera, contacts or microphone permission. Consistent with data minimisation.
+
+## Acceptance criteria
+AC 1-12: **pass**, unchanged from attempt 1 (copy, art, tells, rules, content, first 60 s, ads, audio). Delta checks: the AC 5 and AC 7 tests are green after the retune. The first-60-seconds test is green, so there is still no escape before 60 s in chase 1 (chase 1 is unchanged). AC 9 ad rules are re-verified above.
+AC 13 (performance and safety): **partial, owed**. The host test (sim + paint <= 4 ms per frame, zero-allocation sim) passes. Cold start < 3 s on a low-end profile and a particle-jank profile run need a device or emulator with an Android SDK, which the QA host lacks. The CI emulator smoke only proves launch and 20 s survival on API 24 and 34. **Owed device checks:** (1) cold start, (2) particle jank, (3) hands-on play of chases 1, 7, 13, 19, 25 and one Daily Wind. These carry to the Firebase Test Lab step after the Founder creates Firebase. They are not a defect against the builder.
+AC 14 (checklists/qa-release.md): pass, except the owed device items above.
+
+## Defects
+None open. D1 and D2 are closed.
+
+## Appendix A: probe used
+Same as attempt 1 (below), extended to loop over `diskContent.daily(...)` for 60 dates and to print `ratio`.
+
+---
+
+# Attempt 1 record (superseded, FAIL)
+
+
+## Attempt 1 verdict
 **FAIL**: the automated suite is green and the ad rules hold, but the bot simulation shows that the core loop is bypassed. Every chase can be caught for ★★★ in about 6–16 s, before or at the first gust. The difficulty curve is flat, so the spec's "read the tells" loop and the district progression never come into play. There is also one back-button defect.
 
 Tested at origin HEAD b2794ef in a clean worktree, using the committed `packages/`. The app code is identical to the CI commit 9d76a21: only the handoff file changed since then.
