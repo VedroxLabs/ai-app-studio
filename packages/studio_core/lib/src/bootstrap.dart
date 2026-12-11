@@ -17,14 +17,18 @@ class StudioServices extends StudioBaseServices {
   });
 
   /// Production services. [privacyPolicyUrl] must be the app's public policy.
-  factory StudioServices.production({required String privacyPolicyUrl}) =>
-      StudioServices(
-        consent: const UmpConsentService(),
-        ads: GoogleAdsService(),
-        analytics: const DebugAnalyticsService(),
-        session: PrefsSessionTracker(),
-        privacyPolicyUrl: privacyPolicyUrl,
-      );
+  /// [maxAdContentRating] defaults to [AdContentRating.pg]; senior or family
+  /// apps whose spec requires it pass [AdContentRating.g].
+  factory StudioServices.production({
+    required String privacyPolicyUrl,
+    AdContentRating maxAdContentRating = AdContentRating.pg,
+  }) => StudioServices(
+    consent: const UmpConsentService(),
+    ads: GoogleAdsService(maxAdContentRating: maxAdContentRating),
+    analytics: const DebugAnalyticsService(),
+    session: PrefsSessionTracker(),
+    privacyPolicyUrl: privacyPolicyUrl,
+  );
 
   final ConsentService consent;
   final AdsService ads;

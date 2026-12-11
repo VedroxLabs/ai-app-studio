@@ -11,3 +11,4 @@ export 'src/base_services.dart';
 export 'src/licenses/studio_licenses.dart';
 export 'src/session/session_tracker.dart';
 export 'src/settings/studio_base_settings_tiles.dart';
+export 'src/settings/studio_settings_labels.dart';

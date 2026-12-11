@@ -12,11 +12,16 @@ class StudioSettingsTiles extends StatelessWidget {
     required this.services,
     required this.appName,
     this.appVersion,
+    this.labels = StudioSettingsLabels.english,
   });
 
   final StudioServices services;
   final String appName;
   final String? appVersion;
+
+  /// Tile text. Defaults to [StudioSettingsLabels.english]. Pass
+  /// [StudioSettingsLabels.hindi] or the app's own strings to localise.
+  final StudioSettingsLabels labels;
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +29,7 @@ class StudioSettingsTiles extends StatelessWidget {
       services: services,
       appName: appName,
       appVersion: appVersion,
+      labels: labels,
       isPrivacyOptionsRequired: services.consent.isPrivacyOptionsRequired,
       // Applies the new choice to ads right away (consent withdrawal stops
       // ads for the rest of the session).
