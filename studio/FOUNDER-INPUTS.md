@@ -7,7 +7,7 @@ finished apps are stored in the warehouse (`studio/registry/board.md`) until the
 How to answer: reply in the project chat with the item IDs, for example "F-3 approved, F-7 nothing
 found", or tick the box here. Details for each item live in the linked file.
 
-Last updated: 2026-12-06 (F-39 and F-40 added for Roz Ek Sawal; Baithak Voice name items superseded)
+Last updated: 2026-12-11 (F-41 to F-44 added for Host Folio)
 
 ## Open
 
@@ -25,6 +25,7 @@ About 5 minutes per name in a browser. "Nothing found" is enough of an answer. D
 - [ ] **F-32** Ghar Register: USPTO + WIPO + TMview + IP India for "ghar register" / "घर रजिस्टर", and open the GHAR marks listed in H1-21 (H1-21)
 - [ ] **F-34** Boiler Shift: USPTO + WIPO + TMview for "boiler shift" and the hero name "Ebba Fenwick", and open the FENWICK marks listed in H1-25 (H1-25)
 - [ ] **F-39** Roz Ek Sawal (`story-chair`, renamed from Baithak Voice): USPTO + WIPO + TMview + IP India (classes 9, 38, 41) for "roz ek sawal" / "रोज़ एक सवाल" / "ek sawal", and open IN 6971951 and IN 6971952 (T.V. Today Network) (H1-27)
+- [ ] **F-41** Host Folio: USPTO + WIPO + TMview + IP India for "host folio" / "hostfolio" / "founding table"; open HOSTFOLIO reg. 5855988 (class 36, vacation rentals), live FOLIO marks in class 9/42 (EVENTFOLIO first), FOUNDERS TABLE sn 88724546 and THE FOUNDER'S TABLE sn 98444890 (H1-29)
 
 ### Name and privacy approvals (one word each)
 - [ ] **F-6** Accept "Round Repeat" or order a rename (H1-10). Agent view: low risk.
@@ -43,6 +44,9 @@ About 5 minutes per name in a browser. "Nothing found" is enough of an answer. D
 - [ ] **F-40** Accept "Roz Ek Sawal" / "रोज़ एक सवाल" (formerly Baithak Voice) or order a rename (H1-28). Agent view: low risk.
 - [ ] **F-37** Roz Ek Sawal (formerly Baithak Voice; still applies after the rename): approve its US-state section and confirm the sentence "does not collect or use sensitive personal information" still fits an app that records voice on the phone only (H2-11).
 - [ ] **F-38** Have a fluent Hindi reader check the Hindi privacy policies of Ghar Register and the senior voice app; one check covers both (H2-10, H2-12).
+- [ ] **F-42** Accept "Host Folio" and the seal name "Founding Table", or order a rename before the first upload (H1-30). Agent view: low to moderate (a live HOSTFOLIO mark exists for vacation rentals, class 36).
+- [ ] **F-43** Host Folio: approve the first no-ads, no-collection privacy policy (no US-state section), and settle its sentence about the record of issued code numbers against how you hand out the codes (F-20) (H2-14).
+- [ ] **F-44** Host Folio: confirm no encryption export or import filing is needed (AES backup, Ed25519 code checks; open-source libraries) (H2-15).
 
 ### Needed before the first upload (not needed to keep building)
 - [ ] **F-10** Create the Google Play Console developer account ($25 one-time; this is spend, so it is yours to decide).
