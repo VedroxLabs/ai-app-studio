@@ -3,8 +3,8 @@ gate: qa
 app: story-chair
 verdict: PASS
 reviewer: qa
-date: 2026-12-07
-attempt: 3
+date: 2026-12-11
+attempt: 4
 ---
 
 # QA gate: Roz Ek Sawal (रोज़ एक सवाल), formerly Baithak Voice
@@ -251,3 +251,28 @@ attempt: 3
 - **Recommendation for flutter-builder (not blocking):** add a unit test that reads `MainActivity.kt` and `ReminderScheduler.kt` and asserts that their channel names equal the Dart constants. The emulator smoke test cannot catch a channel mismatch, because the permission channel is only called after a user tap.
 - **Still owed, non-blocking:** real-device checks (mic path and screen capture, call and screen-off stop, reminder after reboot, Devanagari on screens, card, notification, and now the Hindi launcher label).
 - **Evidence:** a clean detached worktree at HEAD ea04ff0, using `/home/user/sdk/flutter/bin/flutter`. The main checkout has uncommitted changes from someone else in `packages/studio_base` and `packages/studio_core`. The suite also passes there (91/91), but this verdict is for the committed state. `python3 scripts/validate_repo.py` passed.
+
+## Attempt 4 (2026-12-11, delta 8360524..c092ce2)
+
+**Verdict: PASS.** No defects.
+
+### Automated (clean detached worktree at origin HEAD c092ce2)
+- [x] `dart format --set-exit-if-changed lib test`: 0 changed.
+- [x] `flutter analyze`: no issues.
+- [x] `flutter test`: 93 pass, none skipped, none deleted or weakened. Temporary probe tests I wrote for the large-text check were removed again and are not committed.
+- [x] app-ci run 48870881933 (builder-reported, not re-run by me): build with debug APK and emulator-smoke API 24 and 34 success.
+
+### Change review
+- G ad rating: `AppConfig.maxAdContentRating = AdContentRating.g`, passed to `StudioServices.production(...)` in `lib/main.dart`.
+- Hindi tiles: `StudioSettingsLabels.forLanguageCode(ctrl.lang.code)`, so the tiles follow the in-app language rather than the device locale. New tests: Hindi in-app language shows the Hindi licences label and not the English one. All 93 pass.
+
+### Is the G-rating wiring really effective? Yes. A stronger test is optional.
+Chain read in `packages/studio_core`: `StudioServices.production(maxAdContentRating:)` (`bootstrap.dart`) builds `GoogleAdsService(maxAdContentRating:)`. Its `requestConfiguration` getter builds `RequestConfiguration(maxAdContentRating: 'G')`. `initialize()` calls `MobileAds.instance.updateRequestConfiguration(requestConfiguration)` right after SDK init and before `_preloadInterstitial()` and any rewarded load, so no ad request precedes it. The core test `packages/studio_core/test/ad_content_rating_test.dart` covers production-to-`GoogleAdsService` pass-through, the G and PG SDK strings and the PG default.
+The app-level test only checks the constant and that `main.dart` contains the wiring string. That is a source-text check, so it would still pass if the line sat in a comment or the call were moved. It is acceptable because the remaining links are covered in core and `main()` cannot be run in a unit test. Residual gap: the real SDK call is not exercised without a device. Optional stronger test, for platform-core or the builders: a `StudioServices.production` seam (a factory taking `AppConfig`) or a one-line app test that builds `StudioServices.production(maxAdContentRating: AppConfig.maxAdContentRating)` and asserts `(ads as GoogleAdsService).requestConfiguration.maxAdContentRating == 'G'`. Not blocking.
+
+### Hindi tile labels at large text
+I ran a throw-away probe (Hindi, 2.0x text scale, 360 x 640): the privacy-policy and licences tiles are laid out, wrap to several lines, `didExceedMaxLines` is false and there are no overflow exceptions. Measured sizes: policy 240 x 177, licences 240 x 236 dp. The "Privacy options" tile (with its subtitle) only appears when UMP says privacy options are required (EEA), so it was not shown in the probe. It is the same `ListTile` widget with wrapping text, so I expect it to behave the same, but I did not see it. It needs a device or an emulator with an EEA consent state.
+
+### Notes
+- Release-guard fails by design in Phase 0.
+- Hindi copy still needs a fluent review before listing (unchanged).
