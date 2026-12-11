@@ -193,6 +193,21 @@ void main() {
     },
   );
 
+  testWidgets('settings: Credits shows the Material Icons credit (legal D1)', (
+    tester,
+  ) async {
+    _phone(tester);
+    final c = await tester.runAsync(sampleController);
+    await _pump(tester, c!);
+    await tester.tap(find.byTooltip(Strings.settingsTitle));
+    await tester.pumpAndSettle();
+    final credit = find.textContaining('Material Icons by Google (CC BY 4.0)');
+    await _see(tester, credit, 300);
+    expect(credit, findsOneWidget);
+    expect(find.textContaining('Cormorant Garamond'), findsOneWidget);
+    expect(find.textContaining('Inter by Rasmus'), findsOneWidget);
+  });
+
   testWidgets(
     'backup asks for the passphrase twice with the lost-passphrase warning',
     (tester) async {

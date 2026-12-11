@@ -246,8 +246,9 @@ class Strings {
   static const credits =
       'Cormorant Garamond by Christian Thalmann (The Cormorant Project '
       'Authors) and Inter by Rasmus Andersson (The Inter Project Authors), '
-      'both under the SIL Open Font License 1.1. Crests, seals, card layouts '
-      'and icon are original to Host Folio.';
+      'both under the SIL Open Font License 1.1. Material Icons by Google '
+      '(CC BY 4.0). Crests, seals and card layouts are original to Host '
+      'Folio.';
   static const privacySection = 'Privacy';
 
   // Common

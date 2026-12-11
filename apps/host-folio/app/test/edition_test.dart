@@ -204,4 +204,45 @@ void main() {
       expect(f.readAsStringSync().contains('"seed"'), isFalse, reason: f.path);
     }
   });
+
+  test('testKeyFingerprints mirrors tool/edition_test_keys.txt (QA N1)', () {
+    final listed = File('tool/edition_test_keys.txt')
+        .readAsLinesSync()
+        .map((l) => l.trim())
+        .where((l) => l.isNotEmpty && !l.startsWith('#'))
+        .toSet();
+    expect(AppConfig.testKeyFingerprints, listed);
+  });
+
+  test('release mode rejects test keys and listed fingerprints', () async {
+    final (s, _) = await EditionSigner.generate();
+    final real = await s.publicKey(isTest: false);
+    final test = await s.publicKey(isTest: true);
+    final realDefine = real.defineValue;
+    // Debug accepts a test key; release does not, even if unlisted.
+    expect(
+      AppConfig.editionKey(define: test.defineValue, releaseMode: false),
+      isNotNull,
+    );
+    expect(
+      AppConfig.editionKey(define: test.defineValue, releaseMode: true),
+      isNull,
+    );
+    // A real-prefixed key is accepted in release unless its fingerprint is
+    // listed.
+    expect(
+      AppConfig.editionKey(define: realDefine, releaseMode: true),
+      isNotNull,
+    );
+    expect(
+      AppConfig.editionKey(
+        define: realDefine,
+        releaseMode: true,
+        testFingerprints: {real.fingerprint},
+      ),
+      isNull,
+    );
+    expect(releaseKeyProblem(realDefine, {real.fingerprint}), isNotNull);
+    expect(releaseKeyProblem(realDefine, {}), isNull);
+  });
 }
