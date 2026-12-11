@@ -65,6 +65,21 @@ void main() {
       expect(ads.rewardedRequests, 0);
     });
 
+    testWidgets('back on the escape panel = Let it go: lands on Results', (
+      tester,
+    ) async {
+      landscape(tester);
+      final ads = FakeAdsService();
+      final ctx = await makeCtx(ads: ads);
+      final sim = await escapeChase(tester, ctx);
+      await tester.binding.handlePopRoute();
+      await pumpFor(tester, const Duration(seconds: 1));
+      expect(find.byKey(const Key('escape-panel')), findsNothing);
+      expect(find.byType(ResultsScreen), findsOneWidget);
+      expect(sim.secondWindUsed, isFalse);
+      expect(ads.rewardedRequests, 0);
+    });
+
     testWidgets('Watch ad: resume 3 s before the escape, once', (tester) async {
       landscape(tester);
       final ads = FakeAdsService();

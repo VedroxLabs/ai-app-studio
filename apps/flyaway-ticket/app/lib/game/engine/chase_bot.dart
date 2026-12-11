@@ -117,3 +117,39 @@ ChaseSim runBot(ChaseSim sim, {double maxSeconds = Tuning.maxSeconds}) {
   }
   return sim;
 }
+
+/// Runs [sim] with the bot, but every press reaches the sim [delaySteps]
+/// fixed steps late: a stand-in for human reaction time (QA difficulty
+/// bands; 15 steps = 0.25 s).
+ChaseSim runBotDelayed(
+  ChaseSim sim,
+  int delaySteps, {
+  double maxSeconds = Tuning.maxSeconds,
+}) {
+  final bot = ChaseBot();
+  sim.skipIntro();
+  final n = delaySteps + 1;
+  final queue = List<int>.filled(n, 0);
+  var head = 0;
+  while (!sim.finished && sim.time < maxSeconds) {
+    bot.drive(sim);
+    final c = sim.controls;
+    queue[head] =
+        (c.left ? 1 : 0) |
+        (c.right ? 2 : 0) |
+        (c.up ? 4 : 0) |
+        (c.down ? 8 : 0) |
+        (c.lunge ? 16 : 0);
+    head = (head + 1) % n;
+    final a = queue[head];
+    c
+      ..left = a & 1 != 0
+      ..right = a & 2 != 0
+      ..up = a & 4 != 0
+      ..down = a & 8 != 0
+      ..lunge = a & 16 != 0;
+    sim.advance(Tuning.step);
+    sim.clearEvents();
+  }
+  return sim;
+}

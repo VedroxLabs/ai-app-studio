@@ -180,6 +180,12 @@ class _PlayScreenState extends State<PlayScreen> with WidgetsBindingObserver {
     }
   }
 
+  void _letItGo() {
+    if (!_escapePanel) return;
+    setState(() => _escapePanel = false);
+    _finish();
+  }
+
   Future<void> _finish() async {
     if (_leaving) return;
     _leaving = true;
@@ -282,7 +288,10 @@ class _PlayScreenState extends State<PlayScreen> with WidgetsBindingObserver {
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
-        if (_pauseMenu) {
+        if (_escapePanel) {
+          // Back on the escape panel = "Let it go".
+          _letItGo();
+        } else if (_pauseMenu) {
           _resume();
         } else {
           _pause();
@@ -411,10 +420,7 @@ class _PlayScreenState extends State<PlayScreen> with WidgetsBindingObserver {
         children: [
           OutlinedButton(
             key: const Key('let-it-go'),
-            onPressed: () {
-              setState(() => _escapePanel = false);
-              _finish();
-            },
+            onPressed: _letItGo,
             child: const Text(Strings.letItGo),
           ),
           FilledButton.icon(

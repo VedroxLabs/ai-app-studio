@@ -2,7 +2,7 @@
  "id": 10,
  "district": "tram",
  "seed": 79190,
- "river_x": 3176.0,
+ "river_x": 3344.0,
  "base_wind": 50.0,
  "sink": 14,
  "tell_lead": [
@@ -74,7 +74,7 @@
   ],
   [
    3064.0,
-   3160.0
+   3304.0
   ]
  ],
  "roofs": [
@@ -273,6 +273,10 @@
    "tone": 0
   },
   {
+   "type": "pigeons",
+   "x": 3296.0
+  },
+  {
    "type": "tram",
    "x": 600.0,
    "t0": 4.0,
@@ -308,6 +312,23 @@
    "t0": 49.0,
    "v": 40
   }
+ ],
+ "cruise_y": [
+  30.0,
+  78.0,
+  124.0
+ ],
+ "hold": 6,
+ "dip_from": 0.36,
+ "dip_chance": 0.6,
+ "dip_hold": [
+  1.6,
+  2.2
+ ],
+ "dip_lanes": [
+  "street",
+  "awning",
+  "roof"
  ],
  "difficulty": 2,
  "layout_seed": 10000

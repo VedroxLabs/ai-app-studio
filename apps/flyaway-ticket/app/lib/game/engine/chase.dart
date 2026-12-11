@@ -151,6 +151,13 @@ class Chase {
     this.authoredGusts,
     this.hover,
     this.tutorial = false,
+    this.cruiseY = const [],
+    this.hold = 4,
+    this.dipFrom = 0,
+    this.dipChance = 1,
+    this.dipHoldMin = 1,
+    this.dipHoldMax = 1,
+    this.dipLanes = const [Tuning.street],
   });
 
   final int id;
@@ -214,6 +221,32 @@ class Chase {
   /// Chase 1: first-60-seconds hints.
   final bool tutorial;
 
+  /// Seeded chases: heights (field px) the wind holds the ticket at between
+  /// dips, all outside every lane's reach. One is drawn per seed. Empty =
+  /// free flight (chase 1 uses [hover] instead).
+  final List<double> cruiseY;
+
+  /// How firmly the wind holds the ticket on its height track (1/s).
+  final double hold;
+
+  /// Share of the uncaught flight time before the first dip: the ticket
+  /// rides high over the first stretch of street.
+  final double dipFrom;
+
+  /// Chance that a gust after [dipFrom] is followed by a dip into a lane's
+  /// reach (the first one always is).
+  final double dipChance;
+
+  /// How long the ticket stays down in a dip (s): the catch window.
+  final double dipHoldMin;
+  final double dipHoldMax;
+
+  /// Lanes a dip may come down to.
+  final List<int> dipLanes;
+
+  /// Whether the ticket rides a cruise height with gust-led dips.
+  bool get hasDips => cruiseY.isNotEmpty && authoredGusts == null;
+
   /// Three lane surfaces, always (street, awning, roof).
   static const int laneCount = 3;
 
@@ -272,6 +305,7 @@ class Chase {
     final ay = pair('gust_ay');
     final gusts = j['gusts'] as List?;
     final hover = j['hover'] as List?;
+    final dipHold = (j['dip_hold'] as List?) ?? const [1, 1];
     return Chase(
       id: j['id'] as int,
       district: District.byKey(j['district'] as String),
@@ -344,8 +378,27 @@ class Chase {
                 (((p as List)[0] as num).toDouble(), (p[1] as num).toDouble()),
             ],
       tutorial: j['tutorial'] == true,
+      cruiseY: [
+        for (final y in (j['cruise_y'] as List? ?? const []))
+          (y as num).toDouble(),
+      ],
+      hold: d('hold', 4),
+      dipFrom: d('dip_from'),
+      dipChance: d('dip_chance', 1),
+      dipHoldMin: (dipHold[0] as num).toDouble(),
+      dipHoldMax: (dipHold[1] as num).toDouble(),
+      dipLanes: [
+        for (final l in (j['dip_lanes'] as List? ?? const ['street']))
+          _laneByName(l as String),
+      ],
     );
   }
+
+  static int _laneByName(String n) => switch (n) {
+    'roof' => Tuning.roof,
+    'awning' => Tuning.awning,
+    _ => Tuning.street,
+  };
 
   /// A copy with another wind seed (Daily Wind uses today's date).
   Chase withSeed(int newSeed) => Chase(
@@ -376,5 +429,12 @@ class Chase {
     eddies: eddies,
     galleries: galleries,
     obstacles: obstacles,
+    cruiseY: cruiseY,
+    hold: hold,
+    dipFrom: dipFrom,
+    dipChance: dipChance,
+    dipHoldMin: dipHoldMin,
+    dipHoldMax: dipHoldMax,
+    dipLanes: dipLanes,
   );
 }

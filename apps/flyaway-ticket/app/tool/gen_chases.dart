@@ -37,6 +37,11 @@ class DistrictRules {
     this.galleries = false,
     this.trams = false,
     this.carts = false,
+    required this.cruise,
+    required this.dipFrom,
+    required this.dipChance,
+    required this.dipHold,
+    required this.dipLanes,
   });
 
   final String key;
@@ -57,11 +62,24 @@ class DistrictRules {
   final bool galleries;
   final bool trams;
   final bool carts;
+
+  /// Cruise heights (outside every lane's reach) and the dips that open the
+  /// catch windows: fewer, shorter and later by district.
+  final List<double> cruise;
+  final double dipFrom;
+  final double dipChance;
+  final List<double> dipHold;
+  final List<String> dipLanes;
 }
 
 const rules = [
   DistrictRules(
     key: 'market',
+    cruise: [78, 124],
+    dipFrom: 0.16,
+    dipChance: 0.8,
+    dipHold: [2.4, 3.2],
+    dipLanes: ['street', 'awning'],
     baseWind: 46,
     lead: [2.0, 2.0],
     gap: [6, 9],
@@ -75,6 +93,11 @@ const rules = [
   ),
   DistrictRules(
     key: 'tram',
+    cruise: [30, 78, 124],
+    dipFrom: 0.36,
+    dipChance: 0.6,
+    dipHold: [1.6, 2.2],
+    dipLanes: ['street', 'awning', 'roof'],
     baseWind: 50,
     lead: [1.8, 1.8],
     gap: [5.5, 8.5],
@@ -87,6 +110,11 @@ const rules = [
   ),
   DistrictRules(
     key: 'arcade',
+    cruise: [30, 78, 124],
+    dipFrom: 0.38,
+    dipChance: 0.5,
+    dipHold: [1.3, 1.8],
+    dipLanes: ['street', 'awning', 'roof'],
     baseWind: 52,
     lead: [1.6, 1.6],
     gap: [5, 8],
@@ -101,6 +129,11 @@ const rules = [
   ),
   DistrictRules(
     key: 'dock',
+    cruise: [30, 78, 124],
+    dipFrom: 0.41,
+    dipChance: 0.45,
+    dipHold: [1.1, 1.5],
+    dipLanes: ['street', 'awning', 'roof'],
     baseWind: 42,
     lead: [1.4, 1.4],
     gap: [4.5, 7.5],
@@ -114,6 +147,11 @@ const rules = [
   ),
   DistrictRules(
     key: 'ferry',
+    cruise: [30, 78, 124],
+    dipFrom: 0.44,
+    dipChance: 0.4,
+    dipHold: [0.8, 1.1],
+    dipLanes: ['street', 'awning', 'roof'],
     baseWind: 50,
     lead: [1.0, 1.4],
     gap: [4, 7],
@@ -127,6 +165,15 @@ const rules = [
     eddies: true,
     carts: true,
   ),
+];
+
+/// Oracle-bot catch time as a share of the escape time, per district.
+const catchBands = [
+  [0.12, 0.34],
+  [0.37, 0.46],
+  [0.41, 0.50],
+  [0.45, 0.54],
+  [0.48, 0.58],
 ];
 
 /// Chase 1 (first 60 seconds): authored gusts. One laundry gust at 18 s
@@ -272,6 +319,12 @@ Map<String, dynamic> layout(int id, DistrictRules r, int layoutSeed) {
     'eddies': eddies,
     'galleries': galleries,
     'obstacles': obstacles,
+    'cruise_y': r.cruise,
+    'hold': 6,
+    'dip_from': r.dipFrom,
+    'dip_chance': r.dipChance,
+    'dip_hold': r.dipHold,
+    'dip_lanes': r.dipLanes,
     'difficulty': d + 1,
   };
 }
@@ -321,6 +374,16 @@ void main(List<String> args) {
         j['tutorial'] = true;
         j['hover'] = chaseOneHover;
         j['sink'] = 10;
+        for (final k in [
+          'cruise_y',
+          'hold',
+          'dip_from',
+          'dip_chance',
+          'dip_hold',
+          'dip_lanes',
+        ]) {
+          j.remove(k);
+        }
       }
       // Path without a river, to find where the ticket is at the target.
       j['river_x'] = 1e9;
@@ -338,6 +401,13 @@ void main(List<String> args) {
       if (esc < 45 || esc > 90) continue;
       final bot = runBot(ChaseSim(chase));
       if (!bot.caught) continue;
+      // Difficulty bands (QA D1): from Tram Depot on, the oracle bot catches
+      // at >= 35 % of the escape time (kept with a margin here).
+      // The band rises by district so the catch comes later on average.
+      final frac = bot.endTime / esc;
+      final band = catchBands[rules.indexOf(r)];
+      if (id > 1 && (frac < band[0] || frac > band[1])) continue;
+      final late = runBotDelayed(ChaseSim(chase), 15);
       // Ticket height spread (share of time near each lane's reach).
       final near = [0, 0, 0];
       for (var t = 3.0; t < esc; t += 0.1) {
@@ -349,7 +419,10 @@ void main(List<String> args) {
       chosen = j;
       stats =
           'chase $id ${r.key} river ${river.round()} esc ${esc.toStringAsFixed(1)} '
-          'bot ${bot.endTime.toStringAsFixed(1)}s ★${bot.stars} '
+          'bot ${bot.endTime.toStringAsFixed(1)}s '
+          '(${(frac * 100).round()}%) ★${bot.stars} '
+          'late ${late.caught ? late.endTime.toStringAsFixed(1) : 'MISS'} '
+          '★${late.stars} '
           'gusts ${sim.plan.gusts.where((g) => g.t0 < esc).length} '
           'near $near attempt $attempt';
       break;

@@ -39,11 +39,28 @@ class Gust {
   }
 }
 
+/// A dip: after a gust, the wind brings the ticket down to a lane's reach
+/// height [y] (the catch window), holds it there, then lifts it back to the
+/// cruise height. [start] is when the descent begins.
+class Dip {
+  Dip(this.start, this.holdFrom, this.holdTo, this.end, this.y, this.lane);
+
+  final double start;
+  final double holdFrom;
+  final double holdTo;
+  final double end;
+  final double y;
+  final int lane;
+
+  /// Descent and climb time.
+  static const double ramp = 0.6;
+}
+
 /// The seeded wind for one chase: gusts, updrafts, eddies, still air and
 /// crosswind. Everything is a function of (x, y, t) and the seed only. It
 /// never reads Tove's state: no rubber-banding (spec "Wind field").
 class WindPlan {
-  WindPlan(this.chase, this.gusts, this.phase);
+  WindPlan(this.chase, this.gusts, this.phase, [this.cruise = 0]);
 
   factory WindPlan.forChase(Chase chase) {
     final rng = Rng(chase.seed);
@@ -97,12 +114,81 @@ class WindPlan {
       }
       t = next + rng.range(chase.gapMin, chase.gapMax);
     }
-    return WindPlan(chase, gusts, phase);
+    if (!chase.hasDips) return WindPlan(chase, gusts, phase);
+    final cruise = chase.cruiseY[rng.nextU32() % chase.cruiseY.length];
+    final plan = WindPlan(chase, gusts, phase, cruise);
+    plan._placeDips(rng);
+    return plan;
+  }
+
+  /// Dips follow gusts only, never before [Chase.dipFrom] of the flight:
+  /// the first gust after that point always dips, later ones by chance.
+  /// The lane is one that has a surface under the ticket at that moment
+  /// (from a dip-free flight; dips move the ticket up and down only).
+  void _placeDips(Rng rng) {
+    final c = chase;
+    final free = TicketPath.compute(this);
+    final from = c.dipFrom * free.escapeTime;
+    var last = -1.0;
+    for (final g in gusts) {
+      final start = g.end + rng.range(0.2, 0.5);
+      final hold = rng.range(c.dipHoldMin, c.dipHoldMax);
+      final roll = rng.next();
+      final pick = rng.nextU32();
+      if (start < from || start < last + 1) continue;
+      if (start > free.escapeTime) break;
+      if (dips.isNotEmpty && roll >= c.dipChance) continue;
+      final holdFrom = start + Dip.ramp;
+      final holdTo = holdFrom + hold;
+      final tx = free.xAt((holdFrom + holdTo) / 2);
+      final lanes = [
+        for (final l in c.dipLanes)
+          if (l == Tuning.street ||
+              (c.laneAt(l, tx - 48) &&
+                  c.laneAt(l, tx - Tuning.reach1X) &&
+                  c.laneAt(l, tx + 24)))
+            l,
+      ];
+      final lane = lanes[pick % lanes.length];
+      final y = Tuning.laneFeet[lane] + Tuning.reach1Y;
+      dips.add(Dip(start, holdFrom, holdTo, holdTo + Dip.ramp, y, lane));
+      last = holdTo + Dip.ramp;
+    }
   }
 
   final Chase chase;
   final List<Gust> gusts;
   final double phase;
+
+  /// Seeded chases: the height the wind holds the ticket at between dips.
+  final double cruise;
+  final List<Dip> dips = [];
+
+  /// Height the wind holds the ticket at, at [t] (seeded chases).
+  double trackAt(double t) {
+    for (var i = 0; i < dips.length; i++) {
+      final d = dips[i];
+      if (t < d.start) break;
+      if (t > d.end) continue;
+      if (t < d.holdFrom) {
+        return cruise + (d.y - cruise) * _ease((t - d.start) / Dip.ramp);
+      }
+      if (t <= d.holdTo) return d.y;
+      return d.y + (cruise - d.y) * _ease((t - d.holdTo) / Dip.ramp);
+    }
+    return cruise;
+  }
+
+  static double _ease(double p) => p * p * (3 - 2 * p);
+
+  /// The dip that is open (or coming down) at [t], if any.
+  Dip? dipAt(double t) {
+    for (var i = 0; i < dips.length; i++) {
+      final d = dips[i];
+      if (t >= d.start && t <= d.end) return d;
+    }
+    return null;
+  }
 
   /// Wind at (x, y, t) along the street (+x = towards the river).
   double windX(double x, double y, double t) {
@@ -123,12 +209,15 @@ class WindPlan {
   /// Vertical wind at (x, y, t); negative lifts.
   double windY(double x, double y, double t) {
     final c = chase;
+    final held = c.hasDips;
     var w = 0.0;
     // The flip out of Tove's hand (intro, not a gust).
     if (t < Tuning.introSeconds) {
       w -= 70 * (1 - t / Tuning.introSeconds);
     }
-    for (var i = 0; i < gusts.length; i++) {
+    // Seeded chases: the gust's push is along the street; the height comes
+    // from the cruise and dip track below.
+    for (var i = 0; !held && i < gusts.length; i++) {
       final g = gusts[i];
       if (t < g.t0) break;
       w += g.ay * g.envelope(t);
@@ -152,6 +241,7 @@ class WindPlan {
     if (y > roofY && c.inGallery(x)) w *= 0.2;
     final hover = c.hoverAt(t);
     if (hover != null) w += 1.6 * (hover - y) - c.sink;
+    if (held) w += c.hold * (trackAt(t) - y) - c.sink;
     return w;
   }
 

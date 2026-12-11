@@ -311,6 +311,23 @@
    "x": 3576.0
   }
  ],
+ "cruise_y": [
+  30.0,
+  78.0,
+  124.0
+ ],
+ "hold": 6,
+ "dip_from": 0.44,
+ "dip_chance": 0.4,
+ "dip_hold": [
+  0.8,
+  1.1
+ ],
+ "dip_lanes": [
+  "street",
+  "awning",
+  "roof"
+ ],
  "difficulty": 5,
  "layout_seed": 25000
 }

@@ -2,7 +2,7 @@
  "id": 2,
  "district": "market",
  "seed": 15838,
- "river_x": 2216.0,
+ "river_x": 2560.0,
  "base_wind": 46.0,
  "sink": 14,
  "tell_lead": [
@@ -54,6 +54,14 @@
   [
    1680.0,
    1912.0
+  ],
+  [
+   2224.0,
+   2360.0
+  ],
+  [
+   2400.0,
+   2544.0
   ]
  ],
  "roofs": [],
@@ -81,12 +89,21 @@
   {
    "x": 1708.0,
    "kind": "bollard"
+  },
+  {
+   "x": 2244.0,
+   "kind": "bollard"
+  },
+  {
+   "x": 2412.0,
+   "kind": "bollard"
   }
  ],
  "lamps": [
   412.0,
   664.0,
-  908.0
+  908.0,
+  2380.0
  ],
  "chimneys": [],
  "eddies": [],
@@ -149,7 +166,43 @@
   {
    "type": "crate",
    "x": 1960.0
+  },
+  {
+   "type": "ped",
+   "x": 2192.0,
+   "v": -10,
+   "range": 32,
+   "tone": 0
+  },
+  {
+   "type": "ped",
+   "x": 2328.0,
+   "v": -10,
+   "range": 32,
+   "tone": 1
+  },
+  {
+   "type": "ped",
+   "x": 2504.0,
+   "v": 10,
+   "range": 32,
+   "tone": 2
   }
+ ],
+ "cruise_y": [
+  78.0,
+  124.0
+ ],
+ "hold": 6,
+ "dip_from": 0.16,
+ "dip_chance": 0.8,
+ "dip_hold": [
+  2.4,
+  3.2
+ ],
+ "dip_lanes": [
+  "street",
+  "awning"
  ],
  "difficulty": 1,
  "layout_seed": 2000

@@ -1,6 +1,7 @@
 // Screens 1, 2, 5 and the play screen's pause / background handling.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flyaway_ticket/app/game_context.dart';
+import 'package:flyaway_ticket/features/common/pixel_widgets.dart';
 import 'package:flyaway_ticket/features/map/district_map_screen.dart';
 import 'package:flyaway_ticket/features/play/play_screen.dart';
 import 'package:flyaway_ticket/features/progress/progress_store.dart';
@@ -39,6 +40,29 @@ void main() {
     expect(find.byKey(const Key('district-map')), findsOneWidget);
     expect(find.byKey(const Key('settings')), findsOneWidget);
     expect(find.byKey(const Key('daily')), findsNothing);
+  });
+
+  testWidgets('Title: the tilted ticket art clears the logo and tagline', (
+    tester,
+  ) async {
+    for (final size in const [Size(731, 411), Size(640, 360), Size(914, 411)]) {
+      landscape(tester, size: size);
+      final ctx = await makeCtx();
+      await pumpTitle(tester, ctx);
+      final art = tester.getRect(find.byKey(const Key('ticket-art')));
+      // The rotated card's painted bounds stay inside the reserved box.
+      final card = tester.getRect(find.byType(TicketCard));
+      expect(art.inflate(0.5).contains(card.topLeft), isTrue, reason: '$size');
+      expect(
+        art.inflate(0.5).contains(card.bottomRight),
+        isTrue,
+        reason: '$size',
+      );
+      for (final k in ['tagline', 'logo']) {
+        final r = tester.getRect(find.byKey(Key(k)));
+        expect(art.overlaps(r), isFalse, reason: '$k at $size');
+      }
+    }
   });
 
   testWidgets('Title: Daily Wind after chase 6; Chase goes to chase 7', (

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:studio_core/studio_core.dart';
 
@@ -42,28 +44,26 @@ class _TitleScreenState extends State<TitleScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Wrap(
+                const Wrap(
                   alignment: WrapAlignment.center,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   spacing: 20,
                   runSpacing: 8,
                   children: [
-                    const PixelText(
+                    PixelText(
                       'FLYAWAY TICKET',
                       key: Key('logo'),
                       scale: 5,
                       color: FtPalette.ticketPink,
                       shadow: FtPalette.ink,
                     ),
-                    Transform.rotate(
-                      angle: -0.25,
-                      child: const TicketCard(scale: 2),
-                    ),
+                    _TiltedTicket(),
                   ],
                 ),
                 const SizedBox(height: 8),
                 Text(
                   Strings.tagline,
+                  key: const Key('tagline'),
                   style: Theme.of(context).textTheme.bodyMedium
                       ?.copyWith(color: FtPalette.lampCream),
                   textAlign: TextAlign.center,
@@ -113,6 +113,35 @@ class _TitleScreenState extends State<TitleScreen> {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The title's ticket art, tilted. Transform.rotate paints outside its
+/// layout box, so this reserves the rotated card's full bounds: when the
+/// Wrap puts the ticket on its own line (narrow phones such as 731 dp) its
+/// corners no longer reach into the tagline.
+class _TiltedTicket extends StatelessWidget {
+  const _TiltedTicket();
+
+  static const double _angle = -0.25;
+  static const double _scale = 2;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = math.cos(_angle).abs();
+    final s = math.sin(_angle).abs();
+    const w = 64 * _scale, h = 28 * _scale;
+    return SizedBox(
+      key: const Key('ticket-art'),
+      width: w * c + h * s,
+      height: w * s + h * c,
+      child: Center(
+        child: Transform.rotate(
+          angle: _angle,
+          child: const TicketCard(scale: _scale),
         ),
       ),
     );

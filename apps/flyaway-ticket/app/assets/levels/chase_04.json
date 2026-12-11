@@ -2,7 +2,7 @@
  "id": 4,
  "district": "market",
  "seed": 31676,
- "river_x": 2432.0,
+ "river_x": 2760.0,
  "base_wind": 46.0,
  "sink": 14,
  "tell_lead": [
@@ -61,7 +61,7 @@
   ],
   [
    2312.0,
-   2416.0
+   2480.0
   ]
  ],
  "roofs": [],
@@ -106,7 +106,8 @@
   1516.0,
   1792.0,
   2000.0,
-  2300.0
+  2300.0,
+  2496.0
  ],
  "chimneys": [],
  "eddies": [],
@@ -168,7 +169,26 @@
   {
    "type": "cart",
    "x": 2376.0
+  },
+  {
+   "type": "pigeons",
+   "x": 2608.0
   }
+ ],
+ "cruise_y": [
+  78.0,
+  124.0
+ ],
+ "hold": 6,
+ "dip_from": 0.16,
+ "dip_chance": 0.8,
+ "dip_hold": [
+  2.4,
+  3.2
+ ],
+ "dip_lanes": [
+  "street",
+  "awning"
  ],
  "difficulty": 1,
  "layout_seed": 4000
