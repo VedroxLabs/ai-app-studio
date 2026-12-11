@@ -3,14 +3,45 @@ gate: legal
 app: story-chair
 verdict: BLOCK
 reviewer: legal-screen
-date: 2026-12-07
-attempt: 3
+date: 2026-12-11
+attempt: 4
 ---
 
-# Legal gate: Roz Ek Sawal / रोज़ एक सवाल (`story-chair`) (attempt 3)
+# Legal gate: Roz Ek Sawal / रोज़ एक सवाल (`story-chair`) (attempt 4)
 
 > **Automated pre-screen by an AI agent; not legal advice.** The legal-screen is not a lawyer.
 > Items marked **[HUMAN]** can only be closed by the Founder or counsel they choose.
+
+## Attempt 4 (2026-12-11, delta re-check after c092ce2 and 330f3af)
+
+Screened: HEAD c092ce2. Delta since attempt 3 (91cdc06): `app/lib/app/app_config.dart`,
+`settings_screen.dart`, `main.dart`, `test/flows_test.dart` (c092ce2), and the shared packages
+(330f3af, committed with Founder approval 2026-12-11), which closes the attempt 3 note about
+uncommitted package edits. `pubspec.lock`, `app/assets/`, `ASSETS.md`, `store/`, both privacy
+policies and the name are unchanged.
+
+### Verdict
+**BLOCK on Founder items only.** No new licence, credits or name issue, and no agent-fixable
+finding. Still open and [HUMAN]: **H1-27 / F-39, H1-28 / F-40, H2-11 / F-37, H2-12 / F-38**.
+
+### Checks
+- Settings tiles now follow the in-app language through `StudioSettingsLabels.forLanguageCode(
+  ctrl.lang.code)`. Hindi labels (गोपनीयता नीति, गोपनीयता विकल्प, the subtitle, ओपन-सोर्स लाइसेंस) are
+  original studio text in `studio_base`. No third-party text or brand. They join the pending
+  fluent Hindi review.
+- The in-app credits text (Noto fonts, SIL OFL; questions, icon and art original) does not name the
+  licences tile, so the label change creates no mismatch. The tile still opens `showLicensePage`.
+  The licence page stays English, which is acceptable.
+- G rating: `maxAdContentRating = AdContentRating.g` is passed to `StudioServices.production`.
+  This is stricter than the PG default and matches the SC-10 wording in `store/listing.md` and
+  the "general audiences" line in the privacy policy. Ads SDK and data are unchanged.
+- Dependencies and assets: no change. Name: unchanged, no re-search needed.
+
+### Re-screen (attempt 5)
+After H1-27, H1-28, H2-11 and H2-12 are recorded, delta-check anything that changed. Not legal
+advice; I am not a lawyer.
+
+---
 
 ## Attempt 3 (2026-12-07, delta re-check for D1)
 
