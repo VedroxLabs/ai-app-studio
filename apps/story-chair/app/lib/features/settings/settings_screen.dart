@@ -136,7 +136,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           gap16,
           BigButton(label: s.deleteAll, onPressed: _deleteAll),
           heading(s.aboutTitle),
-          StudioSettingsTiles(services: services, appName: Strings.appName),
+          StudioSettingsTiles(
+            services: services,
+            appName: Strings.appName,
+            labels: StudioSettingsLabels.forLanguageCode(ctrl.lang.code),
+          ),
           gap16,
           Text(s.credits, style: text.bodySmall),
         ],

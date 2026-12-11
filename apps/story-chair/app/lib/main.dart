@@ -35,6 +35,7 @@ Future<void> main() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   final services = StudioServices.production(
     privacyPolicyUrl: AppConfig.privacyPolicyUrl,
+    maxAdContentRating: AppConfig.maxAdContentRating,
   );
   // Local only (assets, prefs, app-private dirs): no network before the UI.
   final bank = await QuestionBank.load(rootBundle);
