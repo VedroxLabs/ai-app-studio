@@ -94,7 +94,7 @@ Scope: app code at `8ea8068` (QA attempt 2 PASS, `gates/qa.md`). HEAD changes on
 40. [x] No accounts.
 
 ### E. Content, spam & repetitive content
-41. Deferred to the uniqueness gate (`gates/uniqueness.md` does not exist yet). Pre-check PASS, and the listing similarity screen is ≤ 0.145 against our own apps. `gate_status.py` will show it.
+41. [x] `gates/uniqueness.md` is PASS (84/100, 2eb2ede; it landed while this review ran). Note that Defect 1 changes the icon, so uniqueness must re-record the icon hash.
 42. [x] Spec quotas are met: 8 layouts (spec ≥ 8), 10 crest styles (spec ≥ 8), fictional sample table. All original, with OFL fonts bundled (legal gate to confirm).
 43. [x] A native tool, not a webview or a thin template.
 44. [x] No impersonation.
