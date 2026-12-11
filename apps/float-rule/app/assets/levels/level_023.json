@@ -1,0 +1,30 @@
+{
+  "id": 23,
+  "pack": 2,
+  "name": "Ladder & Ripple",
+  "rows": 8,
+  "stitches": 12,
+  "floatLimit": 2,
+  "round": false,
+  "clues": [8,4,8,6,6,6,4,4],
+  "anchors": [
+    "-----M-----M",
+    "C----M------",
+    "-----M-----M",
+    "-MM-M--MM-M-",
+    "--MM-M--MM-M",
+    "-CC--C-CC--C",
+    "-C--C-----C-",
+    "------M----C"
+  ],
+  "solution": [
+    "CCMCCMCCMCCM",
+    "CMMCMMCMMCMM",
+    "CCMCCMCCMCCM",
+    "CMMCMCCMMCMC",
+    "CCMMCMCCMMCM",
+    "MCCMMCMCCMMC",
+    "MCMMCMMCMMCM",
+    "MMCMMCMMCMMC"
+  ]
+}

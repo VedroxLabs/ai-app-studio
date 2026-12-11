@@ -1,0 +1,66 @@
+{
+ "K": {
+  "hex": "#16161D",
+  "name": "soot"
+ },
+ "I": {
+  "hex": "#2B2B36",
+  "name": "iron"
+ },
+ "C": {
+  "hex": "#4D4F57",
+  "name": "slate (coat)"
+ },
+ "c": {
+  "hex": "#6E7383",
+  "name": "slate light"
+ },
+ "H": {
+  "hex": "#A7A9B0",
+  "name": "ash (hair, steel)"
+ },
+ "W": {
+  "hex": "#E8E4DA",
+  "name": "steam white"
+ },
+ "D": {
+  "hex": "#7A3B1A",
+  "name": "copper dark"
+ },
+ "R": {
+  "hex": "#C26A2E",
+  "name": "copper"
+ },
+ "r": {
+  "hex": "#E39A5B",
+  "name": "copper light"
+ },
+ "S": {
+  "hex": "#D9A07A",
+  "name": "skin"
+ },
+ "s": {
+  "hex": "#A86A4C",
+  "name": "skin shade"
+ },
+ "O": {
+  "hex": "#F07A1A",
+  "name": "safety orange (gauntlets)"
+ },
+ "T": {
+  "hex": "#3FA7A0",
+  "name": "gauge teal (gauge faces only)"
+ },
+ "t": {
+  "hex": "#23615D",
+  "name": "teal dark (gauge faces only)"
+ },
+ "X": {
+  "hex": "#C9302C",
+  "name": "alarm red (gauge red zone, needle tip only)"
+ },
+ "Y": {
+  "hex": "#F2D45C",
+  "name": "spark yellow (sparks, lamps, stars)"
+ }
+}

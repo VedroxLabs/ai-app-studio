@@ -1,0 +1,66 @@
+{
+ "N": {
+  "hex": "#101A2E",
+  "name": "night navy (letterbox, sky)"
+ },
+ "n": {
+  "hex": "#1D2B47",
+  "name": "navy mid (water, far shore)"
+ },
+ "f": {
+  "hex": "#4A5A78",
+  "name": "fog blue"
+ },
+ "g": {
+  "hex": "#6E7480",
+  "name": "dusk grey (towers, steel)"
+ },
+ "G": {
+  "hex": "#9AA1AC",
+  "name": "grey light (steel highlight, gulls)"
+ },
+ "S": {
+  "hex": "#C9D1D9",
+  "name": "cable silver"
+ },
+ "W": {
+  "hex": "#F3E6C4",
+  "name": "deck-lamp warm white"
+ },
+ "L": {
+  "hex": "#A8D13B",
+  "name": "harness lime (hero straps + UI accents only)"
+ },
+ "O": {
+  "hex": "#CDB98F",
+  "name": "oatmeal (Halvard jumper, dominant)"
+ },
+ "o": {
+  "hex": "#9C8862",
+  "name": "oatmeal shade (knit)"
+ },
+ "C": {
+  "hex": "#34343C",
+  "name": "charcoal (beanie, trousers)"
+ },
+ "B": {
+  "hex": "#6E4B2E",
+  "name": "glove brown"
+ },
+ "K": {
+  "hex": "#D9A684",
+  "name": "skin"
+ },
+ "k": {
+  "hex": "#A87157",
+  "name": "skin shade"
+ },
+ "D": {
+  "hex": "#2A211C",
+  "name": "beard dark (beard, boots)"
+ },
+ "I": {
+  "hex": "#07090F",
+  "name": "ink (outlines)"
+ }
+}

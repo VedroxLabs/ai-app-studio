@@ -1,0 +1,35 @@
+{
+  "_note": "Image areas in mm. Original compilation of standard sizes, studio.",
+  "formats": [
+    {
+      "id": "135",
+      "label": "135 (36×24)",
+      "width_mm": 36,
+      "height_mm": 24
+    },
+    {
+      "id": "6x6",
+      "label": "120 6×6 (56×56)",
+      "width_mm": 56,
+      "height_mm": 56
+    },
+    {
+      "id": "6x9",
+      "label": "120 6×9 (56×84)",
+      "width_mm": 56,
+      "height_mm": 84
+    },
+    {
+      "id": "4x5",
+      "label": "4×5 in (96×120)",
+      "width_mm": 96,
+      "height_mm": 120
+    },
+    {
+      "id": "custom",
+      "label": "Paper / custom W×H",
+      "width_mm": null,
+      "height_mm": null
+    }
+  ]
+}

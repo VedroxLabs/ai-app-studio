@@ -1,0 +1,30 @@
+{
+  "id": 27,
+  "pack": 2,
+  "name": "Pebble & Bird",
+  "rows": 8,
+  "stitches": 12,
+  "floatLimit": 2,
+  "round": false,
+  "clues": [6,6,6,4,5,4,8,4],
+  "anchors": [
+    "M--M-MM--M-M",
+    "C--C-CC-M--C",
+    "M--M-M-CC--M",
+    "-M---MM---M-",
+    "-MM---MM--C-",
+    "------M----C",
+    "--C----M--M-",
+    "------M----C"
+  ],
+  "solution": [
+    "MCCMCMMCCMCM",
+    "CMMCMCCMMCMC",
+    "MCCMCMMCCMCM",
+    "MMCMCMMCMCMM",
+    "CMMCMCMMCMCM",
+    "MMCMMCMMCMMC",
+    "CMCCMCCMCCMC",
+    "MMCMMCMMCMMC"
+  ]
+}

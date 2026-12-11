@@ -1,0 +1,32 @@
+{
+  "id": 45,
+  "pack": 3,
+  "name": "Ripple & Cross II",
+  "rows": 9,
+  "stitches": 12,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [6,6,6,9,3,9,9,3,9],
+  "anchors": [
+    "-M-MM--M-MM-",
+    "CC-C--CC-C--",
+    "-CC-C--CC-C-",
+    "-----C----M-",
+    "---M----C---",
+    "---C------M-",
+    "----M----C--",
+    "--C------M--",
+    "----M-----C-"
+  ],
+  "solution": [
+    "CMCMMCCMCMMC",
+    "CCMCMMCCMCMM",
+    "MCCMCMMCCMCM",
+    "CCMCCCMCCCMC",
+    "CMMMCMMMCMMM",
+    "CCMCCCMCCCMC",
+    "MCCCMCCCMCCC",
+    "MMCMMMCMMMCM",
+    "MCCCMCCCMCCC"
+  ]
+}

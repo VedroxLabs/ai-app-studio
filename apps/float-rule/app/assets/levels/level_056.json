@@ -1,0 +1,36 @@
+{
+  "id": 56,
+  "pack": 3,
+  "name": "Wave & Pine",
+  "rows": 11,
+  "stitches": 12,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [6,6,6,6,8,6,4,8,9,3,9],
+  "anchors": [
+    "MMM---MMM---",
+    "-MMM---MMM--",
+    "--MMM---MMM-",
+    "C---CCC---CC",
+    "--M--M--M--M",
+    "C---CCC---CC",
+    "-C-C---C-C--",
+    "--M--M--M--M",
+    "---C------M-",
+    "C----M------",
+    "--M-----C---"
+  ],
+  "solution": [
+    "MMMCCCMMMCCC",
+    "CMMMCCCMMMCC",
+    "CCMMMCCCMMMC",
+    "CMMMCCCMMMCC",
+    "CCMCCMCCMCCM",
+    "CMMMCCCMMMCC",
+    "MCMCMMMCMCMM",
+    "CCMCCMCCMCCM",
+    "CCMCCCMCCCMC",
+    "CMMMCMMMCMMM",
+    "CCMCCCMCCCMC"
+  ]
+}

@@ -34,10 +34,19 @@ REGISTRY_STATUSES = {
     "proposed", "approved", "in-build", "shipped-ready", "ready-to-publish",
     "live", "killed", "rejected",
 }
-GATE_FILES = {"qa", "compliance", "uniqueness", "uniqueness-precheck", "legal"}
+# Ship gates (scripts/gate_status.py SHIP_GATES) plus advisory pre-checks.
+# `uniqueness-precheck` and `compliance-prebuild` are pre-build reviews: they
+# use the same frontmatter but are never counted as the ship gate of the same
+# name (gate_status.py reads exactly gates/<gate>.md).
+SHIP_GATE_FILES = {"qa", "compliance", "uniqueness", "legal"}
+PRECHECK_GATE_FILES = {"uniqueness-precheck", "compliance-prebuild"}
+GATE_FILES = SHIP_GATE_FILES | PRECHECK_GATE_FILES
 FORBIDDEN_NAMES = re.compile(
-    r"(google-services\.json|GoogleService-Info\.plist|\.jks$|\.keystore$|key\.properties$|"
-    r"play-service-account.*\.json$|\.env$)"
+    r"(google-services\.json|GoogleService-Info\.plist|key\.properties$|"
+    r"play-service-account.*\.json$|\.env$|"
+    # Private keys and keystores (Host Folio spec: *.hfkey backup keys too).
+    r"\.(jks|keystore|p12|pem|hfkey)$)",
+    re.IGNORECASE,
 )
 ADMOB_ID = re.compile(r"ca-app-pub-(\d{16})[~/]\d{10}")
 TEST_PUBLISHER = "3940256099942544"

@@ -1,0 +1,34 @@
+{
+  "id": 36,
+  "pack": 2,
+  "name": "Twig III",
+  "rows": 10,
+  "stitches": 12,
+  "floatLimit": 2,
+  "round": false,
+  "clues": [8,4,4,4,6,8,4,4,8,4],
+  "anchors": [
+    "M-----M-----",
+    "----M------C",
+    "-C----M---C-",
+    "C----M------",
+    "C-C-C-C-C-C-",
+    "M------C----",
+    "------M----C",
+    "-C-----C--C-",
+    "M------C----",
+    "C----M------"
+  ],
+  "solution": [
+    "MCCMCCMCCMCC",
+    "MMCMMCMMCMMC",
+    "MCMMCMMCMMCM",
+    "CMMCMMCMMCMM",
+    "CMCMCMCMCMCM",
+    "MCCMCCMCCMCC",
+    "MMCMMCMMCMMC",
+    "MCMMCMMCMMCM",
+    "MCCMCCMCCMCC",
+    "CMMCMMCMMCMM"
+  ]
+}

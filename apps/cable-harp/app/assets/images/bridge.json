@@ -1,0 +1,103 @@
+{
+ "image": "bridge.png",
+ "frames": {
+  "tower": [
+   0,
+   0,
+   40,
+   152
+  ],
+  "anchorage": [
+   41,
+   0,
+   48,
+   40
+  ],
+  "deck_lamp": [
+   90,
+   0,
+   8,
+   24
+  ],
+  "deck_top": [
+   99,
+   0,
+   8,
+   8
+  ],
+  "deck_truss_0": [
+   108,
+   0,
+   8,
+   8
+  ],
+  "deck_truss_1": [
+   117,
+   0,
+   8,
+   8
+  ],
+  "deck_rail": [
+   126,
+   0,
+   8,
+   8
+  ],
+  "water_0": [
+   135,
+   0,
+   8,
+   8
+  ],
+  "water_1": [
+   144,
+   0,
+   8,
+   8
+  ],
+  "water_2": [
+   0,
+   153,
+   8,
+   8
+  ],
+  "clamp": [
+   9,
+   153,
+   5,
+   5
+  ],
+  "hanger_foot": [
+   15,
+   153,
+   5,
+   4
+  ],
+  "pluck_0": [
+   21,
+   153,
+   5,
+   32
+  ],
+  "pluck_1": [
+   27,
+   153,
+   5,
+   32
+  ],
+  "pluck_2": [
+   33,
+   153,
+   5,
+   32
+  ]
+ },
+ "notes": {
+  "tower": "fictional: tapered dusk-grey legs, upper crossbeam 9 px, lower 4 px (unequal by design); saddle caps at y 4 carry the main cable; ladder rungs on the right leg; warm lamps on top",
+  "main_cable": "draw at runtime as a 2-px polyline in cable silver S #C9D1D9 with ink I under it; sag curve between saddle caps",
+  "hangers": "draw at runtime as 1-px lines in S; clamp sprite at the main cable, hanger_foot at the deck",
+  "pluck": "pluck_0..2 is a 5-px-wide vibration overlay; tile vertically along a caught hanger for 0.3 s",
+  "water": "water_0..2 loop at 3 fps",
+  "deck": "deck_top along the road edge, deck_truss_0/1 alternate below, deck_rail above"
+ }
+}

@@ -1,0 +1,31 @@
+{
+  "id": 21,
+  "pack": 2,
+  "name": "Fern",
+  "rows": 8,
+  "stitches": 12,
+  "floatLimit": 2,
+  "round": false,
+  "clues": [6,6,6,8,8,8,6,8],
+  "anchors": [
+    "--CC-M-M--MM",
+    "CC-M--CC--C-",
+    "-M--MM--CC-M",
+    "-M-----M--M-",
+    "-----M-----M",
+    "------C----M",
+    "--MM-C--C-MM",
+    "--C--C----M-"
+  ],
+  "solution": [
+    "CMCCMMCMCCMM",
+    "CCMMCMCCMMCM",
+    "CMCCMMCMCCMM",
+    "CMCCMCCMCCMC",
+    "CCMCCMCCMCCM",
+    "CCMCCMCCMCCM",
+    "CCMMCCMMCCMM",
+    "CMCCMCCMCCMC"
+  ],
+  "tutorial": "tight"
+}

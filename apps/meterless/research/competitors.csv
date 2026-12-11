@@ -1,0 +1,7 @@
+name,package,summary,keywords
+Pro Camera Simulator Game,com.MainAppsTrust.ProCameraSimulator,Photography puzzle game with 30 levels adjusting aperture focal length focus distance depth of field and zoom to frame a shot,camera simulator puzzle aperture focus depth of field levels
+CameraSim (iOS only),id490143473,Camera simulator showing the effect of aperture shutter speed and ISO on a sample scene for learning; Apple platforms only,camera simulator learn exposure aperture shutter iso
+Exposure Equivalence (iOS only),id6469605168,Exposure equivalence learning tool for aperture shutter ISO trade-offs; Apple platforms only,exposure equivalence aperture shutter iso learn
+ShutterTools,app.shuttertools,Photography calculator set with golden hour equivalent exposure ND timer Sunny 16 EV starting points depth of field astro shutter; not a game,photography tools sunny 16 ev equivalent exposure nd timer
+Exposure Calculator,com.quicosoft.exposurecalculator.app,Free exposure calculator solving aperture shutter ISO with ND stacking and bulb timer; a tool with no practice or scoring,exposure calculator aperture shutter iso nd
+Lightmeter: Film & Logbook,com.vodemn.lightmeter,Camera-based light meter with film logbook; meters the scene for the user so no exposure judgement is trained,light meter film logbook camera metering

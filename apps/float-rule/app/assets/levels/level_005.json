@@ -1,0 +1,27 @@
+{
+  "id": 5,
+  "pack": 1,
+  "name": "Wave & Seed",
+  "rows": 6,
+  "stitches": 8,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [4,3,3,3,6,6],
+  "anchors": [
+    "-MMMC--M",
+    "---CCC--",
+    "--CCC---",
+    "--MCCC--",
+    "--M---M-",
+    "M----C--"
+  ],
+  "solution": [
+    "CMMMCCCM",
+    "MMMCCCMM",
+    "MMCCCMMM",
+    "MMMCCCMM",
+    "CCMCCCMC",
+    "MCCCMCCC"
+  ],
+  "tutorial": "stars"
+}

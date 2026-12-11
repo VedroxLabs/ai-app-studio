@@ -1,0 +1,34 @@
+{
+  "id": 35,
+  "pack": 2,
+  "name": "Fern & Zigzag",
+  "rows": 10,
+  "stitches": 12,
+  "floatLimit": 2,
+  "round": false,
+  "clues": [6,6,6,6,6,6,6,4,8,8],
+  "anchors": [
+    "--M-MM-C--MM",
+    "M-CC--MM--M-",
+    "CC-C--CC-C--",
+    "--MM-C-M--MM",
+    "C--C-MM--MM-",
+    "M-CC-M--MM--",
+    "-C-M-C-M-CC-",
+    "--M-C----M--",
+    "M----C------",
+    "------C----M"
+  ],
+  "solution": [
+    "CCMCMMCCMCMM",
+    "MMCCMCMMCCMC",
+    "CCMCMMCCMCMM",
+    "CCMMCCMMCCMM",
+    "CMMCCMMCCMMC",
+    "MMCCMMCCMMCC",
+    "MCCMMCCMMCCM",
+    "MCMMCMMCMMCM",
+    "MCCMCCMCCMCC",
+    "CCMCCMCCMCCM"
+  ]
+}

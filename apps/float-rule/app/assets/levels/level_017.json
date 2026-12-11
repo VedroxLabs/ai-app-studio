@@ -1,0 +1,32 @@
+{
+  "id": 17,
+  "pack": 1,
+  "name": "Cross & Twig",
+  "rows": 9,
+  "stitches": 10,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [7,2,7,3,6,7,3,8,3],
+  "anchors": [
+    "M---M---M-",
+    "---M----M-",
+    "M---M---M-",
+    "--C--C--C-",
+    "M--M--M--M",
+    "-M--M--M--",
+    "-C---C---C",
+    "---M-CC---",
+    "-C--M----C"
+  ],
+  "solution": [
+    "MCCCMCCCMC",
+    "MMCMMMCMMM",
+    "MCCCMCCCMC",
+    "MMCMMCMMCM",
+    "MCCMCCMCCM",
+    "CMCCMCCMCC",
+    "MCMMMCMMMC",
+    "CCCMCCCMCC",
+    "MCMMMCMMMC"
+  ]
+}

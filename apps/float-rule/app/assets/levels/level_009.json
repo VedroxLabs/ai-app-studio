@@ -1,0 +1,28 @@
+{
+  "id": 9,
+  "pack": 1,
+  "name": "Cross & Ladder",
+  "rows": 7,
+  "stitches": 8,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [6,2,6,5,3,5,5],
+  "anchors": [
+    "---M---M",
+    "-C--M---",
+    "----C--M",
+    "M--M--M-",
+    "-C-MCM-C",
+    "M-CM--M-",
+    "---MMM--"
+  ],
+  "solution": [
+    "CCCMCCCM",
+    "MCMMMCMM",
+    "CCCMCCCM",
+    "MCCMCCMC",
+    "MCMMCMMC",
+    "MCCMCCMC",
+    "CCCMMMCC"
+  ]
+}

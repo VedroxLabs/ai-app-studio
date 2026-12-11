@@ -1,0 +1,96 @@
+{
+ "image": "ticket.png",
+ "frames": {
+  "flip_0": [
+   0,
+   0,
+   12,
+   8
+  ],
+  "flip_1": [
+   13,
+   0,
+   12,
+   8
+  ],
+  "flip_2": [
+   26,
+   0,
+   12,
+   8
+  ],
+  "flip_3": [
+   39,
+   0,
+   12,
+   8
+  ],
+  "flip_4": [
+   52,
+   0,
+   12,
+   8
+  ],
+  "flip_5": [
+   65,
+   0,
+   12,
+   8
+  ],
+  "flip_6": [
+   78,
+   0,
+   12,
+   8
+  ],
+  "flip_7": [
+   91,
+   0,
+   12,
+   8
+  ],
+  "float_0": [
+   104,
+   0,
+   20,
+   10
+  ],
+  "float_1": [
+   0,
+   11,
+   20,
+   10
+  ],
+  "splash_0": [
+   21,
+   11,
+   16,
+   10
+  ],
+  "splash_1": [
+   38,
+   11,
+   16,
+   10
+  ],
+  "splash_2": [
+   55,
+   11,
+   16,
+   10
+  ],
+  "card": [
+   0,
+   22,
+   64,
+   28
+  ]
+ },
+ "notes": {
+  "flip": "in-game ticket, 12x8 cells, 8-frame flip (0 front ... 4 back ... 7); speed from wind magnitude",
+  "card": "64x28 card for Title / Results / fail; draw ticket_card_text.png on top at the same origin",
+  "float": "fail screen: ticket bobbing on the river, 2 frames at 2 fps",
+  "splash": "ticket touching the river line, 3 frames at 10 fps",
+  "colours": "pink #F25C8A + cream #F4E9D0 + pink dark #B8406A only; never gold or yellow; no face"
+ }
+}

@@ -1,0 +1,201 @@
+{
+ "id": 3,
+ "district": "market",
+ "seed": 23757,
+ "river_x": 2664.0,
+ "base_wind": 46.0,
+ "sink": 14,
+ "tell_lead": [
+  2.0,
+  2.0
+ ],
+ "gust_gap": [
+  6.0,
+  9.0
+ ],
+ "gust_dur": [
+  1.6,
+  2.4
+ ],
+ "gust_ax": [
+  16.0,
+  30.0
+ ],
+ "gust_ay": [
+  70.0,
+  110.0
+ ],
+ "double_gust": 0.0,
+ "crosswind": 0.0,
+ "tell_kinds": [
+  "laundry"
+ ],
+ "awnings": [
+  [
+   112.0,
+   352.0
+  ],
+  [
+   392.0,
+   584.0
+  ],
+  [
+   608.0,
+   736.0
+  ],
+  [
+   1152.0,
+   1280.0
+  ],
+  [
+   1576.0,
+   1704.0
+  ],
+  [
+   1736.0,
+   1928.0
+  ],
+  [
+   2128.0,
+   2288.0
+  ],
+  [
+   2560.0,
+   2648.0
+  ]
+ ],
+ "roofs": [],
+ "vaults": [
+  {
+   "x": 124.0,
+   "kind": "crates"
+  },
+  {
+   "x": 412.0,
+   "kind": "crates"
+  },
+  {
+   "x": 628.0,
+   "kind": "crates"
+  },
+  {
+   "x": 1164.0,
+   "kind": "bollard"
+  },
+  {
+   "x": 1596.0,
+   "kind": "crates"
+  },
+  {
+   "x": 1756.0,
+   "kind": "crates"
+  },
+  {
+   "x": 2148.0,
+   "kind": "bollard"
+  },
+  {
+   "x": 2588.0,
+   "kind": "bollard"
+  }
+ ],
+ "lamps": [
+  596.0,
+  748.0,
+  1000.0,
+  1140.0,
+  1292.0,
+  1720.0,
+  2120.0,
+  2300.0
+ ],
+ "chimneys": [],
+ "eddies": [],
+ "galleries": [],
+ "obstacles": [
+  {
+   "type": "ped",
+   "x": 224.0,
+   "v": -10,
+   "range": 32,
+   "tone": 0
+  },
+  {
+   "type": "cart",
+   "x": 432.0
+  },
+  {
+   "type": "pigeons",
+   "x": 648.0
+  },
+  {
+   "type": "crate",
+   "x": 840.0
+  },
+  {
+   "type": "cart",
+   "x": 984.0
+  },
+  {
+   "type": "pigeons",
+   "x": 1208.0
+  },
+  {
+   "type": "ped",
+   "x": 1408.0,
+   "v": -10,
+   "range": 32,
+   "tone": 1
+  },
+  {
+   "type": "ped",
+   "x": 1552.0,
+   "v": -10,
+   "range": 32,
+   "tone": 2
+  },
+  {
+   "type": "crate",
+   "x": 1800.0
+  },
+  {
+   "type": "crate",
+   "x": 1936.0
+  },
+  {
+   "type": "ped",
+   "x": 2104.0,
+   "v": 10,
+   "range": 32,
+   "tone": 3
+  },
+  {
+   "type": "pigeons",
+   "x": 2272.0
+  },
+  {
+   "type": "ped",
+   "x": 2488.0,
+   "v": 10,
+   "range": 32,
+   "tone": 4
+  }
+ ],
+ "cruise_y": [
+  78.0,
+  124.0
+ ],
+ "hold": 6,
+ "dip_from": 0.16,
+ "dip_chance": 0.8,
+ "dip_hold": [
+  2.4,
+  3.2
+ ],
+ "dip_lanes": [
+  "street",
+  "awning"
+ ],
+ "difficulty": 1,
+ "layout_seed": 3000
+}

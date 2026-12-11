@@ -1,0 +1,16 @@
+{
+  "presets": [
+    {"key": "doodh", "hi": "दूध", "en": "Doodh (milk)", "shape": "quantity", "usual": 1, "step": 0.5, "unit_hi": "लीटर", "unit_en": "L", "rate": 64},
+    {"key": "akhbaar", "hi": "अख़बार", "en": "Akhbaar (newspaper)", "shape": "count", "usual": 1, "step": 1, "unit_hi": "प्रति", "unit_en": "copy", "rate": 6},
+    {"key": "bai", "hi": "बाई", "en": "Bai (help)", "shape": "presence", "usual": 1, "step": 1, "unit_hi": "महीना", "unit_en": "month", "rate": 3000, "free_leaves": 2},
+    {"key": "khana", "hi": "खाना", "en": "Khana (cook)", "shape": "presence", "usual": 1, "step": 1, "unit_hi": "महीना", "unit_en": "month", "rate": 5000, "free_leaves": 2},
+    {"key": "press", "hi": "प्रेस", "en": "Press (ironing)", "shape": "count", "usual": 0, "step": 1, "unit_hi": "कपड़े", "unit_en": "pcs", "rate": 10},
+    {"key": "paani", "hi": "पानी कैन", "en": "Paani can (water)", "shape": "count", "usual": 1, "step": 1, "unit_hi": "कैन", "unit_en": "can", "rate": 40},
+    {"key": "dahi", "hi": "दही", "en": "Dahi (curd)", "shape": "quantity", "usual": 0.5, "step": 0.25, "unit_hi": "किलो", "unit_en": "kg", "rate": 80},
+    {"key": "tiffin", "hi": "टिफ़िन", "en": "Tiffin", "shape": "count", "usual": 1, "step": 1, "unit_hi": "डिब्बा", "unit_en": "box", "rate": 90},
+    {"key": "driver", "hi": "ड्राइवर", "en": "Driver", "shape": "presence", "usual": 1, "step": 1, "unit_hi": "महीना", "unit_en": "month", "rate": 15000, "free_leaves": 2},
+    {"key": "guard", "hi": "गार्ड", "en": "Guard", "shape": "presence", "usual": 1, "step": 1, "unit_hi": "महीना", "unit_en": "month", "rate": 300, "free_leaves": 0},
+    {"key": "kachra", "hi": "कचरा", "en": "Kachra (waste pickup)", "shape": "presence", "usual": 1, "step": 1, "unit_hi": "महीना", "unit_en": "month", "rate": 100, "free_leaves": 0},
+    {"key": "other", "hi": "अन्य", "en": "Other", "shape": "count", "usual": 1, "step": 1, "unit_hi": "नग", "unit_en": "unit", "rate": 0}
+  ]
+}

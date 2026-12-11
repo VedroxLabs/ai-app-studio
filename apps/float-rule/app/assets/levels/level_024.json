@@ -1,0 +1,30 @@
+{
+  "id": 24,
+  "pack": 2,
+  "name": "Ladder & Checks",
+  "rows": 8,
+  "stitches": 12,
+  "floatLimit": 2,
+  "round": false,
+  "clues": [8,4,8,6,6,4,8,4],
+  "anchors": [
+    "--C---C---M-",
+    "C----M------",
+    "-M----C---M-",
+    "--CC-M--M-CC",
+    "C-MM-C--CC--",
+    "C-----C-----",
+    "--C-----C-M-",
+    "C-----C-----"
+  ],
+  "solution": [
+    "CMCCMCCMCCMC",
+    "CMMCMMCMMCMM",
+    "CMCCMCCMCCMC",
+    "MMCCMMCCMMCC",
+    "CCMMCCMMCCMM",
+    "CMMCMMCMMCMM",
+    "CMCCMCCMCCMC",
+    "CMMCMMCMMCMM"
+  ]
+}

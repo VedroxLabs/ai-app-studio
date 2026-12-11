@@ -1,0 +1,25 @@
+{
+  "id": 3,
+  "pack": 1,
+  "name": "Cross",
+  "rows": 5,
+  "stitches": 7,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [5,1,5,3,3],
+  "anchors": [
+    "-M--CM-",
+    "--M-MMM",
+    "-M---M-",
+    "--CC--C",
+    "-CMC-C-"
+  ],
+  "solution": [
+    "CMCCCMC",
+    "MMMCMMM",
+    "CMCCCMC",
+    "MMCCMMC",
+    "MCMCMCM"
+  ],
+  "tutorial": "anchor"
+}

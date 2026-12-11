@@ -1,0 +1,139 @@
+{
+ "image": "ui.png",
+ "frames": {
+  "staff": [
+   0,
+   0,
+   8,
+   13
+  ],
+  "note": [
+   9,
+   0,
+   5,
+   4
+  ],
+  "note_clean": [
+   15,
+   0,
+   5,
+   4
+  ],
+  "note_ghost": [
+   21,
+   0,
+   5,
+   4
+  ],
+  "chord_dot": [
+   27,
+   0,
+   3,
+   3
+  ],
+  "rest": [
+   31,
+   0,
+   5,
+   7
+  ],
+  "fog_tick": [
+   37,
+   0,
+   3,
+   3
+  ],
+  "star_full": [
+   41,
+   0,
+   14,
+   12
+  ],
+  "star_empty": [
+   56,
+   0,
+   14,
+   12
+  ],
+  "btn_pause": [
+   71,
+   0,
+   16,
+   16
+  ],
+  "btn_play": [
+   88,
+   0,
+   16,
+   16
+  ],
+  "btn_keep": [
+   105,
+   0,
+   16,
+   16
+  ],
+  "btn_share": [
+   122,
+   0,
+   16,
+   16
+  ],
+  "btn_delete": [
+   139,
+   0,
+   16,
+   16
+  ],
+  "btn_rename": [
+   0,
+   17,
+   16,
+   16
+  ],
+  "lock": [
+   17,
+   17,
+   16,
+   16
+  ],
+  "map_tower": [
+   34,
+   17,
+   16,
+   16
+  ],
+  "panel": [
+   51,
+   17,
+   24,
+   24
+  ],
+  "beat_0": [
+   76,
+   17,
+   14,
+   14
+  ],
+  "beat_1": [
+   91,
+   17,
+   14,
+   14
+  ],
+  "beat_2": [
+   106,
+   17,
+   14,
+   14
+  ]
+ },
+ "notes": {
+  "staff": "HUD staff strip, 8x13 tile, repeat across the top; note y = 12 - 1.5 * scale step",
+  "note": "caught note (W); note_clean = on-beat catch (lime UI accent); note_ghost = fog tick preview",
+  "rest": "a fall becomes a rest in the melody",
+  "panel": "9-slice, corners 8 px (melody card, offer sheets)",
+  "beat": "beat pulse ring, beat_0..2 over 0.2 s on each beat",
+  "buttons": "16x16 glyphs, draw at 3x or 4x inside >= 48 dp touch targets"
+ }
+}

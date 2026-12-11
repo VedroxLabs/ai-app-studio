@@ -1,0 +1,32 @@
+{
+  "id": 46,
+  "pack": 3,
+  "name": "Rain & Fir",
+  "rows": 9,
+  "stitches": 12,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [9,9,9,9,9,3,6,6,4],
+  "anchors": [
+    "-C----M-----",
+    "--C----M----",
+    "----M-----C-",
+    "---C-----M--",
+    "--M----C----",
+    "----C-----M-",
+    "C-C-C-C-C-C-",
+    "CCC---CCC---",
+    "--C--C--C--C"
+  ],
+  "solution": [
+    "CCMCCCMCCCMC",
+    "CCCMCCCMCCCM",
+    "MCCCMCCCMCCC",
+    "CMCCCMCCCMCC",
+    "CCMCCCMCCCMC",
+    "CMMMCMMMCMMM",
+    "CMCMCMCMCMCM",
+    "CCCMMMCCCMMM",
+    "MMCMMCMMCMMC"
+  ]
+}

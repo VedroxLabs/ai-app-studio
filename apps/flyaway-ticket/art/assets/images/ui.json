@@ -1,0 +1,132 @@
+{
+ "image": "ui.png",
+ "frames": {
+  "btn_left": [
+   0,
+   0,
+   16,
+   16
+  ],
+  "btn_right": [
+   17,
+   0,
+   16,
+   16
+  ],
+  "btn_up": [
+   34,
+   0,
+   16,
+   16
+  ],
+  "btn_down": [
+   51,
+   0,
+   16,
+   16
+  ],
+  "btn_lunge": [
+   68,
+   0,
+   16,
+   16
+  ],
+  "btn_pause": [
+   85,
+   0,
+   16,
+   16
+  ],
+  "lock": [
+   102,
+   0,
+   16,
+   16
+  ],
+  "star_full": [
+   119,
+   0,
+   14,
+   12
+  ],
+  "star_empty": [
+   134,
+   0,
+   14,
+   12
+  ],
+  "gap_ticket": [
+   149,
+   0,
+   8,
+   6
+  ],
+  "gap_tove": [
+   0,
+   17,
+   5,
+   5
+  ],
+  "bar_fill": [
+   6,
+   17,
+   4,
+   4
+  ],
+  "bar_empty": [
+   11,
+   17,
+   4,
+   4
+  ],
+  "bar_river": [
+   16,
+   17,
+   4,
+   4
+  ],
+  "river_icon": [
+   21,
+   17,
+   8,
+   6
+  ],
+  "reach_ring_0": [
+   30,
+   17,
+   27,
+   27
+  ],
+  "reach_ring_1": [
+   58,
+   17,
+   27,
+   27
+  ],
+  "ghost_marker": [
+   86,
+   17,
+   15,
+   15
+  ],
+  "map_pin": [
+   102,
+   17,
+   10,
+   14
+  ],
+  "panel": [
+   113,
+   17,
+   24,
+   24
+  ]
+ },
+ "notes": {
+  "buttons": "16x16 glyphs for the side-gutter controls; draw at >= 3.5x inside >= 56 dp targets",
+  "reach_ring": "radius 12 px = 1.5 tiles; frame 1 when the ticket is inside the ring",
+  "ghost_marker": "gust-ghost replay: marks each tell the player missed",
+  "panel": "9-slice, corners 8 px (Results card, offer sheets)",
+  "gap": "gap meter shows TRUE distance (no rubber-banding): gap_tove pip -> gap_ticket"
+ }
+}

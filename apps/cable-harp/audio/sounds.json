@@ -1,0 +1,1297 @@
+{
+ "sample_rate": 22050,
+ "bits": 8,
+ "sounds": {
+  "pluck_pen_00": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "C3",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_pen_00": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "E3",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_pen_01": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "D3",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_pen_01": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "G3",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_pen_02": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "E3",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_pen_02": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "A3",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_pen_03": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "G3",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_pen_03": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "C4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_pen_04": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "A3",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_pen_04": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "D4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_pen_05": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "C4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_pen_05": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "E4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_pen_06": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "D4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_pen_06": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "G4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_pen_07": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "E4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_pen_07": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "A4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_pen_08": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "G4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_pen_08": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "C5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_pen_09": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "A4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_pen_09": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "D5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_pen_10": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "C5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_pen_10": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "E5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_pen_11": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "D5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_pen_11": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "G5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_pen_12": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "E5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_pen_12": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "A5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_pen_13": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "G5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_pen_13": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "C6",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_pen_14": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "A5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_pen_14": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "D6",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_00": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "D3",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_00": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "F3",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_01": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "E3",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_01": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "G3",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_02": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "F3",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_02": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "A3",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_03": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "G3",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_03": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "B3",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_04": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "A3",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_04": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "C4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_05": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "B3",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_05": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "D4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_06": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "C4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_06": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "E4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_07": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "D4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_07": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "F4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_08": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "E4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_08": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "G4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_09": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "F4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_09": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "A4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_10": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "G4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_10": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "B4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_11": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "A4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_11": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "C5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_12": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "B4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_12": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "D5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_13": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "C5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_13": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "E5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_14": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "D5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_14": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "F5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_15": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "E5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_15": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "G5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_16": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "F5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_16": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "A5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_17": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "G5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_17": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "B5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_18": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "A5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_18": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "C6",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_19": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "B5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_19": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "D6",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_dor_20": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "C6",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_dor_20": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "E6",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_00": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "G3",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_00": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "B3",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_01": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "A3",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_01": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "C4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_02": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "B3",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_02": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "D4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_03": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "C4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_03": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "E4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_04": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "D4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_04": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "F4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_05": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "E4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_05": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "G4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_06": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "F4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_06": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "A4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_07": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "G4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_07": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "B4",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_08": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "A4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_08": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "C5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_09": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "B4",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_09": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "D5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_10": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "C5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_10": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "E5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_11": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "D5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_11": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "F5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_12": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "E5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_12": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "G5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_13": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "F5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_13": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "A5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_14": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "G5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_14": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "B5",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_15": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "A5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_15": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "C6",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_16": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "B5",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_16": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "D6",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_17": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "C6",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_17": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "E6",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_18": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "D6",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_18": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "F6",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_19": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "E6",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_19": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "G6",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "pluck_mix_20": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.42,
+   "start": "F6",
+   "length": 0.36,
+   "attack": 0.002,
+   "release": 0.34
+  },
+  "chord_mix_20": {
+   "wave": "pulse",
+   "duty": 0.125,
+   "volume": 0.2,
+   "start": "A6",
+   "length": 0.4,
+   "attack": 0.01,
+   "release": 0.36
+  },
+  "whistle": {
+   "pitch_set": {
+    "base": "C4",
+    "steps": 42,
+    "semitones_per_step": 1
+   },
+   "wave": "triangle",
+   "volume": 0.38,
+   "length": 0.28,
+   "attack": 0.025,
+   "release": 0.08
+  },
+  "loop_pen": {
+   "tempo": 92,
+   "channels": [
+    {
+     "wave": "triangle",
+     "volume": 0.4,
+     "release": 0.04,
+     "notes": "C2:1 R:0.5 C2:0.5 G2:1 E2:1 A1:1 R:0.5 A1:0.5 E2:1 G2:1 D2:1 R:0.5 D2:0.5 A2:1 G2:1 G1:1 R:0.5 G1:0.5 D2:1 E2:1 C2:1 R:0.5 C2:0.5 G2:1 E2:1 A1:1 R:0.5 A1:0.5 E2:1 G2:1 D2:1 R:0.5 D2:0.5 A2:0.5 G2:0.5 E2:1 G1:1 A1:1 C2:0.5 D2:0.5 E2:1"
+    },
+    {
+     "wave": "square",
+     "volume": 0.28,
+     "release": 0.09,
+     "notes": "A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25"
+    },
+    {
+     "wave": "noise",
+     "volume": 0.2,
+     "release": 0.1,
+     "notes": "R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 x:0.25 x:0.25"
+    },
+    {
+     "wave": "noise",
+     "volume": 0.07,
+     "release": 0.03,
+     "notes": "R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25"
+    }
+   ]
+  },
+  "loop_dor": {
+   "tempo": 104,
+   "channels": [
+    {
+     "wave": "triangle",
+     "volume": 0.4,
+     "release": 0.04,
+     "notes": "D2:0.75 D2:0.25 R:0.5 A2:0.5 D3:0.5 R:0.5 C3:0.5 A2:0.5 G1:0.75 G1:0.25 R:0.5 D2:0.5 G2:0.5 R:0.5 B2:0.5 G2:0.5 D2:0.75 D2:0.25 R:0.5 A2:0.5 D3:0.5 R:0.5 C3:0.5 A2:0.5 G1:0.75 G1:0.25 R:0.5 D2:0.5 G2:0.5 R:0.5 B2:0.5 G2:0.5 D2:0.75 D2:0.25 R:0.5 A2:0.5 D3:0.5 R:0.5 C3:0.5 A2:0.5 G1:0.75 G1:0.25 R:0.5 D2:0.5 G2:0.5 R:0.5 B2:0.5 G2:0.5 C2:0.75 C2:0.25 R:0.5 G2:0.5 C3:0.5 R:0.5 E2:0.5 G2:0.5 A1:0.75 A1:0.25 R:0.5 E2:0.5 A2:0.5 R:0.5 C3:0.5 E2:0.5"
+    },
+    {
+     "wave": "square",
+     "volume": 0.28,
+     "release": 0.09,
+     "notes": "A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25"
+    },
+    {
+     "wave": "noise",
+     "volume": 0.2,
+     "release": 0.1,
+     "notes": "R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 x:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 x:0.25 x:0.25"
+    },
+    {
+     "wave": "noise",
+     "volume": 0.07,
+     "release": 0.03,
+     "notes": "E7:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25"
+    }
+   ]
+  },
+  "loop_mix": {
+   "tempo": 116,
+   "channels": [
+    {
+     "wave": "triangle",
+     "volume": 0.4,
+     "release": 0.04,
+     "notes": "G1:0.5 G1:0.5 G2:0.5 G1:0.5 D2:0.5 G1:0.5 G2:0.5 D2:0.5 F1:0.5 F1:0.5 F2:0.5 F1:0.5 C2:0.5 F1:0.5 F2:0.5 C2:0.5 C2:0.5 C2:0.5 C3:0.5 C2:0.5 G2:0.5 C2:0.5 C3:0.5 G2:0.5 G1:0.5 G1:0.5 G2:0.5 G1:0.5 D2:0.5 G1:0.5 G2:0.5 D2:0.5 G1:0.5 G1:0.5 G2:0.5 G1:0.5 D2:0.5 G1:0.5 G2:0.5 D2:0.5 F1:0.5 F1:0.5 F2:0.5 F1:0.5 C2:0.5 F1:0.5 F2:0.5 C2:0.5 C2:0.5 C2:0.5 C3:0.5 C2:0.5 G2:0.5 C2:0.5 C3:0.5 G2:0.5 D2:0.5 D2:0.5 A2:0.5 D2:0.5 F2:0.5 E2:0.5 D2:0.5 C2:0.5"
+    },
+    {
+     "wave": "square",
+     "volume": 0.28,
+     "release": 0.09,
+     "notes": "A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 A1:0.25 R:0.25 R:0.25 R:0.25 R:0.25"
+    },
+    {
+     "wave": "noise",
+     "volume": 0.2,
+     "release": 0.1,
+     "notes": "R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 R:0.25 x:0.25 R:0.25 R:0.25 x:0.25"
+    },
+    {
+     "wave": "noise",
+     "volume": 0.07,
+     "release": 0.03,
+     "notes": "R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25 R:0.25 R:0.25 E7:0.25 R:0.25"
+    }
+   ]
+  },
+  "sfx_grab": {
+   "wave": "noise",
+   "volume": 0.22,
+   "start": 3200,
+   "end": 1400,
+   "length": 0.07,
+   "attack": 0.002,
+   "release": 0.05
+  },
+  "sfx_release": {
+   "wave": "noise",
+   "volume": 0.16,
+   "start": 700,
+   "end": 2600,
+   "length": 0.18,
+   "attack": 0.04,
+   "release": 0.1
+  },
+  "sfx_tuck": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.25,
+   "start": "C5",
+   "end": "C6",
+   "length": 0.12,
+   "attack": 0.003,
+   "release": 0.05
+  },
+  "sfx_fall": {
+   "wave": "pulse",
+   "duty": 0.5,
+   "volume": 0.28,
+   "start": "G4",
+   "end": "C3",
+   "length": 0.45,
+   "attack": 0.005,
+   "release": 0.12
+  },
+  "sfx_lanyard_catch": {
+   "wave": "square",
+   "volume": 0.32,
+   "start": "D2",
+   "end": "G1",
+   "length": 0.12,
+   "attack": 0.002,
+   "release": 0.08
+  },
+  "sfx_reel": {
+   "tempo": 120,
+   "channels": [
+    {
+     "wave": "noise",
+     "volume": 0.16,
+     "release": 0.02,
+     "notes": "C7:0.0625 R:0.1875 C7:0.0625 R:0.1875 C7:0.0625 R:0.1875 C7:0.0625 R:0.1875 C7:0.0625 R:0.1875 C7:0.0625 R:0.1875 C7:0.0625 R:0.1875 C7:0.0625 R:0.1875"
+    }
+   ]
+  },
+  "sfx_gust": {
+   "wave": "noise",
+   "volume": 0.15,
+   "start": 420,
+   "end": 1700,
+   "length": 1.0,
+   "attack": 0.4,
+   "release": 0.5
+  },
+  "sfx_cradle_roll": {
+   "wave": "noise",
+   "volume": 0.1,
+   "start": 160,
+   "end": 150,
+   "length": 0.8,
+   "attack": 0.08,
+   "release": 0.08
+  },
+  "sfx_span_clear": {
+   "tempo": 150,
+   "channels": [
+    {
+     "wave": "pulse",
+     "duty": 0.25,
+     "volume": 0.34,
+     "release": 0.22,
+     "notes": "C5:0.5 E5:0.5 G5:0.5 C6:1.5"
+    },
+    {
+     "wave": "triangle",
+     "volume": 0.34,
+     "release": 0.3,
+     "notes": "C3:1.5 G2:1.5"
+    }
+   ]
+  },
+  "sfx_star": {
+   "tempo": 180,
+   "channels": [
+    {
+     "wave": "pulse",
+     "duty": 0.25,
+     "volume": 0.32,
+     "release": 0.2,
+     "notes": "G5:0.5 D6:1"
+    }
+   ]
+  },
+  "sfx_keep": {
+   "tempo": 160,
+   "channels": [
+    {
+     "wave": "pulse",
+     "duty": 0.25,
+     "volume": 0.32,
+     "release": 0.2,
+     "notes": "C5:0.5 G5:1"
+    }
+   ]
+  },
+  "sfx_share": {
+   "tempo": 160,
+   "channels": [
+    {
+     "wave": "pulse",
+     "duty": 0.25,
+     "volume": 0.32,
+     "release": 0.2,
+     "notes": "G4:0.5 D5:0.5 G5:1"
+    }
+   ]
+  },
+  "sfx_delete": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.26,
+   "start": "E4",
+   "end": "A3",
+   "length": 0.16,
+   "attack": 0.003,
+   "release": 0.1
+  },
+  "ui_tap": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.26,
+   "start": "A4",
+   "length": 0.06,
+   "attack": 0.002,
+   "release": 0.05
+  },
+  "ui_back": {
+   "wave": "pulse",
+   "duty": 0.25,
+   "volume": 0.26,
+   "start": "E4",
+   "length": 0.06,
+   "attack": 0.002,
+   "release": 0.05
+  },
+  "calib_tick": {
+   "wave": "noise",
+   "volume": 0.3,
+   "start": 1200,
+   "length": 0.03,
+   "attack": 0.001,
+   "release": 0.02
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "image": "ui.png",
+ "cell": [
+  16,
+  16
+ ],
+ "frames": {
+  "btn_right": [
+   [
+    0,
+    0,
+    16,
+    16
+   ]
+  ],
+  "btn_left": [
+   [
+    16,
+    0,
+    16,
+    16
+   ]
+  ],
+  "btn_up": [
+   [
+    32,
+    0,
+    16,
+    16
+   ]
+  ],
+  "btn_down": [
+   [
+    48,
+    0,
+    16,
+    16
+   ]
+  ],
+  "btn_jump": [
+   [
+    64,
+    0,
+    16,
+    16
+   ]
+  ],
+  "btn_crank": [
+   [
+    80,
+    0,
+    16,
+    16
+   ]
+  ],
+  "star_full": [
+   [
+    96,
+    0,
+    16,
+    16
+   ]
+  ],
+  "star_empty": [
+   [
+    112,
+    0,
+    16,
+    16
+   ]
+  ]
+ },
+ "notes": "btn_* are steam white, tint freely; draw in the side gutters only"
+}

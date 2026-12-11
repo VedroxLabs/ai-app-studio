@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <!-- Soup Count adaptive foreground. Original work, studio (asset-art). 108dp canvas, safe zone r=33 around (54,54). -->
+  <path d="M40.58 57 L67.42 57 L69 76 L39 76 Z" fill="#F2A93B"/>
+  <path d="M43 28 L65 28 L69 76 L39 76 Z" fill="none" stroke="#1D4E5F" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M43 28.4 L39.6 25.6" stroke="#1D4E5F" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M65 28 L67.6 28" stroke="#1D4E5F" stroke-width="3.2" stroke-linecap="round"/>
+  <rect x="37" y="75.5" width="34" height="5.5" rx="2" fill="#1D4E5F"/>
+  <path d="M44.73 36 h5" stroke="#1D4E5F" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M44.15 43 h3" stroke="#1D4E5F" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M43.57 50 h5" stroke="#1D4E5F" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M52.5 35 V48" stroke="#1D4E5F" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M55.5 35 V48" stroke="#1D4E5F" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M58.5 35 V48" stroke="#1D4E5F" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M61.5 35 V48" stroke="#1D4E5F" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M50.6 46 L63.6 37" stroke="#1D4E5F" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M52.5 62 V71" stroke="#1D4E5F" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M55.5 62 V71" stroke="#1D4E5F" stroke-width="1.9" stroke-linecap="round"/>
+</svg>

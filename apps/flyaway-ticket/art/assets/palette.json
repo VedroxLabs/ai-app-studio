@@ -1,0 +1,66 @@
+{
+ "V": {
+  "hex": "#2B2140",
+  "name": "dusk violet (lead; letterbox, sky top)"
+ },
+ "v": {
+  "hex": "#4A3766",
+  "name": "violet mid (far buildings, shade)"
+ },
+ "P": {
+  "hex": "#7A3E6E",
+  "name": "plum (windbreaker block, awnings)"
+ },
+ "p": {
+  "hex": "#F25C8A",
+  "name": "ticket pink (lead)"
+ },
+ "q": {
+  "hex": "#B8406A",
+  "name": "pink dark (ticket border/perforation)"
+ },
+ "c": {
+  "hex": "#F4E9D0",
+  "name": "lamp cream (ticket stub, canvas, lamps)"
+ },
+ "T": {
+  "hex": "#5EC4C9",
+  "name": "sky teal (secondary; windbreaker block, glass)"
+ },
+ "t": {
+  "hex": "#2F7F89",
+  "name": "teal dark (river, trams, collar)"
+ },
+ "M": {
+  "hex": "#D9A52B",
+  "name": "mustard (windbreaker block, pencil, leaves; NEVER on the ticket)"
+ },
+ "K": {
+  "hex": "#E3AE8B",
+  "name": "skin"
+ },
+ "k": {
+  "hex": "#A9705A",
+  "name": "skin shade"
+ },
+ "H": {
+  "hex": "#3E2A24",
+  "name": "hair dark brown"
+ },
+ "X": {
+  "hex": "#8C8466",
+  "name": "cargo khaki"
+ },
+ "R": {
+  "hex": "#8E5A4B",
+  "name": "brick"
+ },
+ "s": {
+  "hex": "#77708A",
+  "name": "stone grey"
+ },
+ "I": {
+  "hex": "#170F21",
+  "name": "ink (outlines)"
+ }
+}

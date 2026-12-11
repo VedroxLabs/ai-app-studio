@@ -38,3 +38,6 @@ __pycache__/
 
 .DS_Store
 packages/studio_core/pubspec.lock
+*.hfkey
+*.pem
+*.p12

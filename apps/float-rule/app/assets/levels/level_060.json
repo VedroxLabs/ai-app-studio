@@ -1,0 +1,38 @@
+{
+  "id": 60,
+  "pack": 3,
+  "name": "Wave & Moss",
+  "rows": 12,
+  "stitches": 12,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [6,6,6,6,6,6,9,9,9,9,8,6],
+  "anchors": [
+    "-MMM---MMM--",
+    "MM-CC-MMM---",
+    "MM---MMM---M",
+    "MMM---MMM---",
+    "-C-C-C-C-C-C",
+    "C-C-C-C-C-C-",
+    "---M----C---",
+    "--M----C----",
+    "---C-----M--",
+    "-C------M---",
+    "-M--M--M--M-",
+    "-MMM---MMM--"
+  ],
+  "solution": [
+    "CMMMCCCMMMCC",
+    "MMMCCCMMMCCC",
+    "MMCCCMMMCCCM",
+    "MMMCCCMMMCCC",
+    "MCMCMCMCMCMC",
+    "CMCMCMCMCMCM",
+    "CCCMCCCMCCCM",
+    "CCMCCCMCCCMC",
+    "CMCCCMCCCMCC",
+    "MCCCMCCCMCCC",
+    "CMCCMCCMCCMC",
+    "CMMMCCCMMMCC"
+  ]
+}

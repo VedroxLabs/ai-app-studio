@@ -1,0 +1,30 @@
+{
+  "id": 26,
+  "pack": 2,
+  "name": "Twig & Pebble",
+  "rows": 8,
+  "stitches": 12,
+  "floatLimit": 2,
+  "round": false,
+  "clues": [4,8,8,6,6,6,8,4],
+  "anchors": [
+    "C-----C-----",
+    "-----M-----M",
+    "--C-----C-M-",
+    "C-MM--CC--C-",
+    "MM-C--MM--M-",
+    "--MM--CC-M-M",
+    "--C--C----M-",
+    "--M--M----C-"
+  ],
+  "solution": [
+    "CMMCMMCMMCMM",
+    "CCMCCMCCMCCM",
+    "CMCCMCCMCCMC",
+    "CCMMCMCCMMCM",
+    "MMCCMCMMCCMC",
+    "CCMMCMCCMMCM",
+    "CMCCMCCMCCMC",
+    "MCMMCMMCMMCM"
+  ]
+}

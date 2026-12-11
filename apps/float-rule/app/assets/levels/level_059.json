@@ -1,0 +1,38 @@
+{
+  "id": 59,
+  "pack": 3,
+  "name": "Fir & Leaf",
+  "rows": 12,
+  "stitches": 12,
+  "floatLimit": 3,
+  "round": true,
+  "clues": [3,9,6,4,6,6,6,9,9,9,9,9],
+  "anchors": [
+    "C------M----",
+    "-----C----M-",
+    "-C-C-C-C-C-C",
+    "--C--C--C--C",
+    "CC--CC--CC--",
+    "-CC--CC--CC-",
+    "MM--MM--MM--",
+    "--C------M--",
+    "-C----M-----",
+    "---C-----M--",
+    "----M------C",
+    "---M----C---"
+  ],
+  "solution": [
+    "CMMMCMMMCMMM",
+    "CCMCCCMCCCMC",
+    "MCMCMCMCMCMC",
+    "MMCMMCMMCMMC",
+    "CCMMCCMMCCMM",
+    "MCCMMCCMMCCM",
+    "MMCCMMCCMMCC",
+    "CMCCCMCCCMCC",
+    "CCMCCCMCCCMC",
+    "CMCCCMCCCMCC",
+    "MCCCMCCCMCCC",
+    "CCCMCCCMCCCM"
+  ]
+}

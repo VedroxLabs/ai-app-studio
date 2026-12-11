@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "notes": [
+  {"id": "latitude", "title": "Film latitude", "body": "Every film forgives a little. Colour negative holds about one stop under and two stops over before the print falls apart, so when in doubt, give it more light. The contact sheet grades each frame against the latitude of the film you loaded, not against perfection."},
+  {"id": "hazy", "title": "Hazy sun", "body": "When the sun is veiled and shadows have soft edges, the light is about one stop weaker than full sun. Open up one stop from your bright-sun setting."},
+  {"id": "overcast", "title": "Bright overcast", "body": "A bright white sky with no shadows at all is roughly two stops down from clear sun. The light is even, so the whole frame needs the same treatment."},
+  {"id": "equivalent", "title": "Equivalent settings", "body": "Opening the aperture one stop and making the shutter one stop faster lets in the same light. f/16 at 1/125 and f/11 at 1/250 expose a frame the same way. The game scores only the light, so pick the pair you like."},
+  {"id": "side-light", "title": "Side light", "body": "When the sun comes from the side, half of every face is in shadow. Open up about one stop from the front-lit setting to keep detail in the shaded half."},
+  {"id": "back-light", "title": "Back light", "body": "With the sun behind the scene you are looking at the shadow side of everything. Open up about two stops. The sky will burn out, and that is the price of a readable subject."},
+  {"id": "open-shade", "title": "Open shade", "body": "In the shadow of a building, lit only by blue sky, the light drops about three stops below full sun. The bright sky beyond the shade will clip first."},
+  {"id": "bw-latitude", "title": "Black and white latitude", "body": "Black and white film holds about one stop under and one and a half over. It is less forgiving than colour negative in the highlights, so do not lean on overexposure as hard."},
+  {"id": "film-speed", "title": "Film speed", "body": "Each doubling of film speed needs one stop less light. ISO 400 film needs two stops less than ISO 100 in the same scene, so stop down or use a faster shutter."},
+  {"id": "slide", "title": "Slide film", "body": "Slide film has almost no margin: about half a stop either way. A third of a stop is visible. Read the light carefully and trust the table over a hunch."},
+  {"id": "snow-sand", "title": "Snow and sand", "body": "Bright snow or sand in full sun reflects so much light that the scene is about one stop brighter than an ordinary sunny street. Stop down one more."},
+  {"id": "golden-hour", "title": "Golden hour", "body": "In the last hour before sunset the light is warm and low, about three stops below midday sun, and it falls fast. Long shadows are the cue."},
+  {"id": "third-stops", "title": "Thirds of a stop", "body": "From now on the dials click in thirds. Three clicks make one stop. Fine steps help on slide film, where a full stop is often too coarse."},
+  {"id": "cameras", "title": "Odd cameras", "body": "Not every camera has full dials. A box camera has one shutter speed, so the aperture does all the work. An old folder tops out at 1/250. Fast glass opens wide but stops at f/4. Work inside the limits."},
+  {"id": "reading-light", "title": "Reading the light", "body": "Real scenes rarely match the table exactly. Pale walls bounce extra light; a thin veil takes a little away. Look at the brightness of the whole frame, and expect small corrections of a third of a stop."},
+  {"id": "dusk", "title": "Dusk", "body": "After sunset the sky still glows but the street is dim: around six stops below full sun. Lamps and windows read brighter than everything else."},
+  {"id": "lit-window", "title": "A room by a window", "body": "Indoors, light from a window is far weaker than it looks to the eye: around eight stops below full sun. The window itself will clip; expose for the room."},
+  {"id": "night-street", "title": "Night street", "body": "Under street lamps the light is about nine stops below full sun. Fast film and a wide aperture keep the shutter usable."},
+  {"id": "fast-film", "title": "Fast film", "body": "ISO 1600 film needs four stops less light than ISO 100. It makes night scenes possible, but in bright sun even the fastest shutter and smallest aperture may not be enough."}
+ ]
+}

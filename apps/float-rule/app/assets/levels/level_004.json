@@ -1,0 +1,25 @@
+{
+  "id": 4,
+  "pack": 1,
+  "name": "Fir II",
+  "rows": 5,
+  "stitches": 8,
+  "floatLimit": 3,
+  "round": false,
+  "clues": [2,6,4,4,2],
+  "anchors": [
+    "----M--C",
+    "-M---M--",
+    "-M-M-M-M",
+    "-MCM-M-M",
+    "--C--C-M"
+  ],
+  "solution": [
+    "MMMCMMMC",
+    "CMCCCMCC",
+    "CMCMCMCM",
+    "CMCMCMCM",
+    "MMCMMCMM"
+  ],
+  "tutorial": "gap"
+}
