@@ -1,0 +1,408 @@
+{
+ "image": "halvard.png",
+ "cell": [
+  32,
+  32
+ ],
+ "figure": "16 x 24 px upright (stocky, no hunch); 32x32 cells so swings and the tuck flip are not clipped",
+ "facing": "right (flip horizontally for left)",
+ "anchors": "feet = boot soles on the deck/ladder; grip = between both gloves (put it on the cable point); centre = rotation centre of the tuck flip; lanyard = back of the harness belt (draw the safety lanyard from here, colour cable silver)",
+ "frames": {
+  "idle_0": {
+   "rect": [
+    0,
+    0,
+    32,
+    32
+   ],
+   "anchor": "feet",
+   "feet": [
+    16,
+    31
+   ]
+  },
+  "idle_1": {
+   "rect": [
+    32,
+    0,
+    32,
+    32
+   ],
+   "anchor": "feet",
+   "feet": [
+    16,
+    31
+   ]
+  },
+  "reach_0": {
+   "rect": [
+    64,
+    0,
+    32,
+    32
+   ],
+   "anchor": "feet",
+   "feet": [
+    16,
+    31
+   ]
+  },
+  "reach_1": {
+   "rect": [
+    96,
+    0,
+    32,
+    32
+   ],
+   "anchor": "feet",
+   "feet": [
+    16,
+    31
+   ]
+  },
+  "hang_0": {
+   "rect": [
+    128,
+    0,
+    32,
+    32
+   ],
+   "anchor": "grip",
+   "grip": [
+    16,
+    3
+   ],
+   "angle_deg": 0
+  },
+  "hang_1": {
+   "rect": [
+    160,
+    0,
+    32,
+    32
+   ],
+   "anchor": "grip",
+   "grip": [
+    16,
+    3
+   ],
+   "angle_deg": 0
+  },
+  "swing_m36": {
+   "rect": [
+    192,
+    0,
+    32,
+    32
+   ],
+   "anchor": "grip",
+   "grip": [
+    16,
+    3
+   ],
+   "angle_deg": -36
+  },
+  "swing_m18": {
+   "rect": [
+    224,
+    0,
+    32,
+    32
+   ],
+   "anchor": "grip",
+   "grip": [
+    16,
+    3
+   ],
+   "angle_deg": -18
+  },
+  "swing_p00": {
+   "rect": [
+    0,
+    32,
+    32,
+    32
+   ],
+   "anchor": "grip",
+   "grip": [
+    16,
+    3
+   ],
+   "angle_deg": 0
+  },
+  "swing_p18": {
+   "rect": [
+    32,
+    32,
+    32,
+    32
+   ],
+   "anchor": "grip",
+   "grip": [
+    16,
+    3
+   ],
+   "angle_deg": 18
+  },
+  "swing_p36": {
+   "rect": [
+    64,
+    32,
+    32,
+    32
+   ],
+   "anchor": "grip",
+   "grip": [
+    16,
+    3
+   ],
+   "angle_deg": 36
+  },
+  "release_0": {
+   "rect": [
+    96,
+    32,
+    32,
+    32
+   ],
+   "anchor": "grip",
+   "grip": [
+    16,
+    3
+   ],
+   "angle_deg": 18
+  },
+  "release_1": {
+   "rect": [
+    128,
+    32,
+    32,
+    32
+   ],
+   "anchor": "grip",
+   "grip": [
+    16,
+    3
+   ],
+   "angle_deg": 30
+  },
+  "tuck_0": {
+   "rect": [
+    160,
+    32,
+    32,
+    32
+   ],
+   "anchor": "centre",
+   "centre": [
+    16,
+    16
+   ],
+   "angle_deg": 0
+  },
+  "tuck_1": {
+   "rect": [
+    192,
+    32,
+    32,
+    32
+   ],
+   "anchor": "centre",
+   "centre": [
+    16,
+    16
+   ],
+   "angle_deg": 90
+  },
+  "tuck_2": {
+   "rect": [
+    224,
+    32,
+    32,
+    32
+   ],
+   "anchor": "centre",
+   "centre": [
+    16,
+    16
+   ],
+   "angle_deg": 180
+  },
+  "tuck_3": {
+   "rect": [
+    0,
+    64,
+    32,
+    32
+   ],
+   "anchor": "centre",
+   "centre": [
+    16,
+    16
+   ],
+   "angle_deg": 270
+  },
+  "catch_0": {
+   "rect": [
+    32,
+    64,
+    32,
+    32
+   ],
+   "anchor": "grip",
+   "grip": [
+    16,
+    3
+   ],
+   "angle_deg": -10
+  },
+  "catch_1": {
+   "rect": [
+    64,
+    64,
+    32,
+    32
+   ],
+   "anchor": "grip",
+   "grip": [
+    16,
+    3
+   ],
+   "angle_deg": -4
+  },
+  "fall_0": {
+   "rect": [
+    96,
+    64,
+    32,
+    32
+   ],
+   "anchor": "feet",
+   "feet": [
+    16,
+    31
+   ]
+  },
+  "fall_1": {
+   "rect": [
+    128,
+    64,
+    32,
+    32
+   ],
+   "anchor": "feet",
+   "feet": [
+    16,
+    31
+   ]
+  },
+  "reel_0": {
+   "rect": [
+    160,
+    64,
+    32,
+    32
+   ],
+   "anchor": "lanyard",
+   "lanyard": [
+    14,
+    12
+   ],
+   "angle_deg": -14
+  },
+  "reel_1": {
+   "rect": [
+    192,
+    64,
+    32,
+    32
+   ],
+   "anchor": "lanyard",
+   "lanyard": [
+    14,
+    12
+   ],
+   "angle_deg": -14
+  }
+ },
+ "animations": {
+  "idle": {
+   "frames": [
+    "idle_0",
+    "idle_1"
+   ],
+   "fps": 2,
+   "loop": true
+  },
+  "reach": {
+   "frames": [
+    "reach_0",
+    "reach_1"
+   ],
+   "fps": 12,
+   "loop": false
+  },
+  "hang": {
+   "frames": [
+    "hang_0",
+    "hang_1"
+   ],
+   "fps": 3,
+   "loop": true
+  },
+  "swing": {
+   "frames": [
+    "swing_m36",
+    "swing_m18",
+    "swing_p00",
+    "swing_p18",
+    "swing_p36"
+   ],
+   "note": "pick by pendulum angle (nearest of -36/-18/0/18/36 deg); do not play as a loop"
+  },
+  "release": {
+   "frames": [
+    "release_0",
+    "release_1"
+   ],
+   "fps": 12,
+   "loop": false
+  },
+  "tuck": {
+   "frames": [
+    "tuck_0",
+    "tuck_1",
+    "tuck_2",
+    "tuck_3"
+   ],
+   "fps": 16,
+   "loop": false,
+   "note": "cosmetic flip on a tuck release; play once (0.25 s) then hold release_1"
+  },
+  "catch": {
+   "frames": [
+    "catch_0",
+    "catch_1"
+   ],
+   "fps": 12,
+   "loop": false
+  },
+  "fall": {
+   "frames": [
+    "fall_0",
+    "fall_1"
+   ],
+   "fps": 8,
+   "loop": true
+  },
+  "reel": {
+   "frames": [
+    "reel_0",
+    "reel_1"
+   ],
+   "fps": 4,
+   "loop": true
+  }
+ },
+ "colour_rule": "oatmeal #CDB98F dominant; lime #A8D13B only on the harness straps (spec AC 1)"
+}

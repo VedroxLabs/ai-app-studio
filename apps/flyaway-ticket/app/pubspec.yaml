@@ -1,0 +1,33 @@
+name: flyaway_ticket
+description: Flyaway Ticket (side-scrolling chase, Flutter + Flame)
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flame: ^1.38.2
+  material_ui: ^1.12.0
+  studio_core:
+    path: ../../../packages/studio_core
+  flame_audio: ^2.12.2
+  shared_preferences: ^2.5.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flame_test: ^2.3.1
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/levels/
+    - assets/images/
+    - assets/audio/
+    - assets/palette.json
+    - assets/ticket_text.json

@@ -3,6 +3,23 @@
 Owner: platform-core. Every change to `starter/**` or `packages/studio_core` adds a line here,
 noting whether existing apps must pick it up.
 
+## Unreleased (2026-12-06, story-chair handoff 03)
+- `studio_core` ads: per-app max ad content rating. New enum `AdContentRating { g, pg, t, ma }`
+  (exported from `studio_core.dart`, so apps never import the SDK).
+  `GoogleAdsService(maxAdContentRating:)` and
+  `StudioServices.production(privacyPolicyUrl:, maxAdContentRating:)` default to
+  `AdContentRating.pg`, the value used until now.
+- `studio_base` settings: new `StudioSettingsLabels` (`english` default, `hindi`,
+  `forLanguageCode('hi')`, or custom). `StudioBaseSettingsTiles` and `StudioSettingsTiles`
+  take an optional `labels:` that defaults to the old English text.
+- `validate_repo.py` now refuses tracked private-key files: `*.pem`, `*.p12`, `*.hfkey`, plus
+  `*.jks` and `*.keystore`, matched case-insensitively (Host Folio spec).
+- **Pickup:** none required. Opt in with
+  `StudioServices.production(..., maxAdContentRating: AdContentRating.g)` and
+  `StudioSettingsTiles(..., labels: StudioSettingsLabels.hindi)`. Tested: studio_base,
+  studio_core, 3 starters and 9 committed apps. boiler-shift and ghar-register are in
+  progress elsewhere and were not run.
+
 ## Unreleased (2026-12-06)
 - Retro audio decision (`docs/retro-audio.md`): play our own pre-rendered chiptune WAVs with
   `flame_audio` (MIT). There is no runtime synth module. New stdlib renderer `scripts/chiptune.py`

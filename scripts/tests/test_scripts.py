@@ -269,9 +269,12 @@ class ValidateRepoTests(unittest.TestCase):
         self.assertEqual([f for f in found if f != validate_repo.TEST_PUBLISHER], ["1234567890123456"])
 
     def test_forbidden_files(self):
-        for name in ("android/app/google-services.json", "upload.jks", "android/key.properties"):
+        for name in ("android/app/google-services.json", "upload.jks", "android/key.properties",
+                     "release.keystore", "apps/host-folio/app/test/backup.hfkey", "certs/key.pem",
+                     "upload.p12", "UPLOAD.JKS", "Key.PEM"):
             self.assertTrue(validate_repo.FORBIDDEN_NAMES.search(name), name)
-        self.assertFalse(validate_repo.FORBIDDEN_NAMES.search("lib/main.dart"))
+        for name in ("lib/main.dart", "lib/hfkey_codec.dart", "docs/pem-notes.md", "a.pem.md"):
+            self.assertFalse(validate_repo.FORBIDDEN_NAMES.search(name), name)
 
 
 if __name__ == "__main__":

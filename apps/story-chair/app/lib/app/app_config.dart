@@ -1,3 +1,5 @@
+import 'package:studio_core/studio_core.dart';
+
 /// Per-app configuration for Roz Ek Sawal (`story-chair`).
 class AppConfig {
   /// Title and launcher label [U1]. "Story" never appears in the title.
@@ -10,6 +12,9 @@ class AppConfig {
     'PRIVACY_POLICY_URL',
     defaultValue: 'https://example.com/privacy',
   );
+
+  /// Family and senior audience: only G-rated ads are requested.
+  static const AdContentRating maxAdContentRating = AdContentRating.g;
 
   /// Hard cap per clip [SC-3].
   static const Duration maxClip = Duration(minutes: 15);

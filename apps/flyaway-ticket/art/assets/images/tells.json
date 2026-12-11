@@ -1,0 +1,138 @@
+{
+ "image": "tells.png",
+ "frames": {
+  "laundry_0": [
+   0,
+   0,
+   32,
+   14
+  ],
+  "laundry_1": [
+   33,
+   0,
+   32,
+   14
+  ],
+  "laundry_2": [
+   66,
+   0,
+   32,
+   14
+  ],
+  "laundry_3": [
+   99,
+   0,
+   32,
+   14
+  ],
+  "smoke_0": [
+   132,
+   0,
+   14,
+   20
+  ],
+  "smoke_1": [
+   0,
+   21,
+   14,
+   20
+  ],
+  "smoke_2": [
+   15,
+   21,
+   14,
+   20
+  ],
+  "smoke_3": [
+   30,
+   21,
+   14,
+   20
+  ],
+  "awning_pink_0": [
+   45,
+   21,
+   24,
+   10
+  ],
+  "awning_pink_1": [
+   70,
+   21,
+   24,
+   10
+  ],
+  "awning_pink_2": [
+   95,
+   21,
+   24,
+   10
+  ],
+  "awning_teal_0": [
+   120,
+   21,
+   24,
+   10
+  ],
+  "awning_teal_1": [
+   0,
+   42,
+   24,
+   10
+  ],
+  "awning_teal_2": [
+   25,
+   42,
+   24,
+   10
+  ],
+  "awning_plum_0": [
+   50,
+   42,
+   24,
+   10
+  ],
+  "awning_plum_1": [
+   75,
+   42,
+   24,
+   10
+  ],
+  "awning_plum_2": [
+   100,
+   42,
+   24,
+   10
+  ],
+  "leaves_0": [
+   125,
+   42,
+   10,
+   10
+  ],
+  "leaves_1": [
+   136,
+   42,
+   10,
+   10
+  ],
+  "leaves_2": [
+   147,
+   42,
+   10,
+   10
+  ],
+  "leaves_3": [
+   0,
+   53,
+   10,
+   10
+  ]
+ },
+ "notes": {
+  "direction": "drawn for wind blowing toward +x; flip horizontally for -x",
+  "laundry": "0 still, 1 sway, 2/3 snapping (alternate 8 fps) = gust coming (lead 1.0-2.0 s)",
+  "smoke": "0 straight up, 1 slight bend, 2/3 strong bend (alternate); chimney updrafts: use smoke_0 stretched",
+  "awning": "per colourway: 0 flat, 1 lifting, 2 flapping (tell)",
+  "leaves": "leaves_0 resting -> 3 lifted; play 0..3 as the tell, then drift"
+ }
+}

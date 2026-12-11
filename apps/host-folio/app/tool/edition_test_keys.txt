@@ -1,0 +1,7 @@
+# SHA-256 fingerprints (hex) of throwaway TEST edition public keys.
+# A release app bundle whose EDITION_PUBLIC_KEY matches any line here fails to
+# build (android/app/build.gradle.kts, edition_tool.dart
+# check-release). Keys made with `edition_tool.dart keygen --test` are refused
+# by their hfpk1test. prefix anyway; list a test key here when it was ever
+# shared outside a temp dir (QA builds). Public fingerprints only. Mirror
+# every line in AppConfig.testKeyFingerprints (test/edition_test.dart checks).

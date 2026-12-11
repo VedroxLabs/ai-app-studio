@@ -1,19 +1,18 @@
-# Store listing: Baithak Voice (`story-chair`)
+# Store listing: Roz Ek Sawal (`story-chair`)
 
-Author: growth-publisher · Date: 2026-12-06 · Gates: QA PASS (2026-12-06, attempt 2, at c9373da); compliance, uniqueness, legal **pending**
+Author: growth-publisher · Date: 2026-12-06 · Gates: QA PASS (2026-12-06, attempt 2, at c9373da); uniqueness PASS (attempt 1, judged the withdrawn name, so it must re-check the new name and this copy); legal BLOCK on the old name (H1-24, superseded by the rename; re-run needed); compliance missing. Renamed to Roz Ek Sawal 2026-12-06 (app commit 544f1ed, applicationId `com.vedroxlabs.roz_ek_sawal`)
 
 **Status: `draft (pre-gates)`.** Not `ready-to-publish`. That needs
-`python3 scripts/gate_status.py story-chair` to report all four gates PASS (today: QA PASS,
-compliance/uniqueness/legal MISSING), a public privacy-policy URL (English and Hindi, SC-12),
+`python3 scripts/gate_status.py story-chair` to report all four gates PASS (today: NO-SHIP), a public privacy-policy URL (English and Hindi, SC-12),
 a support email, a fluent Hindi review of every Hindi text below and in the policy, and human
 review of the US-state privacy section of `store/privacy-policy.md`.
 
 | Field | Value | Limit |
 |---|---|---|
-| App name (title), en-IN / en-US | Baithak Voice: Daily Question | 29 / 30 chars |
-| App name (title), hi-IN | बैठक वॉइस: रोज़ एक सवाल | 23 / 30 chars |
+| App name (title), en-IN / en-US | Roz Ek Sawal: Daily Question | 28 / 30 chars |
+| App name (title), hi-IN | रोज़ एक सवाल: आवाज़ में जवाब | 28 / 30 chars |
 | Short description, en | One question a day. Answer in your own voice and send it to your family. | 72 / 80 chars |
-| Short description, hi | रोज़ एक सवाल। अपनी आवाज़ में जवाब दें और परिवार को भेजें। | 57 / 80 chars |
+| Short description, hi | हर दिन एक सवाल। अपनी आवाज़ में जवाब दें और परिवार को भेजें। | 59 / 80 chars |
 | Category | App → Lifestyle (registry category) | |
 | Tags | Family; Lifestyle; Audio recording (pick the closest matches from Play Console's fixed tag list at upload) | up to 5 |
 | Contact email | `{{SUPPORT_EMAIL}}`: **not created yet** (Founder account item, docs/tools-and-accounts.md #7) | |
@@ -23,7 +22,13 @@ review of the US-state privacy section of `store/privacy-policy.md`.
 | In-app purchases | No | |
 | Website | none | |
 
-Title choice: brand first, then what the app does in plain words. Binding pre-check rule
+Title choice (renamed 2026-12-06 from the withdrawn first name, per
+`gates/uniqueness-precheck.md` Addendum 1): brand first, then what the app does in plain
+words. The en title keeps the primary keyword as the plain-English meaning of the Hindi name;
+the hi-IN title adds "आवाज़ में जवाब" (answer by voice) so it does not repeat the name. In
+Hindi sentences the name is always in quotes ("रोज़ एक सवाल"), and the plain phrase "हर दिन
+एक सवाल" is used for "a question a day" so the name never reads as an ordinary phrase. No
+"quiz", "GK" or "exam" wording anywhere (Addendum 1). Binding pre-check rule
 U1: "Story" never appears in either title (it occurs only in the descriptions and as the in-app
 "My Stories" label). No "Memory", "Yaad", "Kahani", "Memoir", "Bedtime", "Tale" or "Bolo" in the
 titles. No competitor names, no "alternative" wording, no superlatives, no "free" or "app"
@@ -35,16 +40,16 @@ translations. en-US uses the English text unchanged (no British/US variant words
 
 ## Full description, English (≤ 4000 chars)
 
-Character count: 2,510 of 4,000.
+Character count: 2,535 of 4,000.
 
 ```
-Baithak Voice asks one question a day, and you answer it by speaking. No typing, no account, no sign-in. Your family hears the answer in your own voice.
+Roz Ek Sawal ("one question every day" in Hindi) asks one question a day, and you answer it by speaking. No typing, no account, no sign-in. Your family hears the answer in your own voice.
 
 Three taps
 Tap Speak, tell your answer in your own way, tap Stop. Then tap Send and choose where it goes: your family group, one person, or anyone you like, through the messaging apps already on your phone. Nothing is ever sent unless you tap Send.
 
 A question a day, in Hindi or English
-More than 700 questions, written for this app, in nine topics: childhood home, school days, work life, weddings and customs, festivals, food and kitchen, music and radio days, places and journeys, and lessons for the family. Each question is there in both Hindi and English. Family members can add their own questions too, and those come first. Not today's question? Tap Another question.
+365 questions, written for this app, in nine topics: childhood home, school days, work life, weddings and customs, festivals, food and kitchen, music and radio days, places and journeys, and lessons for the family. Each question is there in both Hindi and English. Family members can add their own questions too, and those come first. Not today's question? Tap Another question.
 
 Made for easy reading
 • Very large text and big buttons, at least 64 dp tall
@@ -72,16 +77,16 @@ Before you start
 
 ## Full description, Hindi (≤ 4000 chars)
 
-Character count: 2,445 of 4,000 (Unicode code points). **Needs the fluent Hindi review before upload.**
+Character count: 2,448 of 4,000 (Unicode code points). **Needs the fluent Hindi review before upload.**
 
 ```
-बैठक वॉइस रोज़ एक सवाल पूछता है, और आप बोलकर जवाब देते हैं। न टाइप करना, न खाता, न साइन-इन। आपका परिवार जवाब आपकी अपनी आवाज़ में सुनता है।
+"रोज़ एक सवाल" आपसे हर दिन एक सवाल पूछता है, और आप बोलकर जवाब देते हैं। न टाइप करना, न खाता, न साइन-इन। आपका परिवार जवाब आपकी अपनी आवाज़ में सुनता है।
 
 तीन बार छूना
 "बोलें" दबाएँ, अपने ढंग से जवाब दें, "रोकें" दबाएँ। फिर "भेजें" दबाएँ और चुनें कि कहाँ भेजना है: परिवार का ग्रुप, कोई एक व्यक्ति, या जिसे भी आप चाहें, आपके फ़ोन में पहले से मौजूद मैसेज ऐप से। जब तक आप "भेजें" न दबाएँ, कुछ भी नहीं भेजा जाता।
 
-रोज़ एक सवाल, हिन्दी या अंग्रेज़ी में
-700 से ज़्यादा सवाल, इसी ऐप के लिए लिखे गए, नौ विषयों में: बचपन का घर, स्कूल के दिन, काम-काज, शादियाँ और रीति-रिवाज, त्योहार, खाना और रसोई, संगीत और रेडियो के दिन, जगहें और यात्राएँ, और परिवार के लिए सीख। हर सवाल हिन्दी और अंग्रेज़ी दोनों में है। परिवार के लोग अपने सवाल भी जोड़ सकते हैं, और वे पहले आते हैं। आज का सवाल पसंद नहीं? "दूसरा सवाल" दबाएँ।
+हर दिन एक सवाल, हिन्दी या अंग्रेज़ी में
+365 सवाल, इसी ऐप के लिए लिखे गए, नौ विषयों में: बचपन का घर, स्कूल के दिन, काम-काज, शादियाँ और रीति-रिवाज, त्योहार, खाना और रसोई, संगीत और रेडियो के दिन, जगहें और यात्राएँ, और परिवार के लिए सीख। हर सवाल हिन्दी और अंग्रेज़ी दोनों में है। परिवार के लोग अपने सवाल भी जोड़ सकते हैं, और वे पहले आते हैं। आज का सवाल पसंद नहीं? "दूसरा सवाल" दबाएँ।
 
 आसानी से पढ़ने के लिए
 • बहुत बड़े अक्षर और बड़े बटन
@@ -113,8 +118,8 @@ Copy notes (for the uniqueness, compliance and legal gates):
   - three taps Speak → Stop → Send to the system share sheet, no send without a tap: AC1,
     SC-6, `flows_test` "three taps" and "nothing is shared without a Send tap"; screenshots
     01–03;
-  - "More than 700 questions … nine topics … both Hindi and English": 365 + 365 with the
-    same ids (`questions_test`), the nine deck names are `Strings.deckName`; own questions
+  - "365 questions … nine topics … both Hindi and English": 365 questions, each in both
+    languages with the same ids (`questions_test`), the nine deck names are `Strings.deckName`; own questions
     first (`question.dart` queue rules); Another question: Today screen;
   - large text, ≥ 64 dp buttons, contrast, Listen via system TTS, glyph + label: AC2,
     `layout_test`, theme tokens, ASSETS.md "always paired with a text label". "AAA" is not
@@ -153,7 +158,10 @@ Copy notes (for the uniqueness, compliance and legal gates):
 
 Screening with `scripts/similarity_check.py`'s `features()` + `cosine()` and `name_ratio()`
 (short + full English description; full English title for name ratios), measured
-2026-12-06. Thresholds: 0.30 own portfolio, 0.40 store, name 0.85.
+2026-12-06. Name ratios re-measured for "Roz Ek Sawal: Daily Question" after the rename: max
+0.47 (Storied: Family History), then 0.33 (Flyaway Ticket), 0.30 (Round Repeat), 0.29 (Ghar
+Register, SpeakDiary); the table's text cosines are pre-rename (the copy changed only in the
+name). Thresholds: 0.30 own portfolio, 0.40 store, name 0.85.
 
 | Compared with | Text cosine | Name ratio |
 |---|---|---|
@@ -185,19 +193,22 @@ Research (2026-12-06, free sources only, no logins):
   "Story" in the title (U1) and out of "diary"/"journal" (Koe, SpeakDiary). "Grandparents" is
   avoided as a keyword because store searches with it return children's bedtime-story apps
   (pre-check name ruling 1).
-- Hindi users search in both scripts; the hi-IN title carries "रोज़ एक सवाल". Recheck with Play
+- Hindi users search in both scripts; the hi-IN title is the Devanagari name "रोज़ एक सवाल"
+  and the en titles carry the Latin "Roz Ek Sawal". Recheck with Play
   search on a device once the Play Console account exists and adjust description wording (not
   the titles) if a phrasing is clearly preferred.
 
 ## Graphics
 - Icon 512×512: `store/icon-512.png` (asset-art, recorded in ASSETS.md; 24-bit RGB; pHash
   `9b9934c666646733`, distance ≥ 30 to every own icon).
-- Feature graphic 1024×500: `store/feature-graphic.png` (24-bit RGB), redrawn 2026-12-06 by
+- Feature graphic 1024×500: `store/feature-graphic.png` (24-bit RGB), redrawn 2026-12-06 for the
+  Roz Ek Sawal name (same layout as the previous draft) by
   `app/test_store/compose_store.py` from the asset-art references (palette, storyteller
   silhouette, voice bars and text renderer imported from `art/tools/make_art.py`). Warm ivory
-  ground; in the centre a deep-maroon arch (the baithak doorway, as on the story card) with the
-  older woman seated in the marigold wingback under ivory voice bars; "बैठक / वॉइस" and the
-  Hindi tagline to the left, "Baithak / Voice" and "A question a day, in your own voice" to the
+  ground; in the centre a deep-maroon arch (a sitting-room doorway, as on the story card) with
+  the older woman seated in the marigold wingback under ivory voice bars; the name "रोज़ एक /
+  सवाल" and "हर दिन एक सवाल, / अपनी आवाज़ में जवाब" to the left, "Roz Ek / Sawal" and "One
+  question a day, / in your own voice" to the
   right, a marigold voice-bar strip under each. **Not** the dark-ground / text-left /
   icon-right layout (hook-across, round-repeat, yarn-runway), and not the art-left / text-right
   split used by ghar-register, mix-ledger, shaping-steps, float-rule, host-folio and the
@@ -210,7 +221,7 @@ Research (2026-12-06, free sources only, no logins):
   the fluent review):
   1. `01-today.png`: Today, "When did your family first get a radio, and where was it kept?",
      Listen, Speak, Another question, My Stories. "A question a day, in your own voice" /
-     "रोज़ एक सवाल, अपनी आवाज़ में".
+     "हर दिन एक सवाल, अपनी आवाज़ में".
   2. `02-recording.png`: "● Recording" banner, question, "Time: 02:14", Stop. "Tap Speak and
      tell it your way" / ""बोलें" दबाएँ और अपने ढंग से बताएँ".
   3. `03-saved.png`: "Saved ✓", Play, Send, Record again, Done. "Send it to the family group" /
@@ -266,16 +277,16 @@ See `store/data-safety.md`. It must match `store/privacy-policy.md` and
 ## Release notes (v1.0.0)
 ```
 Initial release.
-• One question a day in Hindi or English, from more than 700 questions in nine topics.
+• One question a day in Hindi or English, from 365 questions in nine topics.
 • Speak, Stop, Send: answer in your own voice and share it with your family.
 • A picture card with each answer; My Stories keeps every answer on your phone.
 • Large text, big buttons, Listen reads the question aloud. Works offline.
 ```
-335 of 500 characters (Hindi: 326 of 500).
+325 of 500 characters (Hindi: 317 of 500).
 
 ```
 पहला संस्करण।
-• रोज़ एक सवाल, हिन्दी या अंग्रेज़ी में, नौ विषयों के 700 से ज़्यादा सवालों में से।
+• हर दिन एक सवाल, हिन्दी या अंग्रेज़ी में, नौ विषयों के 365 सवालों में से।
 • बोलें, रोकें, भेजें: अपनी आवाज़ में जवाब दें और परिवार को भेजें।
 • हर जवाब के साथ तस्वीर वाला कार्ड; "मेरी कहानियाँ" हर जवाब आपके फ़ोन में रखता है।
 • बड़े अक्षर, बड़े बटन, "सुनें" सवाल पढ़कर सुनाता है। बिना इंटरनेट के चलता है।
@@ -293,7 +304,7 @@ app of this batch), per the release spacing rule.
 1. Compliance, uniqueness and legal gates: all PASS (`gates/*.md`). Compliance: this Data
    safety draft, the 12-permission release manifest, SC-14 audience (18+ declared), max ad
    content rating G. Uniqueness: icon hash, this listing's text and the new feature graphic.
-   Legal: trademark search for "Baithak Voice".
+   Legal: trademark search for "Roz Ek Sawal" / "रोज़ एक सवाल" (classes 9, 38, 41; uniqueness-precheck Addendum 1).
 2. Fluent Hindi review: hi-IN title, short and full description, release notes, screenshot
    captions, feature graphic text, `privacy-policy.hi.md`, and the in-app Hindi decks (ASSETS.md).
 3. Public privacy-policy URL (English and Hindi): in this table, in the release build's

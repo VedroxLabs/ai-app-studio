@@ -3,14 +3,55 @@ gate: legal
 app: ghar-register
 verdict: BLOCK
 reviewer: legal-screen
-date: 2026-12-06
-attempt: 2
+date: 2026-12-11
+attempt: 3
 ---
 
-# Legal gate: Ghar Register (`ghar-register`) (attempt 2)
+# Legal gate: Ghar Register (`ghar-register`) (attempt 3)
 
 > **Automated pre-screen by an AI agent; not legal advice.** The legal-screen is not a lawyer.
 > Items marked **[HUMAN]** can only be closed by the Founder or counsel they choose.
+
+## Attempt 3 (2026-12-11, delta re-check after 749c666 and 330f3af)
+
+Screened: HEAD c092ce2. Delta since attempt 2 (HEAD 16eb952): `app/lib/app/app_config.dart`,
+`settings_screen.dart`, `main.dart`, `app_hi.arb` and `app_localizations_hi.dart` (749c666), plus
+`test/compliance_test.dart`, and the shared packages (330f3af, committed with Founder approval
+2026-12-11). `pubspec.lock`, `app/assets/`, `ASSETS.md`, `store/` and the name are unchanged.
+
+### Verdict
+**BLOCK on Founder items only.** No new licence, credits or name issue, and no agent-fixable
+finding. Still open and [HUMAN]: **H1-21, H1-22, H2-9, H2-10** (F-32, F-33, F-36, F-38).
+
+| Check | Result |
+|---|---|
+| Name | Unchanged; no re-search needed. H1-21 and H1-22 still open |
+| Assets | OK, no file changed |
+| Dependencies | OK, `pubspec.lock` unchanged (no `dbus` re-check) |
+| Notices | OK, see below |
+| Privacy and data safety | OK. The G ad rating is stricter than the old PG default, so policy and data-safety stay true. H2-9, H2-10 still open |
+| Store copy | OK, unchanged |
+
+### Notices check
+- The Hindi `creditsBody` now ends "पूरे लाइसेंस टेक्स्ट ओपन-सोर्स लाइसेंस में हैं।". The Hindi tile
+  label from `StudioSettingsLabels.hindi` is "ओपन-सोर्स लाइसेंस", so the line matches the tile when the
+  UI is Hindi. The English credits line still names "Open-source licences", the English tile.
+  This closes the attempt 2 note about the English tile name.
+- Credits still name Noto Sans Devanagari (OFL 1.1) and Material Icons (CC BY 4.0), so D1 stays
+  closed. The tile still opens `showLicensePage`, and `registerStudioLicenses()` and
+  `registerFontLicenses()` are still called in `main.dart`.
+- Hindi tile labels (गोपनीयता नीति, गोपनीयता विकल्प, the subtitle, ओपन-सोर्स लाइसेंस) are original studio
+  text in `studio_base`. No third-party text or brand. They join the pending fluent Hindi review.
+- Only the tile text changes. The licence page itself stays English unless `flutter_localizations`
+  is added. That is acceptable: the licence texts are English.
+- G rating: `maxAdContentRating = AdContentRating.g` is passed to `StudioServices.production`. The
+  ads SDK is unchanged (AdMob), no new data, no new SDK.
+
+### Re-screen
+Attempt 4 needs only the recorded outcomes of H1-21, H1-22, H2-9, H2-10, plus a delta check if
+anything else changes. Not legal advice; I am not a lawyer.
+
+---
 
 ## Attempt 2 (2026-12-06, delta re-check)
 

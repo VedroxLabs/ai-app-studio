@@ -1,4 +1,4 @@
-# Play Data safety answers: Baithak Voice (`story-chair`)
+# Play Data safety answers: Roz Ek Sawal (`story-chair`)
 
 Author: growth-publisher · Date: 2026-12-06 · Status: **draft (pre-gates)**. The
 compliance-gate verifies this file against the merged manifest of the release AAB, the
@@ -28,7 +28,7 @@ Basis:
 - **SDKs that send data off the device:** Google Mobile Ads SDK `play-services-ads` 25.5.0 and
   Google UMP `user-messaging-platform` 4.0.0 (both pinned in `google_mobile_ads` 9.2.0's
   `android/build.gradle` in the pub cache; `google_mobile_ads` comes from `studio_core`).
-  Baithak Voice uses one ad format: a **banner** at the end of the My Stories list, never in
+  Roz Ek Sawal uses one ad format: a **banner** at the end of the My Stories list, never in
   the first session (SC-10). No interstitial, app-open or rewarded ads. They are the only
   third-party SDKs that send data (SC-10). Because `RECORD_AUDIO` is granted to the whole app
   process, adding any other SDK needs a new compliance review.
@@ -55,7 +55,7 @@ From the CI `release-manifest` job at c9373da (app-ci run 47639827017; unchanged
 | `android.permission.ACCESS_ADSERVICES_AD_ID` | Google Mobile Ads SDK | Privacy Sandbox ad ID |
 | `android.permission.ACCESS_ADSERVICES_ATTRIBUTION` | Google Mobile Ads SDK | Privacy Sandbox attribution |
 | `android.permission.ACCESS_ADSERVICES_TOPICS` | Google Mobile Ads SDK | Privacy Sandbox topics |
-| `com.vedroxlabs.baithak_voice.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | AndroidX core (merged) | Internal, protects the app's own dynamic receivers |
+| `com.vedroxlabs.roz_ek_sawal.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | AndroidX core (merged) | Internal, protects the app's own dynamic receivers |
 
 The 9 SDK-merged permissions are the same AdMob set as hook-across and float-rule (QA). No
 camera, location, contacts, storage/media, phone-state, Bluetooth or exact-alarm permission.

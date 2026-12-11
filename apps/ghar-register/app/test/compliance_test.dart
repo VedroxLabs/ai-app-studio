@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ghar_register/app/app_config.dart';
 import 'package:ghar_register/app/strings.dart';
+import 'package:studio_core/studio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'helpers.dart';
@@ -189,6 +191,42 @@ void main() {
       );
       expect(find.text('Privacy policy'), findsOneWidget);
       expect(find.text('Open-source licences'), findsOneWidget);
+    });
+  });
+
+  group('G ad rating and Hindi settings tiles', () {
+    test('production services request G-rated ads only', () {
+      expect(AppConfig.maxAdContentRating, AdContentRating.g);
+      final main = File('lib/main.dart').readAsStringSync();
+      expect(
+        main,
+        contains('maxAdContentRating: AppConfig.maxAdContentRating'),
+      );
+    });
+
+    testWidgets('Hindi locale shows Hindi settings tiles', (tester) async {
+      await pumpApp(tester, store: seededStore(lang: 'hi'));
+      await tapKey(tester, 'tab-settings');
+      await tester.scrollUntilVisible(
+        find.text(StudioSettingsLabels.hindi.licences),
+        200,
+        scrollable: find
+            .byWidgetPredicate(
+              (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+            )
+            .last,
+      );
+      expect(find.text(StudioSettingsLabels.hindi.licences), findsOneWidget);
+      expect(find.text('Open-source licences'), findsNothing);
+    });
+
+    test('Hindi credits names the Hindi licences tile', () {
+      final hi =
+          (jsonDecode(File('lib/l10n/app_hi.arb').readAsStringSync())
+                  as Map<String, dynamic>)['creditsBody']
+              as String;
+      expect(hi, contains(StudioSettingsLabels.hindi.licences));
+      expect(hi.contains('Open-source licences'), isFalse);
     });
   });
 

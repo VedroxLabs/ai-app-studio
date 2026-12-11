@@ -4,10 +4,14 @@ app: story-chair
 verdict: PASS
 reviewer: uniqueness-auditor
 date: 2026-12-06
-attempt: 1
+attempt: 2
 ---
 
-# Uniqueness gate (final, pre-ship): Baithak Voice (slug story-chair)
+# Uniqueness gate (final, pre-ship): Roz Ek Sawal (slug story-chair)
+
+> **Current verdict: PASS (attempt 2, 2026-12-06, app 544f1ed + store 280473c), 86/100.** It judges the new name Roz Ek Sawal / रोज़ एक सवाल. See "Attempt 2" at the end. The attempt 1 report below judged the withdrawn name "Baithak Voice" and is kept as history only.
+
+# Attempt 1 (history): Baithak Voice
 
 ## Verdict
 **PASS**: every hard check passes, all six pre-check binding conditions hold in the built app and in store/, and the score is **85/100** (80 needed). The name search found two "Baithak" products (a private-beta web meeting recorder, Baithak Live, and an iOS voice-room social app, Baithak). I judge neither confusingly similar (reasons under Hard checks). The legal gate must still clear BAITHAK marks.
@@ -74,3 +78,61 @@ Status left at `approved`; the orchestrator moves it to `shipped-ready` once com
 - Advisory: the applicationId is `com.vedroxlabs.story_chair`. It is not in the title, but it shows in the Play URL and is permanent after first upload. I recommend changing it before the first upload, for example to `baithak_voice`.
 - Advisory: vary the "Good to know" lines from Ghar Register's.
 - Any speech-to-text, AI prompts, book export or account breaks conditions 2–3 and needs this gate again.
+
+---
+
+## Attempt 2 (2026-12-06): Roz Ek Sawal
+
+### Verdict
+**PASS, 86/100** (80 needed). Every hard check passes and pre-check conditions 1–6 still hold under the new name. "Roz Ek Sawal" / "रोज़ एक सवाल" is not used by any app, company or channel found in the searches. The store copy no longer shares any sentence with Ghar Register. The attempt 1 note "a 'Baithak' app appears" is now moot. Only the name, the store package and the identifiers changed. The core loop, decks, icon and palette are the same as in attempt 1, so those rows were re-checked rather than re-scored from scratch.
+
+**Scope:** app commit 544f1ed (applicationId `com.vedroxlabs.roz_ek_sawal` in `build.gradle.kts`, launcher label `@string/app_name` = "Roz Ek Sawal" / values-hi "रोज़ एक सवाल", `Strings.appName`/`appTitle`, channels, tests) and store commit 280473c (`store/listing.md`, `feature-graphic.png`, the 8 regenerated screenshots, data-safety and policies). Viewed: feature-graphic.png, en/01-today.png, en/04-card.png, hi/06-mic-explain.png. Checked all 14 screenshots and the feature graphic are 24-bit RGB at the right sizes. Screenshots 02, 05 and 07 came out byte-identical when regenerated, so they never showed the name. Registry row `story-chair` (name Roz Ek Sawal, status `approved`). concept.md title. precheck Addendum 1.
+
+### Pre-check conditions (re-checked)
+
+| Condition | Result |
+|---|---|
+| 1. Name rule (Addendum 1: no Story/Tale/Kahani/Bolo/Memory/Yaad in title; distinctive word searched alone; no quiz/GK/exam wording; ratio < 0.50 vs registry + competitors.csv) | **Holds.** Titles are "Roz Ek Sawal: Daily Question" (en) and "रोज़ एक सवाल: आवाज़ में जवाब" (hi). Bare-name ratio max is 0.42 (Round Repeat) vs registry and 0.25 (SpeakDiary, HereAfter AI) vs competitors.csv. Full-title max is 0.47 (Storied). There are no quiz, GK or exam words in the titles, descriptions, captions or graphic. Searches are listed below |
+| 2–3. No AI or transcription; no book, account or cloud | **Hold.** The rename touched no feature code. The copy keeps "nothing is turned into text and no computer voice speaks for you". "AI" is not used |
+| 4. Original decks | **Holds.** Unchanged since attempt 1 (365 en + 365 hi) |
+| 5. No kids positioning | **Holds.** The feature graphic shows an older woman with glasses and a walking stick in a wingback. No children, toys or bedtime wording. The audience is 18+ |
+| 6. Three-tap loop first | **Holds.** Today screen in screenshot 01. The description opens with "Three taps" |
+| No competitor names or "alternative" in upload text | **Holds.** Competitor names appear only in the internal screening table of listing.md |
+
+### Hard checks
+
+| Check | Threshold | Result |
+|---|---|---|
+| Text similarity vs own portfolio | < 0.45 | **PASS.** `similarity_check.py` on concept.md gives max 0.068 (ghar-register) and 0.061 (hook-across). The **new English store copy** (short + full) vs every other app's English listing or concept.md gives 0.239 ghar-register, 0.167 float-rule, 0.159 hook-across, 0.144 boiler-shift, and ≤ 0.120 for the rest. All are below the 0.30 review line. There are **0 shared sentences** with Ghar Register in English or Hindi (the attempt 1 "Good to know" repeat is gone; the block is now "Before you start" with new wording) |
+| Text similarity vs store competitors | < 0.60 | **PASS.** Concept gives 0.216 Storied, 0.180 HereAfter AI, 0.177 Storyworth. Store copy vs competitors.csv gives 0.156 Storied and ≤ 0.121 for the rest. Store copy vs daily-question and family-question apps found in the searches (from listing summaries) gives 0.297 Tell Me Your Story: Connect, 0.253 DailyQ, 0.242 TodayQuestion, 0.233 One Question a Day. All are below 0.40 |
+| Icon pHash vs our icons | ≥ 12 | **PASS.** The icon is unchanged (`9b9934c666646733`, last changed in 53421a3). Distance to the nearest icons is 30 (round-repeat, yarn-runway), then 32 (float-rule, host-folio), and ≥ 34 for the rest. `--icons` gives PASS |
+| Feature graphic vs our feature graphics (pHash) | advisory | The new graphic hashes to `a69bc0ccd3cfd888`. Its nearest distance is 28 (ghar-register, host-folio, round-repeat, shaping-steps). It keeps the centred-arch layout, which is unique in the portfolio |
+| Name not confusingly similar to a Play app | – | **PASS.** Searches on 2026-12-06 were `"Roz Ek Sawal" app`, `"रोज़ एक सवाल" OR "रोज एक सवाल" ऐप`, `"Ek Sawal" OR "Roz Ka Sawal" OR "Aaj Ka Sawal" app Google Play` and `"Daily Question" app Google Play voice answer family`. Plus Addendum 1's searches. No app uses "Roz Ek Sawal", "Ek Sawal" or "रोज़ एक सवाल". Nearest results: **Roz** (Product Hunt; a local routine tracker; bare ratio 0.40), **Al-Roznama** (iOS/Play Lifestyle; Islamic daily companion; 0.45), **Rozana** (Windows; 0.56), and the "Aap Ke Sawal" podcast (0.67, a different phrase and medium). All differ in words, script and function. The descriptor "Daily Question" is shared with generic iOS apps: **The Daily Question** (Trivia, typed answers; full-title ratio 0.70) and **DailyQuestion** (Entertainment, iPhone only; 0.63). Neither is on Play. Neither has voice or family features. Both titles have nothing before the descriptor, while ours leads with the Hindi brand. Ratios are below 0.85. I judge them not confusingly similar (scored under Name below) |
+| No third-party IP | – | **PASS.** Own icon and art. No messenger or competitor brand in the upload copy or images. The trademark search for ROZ EK SAWAL (classes 9, 38, 41) belongs to legal-screen. Legal is still BLOCK at attempt 1 on the old name and must re-run |
+| Registered | – | **PASS.** Row `story-chair`, name "Roz Ek Sawal", status `approved`, icon_hash set. This gate appended its attempt 2 result to the notes |
+
+### Scored dimensions
+
+| Dimension | Max | Score | Note |
+|---|---|---|---|
+| Core loop / main function | 25 | 21 | Unchanged from attempt 1 |
+| Content set | 20 | 18 | Unchanged |
+| Visual identity | 15 | 12 | Icon and palette unchanged. The marigold ΔE 13.8/14.7 vs Soup Count and Needle Hour still costs 3. The new feature graphic is ≥ 28 pHash from every other one and keeps the unique centred-arch layout |
+| Screen flow / UX | 15 | 13 | Unchanged |
+| Name & store copy | 10 | 8 | +1 vs attempt 1. The Hindi brand is unused and adult. The Ghar Register sentence repeats are gone. Loses 2: the descriptor "Daily Question" is a generic phrase used by iOS question and trivia apps (The Daily Question 0.70). "Sawal" and the card label "आज का सवाल" carry a light quiz association that the copy has to keep countering |
+| Audio / feel | 5 | 5 | Unchanged |
+| Audience / positioning | 10 | 9 | Unchanged |
+| **Total** | **100** | **86** | |
+
+### Evidence
+- `python3 scripts/similarity_check.py apps/story-chair/concept.md --registry studio/registry/concepts.csv --competitors apps/story-chair/research/competitors.csv` gives `Verdict: PASS`, exit 0. The script reads the name from the concept title line ("Roz Ek Sawal (slug story-chair; formerly …)"), so name ratios were also measured directly with `name_ratio` on the bare name and the full en title.
+- `python3 scripts/similarity_check.py --icons apps/story-chair/store/icon-512.png` gives PASS. The pairwise distances above come from `imagehash.phash`, and so do the feature-graphic distances.
+- Store copy: `features`/`cosine` on the en short + full description (2,619 chars) vs each other listing's en short + full description, or concept.md where no listing exists. Sentence-overlap check vs ghar-register in en and hi.
+- Web (no logins): producthunt.com/p/roz, apps.apple.com id1358495907 (Al-Roznama), id6757355772 (AawajApp, unrelated), id6739447441 (The Daily Question), id1580603003 (DailyQuestion).
+
+### Notes and follow-ups (non-blocking)
+- **legal-screen:** re-run the legal gate for ROZ EK SAWAL / रोज़ एक सवाल in classes 9, 38 and 41. `gate_status` stays NO-SHIP until then.
+- **asset-art (regression hazard):** `art/tools/make_art.py` still draws "Baithak Voice" / "बैठक वॉइस". If its `__main__` is run, `feature_graphic()` **overwrites `store/feature-graphic.png`** with the withdrawn name, and `art/design/story-card.png` (a reference, not shipped) shows "Baithak Voice". Update the strings, or stop it writing to `store/`. Any re-run that changes store images or the icon sends them back to this gate.
+- **Paperwork:** `ASSETS.md` (title, `baithak_voice/permissions`) and the `spec.md` body (name ruling, mic-explain text, item 13) still say Baithak Voice. The shipped strings are correct. Update the docs so later gates do not judge the wrong name.
+- Advisory: if the Play search on a device (once the Console exists) shows "Daily Question" titles crowding Lifestyle, a descriptor with the voice angle, such as "Roz Ek Sawal: Answer by Voice", separates it further. Re-run this gate on any title change.
+- Re-run trigger: an app named "Roz Ek Sawal", "Ek Sawal" or "रोज़ एक सवाल" appears on Play before upload.

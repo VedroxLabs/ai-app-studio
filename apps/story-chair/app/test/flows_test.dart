@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:roz_ek_sawal/app/app_config.dart';
 import 'package:roz_ek_sawal/app/strings.dart';
 import 'package:roz_ek_sawal/features/core/services.dart';
 import 'package:roz_ek_sawal/features/recording/recording_screen.dart';
@@ -439,6 +440,24 @@ void main() {
         expect(area.top - s.bottom, greaterThanOrEqualTo(ContentBanner.gap));
       }
       expect(h.ads.rewardedRequests, 0);
+    });
+  });
+
+  group('G ad rating and Hindi settings tiles', () {
+    test('production services request G-rated ads only', () {
+      expect(AppConfig.maxAdContentRating, AdContentRating.g);
+      expect(
+        File('lib/main.dart').readAsStringSync(),
+        contains('maxAdContentRating: AppConfig.maxAdContentRating'),
+      );
+    });
+
+    testWidgets('Hindi language shows Hindi settings tiles', (tester) async {
+      h = Harness();
+      await h.pump(tester, prefs: Harness.returning(lang: 'hi'));
+      await tapText(tester, hi.settings);
+      expect(find.text(StudioSettingsLabels.hindi.licences), findsOneWidget);
+      expect(find.text('Open-source licences'), findsNothing);
     });
   });
 

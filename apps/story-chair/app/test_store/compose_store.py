@@ -11,7 +11,7 @@ in art/design/screenshot-direction.png and ASSETS.md. The screens themselves
 are untouched app renders, scaled down inside a rounded maroon frame.
 
 Feature graphic layout (new in the portfolio): ivory ground, a maroon arch
-(the baithak doorway, as on the story card) in the centre with the older
+(a sitting-room doorway, as on the story card) in the centre with the older
 storyteller seated in the marigold wingback under the voice bars; the Hindi
 name and tagline to the left of the arch, the English name and tagline to the
 right; a marigold voice-bar strip under both. Not a dark ground, not text left
@@ -38,7 +38,7 @@ INK = '#3A2A24'
 CAPTIONS = {
     '01-today': (
         'A question a day, in your own voice',
-        'रोज़ एक सवाल, अपनी आवाज़ में',
+        'हर दिन एक सवाल, अपनी आवाज़ में',
     ),
     '02-recording': (
         'Tap Speak and tell it your way',
@@ -144,13 +144,14 @@ def feature_graphic() -> None:
     d = ImageDraw.Draw(img)
     lc = ax0 / 2  # centre of the left zone
     rc = (ax1 + W) / 2
-    A.mtext(d, (lc, 70), 'बैठक', 80, A.MAROON, bold=True, anchor='ma')
-    A.mtext(d, (lc, 168), 'वॉइस', 80, A.MAROON, bold=True, anchor='ma')
-    A.mtext(d, (lc, 290), 'रोज़ एक सवाल', 32, A.BROWN, anchor='ma')
-    A.mtext(d, (lc, 338), 'अपनी आवाज़ में', 32, A.BROWN, anchor='ma')
-    A.mtext(d, (rc, 78), 'Baithak', 68, A.MAROON, bold=True, anchor='ma')
-    A.mtext(d, (rc, 172), 'Voice', 68, A.MAROON, bold=True, anchor='ma')
-    A.mtext(d, (rc, 292), 'A question a day,', 30, A.BROWN, anchor='ma')
+    # The app name: Hindi on the left, its Latin transliteration on the right.
+    A.mtext(d, (lc, 70), 'रोज़ एक', 80, A.MAROON, bold=True, anchor='ma')
+    A.mtext(d, (lc, 168), 'सवाल', 80, A.MAROON, bold=True, anchor='ma')
+    A.mtext(d, (lc, 290), 'हर दिन एक सवाल,', 32, A.BROWN, anchor='ma')
+    A.mtext(d, (lc, 338), 'अपनी आवाज़ में जवाब', 32, A.BROWN, anchor='ma')
+    A.mtext(d, (rc, 78), 'Roz Ek', 68, A.MAROON, bold=True, anchor='ma')
+    A.mtext(d, (rc, 172), 'Sawal', 68, A.MAROON, bold=True, anchor='ma')
+    A.mtext(d, (rc, 292), 'One question a day,', 30, A.BROWN, anchor='ma')
     A.mtext(d, (rc, 338), 'in your own voice', 30, A.BROWN, anchor='ma')
     A.wave_bars(d, 40, 440, ax0 - 80, 46, A.MARIGOLD)
     A.wave_bars(d, ax1 + 40, 440, W - ax1 - 80, 46, A.MARIGOLD)

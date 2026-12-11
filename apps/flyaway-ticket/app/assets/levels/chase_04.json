@@ -1,0 +1,195 @@
+{
+ "id": 4,
+ "district": "market",
+ "seed": 31676,
+ "river_x": 2760.0,
+ "base_wind": 46.0,
+ "sink": 14,
+ "tell_lead": [
+  2.0,
+  2.0
+ ],
+ "gust_gap": [
+  6.0,
+  9.0
+ ],
+ "gust_dur": [
+  1.6,
+  2.4
+ ],
+ "gust_ax": [
+  16.0,
+  30.0
+ ],
+ "gust_ay": [
+  70.0,
+  110.0
+ ],
+ "double_gust": 0.0,
+ "crosswind": 0.0,
+ "tell_kinds": [
+  "laundry"
+ ],
+ "awnings": [
+  [
+   296.0,
+   520.0
+  ],
+  [
+   536.0,
+   744.0
+  ],
+  [
+   1064.0,
+   1240.0
+  ],
+  [
+   1272.0,
+   1504.0
+  ],
+  [
+   1528.0,
+   1784.0
+  ],
+  [
+   1800.0,
+   1976.0
+  ],
+  [
+   2024.0,
+   2288.0
+  ],
+  [
+   2312.0,
+   2480.0
+  ]
+ ],
+ "roofs": [],
+ "vaults": [
+  {
+   "x": 316.0,
+   "kind": "crates"
+  },
+  {
+   "x": 548.0,
+   "kind": "crates"
+  },
+  {
+   "x": 1084.0,
+   "kind": "bollard"
+  },
+  {
+   "x": 1300.0,
+   "kind": "bollard"
+  },
+  {
+   "x": 1548.0,
+   "kind": "crates"
+  },
+  {
+   "x": 1820.0,
+   "kind": "bollard"
+  },
+  {
+   "x": 2044.0,
+   "kind": "bollard"
+  },
+  {
+   "x": 2340.0,
+   "kind": "bollard"
+  }
+ ],
+ "lamps": [
+  272.0,
+  760.0,
+  1256.0,
+  1516.0,
+  1792.0,
+  2000.0,
+  2300.0,
+  2496.0
+ ],
+ "chimneys": [],
+ "eddies": [],
+ "galleries": [],
+ "obstacles": [
+  {
+   "type": "cart",
+   "x": 224.0
+  },
+  {
+   "type": "cart",
+   "x": 384.0
+  },
+  {
+   "type": "pigeons",
+   "x": 592.0
+  },
+  {
+   "type": "ped",
+   "x": 792.0,
+   "v": 10,
+   "range": 32,
+   "tone": 0
+  },
+  {
+   "type": "crate",
+   "x": 952.0
+  },
+  {
+   "type": "cart",
+   "x": 1184.0
+  },
+  {
+   "type": "crate",
+   "x": 1400.0
+  },
+  {
+   "type": "cart",
+   "x": 1584.0
+  },
+  {
+   "type": "ped",
+   "x": 1852.0,
+   "v": -10,
+   "range": 32,
+   "tone": 1
+  },
+  {
+   "type": "ped",
+   "x": 2068.0,
+   "v": 10,
+   "range": 32,
+   "tone": 2
+  },
+  {
+   "type": "crate",
+   "x": 2192.0
+  },
+  {
+   "type": "cart",
+   "x": 2376.0
+  },
+  {
+   "type": "pigeons",
+   "x": 2608.0
+  }
+ ],
+ "cruise_y": [
+  78.0,
+  124.0
+ ],
+ "hold": 6,
+ "dip_from": 0.16,
+ "dip_chance": 0.8,
+ "dip_hold": [
+  2.4,
+  3.2
+ ],
+ "dip_lanes": [
+  "street",
+  "awning"
+ ],
+ "difficulty": 1,
+ "layout_seed": 4000
+}

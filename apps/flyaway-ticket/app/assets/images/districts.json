@@ -1,0 +1,677 @@
+{
+ "image": "districts.png",
+ "tile": [
+  8,
+  8
+ ],
+ "districts": [
+  "market",
+  "tram",
+  "arcade",
+  "dock",
+  "ferry"
+ ],
+ "row_per_district": true,
+ "tiles": [
+  "wall",
+  "wall_alt",
+  "window_lit",
+  "window_dark",
+  "door",
+  "ledge",
+  "awning_l",
+  "awning_m",
+  "awning_r",
+  "roof_edge",
+  "roof_fill",
+  "chimney_top",
+  "street",
+  "kerb",
+  "bollard_top",
+  "bollard_base",
+  "crate",
+  "lamp_top_scenery",
+  "lamp_pole_scenery",
+  "steps"
+ ],
+ "frames": {
+  "market/wall": [
+   0,
+   0,
+   8,
+   8
+  ],
+  "market/wall_alt": [
+   8,
+   0,
+   8,
+   8
+  ],
+  "market/window_lit": [
+   16,
+   0,
+   8,
+   8
+  ],
+  "market/window_dark": [
+   24,
+   0,
+   8,
+   8
+  ],
+  "market/door": [
+   32,
+   0,
+   8,
+   8
+  ],
+  "market/ledge": [
+   40,
+   0,
+   8,
+   8
+  ],
+  "market/awning_l": [
+   48,
+   0,
+   8,
+   8
+  ],
+  "market/awning_m": [
+   56,
+   0,
+   8,
+   8
+  ],
+  "market/awning_r": [
+   64,
+   0,
+   8,
+   8
+  ],
+  "market/roof_edge": [
+   72,
+   0,
+   8,
+   8
+  ],
+  "market/roof_fill": [
+   80,
+   0,
+   8,
+   8
+  ],
+  "market/chimney_top": [
+   88,
+   0,
+   8,
+   8
+  ],
+  "market/street": [
+   96,
+   0,
+   8,
+   8
+  ],
+  "market/kerb": [
+   104,
+   0,
+   8,
+   8
+  ],
+  "market/bollard_top": [
+   112,
+   0,
+   8,
+   8
+  ],
+  "market/bollard_base": [
+   120,
+   0,
+   8,
+   8
+  ],
+  "market/crate": [
+   128,
+   0,
+   8,
+   8
+  ],
+  "market/lamp_top_scenery": [
+   136,
+   0,
+   8,
+   8
+  ],
+  "market/lamp_pole_scenery": [
+   144,
+   0,
+   8,
+   8
+  ],
+  "market/stall": [
+   152,
+   0,
+   8,
+   8
+  ],
+  "tram/wall": [
+   0,
+   8,
+   8,
+   8
+  ],
+  "tram/wall_alt": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "tram/window_lit": [
+   16,
+   8,
+   8,
+   8
+  ],
+  "tram/window_dark": [
+   24,
+   8,
+   8,
+   8
+  ],
+  "tram/door": [
+   32,
+   8,
+   8,
+   8
+  ],
+  "tram/ledge": [
+   40,
+   8,
+   8,
+   8
+  ],
+  "tram/awning_l": [
+   48,
+   8,
+   8,
+   8
+  ],
+  "tram/awning_m": [
+   56,
+   8,
+   8,
+   8
+  ],
+  "tram/awning_r": [
+   64,
+   8,
+   8,
+   8
+  ],
+  "tram/roof_edge": [
+   72,
+   8,
+   8,
+   8
+  ],
+  "tram/roof_fill": [
+   80,
+   8,
+   8,
+   8
+  ],
+  "tram/chimney_top": [
+   88,
+   8,
+   8,
+   8
+  ],
+  "tram/street": [
+   96,
+   8,
+   8,
+   8
+  ],
+  "tram/kerb": [
+   104,
+   8,
+   8,
+   8
+  ],
+  "tram/bollard_top": [
+   112,
+   8,
+   8,
+   8
+  ],
+  "tram/bollard_base": [
+   120,
+   8,
+   8,
+   8
+  ],
+  "tram/crate": [
+   128,
+   8,
+   8,
+   8
+  ],
+  "tram/lamp_top_scenery": [
+   136,
+   8,
+   8,
+   8
+  ],
+  "tram/lamp_pole_scenery": [
+   144,
+   8,
+   8,
+   8
+  ],
+  "tram/rail": [
+   152,
+   8,
+   8,
+   8
+  ],
+  "arcade/wall": [
+   0,
+   16,
+   8,
+   8
+  ],
+  "arcade/wall_alt": [
+   8,
+   16,
+   8,
+   8
+  ],
+  "arcade/window_lit": [
+   16,
+   16,
+   8,
+   8
+  ],
+  "arcade/window_dark": [
+   24,
+   16,
+   8,
+   8
+  ],
+  "arcade/door": [
+   32,
+   16,
+   8,
+   8
+  ],
+  "arcade/ledge": [
+   40,
+   16,
+   8,
+   8
+  ],
+  "arcade/awning_l": [
+   48,
+   16,
+   8,
+   8
+  ],
+  "arcade/awning_m": [
+   56,
+   16,
+   8,
+   8
+  ],
+  "arcade/awning_r": [
+   64,
+   16,
+   8,
+   8
+  ],
+  "arcade/roof_edge": [
+   72,
+   16,
+   8,
+   8
+  ],
+  "arcade/roof_fill": [
+   80,
+   16,
+   8,
+   8
+  ],
+  "arcade/chimney_top": [
+   88,
+   16,
+   8,
+   8
+  ],
+  "arcade/street": [
+   96,
+   16,
+   8,
+   8
+  ],
+  "arcade/kerb": [
+   104,
+   16,
+   8,
+   8
+  ],
+  "arcade/bollard_top": [
+   112,
+   16,
+   8,
+   8
+  ],
+  "arcade/bollard_base": [
+   120,
+   16,
+   8,
+   8
+  ],
+  "arcade/crate": [
+   128,
+   16,
+   8,
+   8
+  ],
+  "arcade/lamp_top_scenery": [
+   136,
+   16,
+   8,
+   8
+  ],
+  "arcade/lamp_pole_scenery": [
+   144,
+   16,
+   8,
+   8
+  ],
+  "arcade/glass": [
+   152,
+   16,
+   8,
+   8
+  ],
+  "dock/wall": [
+   0,
+   24,
+   8,
+   8
+  ],
+  "dock/wall_alt": [
+   8,
+   24,
+   8,
+   8
+  ],
+  "dock/window_lit": [
+   16,
+   24,
+   8,
+   8
+  ],
+  "dock/window_dark": [
+   24,
+   24,
+   8,
+   8
+  ],
+  "dock/door": [
+   32,
+   24,
+   8,
+   8
+  ],
+  "dock/ledge": [
+   40,
+   24,
+   8,
+   8
+  ],
+  "dock/awning_l": [
+   48,
+   24,
+   8,
+   8
+  ],
+  "dock/awning_m": [
+   56,
+   24,
+   8,
+   8
+  ],
+  "dock/awning_r": [
+   64,
+   24,
+   8,
+   8
+  ],
+  "dock/roof_edge": [
+   72,
+   24,
+   8,
+   8
+  ],
+  "dock/roof_fill": [
+   80,
+   24,
+   8,
+   8
+  ],
+  "dock/chimney_top": [
+   88,
+   24,
+   8,
+   8
+  ],
+  "dock/street": [
+   96,
+   24,
+   8,
+   8
+  ],
+  "dock/kerb": [
+   104,
+   24,
+   8,
+   8
+  ],
+  "dock/bollard_top": [
+   112,
+   24,
+   8,
+   8
+  ],
+  "dock/bollard_base": [
+   120,
+   24,
+   8,
+   8
+  ],
+  "dock/crate": [
+   128,
+   24,
+   8,
+   8
+  ],
+  "dock/lamp_top_scenery": [
+   136,
+   24,
+   8,
+   8
+  ],
+  "dock/lamp_pole_scenery": [
+   144,
+   24,
+   8,
+   8
+  ],
+  "dock/mooring": [
+   152,
+   24,
+   8,
+   8
+  ],
+  "ferry/wall": [
+   0,
+   32,
+   8,
+   8
+  ],
+  "ferry/wall_alt": [
+   8,
+   32,
+   8,
+   8
+  ],
+  "ferry/window_lit": [
+   16,
+   32,
+   8,
+   8
+  ],
+  "ferry/window_dark": [
+   24,
+   32,
+   8,
+   8
+  ],
+  "ferry/door": [
+   32,
+   32,
+   8,
+   8
+  ],
+  "ferry/ledge": [
+   40,
+   32,
+   8,
+   8
+  ],
+  "ferry/awning_l": [
+   48,
+   32,
+   8,
+   8
+  ],
+  "ferry/awning_m": [
+   56,
+   32,
+   8,
+   8
+  ],
+  "ferry/awning_r": [
+   64,
+   32,
+   8,
+   8
+  ],
+  "ferry/roof_edge": [
+   72,
+   32,
+   8,
+   8
+  ],
+  "ferry/roof_fill": [
+   80,
+   32,
+   8,
+   8
+  ],
+  "ferry/chimney_top": [
+   88,
+   32,
+   8,
+   8
+  ],
+  "ferry/street": [
+   96,
+   32,
+   8,
+   8
+  ],
+  "ferry/kerb": [
+   104,
+   32,
+   8,
+   8
+  ],
+  "ferry/bollard_top": [
+   112,
+   32,
+   8,
+   8
+  ],
+  "ferry/bollard_base": [
+   120,
+   32,
+   8,
+   8
+  ],
+  "ferry/crate": [
+   128,
+   32,
+   8,
+   8
+  ],
+  "ferry/lamp_top_scenery": [
+   136,
+   32,
+   8,
+   8
+  ],
+  "ferry/lamp_pole_scenery": [
+   144,
+   32,
+   8,
+   8
+  ],
+  "ferry/steps": [
+   152,
+   32,
+   8,
+   8
+  ],
+  "river_0": [
+   0,
+   40,
+   8,
+   8
+  ],
+  "river_1": [
+   8,
+   40,
+   8,
+   8
+  ],
+  "river_2": [
+   16,
+   40,
+   8,
+   8
+  ],
+  "river_line": [
+   24,
+   40,
+   8,
+   8
+  ]
+ },
+ "district_names": {
+  "market": "Market Row",
+  "tram": "Tram Depot",
+  "arcade": "Old Arcade Street",
+  "dock": "Dockside",
+  "ferry": "Ferry Steps"
+ },
+ "notes": {
+  "vault": "post vault starts only at bollard_top/bollard_base or a crate stack",
+  "lamp": "lamp_*_scenery tiles are scenery only: no collision, no interaction (spec C2)",
+  "arcade": "Old Arcade Street is a covered shopping gallery: glass roof tiles; no cabinets, marquees or logos",
+  "river": "river_0..2 animate at 3 fps; river_line marks the escape line",
+  "special": "market=stall, tram=rail, arcade=glass, dock=mooring, ferry=steps (last column)"
+ }
+}

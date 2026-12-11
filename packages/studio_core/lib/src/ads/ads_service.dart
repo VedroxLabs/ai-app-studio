@@ -81,13 +81,46 @@ abstract class AdsService {
   Future<RewardedResult> showRewarded({required void Function() onReward});
 }
 
+/// Highest ad content rating an app accepts, applied through
+/// `RequestConfiguration.maxAdContentRating` when the SDK initialises.
+/// Apps pick one here so they never import the Google Mobile Ads SDK.
+enum AdContentRating {
+  /// General audiences. Use for apps aimed at seniors or family settings.
+  g('G'),
+
+  /// Parental guidance. Studio default.
+  pg('PG'),
+
+  /// Teen.
+  t('T'),
+
+  /// Mature audiences.
+  ma('MA');
+
+  const AdContentRating(this.sdkValue);
+
+  /// The value Google Mobile Ads expects (`MaxAdContentRating.*`).
+  final String sdkValue;
+}
+
 /// Production implementation backed by Google Mobile Ads.
 class GoogleAdsService implements AdsService {
   GoogleAdsService({
     this.ids = AdUnitIds.fromEnvironment,
     InterstitialPacer? pacer,
     this.rewardedLoadTimeout = RewardedAttempt.defaultLoadTimeout,
+    this.maxAdContentRating = AdContentRating.pg,
   }) : pacer = pacer ?? InterstitialPacer();
+
+  /// Highest ad content rating requested from the SDK. Defaults to
+  /// [AdContentRating.pg], the value every app used before this was
+  /// configurable.
+  final AdContentRating maxAdContentRating;
+
+  /// The SDK request configuration applied in [initialize].
+  @visibleForTesting
+  RequestConfiguration get requestConfiguration =>
+      RequestConfiguration(maxAdContentRating: maxAdContentRating.sdkValue);
 
   final AdUnitIds ids;
   final InterstitialPacer pacer;
@@ -124,9 +157,7 @@ class GoogleAdsService implements AdsService {
     if (_ready) return;
     if (!_sdkInitialized) {
       await MobileAds.instance.initialize();
-      await MobileAds.instance.updateRequestConfiguration(
-        RequestConfiguration(maxAdContentRating: MaxAdContentRating.pg),
-      );
+      await MobileAds.instance.updateRequestConfiguration(requestConfiguration);
       _sdkInitialized = true;
       // Only once per app run: re-enabling after a consent change must not
       // reset the pacer's caps.

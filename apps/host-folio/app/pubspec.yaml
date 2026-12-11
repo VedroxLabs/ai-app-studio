@@ -1,0 +1,71 @@
+name: host_folio
+description: Host Folio. Plan dinners at home and be reminded, from your own notes, who had what at your table. Paid, ads-free, offline.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+# Ads-free: depends on studio_base, never on studio_core (which pulls
+# google_mobile_ads + UMP and merges INTERNET / ACCESS_NETWORK_STATE / AD_ID).
+# test/no_ads_dependency_test.dart fails if an ads or network SDK appears in
+# pubspec.lock. Any new plugin needs a merged-manifest check and compliance
+# sign-off before it is added.
+dependencies:
+  crypto: ^3.0.8
+  cryptography: ^2.9.0
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.5.1
+  material_ui: ^1.12.0
+  path: ^1.9.1
+  pdf: ^3.13.1
+  share_plus: ^13.3.1
+  sqflite: ^2.4.6
+  studio_base:
+    path: ../../../packages/studio_base
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.4.7
+
+flutter:
+  uses-material-design: true
+  # Bundled art (ASSETS.md). assets/icon/ holds icon sources only and is not
+  # bundled.
+  assets:
+    - assets/crests/
+    - assets/seals/
+    - assets/cards/
+    - assets/cards/ornaments/
+    - assets/glyphs/
+    - assets/sample/
+    - assets/fonts/OFL-CormorantGaramond.txt
+    - assets/fonts/OFL-Inter.txt
+  # Bundled OFL fonts; no runtime font fetching.
+  fonts:
+    - family: CormorantGaramond
+      fonts:
+        - asset: assets/fonts/CormorantGaramond-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/CormorantGaramond-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/CormorantGaramond-MediumItalic.ttf
+          weight: 500
+          style: italic
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+
+# Tests run sqflite through sqflite_common_ffi (dev only). Use the system
+# libsqlite3 so no build hook downloads a binary (and none is bundled).
+hooks:
+  user_defines:
+    sqlite3:
+      source: system

@@ -149,6 +149,29 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Read the applicationId from the APK (falls back to the slug-derived name)
+        env:
+          SLUG: ${{ matrix.slug }}
+        run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          PKG=""
+          AAPT2=$(ls -d "$SDK"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1 || true)
+          if [ -n "$AAPT2" ] && [ -x "$AAPT2" ]; then
+            PKG=$("$AAPT2" dump packagename app-debug.apk 2>/dev/null | head -1 | tr -d '[:space:]') || PKG=""
+          fi
+          if [ -z "$PKG" ]; then
+            APKANALYZER="$SDK/cmdline-tools/latest/bin/apkanalyzer"
+            [ -x "$APKANALYZER" ] || APKANALYZER=$(find "$SDK/cmdline-tools" -name apkanalyzer -type f 2>/dev/null | sort | tail -1 || true)
+            if [ -n "$APKANALYZER" ] && [ -x "$APKANALYZER" ]; then
+              PKG=$("$APKANALYZER" manifest application-id app-debug.apk 2>/dev/null | head -1 | tr -d '[:space:]') || PKG=""
+            fi
+          fi
+          if ! echo "$PKG" | grep -Eq '^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$'; then
+            PKG="com.vedroxlabs.$(echo "$SLUG" | tr '-' '_')"
+            echo "::warning::Could not read applicationId from app-debug.apk; falling back to slug-derived $PKG"
+          fi
+          echo "applicationId: $PKG"
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
       - name: Install, launch, and check the app is still alive after 20 s
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -157,7 +180,7 @@ jobs:
           target: google_apis
           script: |
             adb install -r app-debug.apk
-            PKG="com.vedroxlabs.$(echo '${{ matrix.slug }}' | tr '-' '_')"; adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1; sleep 20; adb shell pidof "$PKG" || (adb logcat -d | tail -200; exit 1)
+            adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1; sleep 20; adb shell pidof "$PKG" || (adb logcat -d | tail -200; exit 1)
 
   release-guard:
     needs: detect

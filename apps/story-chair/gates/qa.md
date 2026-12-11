@@ -3,13 +3,13 @@ gate: qa
 app: story-chair
 verdict: PASS
 reviewer: qa
-date: 2026-12-06
-attempt: 2
+date: 2026-12-11
+attempt: 4
 ---
 
-# QA gate: Baithak Voice
+# QA gate: Roz Ek Sawal (रोज़ एक सवाल), formerly Baithak Voice
 
-> **Current verdict: PASS (attempt 2, c9373da).** See "Attempt 2" at the end. The attempt 1 report below is kept as history.
+> **Current verdict: PASS (attempt 3, ea04ff0).** See "Attempt 3" at the end. Attempts 1 and 2 below are kept as history.
 
 ## Verdict
 **FAIL** at 74e67ef: two microphone-flow defects break SC-3 and the core loop for a common Android 11+ permission choice. Both are reproduced by new failing QA tests. Two lower-severity defects are also listed.
@@ -212,3 +212,67 @@ attempt: 2
 - **Still owed, non-blocking:** real-device checks (mic path and screen capture, call and screen-off stop, reminder after reboot, Devanagari on screen, card and notification).
 - **Still pending, known:** G max ad content rating and the Hindi `StudioSettingsTiles` labels (studio_core change).
 - The QA tests in `app/test/qa/` were committed in c9373da by the builder or Orchestrator, not by QA.
+
+---
+
+## Attempt 3 (2026-12-07, delta c9373da..ea04ff0)
+
+### Verdict
+**PASS.** The applicationId move (365fd1e) and the rename to Roz Ek Sawal / रोज़ एक सवाल (544f1ed) introduce no defect. Format, analyze and all 91 tests are green. No old name remains in shipped strings or resources. The permission and reminder channels match end to end. CI build, release-manifest and emulator-smoke on API 24 and API 34 are green.
+
+### Checklist results
+- [x] `dart format --set-exit-if-changed lib test test_store`: 0 changed.
+- [x] `flutter analyze`: no issues.
+- [x] `flutter test`: 91/91 pass, none skipped. The 4 QA files are unchanged except for the package import rename (`story_chair` to `roz_ek_sawal`) and the expected name. No assertion was weakened.
+- [x] `flutter build apk --debug`: app-ci run 47699845885 (headSha 4ab55d8), `build (story-chair)` green. Since 4ab55d8 the only change under `app/` is `test_store/compose_store.py`, a store-art script that is not in the APK.
+- [x] `release-manifest`: the same 12 permissions as attempts 1 and 2. `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` is now prefixed with `com.vedroxlabs.roz_ek_sawal`.
+- [x] `emulator-smoke` on API 24 and API 34: green. The job reads `applicationId: com.vedroxlabs.roz_ek_sawal` from the APK, launches it with monkey, and `pidof` succeeds after 20 s.
+- n/a `release-guard`: red, as expected before publishing (no AdMob secrets, placeholder privacy URL, debug signing).
+- [x] Required tests (boot, every screen reachable, consent before ads, no ad on the first screen of the first session): pass.
+- [x] Acceptance criteria 1–15: unchanged from attempt 2 (all pass). AC13 (copy and name) now covers the new name: `strings_test` checks `AppConfig.appName`, `Strings.appName`, the Hindi `appTitle`, `android:label="@string/app_name"`, and both `values/` and `values-hi/` `app_name`. The device parts of AC9 and AC14 are still owed.
+
+### Delta review
+- **Application ID:** set once as `val studioApplicationId = "com.vedroxlabs.roz_ek_sawal"` in `android/app/build.gradle.kts`, and used as `applicationId = studioApplicationId`. The namespace matches. The new `android_config_test` case checks there is exactly one definition and no literal `applicationId = "`.
+- **Kotlin package:** `MainActivity.kt` and `ReminderScheduler.kt` moved to `kotlin/com/vedroxlabs/roz_ek_sawal/`. No `story_chair` directory is left. The manifest's relative names (`.MainActivity`, `.ReminderReceiver`, `.ReminderBootReceiver`) resolve against the new namespace, and all three classes exist there.
+- **Launcher label:** `@string/app_name` gives "Roz Ek Sawal" by default and "रोज़ एक सवाल" in `values-hi`. The Hindi spelling (with nukta) is the same in `strings.xml`, `strings.dart` and the language screen.
+- **Permission channel, end to end:**
+  - Dart `MethodChannel('roz_ek_sawal/permissions')` matches Kotlin `PERMISSIONS_CHANNEL = "roz_ek_sawal/permissions"`.
+  - Methods `status`, `request` and `openSettings`, and the `name` argument (`microphone`, `notification`), are all handled in Kotlin. The results `granted`, `denied` and `permanentlyDenied` map in `_PermissionChannel.map`.
+  - Reminder: Dart `roz_ek_sawal/reminder` matches `ReminderScheduler.CHANNEL`. `schedule` (hour, minute, title, body) and `cancel` are handled.
+  - The handler logic is byte-identical to attempt 2 apart from the constants and the fallback title.
+- **Old-name scan** (`baithak`, `बैठक`, `story_chair`, `story-chair`, case-insensitive) over `app/` excluding build output:
+  - No hits in `lib/` strings, Android resources, manifest, Kotlin or pubspec.
+  - The only hits are repo-path comments (`apps/story-chair/...`), the untracked IDE file `.idea/modules.xml`, and the Hindi word बैठकर ("sitting") in 2 questions in `assets/questions/hi.json`. None of these is a shipped app name.
+  - The shared zip is now `roz-ek-sawal-stories.zip`. The fallback notification title is "Roz Ek Sawal". The reminder prefs file was renamed to `roz_reminder`, which is harmless because there is no installed base.
+- **Other changes in the range (not part of the rename):** the theme now has an `iconTheme` (deep maroon), and the Mic-explanation and Saved glyphs are explicitly maroon. `glyph_colour_test` covers this, and it looks correct. `test_store/` (store screenshot generator) is outside `test/`, so it does not run in `flutter test`. It is analyzed and formatted.
+
+### Notes
+- **Not a defect:** the notification channel's user-visible name is still the app title (now "Roz Ek Sawal"), as noted in attempts 1 and 2.
+- **Recommendation for flutter-builder (not blocking):** add a unit test that reads `MainActivity.kt` and `ReminderScheduler.kt` and asserts that their channel names equal the Dart constants. The emulator smoke test cannot catch a channel mismatch, because the permission channel is only called after a user tap.
+- **Still owed, non-blocking:** real-device checks (mic path and screen capture, call and screen-off stop, reminder after reboot, Devanagari on screens, card, notification, and now the Hindi launcher label).
+- **Evidence:** a clean detached worktree at HEAD ea04ff0, using `/home/user/sdk/flutter/bin/flutter`. The main checkout has uncommitted changes from someone else in `packages/studio_base` and `packages/studio_core`. The suite also passes there (91/91), but this verdict is for the committed state. `python3 scripts/validate_repo.py` passed.
+
+## Attempt 4 (2026-12-11, delta 8360524..c092ce2)
+
+**Verdict: PASS.** No defects.
+
+### Automated (clean detached worktree at origin HEAD c092ce2)
+- [x] `dart format --set-exit-if-changed lib test`: 0 changed.
+- [x] `flutter analyze`: no issues.
+- [x] `flutter test`: 93 pass, none skipped, none deleted or weakened. Temporary probe tests I wrote for the large-text check were removed again and are not committed.
+- [x] app-ci run 48870881933 (builder-reported, not re-run by me): build with debug APK and emulator-smoke API 24 and 34 success.
+
+### Change review
+- G ad rating: `AppConfig.maxAdContentRating = AdContentRating.g`, passed to `StudioServices.production(...)` in `lib/main.dart`.
+- Hindi tiles: `StudioSettingsLabels.forLanguageCode(ctrl.lang.code)`, so the tiles follow the in-app language rather than the device locale. New tests: Hindi in-app language shows the Hindi licences label and not the English one. All 93 pass.
+
+### Is the G-rating wiring really effective? Yes. A stronger test is optional.
+Chain read in `packages/studio_core`: `StudioServices.production(maxAdContentRating:)` (`bootstrap.dart`) builds `GoogleAdsService(maxAdContentRating:)`. Its `requestConfiguration` getter builds `RequestConfiguration(maxAdContentRating: 'G')`. `initialize()` calls `MobileAds.instance.updateRequestConfiguration(requestConfiguration)` right after SDK init and before `_preloadInterstitial()` and any rewarded load, so no ad request precedes it. The core test `packages/studio_core/test/ad_content_rating_test.dart` covers production-to-`GoogleAdsService` pass-through, the G and PG SDK strings and the PG default.
+The app-level test only checks the constant and that `main.dart` contains the wiring string. That is a source-text check, so it would still pass if the line sat in a comment or the call were moved. It is acceptable because the remaining links are covered in core and `main()` cannot be run in a unit test. Residual gap: the real SDK call is not exercised without a device. Optional stronger test, for platform-core or the builders: a `StudioServices.production` seam (a factory taking `AppConfig`) or a one-line app test that builds `StudioServices.production(maxAdContentRating: AppConfig.maxAdContentRating)` and asserts `(ads as GoogleAdsService).requestConfiguration.maxAdContentRating == 'G'`. Not blocking.
+
+### Hindi tile labels at large text
+I ran a throw-away probe (Hindi, 2.0x text scale, 360 x 640): the privacy-policy and licences tiles are laid out, wrap to several lines, `didExceedMaxLines` is false and there are no overflow exceptions. Measured sizes: policy 240 x 177, licences 240 x 236 dp. The "Privacy options" tile (with its subtitle) only appears when UMP says privacy options are required (EEA), so it was not shown in the probe. It is the same `ListTile` widget with wrapping text, so I expect it to behave the same, but I did not see it. It needs a device or an emulator with an EEA consent state.
+
+### Notes
+- Release-guard fails by design in Phase 0.
+- Hindi copy still needs a fluent review before listing (unchanged).

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../base_services.dart';
+import 'studio_settings_labels.dart';
 
 /// Compliance tiles every app's Settings screen must include: privacy
 /// policy, privacy options (only when [isPrivacyOptionsRequired] is given and
@@ -18,6 +19,7 @@ class StudioBaseSettingsTiles extends StatefulWidget {
     this.appVersion,
     this.isPrivacyOptionsRequired,
     this.onPrivacyOptions,
+    this.labels = StudioSettingsLabels.english,
   });
 
   final StudioBaseServices services;
@@ -29,6 +31,10 @@ class StudioBaseSettingsTiles extends StatefulWidget {
 
   /// Called when the "Privacy options" tile is tapped.
   final Future<void> Function()? onPrivacyOptions;
+
+  /// Tile text. Defaults to [StudioSettingsLabels.english]. Pass
+  /// [StudioSettingsLabels.hindi] or the app's own strings to localise.
+  final StudioSettingsLabels labels;
 
   @override
   State<StudioBaseSettingsTiles> createState() =>
@@ -53,7 +59,7 @@ class _StudioBaseSettingsTilesState extends State<StudioBaseSettingsTiles> {
       children: [
         ListTile(
           leading: const Icon(Icons.privacy_tip_outlined),
-          title: const Text('Privacy policy'),
+          title: Text(widget.labels.privacyPolicy),
           // Opens the system browser. No permission and no network code in
           // the app itself.
           onTap: () => launchUrl(
@@ -64,13 +70,13 @@ class _StudioBaseSettingsTilesState extends State<StudioBaseSettingsTiles> {
         if (_privacyOptionsRequired && widget.onPrivacyOptions != null)
           ListTile(
             leading: const Icon(Icons.tune),
-            title: const Text('Privacy options'),
-            subtitle: const Text('Change your ad consent choices'),
+            title: Text(widget.labels.privacyOptions),
+            subtitle: Text(widget.labels.privacyOptionsSubtitle),
             onTap: widget.onPrivacyOptions,
           ),
         ListTile(
           leading: const Icon(Icons.description_outlined),
-          title: const Text('Open-source licences'),
+          title: Text(widget.labels.licences),
           onTap: () => showLicensePage(
             context: context,
             applicationName: widget.appName,

@@ -1,0 +1,37 @@
+{
+  "viewBox": [
+    240,
+    240
+  ],
+  "kinds": {
+    "founding": {
+      "file": "assets/seals/founding.svg",
+      "numberSlot": {
+        "text": "{nnn}",
+        "cx": 120,
+        "baseline": 138,
+        "size": 46,
+        "font": "Cormorant Garamond SemiBold",
+        "colour": "#F5F1EA"
+      },
+      "a11yLabel": "Founding Table, No. {n} of 300"
+    },
+    "guest": {
+      "file": "assets/seals/guest.svg",
+      "numberSlot": {
+        "text": "No. {nnn}",
+        "cx": 120,
+        "baseline": 142,
+        "size": 34,
+        "font": "Cormorant Garamond SemiBold",
+        "colour": "#1B2340"
+      },
+      "a11yLabel": "Guest of No. {n}, Founding Table"
+    },
+    "review": {
+      "file": "assets/seals/review.svg",
+      "numberSlot": null,
+      "a11yLabel": "Founding Table, Review copy"
+    }
+  }
+}
