@@ -1,10 +1,10 @@
 ---
 gate: legal
 app: flyaway-ticket
-verdict: BLOCK
+verdict: BLOCK on Founder items only
 reviewer: legal-screen
 date: 2026-12-11
-attempt: 1
+attempt: 2
 ---
 
 # Legal gate: Flyaway Ticket (`flyaway-ticket`) (attempt 1)
@@ -142,3 +142,21 @@ No takedown, complaint or legal threat is recorded for this app or name. **OK**
 Attempt 2 needs: D1 fixed (Credits line, ASSETS.md row, test), a delta check if the store files,
 `pubspec.lock`, assets, difficulty numbers or the name change after the QA re-test, and the
 recorded outcomes of H1-33, H1-34 and H2-17.
+
+---
+
+# Attempt 2 (delta, 2026-12-11)
+
+> **Automated pre-screen by an AI agent; not legal advice.** The legal-screen is not a lawyer.
+
+## Verdict
+**BLOCK on Founder items only.** D1 is closed. Open: H1-33, H1-34, H2-17 (FOUNDER-INPUTS F-48..F-50); the
+trademark databases and US-state privacy text can only be closed by the Founder or counsel.
+
+## Checks
+- **D1 fixed** (9cb8ebd): `Strings.creditsBody` now says "Icons: Material Icons by Google (CC BY 4.0)"; ASSETS.md has the Material Icons font row (Google, CC BY 4.0, credited in Credits and under Open-source licences) and the closing line no longer says "No CC-BY credit is needed"; a credits widget test was added. Verified from the diff. I did not run flutter test here.
+- **Nothing else shipped or uploaded changed:** `git diff 49e2b96..HEAD` for the app shows only ASSETS.md, `strings.dart`, `screens_test.dart` and the gate file. `app/assets/`, `pubspec.yaml`, `pubspec.lock` and `store/` have no commits after the attempt-1 screen (last store commit 83a3432 predates it). Name, hero, assets, dependencies, privacy policy, data safety and store copy findings from attempt 1 stand.
+- **Commit 330f3af (studio_base/studio_core):** adds AdContentRating (default PG), Hindi settings labels (including the "Open-source licences" tile text, still shown), and a validate_repo filename check. No new package, dependency, asset or font; the licence tile and `registerStudioLicenses()` are kept; defaults keep behaviour (max ad rating PG matches data-safety). No new licence or credits issue.
+
+## Founder items (unchanged)
+H1-33, H1-34, H2-17 (FOUNDER-INPUTS F-48..F-50).
