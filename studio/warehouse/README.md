@@ -11,7 +11,12 @@ works on a scratch copy where
   AdMob/UMP never start),
 - files the apps save with `dart:io` go to the browser's localStorage
   (`web_shims/web_io_shim.dart`), so saving works in the preview,
-- CanvasKit and symbol fonts are served from the artifact itself (no CDN).
+- CanvasKit and symbol fonts are served from the artifact itself (no CDN),
+- apps on `sqflite` get the browser build of SQLite (`sqflite_common_ffi_web`, no web worker),
+- an app with 20+ asset files ships them as one `assets.pack.json` that
+  `web_shims/asset_pack.js` serves to `fetch()` and to audio elements, because one artifact
+  holds at most **512 files** (the whole warehouse is about 265 now),
+- small web-only compile fixes live in `WEB_FIXES` in the script (scratch copy only).
 
 Phone-only features (notifications, sharing in from other apps) do nothing in the preview.
 
@@ -21,7 +26,8 @@ Phone-only features (notifications, sharing in from other apps) do nothing in th
   (open `F-` ids from `studio/FOUNDER-INPUTS.md`; closed ones drop off automatically), and the
   brief details shown beside the running app: `about` (2 sentences), `features` (4-6 bullets),
   `audience`, `ads` (where ads appear in the real app), and `"orientation": "landscape"` for
-  landscape-only games (the preview then runs at 780x360 scaled into a wide frame). Write them from the store listing and
+  landscape-only games (the preview then runs at 780x360 scaled into a wide frame), and
+  `shots_lang` (default `en`) when the screenshots sit in per-language subfolders. Write them from the store listing and
   spec; every claim must match shipped behaviour. Store screenshots in
   `apps/<slug>/store/screenshots/*.png` are added automatically (as `shots/<slug>/*.webp`).
 - `index.html`: the catalog page (reads `catalog.json`).
@@ -38,7 +44,9 @@ Phone-only features (notifications, sharing in from other apps) do nothing in th
    needed: `index.html`, `catalog.json`, `icons/<slug>.png`, `shots/<slug>/*` and everything
    under `apps/<slug>/`. A fresh full build lists every file in `<out>-files.json`.
    Artifacts serve only known file types; the script already drops `.bin`/`.frag` and renames
-   `NOTICES` to `NOTICES.txt`. Limit: 256 files and 64 MiB per call.
+   `NOTICES` to `NOTICES.txt`. Limits: 256 files and 64 MiB per call, 512 files in the
+   artifact. When an app's files change shape (e.g. its assets become a pack), list the old
+   paths in `remove`: compare with `list_files` and send only what differs.
 4. Open the app in a local server (`python3 -m http.server` in the output folder) and check it
    starts with no console errors before publishing. If a screen shows boxes instead of a
    symbol, add the font URL it requests to `FALLBACK_FONTS` in the script.

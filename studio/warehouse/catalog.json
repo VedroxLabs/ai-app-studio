@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-11",
   "note": "One entry per app. status: warehouse | testing | building | shipped-ready | live. founder: open F- ids from studio/FOUNDER-INPUTS.md. Rebuild with scripts/build_warehouse.py.",
   "apps": [
     {
@@ -226,6 +226,143 @@
       ],
       "audience": "Adults and teens 16+ who like short, skill-based retro arcade games.",
       "ads": "No banners or full-screen ads in the first session and never during a shift; optional videos for a spare gauge or a shift preview."
+    },
+    {
+      "slug": "host-folio",
+      "name": "Host Folio",
+      "tagline": "Dinner Party Notes",
+      "kind": "App",
+      "niche": "Premium",
+      "pitch": "Recall who ate what, seat the table, and make monogrammed menus and place cards.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on searches, names, its first no-ads privacy policy and an encryption check.",
+      "founder": [
+        "F-41",
+        "F-42",
+        "F-43",
+        "F-44"
+      ],
+      "about": "A private, paid notebook for people who host dinners at home. It remembers guests, dinners and dishes, reminds you of your own notes while you plan a menu, helps you seat the table, and makes monogrammed menus, place cards and thank-you notes.",
+      "features": [
+        "While you build a menu it shows your notes, such as who had a dish last time or who avoids an ingredient",
+        "Guest profiles and a dish book that fill in their history on their own",
+        "Round or long tables with drag-to-seat; flags last time's neighbours and can mix them up",
+        "Monogram in ten crest styles; menus, place cards and thank-you notes as PDF or PNG",
+        "Invite-only numbered Founding Table seal (300 codes) adds a seal and two extra layouts",
+        "No ads, no analytics, no internet permission; encrypted backup with your own passphrase"
+      ],
+      "audience": "Affluent home hosts; the studio's first premium, paid-once app.",
+      "ads": "None: bought once, no ads and no in-app purchases."
+    },
+    {
+      "slug": "cable-harp",
+      "name": "Cable Harp",
+      "tagline": "Swing Melodies",
+      "kind": "Game",
+      "niche": "Retro arcade",
+      "orientation": "landscape",
+      "pitch": "Swing from cable to cable. Each catch plays a note, and your run becomes a tune.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name and hero name, and a privacy section.",
+      "founder": [
+        "F-45",
+        "F-46",
+        "F-47"
+      ],
+      "about": "A one-touch swing game where you compose as you go. As rigger Halvard Nye you swing across a bridge's hanger cables; every cable you catch plays a note, so each run becomes a melody you can replay, keep and share.",
+      "features": [
+        "One-touch control: hold to grab and swing, let go to fly; a tuck release at the top adds speed",
+        "Short cables play high notes and long ones low; catching on the beat adds chords and combo",
+        "30 spans in three musical modes, with wind gusts, moving cradles and fog in later spans",
+        "Falls are gentle: two safety-lanyard catches per span",
+        "Long Span endless mode after span 10",
+        "Keep up to 20 melodies and share one as a short audio file"
+      ],
+      "audience": "Adults and teens 16+ who like rhythm and timing games.",
+      "ads": "No banners or full-screen ads in the first session and never during a span; optional videos for a Safety Line or a mode preview."
+    },
+    {
+      "slug": "flyaway-ticket",
+      "name": "Flyaway Ticket",
+      "tagline": "Pixel Chase",
+      "kind": "Game",
+      "niche": "Retro arcade",
+      "orientation": "landscape",
+      "pitch": "Your concert ticket blew away. Read the wind, chase it across town and catch it.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name and hero name, and a privacy section.",
+      "founder": [
+        "F-48",
+        "F-49",
+        "F-50"
+      ],
+      "about": "A side-on pixel chase game. As record-shop clerk Tove Rundle you chase your concert ticket across town at dusk before the wind carries it into the river, reading laundry, smoke and awnings to see each gust coming.",
+      "features": [
+        "Every gust is announced by the town (laundry, smoke, awnings, leaves) one to two seconds ahead",
+        "A fair chase: the ticket follows only the wind, and the distance meter shows the true gap",
+        "Run, vault and lunge across three heights: street, awnings and rooftops",
+        "30 chases in five districts, plus a Daily Wind set by the date",
+        "A free gust-ghost replay shows what you missed when the ticket gets away",
+        "16-colour pixel art and an original chiptune that speeds up as you close in"
+      ],
+      "audience": "Adults and teens 16+ who like short, skill-based retro games.",
+      "ads": "No banners or full-screen ads in the first session and never during a chase; optional videos for a Second Wind or a slow-motion replay."
+    },
+    {
+      "slug": "ghar-register",
+      "name": "Ghar Register",
+      "tagline": "Doodh, Bai Bill",
+      "kind": "App",
+      "niche": "India household",
+      "shots_lang": "hi",
+      "pitch": "Check the milk, paper and help bills against your own daily register.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name, a privacy section and a Hindi review.",
+      "founder": [
+        "F-32",
+        "F-33",
+        "F-36",
+        "F-38"
+      ],
+      "about": "A Hindi-first household register for Indian homes. Every usual day of milk, newspaper or household help is filled in for you; at month end you type what the vendor asks and it shows the difference and the days that explain it.",
+      "features": [
+        "Check a bill: register total, the difference and the rupee effect of every changed day",
+        "Usual days count automatically; a change is one tap (more, less, didn't come, leave)",
+        "12 ready services counted by quantity, count or presence, with mid-month rate changes",
+        "Mark a leave for several vendors at once; month view with every day's mark",
+        "Hisaab card to share with the vendor or family; year PDF per vendor",
+        "Hindi and English, optional Hindi numerals, big buttons and large-text support"
+      ],
+      "audience": "Indian households, especially the person who settles daily vendors' bills.",
+      "ads": "No ads in the first session; later one banner under Aaj and Vendors; an optional video only for the year PDF."
+    },
+    {
+      "slug": "story-chair",
+      "name": "Roz Ek Sawal",
+      "tagline": "रोज़ एक सवाल · Daily Question",
+      "kind": "App",
+      "niche": "Seniors",
+      "shots_lang": "hi",
+      "pitch": "One question a day. Answer in your own voice and send it to your family.",
+      "status": "warehouse",
+      "detail": "QA, compliance and uniqueness PASS. Legal waits on a search, the name, a privacy section and a Hindi review.",
+      "founder": [
+        "F-37",
+        "F-38",
+        "F-39",
+        "F-40"
+      ],
+      "about": "For grandparents and older relatives: the app asks one question a day, in Hindi or English, and they answer by speaking. The recording is sent to the family through the messaging apps already on the phone, so everyone hears the answer in their own voice.",
+      "features": [
+        "Three taps: Speak, Stop, Send; nothing is sent unless you tap Send",
+        "365 original questions in nine topics, each in Hindi and English; family can add their own",
+        "Very large text, big labelled buttons, strong contrast, and Listen reads the question aloud",
+        "A picture card with the question and date goes with each answer",
+        "My Stories keeps every answer on the phone; Send all shares them in one file",
+        "A family member can set it up, choose topics and set a daily reminder"
+      ],
+      "audience": "Seniors in Indian families, and the children who set it up for them.",
+      "ads": "Only one banner at the bottom of My Stories, never in the first session; no pop-up or video ads."
     }
   ]
 }

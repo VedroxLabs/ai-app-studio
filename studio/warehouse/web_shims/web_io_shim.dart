@@ -2,6 +2,12 @@
 // scripts/build_warehouse.py; never part of an app's real source.
 // A tiny stand-in for the dart:io File/Directory calls the apps use, kept in
 // the browser's localStorage, plus path_provider's folder getters.
+import 'dart:convert';
+
+// Compression classes compile on the web but throw if used (PDF/zip export
+// then fails in the preview only).
+export 'dart:io' show ZLibCodec, ZLibEncoder, ZLibDecoder, gzip, GZipCodec;
+
 import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
@@ -80,6 +86,18 @@ class Directory extends FileSystemEntity {
   Future<bool> exists() async => true;
   void createSync({bool recursive = false}) {}
   Future<Directory> create({bool recursive = false}) async => this;
+  void deleteSync({bool recursive = false}) {
+    for (final k in _keys().toList()) {
+      if (k.startsWith('$path/')) _remove(k);
+    }
+  }
+
+  Future<Directory> delete({bool recursive = false}) async {
+    deleteSync(recursive: recursive);
+    return this;
+  }
+
+  Stream<FileSystemEntity> list() => Stream.fromIterable(listSync());
   List<FileSystemEntity> listSync() {
     final base = '$path/';
     return [
@@ -111,6 +129,37 @@ class File extends FileSystemEntity {
   // clean-up code never deletes them.
   DateTime lastModifiedSync() => DateTime.now();
 
+  static const _b64 = '\u0000b64:';
+  void writeAsBytesSync(List<int> bytes, {bool flush = false, Object? mode}) =>
+      _set(path, _b64 + base64Encode(bytes));
+  Future<File> writeAsBytes(List<int> bytes, {bool flush = false, Object? mode}) async {
+    writeAsBytesSync(bytes);
+    return this;
+  }
+
+  List<int> readAsBytesSync() {
+    final v = readAsStringRaw();
+    return v.startsWith(_b64) ? base64Decode(v.substring(_b64.length)) : utf8.encode(v);
+  }
+
+  Future<List<int>> readAsBytes() async => readAsBytesSync();
+  String readAsStringRaw() {
+    final v = _get(path);
+    if (v == null) throw FileSystemException('not found: $path');
+    return v;
+  }
+
+  int lengthSync() => readAsBytesSync().length;
+  Future<int> length() async => lengthSync();
+  void createSync({bool recursive = false}) {
+    if (!existsSync()) _set(path, '');
+  }
+
+  Future<File> create({bool recursive = false}) async {
+    createSync();
+    return this;
+  }
+
   void deleteSync() => _remove(path);
   Future<File> delete() async {
     _remove(path);
@@ -133,3 +182,5 @@ class File extends FileSystemEntity {
 
 Future<Directory> getApplicationDocumentsDirectory() async => Directory('/docs');
 Future<Directory> getApplicationSupportDirectory() async => Directory('/support');
+Future<Directory> getTemporaryDirectory() async => Directory('/tmp');
+Future<Directory> getApplicationCacheDirectory() async => Directory('/cache');

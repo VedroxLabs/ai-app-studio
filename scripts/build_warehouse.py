@@ -37,8 +37,8 @@ PAGE = ROOT / "studio" / "warehouse" / "index.html"
 # Web-preview patch for the scratch copy of studio_core only. On the web the
 # app gets a consent service that never allows ads, so GoogleAdsService is
 # never initialised and every banner/interstitial/rewarded call is a no-op.
-BOOTSTRAP_OLD = "        consent: const UmpConsentService(),"
-BOOTSTRAP_NEW = "        consent: kIsWeb ? const _WebPreviewConsent() : const UmpConsentService(),"
+BOOTSTRAP_OLD = "consent: const UmpConsentService(),"
+BOOTSTRAP_NEW = "consent: kIsWeb ? const _WebPreviewConsent() : const UmpConsentService(),"
 BOOTSTRAP_APPEND = '''
 
 /// Warehouse web preview: ads and consent are off.
@@ -67,7 +67,7 @@ def make_scratch() -> Path:
     shutil.copytree(ROOT, tmp / "repo", ignore=ignore)
     boot = tmp / "repo" / "packages" / "studio_core" / "lib" / "src" / "bootstrap.dart"
     src = boot.read_text()
-    if BOOTSTRAP_OLD not in src:
+    if src.count(BOOTSTRAP_OLD) != 1:
         sys.exit("studio_core bootstrap changed: update BOOTSTRAP_OLD in build_warehouse.py")
     boot.write_text(src.replace(BOOTSTRAP_OLD, BOOTSTRAP_NEW) + BOOTSTRAP_APPEND)
     return tmp / "repo"
@@ -76,25 +76,75 @@ def make_scratch() -> Path:
 SHIM = ROOT / "studio" / "warehouse" / "web_shims" / "web_io_shim.dart"
 
 
+# Preview-only text fixes in the scratch copy where an app hands a file to a
+# package that needs a real dart:io File. Keyed by slug: (path in lib/, old, new).
+WEB_FIXES = {
+    "story-chair": [
+        ("features/stories/send.dart", "encoder.addFileSync(File(path), name);",
+         "encoder.addFileSync(io.File(path), name);"),
+        ("features/stories/send.dart", "import 'package:archive/archive_io.dart';",
+         "import 'package:archive/archive_io.dart';\nimport 'dart:io' as io;"),
+    ],
+}
+
+
+def apply_web_fixes(app: Path) -> None:
+    for rel, old, new in WEB_FIXES.get(app.parent.name, []):
+        f = app / "lib" / rel
+        src = f.read_text()
+        if src.count(old) != 1:
+            sys.exit(f"{app.parent.name}: web fix no longer matches {rel}: {old!r}")
+        f.write_text(src.replace(old, new))
+
+
 def shim_storage(app: Path) -> None:
     """Web preview: files saved with dart:io go to the browser's localStorage.
+    If any file in the app writes files, every dart:io and path_provider
+    import in its lib/ is switched to the shim so the types agree.
     Only the scratch copy is changed."""
     pkg = re.search(r"^name:\s*(\S+)", (app / "pubspec.yaml").read_text(), re.M).group(1)
-    for f in (app / "lib").rglob("*.dart"):
+    files = list((app / "lib").rglob("*.dart"))
+    needs = any("import 'dart:io';" in f.read_text() and re.search(r"\b(File|Directory)\(", f.read_text())
+                for f in files)
+    if not needs:
+        return
+    shutil.copy(SHIM, app / "lib" / "web_io_shim.dart")
+    shim_import = f"import 'package:{pkg}/web_io_shim.dart';"
+    for f in files:
         src = f.read_text()
-        if "import 'dart:io';" not in src or not re.search(r"\b(File|Directory)\(", src):
+        if "import 'dart:io';" not in src and "package:path_provider/path_provider.dart" not in src:
             continue
-        shutil.copy(SHIM, app / "lib" / "web_io_shim.dart")
-        src = src.replace("import 'dart:io';", f"import 'package:{pkg}/web_io_shim.dart';")
-        src = src.replace("import 'package:path_provider/path_provider.dart';\n", "")
+        src = src.replace("import 'dart:io';", shim_import)
+        src = src.replace("import 'package:path_provider/path_provider.dart';",
+                          "" if shim_import in src else shim_import)
         f.write_text(src)
         print("  web storage shim:", f.relative_to(app))
 
 
+def shim_sqflite(app: Path) -> bool:
+    """Web preview: sqflite has no web backend, so the scratch copy uses
+    sqflite_common_ffi_web (SQLite compiled to wasm, data in IndexedDB),
+    run on the page's own thread (no worker) to suit the artifact frame."""
+    pubspec = app / "pubspec.yaml"
+    text = pubspec.read_text()
+    if not re.search(r"^  sqflite:", text, re.M):
+        return False
+    text = re.sub(r"^(dependencies:\n)", r"\1  sqflite_common_ffi_web: ^1.0.0\n", text, count=1, flags=re.M)
+    pubspec.write_text(text)
+    main = app / "lib" / "main.dart"
+    src = main.read_text()
+    src = ("import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart' as wh_web;\n"
+           "import 'package:sqflite/sqflite.dart' as wh_sql;\n" + src)
+    src, n = re.subn(r"(Future<void> main\(\) async \{\n)",
+                     r"\1  wh_sql.databaseFactory = wh_web.databaseFactoryFfiWebNoWebWorker;\n", src, count=1)
+    if n != 1:
+        sys.exit(f"{app}: could not find main() to set the web database factory")
+    main.write_text(src)
+    print("  web sqlite shim:", app.parent.name)
+    return True
+
+
 def make_servable(dest: Path) -> None:
-    """Artifacts serve only known file types. The web engine reads
-    AssetManifest.bin.json (not .bin) and never uses the Android shaders
-    (.frag) on the web; the licence text NOTICES becomes NOTICES.txt."""
     for f in list(dest.rglob("*")):
         if f.suffix in (".bin", ".frag"):
             f.unlink()
@@ -108,11 +158,43 @@ def make_servable(dest: Path) -> None:
         js.write_text(code.replace('"NOTICES"', '"NOTICES.txt"'))
 
 
+PACK_JS = ROOT / "studio" / "warehouse" / "web_shims" / "asset_pack.js"
+PACK_MIN_FILES = 20
+
+
+def pack_assets(dest: Path) -> None:
+    """Fold assets/ into one assets.pack.json when it holds many files.
+
+    The artifact holds at most 512 files, so asset-heavy apps (games with many
+    sound files) ship their assets as one JSON of base64 strings that
+    asset_pack.js serves to fetch() and to audio elements.
+    """
+    assets = dest / "assets"
+    files = [f for f in assets.rglob("*") if f.is_file()] if assets.exists() else []
+    if len(files) < PACK_MIN_FILES:
+        return
+    import base64
+    pack = {f.relative_to(dest).as_posix(): base64.b64encode(f.read_bytes()).decode() for f in files}
+    (dest / "assets.pack.json").write_text(json.dumps(pack, separators=(",", ":")))
+    shutil.rmtree(assets)
+    html = dest / "index.html"
+    page = html.read_text()
+    tag = '<script src="flutter_bootstrap.js" async></script>'
+    if page.count(tag) != 1:
+        sys.exit(f"{dest.name}: expected one flutter_bootstrap.js tag in index.html")
+    html.write_text(page.replace(tag, "<script>" + PACK_JS.read_text() + "</script>\n  " + tag))
+
+
 def build_app(repo: Path, slug: str, out: Path) -> None:
     app = repo / "apps" / slug / "app"
     shim_storage(app)
+    apply_web_fixes(app)
+    sqflite = shim_sqflite(app)
     run(["flutter", "create", "--platforms=web", "--no-pub", "."], app)
     run(["flutter", "pub", "get"], app)
+    if sqflite:
+        # Copies sqlite3.wasm (and a worker we do not use) into web/.
+        run(["dart", "run", "sqflite_common_ffi_web:setup", "--force"], app)
     run(["flutter", "build", "web", "--release", "--no-web-resources-cdn",
          "--no-source-maps", "--no-wasm-dry-run"], app)
     web = app / "build" / "web"
@@ -141,6 +223,7 @@ def build_app(repo: Path, slug: str, out: Path) -> None:
                          'fontFallbackBaseUrl: "../../fonts/", renderer: "canvaskit"}});\n')
     (dest / "flutter_bootstrap.js").write_text(boot)
     make_servable(dest)
+    pack_assets(dest)
 
 
 def open_founder_items() -> dict[str, str]:
@@ -196,6 +279,8 @@ def write_catalog(catalog: dict, out: Path) -> None:
         # Store screenshots, small WebP copies, captioned from their file names.
         e["shots"] = []
         shot_dir = ROOT / "apps" / e["slug"] / "store" / "screenshots"
+        if shot_dir.exists() and not any(shot_dir.glob("*.png")):
+            shot_dir = shot_dir / e.get("shots_lang", "en")  # per-language folders
         for png in sorted(shot_dir.glob("*.png")) if shot_dir.exists() else []:
             rel = f"shots/{e['slug']}/{png.stem}.webp"
             (out / rel).parent.mkdir(parents=True, exist_ok=True)
