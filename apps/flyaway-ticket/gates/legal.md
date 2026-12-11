@@ -1,7 +1,7 @@
 ---
 gate: legal
 app: flyaway-ticket
-verdict: BLOCK on Founder items only
+verdict: BLOCK
 reviewer: legal-screen
 date: 2026-12-11
 attempt: 2
