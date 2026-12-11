@@ -243,8 +243,8 @@ void main() {
 }
 
 Future<void> shot01(WidgetTester tester) async {
-  final ctx = await _ctx(_prefs(11));
-  final s = await _open(tester, ctx, 12);
+  final ctx = await _ctx(_prefs(10));
+  final s = await _open(tester, ctx, 11);
   s.skipIntro();
   final bot = ChaseBot();
   await _botUntil(
@@ -291,8 +291,8 @@ Future<void> shot02to04(WidgetTester tester) async {
 }
 
 Future<void> shot05(WidgetTester tester) async {
-  final ctx = await _ctx(_prefs(26));
-  final s = await _open(tester, ctx, 27);
+  final ctx = await _ctx(_prefs(28));
+  final s = await _open(tester, ctx, 29);
   s.skipIntro();
   final bot = ChaseBot();
   await _botUntil(
