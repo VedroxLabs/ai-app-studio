@@ -1,13 +1,50 @@
 ---
 gate: qa
 app: cable-harp
-verdict: FAIL
+verdict: PASS
 reviewer: qa
 date: 2026-12-11
-attempt: 1
+attempt: 2
 ---
 
-# QA gate: Cable Harp
+# QA gate: Cable Harp (attempt 2, delta)
+
+## Verdict
+**PASS.** D1 (sound-effect players never released) is fixed in 419177d. Format, analyze and tests are green on a clean worktree at origin 5dab198 (no cable-harp changes after 419177d). Everything else from attempt 1 still holds, because the only app-code change is `lib/game/audio/game_audio.dart`. Two device checks are still owed before publish (AC 6 latency, late-span tightness); they cannot be run here and are not failures of the code.
+
+## Delta checks
+- [x] `dart format --set-exit-if-changed lib test tool`: 0 of 49 files changed.
+- [x] `flutter analyze`: no issues.
+- [x] `flutter test`: 147 passed, 0 skipped (143 + 4 new in `test/qa/sfx_player_leak_test.dart`). No test deleted or weakened; the diff only touches `game_audio.dart` and adds tests.
+- [x] `flutter build apk --debug`: app-ci run 48802771147: `build (cable-harp)` success, `release-manifest` success, `emulator-smoke (cable-harp, 24)` and `(cable-harp, 34)` success. `release-guard` fails by design (test AdMob IDs, placeholder policy URL, debug signing).
+- [x] Merged release permissions: the standard AdMob set (INTERNET, ACCESS_NETWORK_STATE, AD_ID and so on) plus `com.vedroxlabs.cable_harp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. The latter is added by AndroidX for non-exported dynamic receivers. It is app-private (signature-level, named after our package) and needs no Data safety disclosure. Recorded for compliance. No storage or microphone permission.
+
+## D1 verification: fixed
+Review of the diff: every clip (plucks, chords, 16 SFX/UI, 42 whistle notes) now plays through preloaded `Voices` (low-latency players created in `preload()` or `prepareMode()`). Nothing is created at play time once loaded, so the native player count is bounded. Each start is followed by a `stop` after clip length + 120 ms, and a busy voice is cut and reused (round-robin). The fallback (not loaded yet) uses `FlameAudio.play` and disposes that player after the clip; failures decrement `oneShotsAlive`. A mode switch during loading disposes the stale voices, and a failed `create` disposes partial players. `test/qa/sfx_player_leak_test.dart` (my A1, plus 3) passes: no players created at play time for preloaded SFX, UI and whistle; no leak for catches before the pools load; clip lengths in `Sfx.clipMs` match the WAV assets.
+
+## New risks from the fix (no defect; owed device check)
+1. Resident players: 32 SFX/UI (16 x 2) + 42 whistle (42 x 1) = 74 at preload, plus 42 note players per scale mode (7 notes x 2 files x 3). Peak is about 116 native players (the old mode's 42 are disposed on a mode switch). The clips are tiny (22.05 kHz 8-bit mono, under 1.3 s), so sample memory is small. Whether 116 players is cheap on a low-end phone is not measurable here. Check on a device: idle memory after boot and after the first span, and no audio dropouts.
+2. Startup cost: `preload()` is fire-and-forget (`cable_harp_app.dart` line 49) and never blocks first frame, but it makes about 74 x 3 sequential platform-channel calls after boot, and `prepareMode` makes 42 x 3 more at span start. Emulator smoke on API 24 and 34 passed with this load. A catch before loading finishes uses the one-shot fallback (correct, no leak, but cold and slower). Same exposure as attempt 1 for the first span on slow devices.
+3. Voice cut-off: a voice that is still busy is stopped and restarted. Three voices per note and two per SFX make this unlikely in normal play. Rapid taps on UI sounds could clip an earlier tap, which is harmless.
+4. Plucks use `stop()` after 480 ms rather than the previous AudioPool stop. Behaviour is equivalent; not audible-tested here.
+
+## Acceptance criteria
+Attempt 1 results stand for all of them: 1 to 5 and 7 to 12 pass. D1 is closed, so 14 now passes.
+- AC 6 latency: code path passes; **measurement owed**. The fix adds no work at tap time beyond the existing `setVolume` + `resume` (a `stop` first only if the voice is busy). Needs tap-to-sound on a physical low-end device and 20 fast consecutive catches with no dropped notes.
+- AC 13 performance: partial. Boot-and-tick and the 4 ms/frame span 30 test pass. 60 fps on a low-end device is owed.
+- Late-span tightness (spans 25 to 30 feel fair at +-90 ms) is a feel check owed on a device.
+
+## Owed before publish (device, free tier)
+1. Tap-to-sound latency and 20 fast catches (AC 6).
+2. 60 fps, idle memory and audio dropout check on a low-end device, with the 116-player footprint in mind (risk 1).
+3. Late-span tightness play-through on a device.
+4. Exported WAV opens in a standard player.
+Firebase Test Lab can take items 1 and 2 once the Founder creates Firebase.
+
+# Attempt 1 (history, FAIL)
+
+
+## Attempt 1 record
 
 ## Verdict
 **FAIL**: one defect (D1). Each sound effect, UI tap and title-whistle note creates a new low-latency native `AudioPlayer` (`FlameAudio.play`), and that player is never released. Every catch leaks two players (grab and release). The Long Span is endless, so the leak has no upper bound. Everything else checked is green: format, analyze, 143/143 tests with none skipped, the debug APK, the emulator smoke run on API 24 and API 34, the ad rules, byte-identical audio, and the originality rules.
@@ -72,203 +109,3 @@ Manual / judgement
   - My bot has no look-ahead, so this is a lower bound and not a defect. Spans 21–30 are tight for a human, though. Product-spec and the Orchestrator should know before tuning; a human playtest is the real check.
 - Builder deviations 1–11 in handoff 03 are for product-spec/Orchestrator. QA saw no ad-rule or originality impact. "Not now" matches the Orchestrator brief.
 - Minor, no fix required: `prepareMode` could be started on the Bridge map, or when the Title selects the next span, so pools are warm before the first catch (helps AC 6 risk a).
-
-## Appendix: QA tests (not committed; put them in `app/test/qa_extra/` to run)
-
-### A1 `sfx_player_leak_test.dart` (fails today: 100 created / 100 never released)
-```dart
-// QA gate appendix (D1): every native audio player the game creates for a
-// sound effect must be released again. Counts audioplayers' platform calls.
-import 'package:cable_harp/game/audio/game_audio.dart';
-import 'package:cable_harp/game/engine/modes.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart';
-
-void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
-
-  test('sound effects do not leak native players', () async {
-    final created = <String>{};
-    final released = <String>{};
-    final messenger =
-        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-    messenger.setMockMethodCallHandler(
-      const MethodChannel('xyz.luan/audioplayers'),
-      (call) async {
-        final id = (call.arguments as Map?)?['playerId'] as String?;
-        if (call.method == 'create' && id != null) {
-          created.add(id);
-          messenger.setMockMethodCallHandler(
-            MethodChannel('xyz.luan/audioplayers/events/$id'),
-            (_) async => null,
-          );
-        }
-        if (call.method.startsWith('setSource') && id != null) {
-          Future<void>.delayed(Duration.zero, () {
-            messenger.handlePlatformMessage(
-              'xyz.luan/audioplayers/events/$id',
-              const StandardMethodCodec().encodeSuccessEnvelope({
-                'event': 'audio.onPrepared',
-                'value': true,
-              }),
-              (_) {},
-            );
-          });
-        }
-        if ((call.method == 'dispose' || call.method == 'release') &&
-            id != null) {
-          released.add(id);
-        }
-        return call.method == 'getDuration' ? 300 : null;
-      },
-    );
-    messenger.setMockMethodCallHandler(
-      const MethodChannel('xyz.luan/audioplayers.global'),
-      (_) async => null,
-    );
-    messenger.setMockMethodCallHandler(
-      const MethodChannel('plugins.flutter.io/path_provider'),
-      (_) async => '/tmp',
-    );
-
-    final audio = FlameGameAudio(musicOn: () => true, sfxOn: () => true);
-    await audio.prepareMode(ScaleMode.pentatonic);
-    final pooled = created.length;
-    // 50 catches: grab + release sound each, as CableHarpGame plays them.
-    for (var i = 0; i < 50; i++) {
-      audio.play(Sfx.grab);
-      audio.play(Sfx.release);
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-    }
-    await Future<void>.delayed(const Duration(seconds: 3));
-    final sfxPlayers = created.length - pooled;
-    final stillHeld = created.difference(released).length - pooled;
-    // ignore: avoid_print
-    print('pool players $pooled, sfx players created $sfxPlayers, '
-        'sfx players never released $stillHeld');
-    expect(stillHeld, lessThanOrEqualTo(Sfx.values.length),
-        reason: 'one player per catch sound is created and never released');
-  });
-}
-```
-
-### A2 `window_test.dart` (playability report; prints, no assertions)
-```dart
-// QA gate appendix: release-window width per catch. On each cable the bot
-// watches one forward swing, records when a release would reach the next
-// cable (margin 0), then on the following forward swing releases at the
-// window centre plus [jitterMs] of uniform noise.
-import 'dart:convert';
-import 'dart:io';
-import 'dart:math';
-
-import 'package:cable_harp/game/engine/span.dart';
-import 'package:cable_harp/game/engine/span_rules.dart';
-import 'package:cable_harp/game/engine/swing_sim.dart';
-import 'package:flutter_test/flutter_test.dart';
-
-Span loadSpan(int id) => Span.fromJson(
-  jsonDecode(
-    File('assets/levels/span_${id.toString().padLeft(2, '0')}.json')
-        .readAsStringSync(),
-  ) as Map<String, dynamic>,
-);
-
-bool wouldFly(SwingSim s) {
-  final next = s.cable + 1;
-  final target = next >= s.span.cables.length ? -2 : next;
-  return SpanRules.flies(s.span, s.hx, s.hy, s.releaseVx, s.releaseVy,
-      target: target, skip: s.cable, push: s.windPush, t0: s.time, margin: 0);
-}
-
-({bool reached, int falls, List<double> windows}) run(
-    int id, double jitter, int seed) {
-  final rnd = Random(seed);
-  final sim = SwingSim(loadSpan(id));
-  final windows = <double>[];
-  double? swingStart, wStart, wEnd, plan;
-  var cable = -1;
-  var prevOmega = 0.0;
-  while (!sim.finished && sim.time < 600) {
-    switch (sim.state) {
-      case SwingState.ladder:
-        if (sim.time >= 0.5) sim.press();
-      case SwingState.flying:
-      case SwingState.reeling:
-      case SwingState.falling:
-        cable = -1;
-        if (!sim.holding) sim.press();
-      case SwingState.hanging:
-        if (sim.cable != cable) {
-          cable = sim.cable;
-          swingStart = wStart = wEnd = plan = null;
-        }
-        if (prevOmega <= 0 && sim.omega > 0) {
-          swingStart = sim.time;
-        }
-        final w = sim.span.wind;
-        final windy = w != null &&
-            (w.warning(sim.time) || w.gusting(sim.time) ||
-                w.warning(sim.time + 1.5));
-        if (swingStart != null && sim.omega > 0 && sim.stateAge > 0.8) {
-          final rel = sim.time - swingStart;
-          if (plan != null && !windy && rel >= plan && rel < plan + 0.034) {
-            sim.releaseInput();
-            plan = null;
-            break;
-          }
-          if (plan == null && !windy && wouldFly(sim)) {
-            wStart ??= rel;
-            wEnd = rel;
-          }
-        }
-        if (prevOmega > 0 && sim.omega <= 0 && wStart != null && plan == null) {
-          windows.add(wEnd! - wStart + 1 / 60);
-          plan = (wStart + wEnd) / 2 + (rnd.nextDouble() * 2 - 1) * jitter;
-          wStart = wEnd = null;
-        }
-        prevOmega = sim.omega;
-      case SwingState.outOfLanyard:
-      case SwingState.done:
-        break;
-    }
-    if (sim.state != SwingState.hanging) prevOmega = 0;
-    sim.advance(1 / 60);
-    sim.clearEvents();
-  }
-  return (reached: sim.reachedEnd, falls: sim.fallsTotal, windows: windows);
-}
-
-void main() {
-  test('release windows', () {
-    for (final band in [(1, 10), (11, 20), (21, 30)]) {
-      final all = <double>[];
-      for (var id = band.$1; id <= band.$2; id++) {
-        final r = run(id, 0, id);
-        all.addAll(r.windows);
-        // ignore: avoid_print
-        print('span $id centre-release: ${r.reached ? 'cleared' : 'FAIL'} '
-            'falls ${r.falls}, min window '
-            '${(r.windows.reduce(min) * 1000).round()} ms');
-      }
-      all.sort();
-      String ms(double s) => '${(s * 1000).round()}';
-      // ignore: avoid_print
-      print('spans ${band.$1}-${band.$2}: n ${all.length}, min ${ms(all.first)}'
-          ', p10 ${ms(all[all.length ~/ 10])}, median ${ms(all[all.length ~/ 2])} ms');
-    }
-    for (final j in [0.05, 0.08, 0.12]) {
-      var cleared = 0, falls = 0;
-      for (var id = 1; id <= 30; id++) {
-        for (var s = 1; s <= 3; s++) {
-          final r = run(id, j, id * 7 + s);
-          if (r.reached) cleared++;
-          falls += r.falls;
-        }
-      }
-      // ignore: avoid_print
-      print('jitter ±${(j * 1000).round()} ms: cleared $cleared/90, falls $falls');
-    }
-  });
-}
-```
