@@ -3,8 +3,8 @@ gate: qa
 app: ghar-register
 verdict: PASS
 reviewer: qa
-date: 2026-12-06
-attempt: 2
+date: 2026-12-11
+attempt: 3
 ---
 
 # QA gate: Ghar Register
@@ -160,3 +160,28 @@ AC1–9, 11 and 12: PASS (AC6 now passes). AC10: open, non-blocking (D4 above). 
 ## Still pending (not QA defects)
 - Max ad content rating G and the Hindi labels on StudioSettingsTiles wait on platform-core request 03.
 - Hindi copy and the privacy text still need a fluent review before listing.
+
+## Attempt 3 (2026-12-11, delta 69ad921..749c666)
+
+**Verdict: PASS.** No defects.
+
+### Automated (clean detached worktree at origin HEAD c092ce2)
+- [x] `dart format --set-exit-if-changed lib test`: 0 changed.
+- [x] `flutter analyze`: no issues.
+- [x] `flutter test`: 96 pass, none skipped, none deleted or weakened. Temporary probe tests I wrote for the large-text check were removed again and are not committed.
+- [x] app-ci run 48870878060 (builder-reported, not re-run by me): build with debug APK and emulator-smoke API 24 and 34 success. release-guard fails by design (Phase 0).
+
+### Change review
+- G ad rating: `AppConfig.maxAdContentRating = AdContentRating.g`, passed to `StudioServices.production(...)` in `lib/main.dart`.
+- Hindi tiles: `StudioSettingsLabels.forLanguageCode(Localizations.localeOf(context).languageCode)` in `settings_screen.dart`. The Hindi credits line now names the Hindi licences tile, and the credits fix 3455717 (Material Icons CC BY 4.0) is in. New tests cover the Hindi tile label, the credits text and the credits legal D1 group. All 96 pass.
+
+### Is the G-rating wiring really effective? Yes. A stronger test is optional.
+Chain read in `packages/studio_core`: `StudioServices.production(maxAdContentRating:)` (`bootstrap.dart`) builds `GoogleAdsService(maxAdContentRating:)`. Its `requestConfiguration` getter builds `RequestConfiguration(maxAdContentRating: 'G')`. `initialize()` calls `MobileAds.instance.updateRequestConfiguration(requestConfiguration)` right after SDK init and before `_preloadInterstitial()` and any rewarded load, so no ad request precedes it. The core test `packages/studio_core/test/ad_content_rating_test.dart` covers production-to-`GoogleAdsService` pass-through, the G and PG SDK strings and the PG default.
+The app-level test only checks the constant and that `main.dart` contains the wiring string. That is a source-text check, so it would still pass if the line sat in a comment or the call were moved. It is acceptable because the remaining links are covered in core and `main()` cannot be run in a unit test. Residual gap: the real SDK call is not exercised without a device. Optional stronger test, for platform-core or the builders: a `StudioServices.production` seam (a factory taking `AppConfig`) or a one-line app test that builds `StudioServices.production(maxAdContentRating: AppConfig.maxAdContentRating)` and asserts `(ads as GoogleAdsService).requestConfiguration.maxAdContentRating == 'G'`. Not blocking.
+
+### Hindi tile labels at large text
+I ran a throw-away probe (Hindi, 2.0x text scale, 360 x 640): the privacy-policy and licences tiles are laid out, wrap to several lines, `didExceedMaxLines` is false and there are no overflow exceptions. Measured sizes: policy 280 x 108, licences 280 x 162 dp. The "Privacy options" tile (with its subtitle) only appears when UMP says privacy options are required (EEA), so it was not shown in the probe. It is the same `ListTile` widget with wrapping text, so I expect it to behave the same, but I did not see it. It needs a device or an emulator with an EEA consent state.
+
+### Notes
+- Release-guard fails by design in Phase 0.
+- Hindi copy still needs a fluent review before listing (unchanged).
