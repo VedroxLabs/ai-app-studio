@@ -116,7 +116,8 @@ def icons() -> None:
         c = full.crop((18 * k * 4, 18 * k * 4, 90 * k * 4, 90 * k * 4))
         c.resize((int(48 * k), int(48 * k)), Image.LANCZOS).save(d / "ic_launcher.png")
     STORE.mkdir(parents=True, exist_ok=True)
-    svg_png(ICON_SVG, 512).convert("RGB").save(STORE / "icon-512.png")
+    # Play asks for a 32-bit PNG with alpha.
+    svg_png(ICON_SVG, 512).save(STORE / "icon-512.png")
 
 
 # ---------------------------------------------------------------- preset glyphs (24 x 24, stroke 2)
@@ -321,11 +322,16 @@ def feature_graphic() -> None:
     # big milk can + tick column, drawn from the icon foreground (no icon tile, no rounded mask)
     fg = svg_png(FG_SVG, 760).crop((200, 190, 600, 600))
     img.alpha_composite(fg, (84, 46))
-    mtext(d, (520, 128), "घर रजिस्टर", 84, INK, bold=True)
-    mtext(d, (524, 262), "Ghar Register", 50, INK, bold=True)
-    mtext(d, (526, 344), "दूध, अख़बार, बाई · रोज़ का हिसाब", 34, GREY)
-    tick(d, 526 + d.textlength("Bill check", font=font(LAT, 34)) + 16, 414, 34, 6)
-    mtext(d, (526, 410), "Bill check", 34, GREY)
+    # Text baselines sit on the ruled lines (y = 40 + 60 n), like writing in a register.
+    def on_line(y: int, x: int, text: str, size: int, fill: str, bold: bool = False) -> None:
+        lat = font(LAT_B if bold else LAT, size)
+        mtext(d, (x, y - 5 - lat.getmetrics()[0]), text, size, fill, bold=bold)
+
+    on_line(220, 520, "घर रजिस्टर", 88, INK, bold=True)
+    on_line(280, 524, "Ghar Register", 50, INK, bold=True)
+    on_line(340, 526, "दूध, अख़बार, बाई · रोज़ का हिसाब", 34, GREY)
+    on_line(400, 526, "Bill check", 34, GREY)
+    tick(d, 526 + d.textlength("Bill check", font=font(LAT, 34)) + 16, 364, 34, 6)
     img.convert("RGB").save(STORE / "feature-graphic.png")
 
 

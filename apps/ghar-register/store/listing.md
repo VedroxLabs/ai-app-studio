@@ -120,13 +120,13 @@ Copy notes (for the uniqueness, compliance and legal gates):
   spec and `gates/qa.md` (attempts 1 and 2). Every claim maps to shipped, tested behaviour:
   - Hisaab check (register total, vendor amount, difference, every non-usual and rate-change
     day with ₹ effect, both hints): AC5, `app_flow_test` "shows the difference and the days
-    that explain it", `qa_bill_arithmetic_test`; screenshot 02;
+    that explain it", `qa_bill_arithmetic_test`; screenshot 01;
   - settle → Hisaab card → share through the system chooser, cache file removed, "Paid ✓" a
-    label only: AC6, GR-2, GR-7, `app_flow_test` "settle, share the card…"; screenshot 03;
+    label only: AC6, GR-2, GR-7, `app_flow_test` "settle, share the card…"; screenshot 04;
   - range marking in one action with undo: AC3, U2, `app_flow_test` "Away marks a range…";
-    screenshot 04;
+    screenshot 02;
   - zero-tap day, unopened days count as usual, one-tap exceptions, 7-day strip: AC1, AC2,
-    U1; screenshot 01;
+    U1; screenshot 03;
   - 12 presets and three shapes, free leave days, mid-month rate split: spec screen 2,
     `presets.json`, AC4; screenshots 06, 07;
   - Month grid: spec screen 6; screenshot 05;
@@ -191,35 +191,34 @@ Research (2026-12-06, free sources only, no logins):
 ## Graphics
 - Icon 512×512: `store/icon-512.png` (asset-art, ASSETS.md; pHash `b1cfce3031c331ce`, nearest
   own icon meterless at 14, minimum 12: PASS).
-- Feature graphic 1024×500: `store/feature-graphic.png`, asset-art's final graphic, used
-  unchanged: cream ruled page, large milk can and tick column at left, "घर रजिस्टर" / "Ghar
-  Register" in ink blue at right, "दूध, अख़बार, बाई · रोज़ का हिसाब" and "Bill check ✓". Light
-  ground, so not the dark-ground / text-left / icon-right layout; no icon tile, phone frame,
-  ₹, emblem or government styling. Baithak Voice's graphic was redrawn on the same day so the
-  two Hindi/English batch siblings no longer share the bilingual art-left layout.
-- Phone screenshots, 1080×1920, 24-bit PNG (no alpha), two localized sets:
-  `store/screenshots/hi/` (hi-IN, default) and `store/screenshots/en/` (en-IN, en-US). Each is a
-  real app screen in a rounded ink-blue frame on a ruled register page with a green tick and a
-  two-line caption (drawn with asset-art's `ruled`, `tick` and `mtext` helpers). Captions (hi /
-  en; Hindi needs the fluent review):
-  1. `01-aaj.png`: Aaj on 31 Dec, 7-day strip, Doodh 1 L (usual), Akhbaar "Didn't come",
-     Bai present. "रोज़ का दिन अपने आप भरा / बस बदलाव पर एक टैप" · "Every usual day is filled in /
-     One tap only when it changes".
-  2. `02-hisaab-check.png`: Doodh December: register ₹1,966, vendor asks ₹2028, difference
-     +₹62, hint "Vendor counted every day as usual", days 5 and 6 didn't come, 10 Dec rate
-     ₹64 → ₹66, 20 Dec changed to 2 L. "वेंडर का बिल मिलाएँ / फ़र्क़ और उसके दिन देखें" · "Check
-     the vendor's bill / See the difference and its days".
-  3. `03-hisaab-card.png`: the settled Doodh card (bilingual header, day grid, Register /
-     Vendor asked / Difference, "Paid ✓" label on), Share, Done. "हिसाब कार्ड शेयर करें /
-     हिन्दी और अंग्रेज़ी में" · "Share the Hisaab card / In Hindi and English".
-  4. `04-away.png`: Away sheet, 1–7 Jan, Doodh, Bai, Paani can ticked, Akhbaar unticked, Mark.
-     "बाहर जा रहे हैं? / सारे दिन एक बार में छुट्टी" · "Going away? / Mark every day off at once".
-  5. `05-month.png`: Bai, December 2026: leaves 12–13 and 24–26, register ₹2,710, "Usual
-     days 26 · Changed days 5". "पूरा महीना एक नज़र में / छुट्टी, नहीं आया, बदलाव" · "The whole
-     month at a glance / Leave, didn't come, changes".
-  6. `06-vendors.png`: four vendors with shape, rate and free leaves. "हर सेवा का अपना हिसाब /
-     मात्रा, गिनती या हाज़िरी" · "Each service, its own way / Quantity, count or presence".
-  7. `07-add-vendors.png`: the 12 preset tiles. "दूध, अख़बार, बाई और 9 और / टैप करके जोड़ें" ·
+- Feature graphic 1024×500: `store/feature-graphic.png`. Same art and layout as asset-art's final
+  graphic; on 2026-12-24 the four text lines were moved onto the ruled lines, which had been
+  running through the words. Cream ruled page, milk can and tick column at left, "घर रजिस्टर" /
+  "Ghar Register" at right, "दूध, अख़बार, बाई · रोज़ का हिसाब" and "Bill check ✓". No icon tile,
+  phone frame, ₹, emblem or government styling.
+- Icon re-exported on 2026-12-24 as a 32-bit PNG with alpha (Play's format); same drawing.
+- Screenshots, 9:16, 24-bit PNG (no alpha), re-rendered from the current app on 2026-12-24 in two
+  localized sets: `store/screenshots/hi/` (hi-IN, default) and `store/screenshots/en/` (en-IN,
+  en-US). Each set has `phone/` (7, 1080×1920), `tablet-7/` (5, 1080×1920) and `tablet-10/`
+  (5, 1620×2880; shots 01 to 05). The 2026-12-06 set was replaced: four English captions ran off
+  the edge, and its Hisaab card predated the stamp and grid fix (69ad921). Each image is a real
+  app screen in a rounded ink-blue frame on a ruled register page, with a green tick and a
+  two-line caption inside the top 20 %. The bill check now comes first. Captions (hi / en; Hindi
+  needs the fluent review):
+  1. `01-hisaab-check.png`: Doodh December: register ₹1,966, vendor asks ₹2028, difference +₹62,
+     hint "Vendor counted every day as usual". "वेंडर का बिल मिलाएँ / फ़र्क़ और उसके दिन देखें" ·
+     "Check the vendor's bill / See the difference and its days".
+  2. `02-away.png`: Away sheet, 1–7 Jan. "बाहर जा रहे हैं? / सारे दिन एक बार में छुट्टी" · "Going
+     away? / Mark every day off at once".
+  3. `03-aaj.png`: Aaj on 31 Dec. "रोज़ का दिन अपने आप भरा / बस बदलाव पर एक टैप" · "Every usual day
+     is filled in / One tap only when it changes".
+  4. `04-hisaab-card.png`: the settled Doodh card. "हिसाब कार्ड शेयर करें / हिन्दी और अंग्रेज़ी में" ·
+     "Share the Hisaab card / In Hindi and English".
+  5. `05-month.png`: Bai, December 2026. "पूरा महीना एक नज़र में / छुट्टी, नहीं आया, बदलाव" · "The
+     whole month at a glance / Leave, didn't come, changes".
+  6. `06-vendors.png`: "हर सेवा का अपना हिसाब / मात्रा, गिनती या हाज़िरी" · "Each service, its own
+     way / Quantity, count or presence".
+  7. `07-add-vendors.png`: the 12 preset tiles. "दूध, अख़बार, बाई + 9 सेवाएँ / टैप करके जोड़ें" ·
      "Milk, paper, help and 9 more / Tap to add".
 - Data in the shots: demo household "Sharma family / शर्मा परिवार" with four vendors labelled
   by service only (no person names, phone numbers or other GR-3 fields), rates ₹64→₹66/L,
@@ -233,25 +232,24 @@ Research (2026-12-06, free sources only, no logins):
      [NotoSansDevanagari]`; on a phone its Latin letters come from the system fallback font,
      which flutter-tester lacks.
   2. `FLUTTER_TEST=true flutter run -d flutter-tester -t test_store/store_screenshots_test.dart`
-     (exits by itself, about 40 s). It pumps the real `StudioApp` on an in-memory register
+     (exits by itself, about 2 minutes). It pumps the real `StudioApp` on an in-memory register
      with the fakes from `test/helpers.dart` (no share, no reminder, ads service never
-     initialised, so no banner slot) and writes raw captures to `build/store_raw/{hi,en}/`.
+     initialised, so no banner slot) and writes raw captures to `build/store_raw/{hi,en}/{phone,tablet-7,tablet-10}/`.
   3. `python3 test_store/compose_store.py` frames them.
   The harness sits outside `test/`, so the QA suite is unchanged; `flutter analyze test_store`
   is clean and `dart format` reports 0 changed. No file under `lib/` was edited.
 - Shots come from the Flutter renderer, not a device (no status bar, no banner, as in a first
-  session). Upload all 7 per language.
-- Cosmetic notes for `flutter-builder` (not gate items): on the Hisaab card the rotated "Paid ✓"
-  label overlaps the "+₹ 62" difference figure (screenshot 03); the card's weekday header is
-  English-only ("Mo Tu …") in the Hindi card.
+  session). Upload every shot for each language and device type.
+- Cosmetic notes for `flutter-builder` (not gate items): on the Hindi Hisaab card the changed-day
+  cell shortens "2 लीटर" to "2 ली…"; the card's weekday header is English-only; on a phone the
+  English "Kachra (waste pickup)" tile is shortened.
 
 ## Content rating (IARC questionnaire answers)
 Category: App (not a game), House & Home.
 Violence: none · Fear: none · Sexuality: none · Language: none · Controlled substances: none ·
 Gambling: none · Crude humour: none · User interaction: none (no chat, accounts, feeds or
 uploads; the card and PDF leave only through the system share sheet) · Shares location: no ·
-Digital purchases: no · Contains ads: yes (max ad content rating **G** required by GR-4;
-studio_core is still PG, platform-core request 03 pending). Expected result: Everyone / PEGI 3
+Digital purchases: no · Contains ads: yes (max ad content rating **G**, applied in code since 330f3af). Expected result: Everyone / PEGI 3
 / equivalent.
 
 ## Data safety
