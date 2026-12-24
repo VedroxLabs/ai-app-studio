@@ -22,7 +22,7 @@ About 5 minutes per name in a browser. "Nothing found" is enough of an answer. D
 - [ ] **F-24** Soup Count (renamed from Mix Ledger): USPTO + WIPO + TMview for "soup count", and open the SOUP marks listed in H1-15 (H1-15)
 - [ ] **F-26** Needle Hour (`pinhole-bench`): USPTO + WIPO + TMview for "needle hour", and open the NEEDLE marks listed in H1-17 (H1-17)
 - [ ] **F-29** Meterless: USPTO + WIPO + TMview for "meterless" (H1-19)
-- [ ] **F-32** Ghar Register: USPTO + WIPO + TMview + IP India for "ghar register" / "घर रजिस्टर", and open the GHAR marks listed in H1-21 (H1-21)
+- [ ] **F-32** Ghar Register: USPTO + WIPO + TMview + IP India for "ghar register" / "घर रजिस्टर", and open the GHAR marks listed in H1-21 (H1-21). USPTO part searched by the agent 2026-12-24: no "ghar register" / "gharregister"; no live GHAR brand found for software (19 GHAR results; GHAR LOANS is dead). WIPO, TMview and IP India still need you
 - [ ] **F-34** Boiler Shift: USPTO + WIPO + TMview for "boiler shift" and the hero name "Ebba Fenwick", and open the FENWICK marks listed in H1-25 (H1-25)
 - [ ] **F-39** Roz Ek Sawal (`story-chair`, renamed from Baithak Voice): USPTO + WIPO + TMview + IP India (classes 9, 38, 41) for "roz ek sawal" / "रोज़ एक सवाल" / "ek sawal", and open IN 6971951 and IN 6971952 (T.V. Today Network) (H1-27)
 - [ ] **F-41** Host Folio: USPTO + WIPO + TMview + IP India for "host folio" / "hostfolio" / "founding table"; open HOSTFOLIO reg. 5855988 (class 36, vacation rentals), live FOLIO marks in class 9/42 (EVENTFOLIO first), FOUNDERS TABLE sn 88724546 and THE FOUNDER'S TABLE sn 98444890 (H1-29)
